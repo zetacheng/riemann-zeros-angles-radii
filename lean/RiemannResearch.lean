@@ -6124,3 +6124,35 @@ theorem repeated_filter_energy_partition (p : ℝ) (k : ℕ) :
 #print axioms vonMangoldt_dirichlet_power_LSeries
 #print axioms repeated_filter_energy_partition
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- Weighted mean energy and fine residuals exactly partition the energy of a finite cell. -/
+theorem weighted_cell_energy_partition {α : Type*} (s : Finset α) (w f : α → ℝ)
+    (m : ℝ) (hm : ∑ i ∈ s, w i * f i = m * ∑ i ∈ s, w i) :
+    (∑ i ∈ s, w i * f i ^ 2) = (∑ i ∈ s, w i * (f i - m) ^ 2) +
+      m ^ 2 * ∑ i ∈ s, w i := by
+  have h (i : α) : w i * f i ^ 2 =
+      w i * (f i - m) ^ 2 + (2 * m) * (w i * f i) - m ^ 2 * w i := by ring
+  simp_rw [h, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, hm]
+  ring
+
+/-- The mean-square error of weighted cell averaging is half the within-cell pair variance. -/
+theorem weighted_cell_pair_variance {α : Type*} (s : Finset α) (w f : α → ℝ)
+    (m : ℝ) (hm : ∑ i ∈ s, w i * f i = m * ∑ i ∈ s, w i) :
+    (∑ i ∈ s, ∑ j ∈ s, w i * w j * (f i - f j) ^ 2) =
+      (2 * ∑ i ∈ s, w i) * ∑ i ∈ s, w i * (f i - m) ^ 2 := by
+  have h (i j : α) : w i * w j * (f i - f j) ^ 2 =
+      (w i * f i ^ 2) * w j + w i * (w j * f j ^ 2) -
+        (2 * (w i * f i)) * (w j * f j) := by ring
+  have hinner (i : α) : (∑ j ∈ s, w i * w j * (f i - f j) ^ 2) =
+      (w i * f i ^ 2) * (∑ j ∈ s, w j) + w i * (∑ j ∈ s, w j * f j ^ 2) -
+        (2 * (w i * f i)) * (∑ j ∈ s, w j * f j) := by
+    simp_rw [h, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+  simp_rw [hinner, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul,
+    ← Finset.mul_sum, hm, weighted_cell_energy_partition s w f m hm]
+  ring
+
+#print axioms weighted_cell_energy_partition
+#print axioms weighted_cell_pair_variance
+end RiemannResearch

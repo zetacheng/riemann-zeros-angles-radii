@@ -5417,3 +5417,133 @@ theorem riemannHypothesis_iff_chebyshevWave_damped_energy (a : ℝ) (ha : 0 ≤ 
 #print axioms integrableOn_chebyshevWave_damped_energy_of_RH
 #print axioms riemannHypothesis_iff_chebyshevWave_damped_energy
 end RiemannResearch
+
+namespace RiemannResearch
+open Set MeasureTheory
+
+private theorem setIntegral_Icc_threshold {a Y r : ℝ} (f : ℝ → ℝ) :
+    (∫ x in Icc a Y, (Ici r).indicator f x) = ∫ x in Icc (max a r) Y, f x := by
+  rw [integral_indicator measurableSet_Ici, Measure.restrict_restrict measurableSet_Ici]
+  have h : Ici r ∩ Icc a Y = Icc (max a r) Y := by
+    ext x
+    change (r ≤ x ∧ (a ≤ x ∧ x ≤ Y)) ↔ (max a r ≤ x ∧ x ≤ Y)
+    rw [max_le_iff]
+    tauto
+  rw [h]
+
+private theorem setIntegral_Icc_inv_pow_two {a Y : ℝ} (ha : 0 < a) (hY : a ≤ Y) :
+    (∫ x in Icc a Y, (x ^ 2)⁻¹) = a⁻¹ - Y⁻¹ := by
+  rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hY]
+  have hzero : (0 : ℝ) ∉ uIcc a Y := by
+    rw [uIcc_of_le hY]
+    exact fun h => (not_le_of_gt ha) h.1
+  have h := integral_zpow (a := a) (b := Y) (n := -2) (Or.inr ⟨by norm_num, hzero⟩)
+  norm_num [zpow_neg] at h
+  calc
+    _ = (Y⁻¹ - a⁻¹) / (-1) := h
+    _ = _ := by ring
+
+private theorem chebyshevPsi_eq_threshold_sum {x Y : ℝ} (hx : 0 ≤ x) (h : x ≤ Y) :
+    chebyshevPsi x =
+      ∑ n ∈ Finset.range (⌊Y⌋₊ + 1),
+        if (n : ℝ) ≤ x then ArithmeticFunction.vonMangoldt n else 0 := by
+  unfold chebyshevPsi
+  have hN : Finset.range (⌊x⌋₊ + 1) ⊆ Finset.range (⌊Y⌋₊ + 1) :=
+    Finset.range_mono (Nat.add_le_add_right (Nat.floor_mono h) _)
+  calc
+    _ = ∑ n ∈ Finset.range (⌊x⌋₊ + 1),
+        if (n : ℝ) ≤ x then ArithmeticFunction.vonMangoldt n else 0 := by
+      refine Finset.sum_congr rfl fun n hn => ?_
+      rw [if_pos ((Nat.le_floor_iff hx).mp (Nat.le_of_lt_succ (Finset.mem_range.mp hn)))]
+    _ = _ := Finset.sum_subset hN (fun n _ hn => if_neg fun hnx =>
+      hn (Finset.mem_range.mpr (Nat.lt_succ_of_le ((Nat.le_floor_iff hx).mpr hnx))))
+
+/-- Exact finite arithmetic expansion of the v22 §25 energy. The double sum contains
+both the diagonal and the cross terms. The single sum is the mixed term with the
+continuous main term, whose square contributes the interval length. -/
+theorem chebyshevEnergy_arithmetic_expansion (Y : ℝ) (hY : 2 ≤ Y) :
+    let S := Finset.range (⌊Y⌋₊ + 1)
+    let w := ArithmeticFunction.vonMangoldt
+    (∫ x in Icc (2 : ℝ) Y, (chebyshevPsi x - x) ^ 2 / x ^ 2) =
+      (∑ m ∈ S, ∑ n ∈ S, w m * w n *
+        ((max 2 (max (m : ℝ) (n : ℝ)))⁻¹ - Y⁻¹)) -
+      2 * (∑ n ∈ S, w n * Real.log (Y / max 2 (n : ℝ))) + (Y - 2) := by
+  let S := Finset.range (⌊Y⌋₊ + 1)
+  let w := ArithmeticFunction.vonMangoldt
+  let p (m n : ℕ) := (Ici (max (m : ℝ) (n : ℝ))).indicator
+    (fun x => (w m * w n) * (x ^ 2)⁻¹)
+  let q (n : ℕ) := (Ici (n : ℝ)).indicator (fun x => w n * x⁻¹)
+  have hpow : IntegrableOn (fun x : ℝ => (x ^ 2)⁻¹) (Icc 2 Y) := by
+    apply ContinuousOn.integrableOn_Icc
+    exact (continuous_id.pow 2).continuousOn.inv₀ (fun x hx => pow_ne_zero _ (by
+      change x ≠ 0
+      have := hx.1
+      linarith))
+  have hinv : IntegrableOn (fun x : ℝ => x⁻¹) (Icc 2 Y) := by
+    apply ContinuousOn.integrableOn_Icc
+    exact continuous_id.continuousOn.inv₀ (fun x hx => by change x ≠ 0; have := hx.1; linarith)
+  have hp (m n : ℕ) : IntegrableOn (p m n) (Icc 2 Y) :=
+    (hpow.const_mul _).indicator measurableSet_Ici
+  have hq (n : ℕ) : IntegrableOn (q n) (Icc 2 Y) :=
+    (hinv.const_mul _).indicator measurableSet_Ici
+  have hsumP : IntegrableOn (fun x => ∑ m ∈ S, ∑ n ∈ S, p m n x) (Icc 2 Y) :=
+    integrable_finset_sum S (fun m _ => integrable_finset_sum S (fun n _ => hp m n))
+  have hsumQ : IntegrableOn (fun x => ∑ n ∈ S, q n x) (Icc 2 Y) :=
+    integrable_finset_sum S (fun n _ => hq n)
+  have hone : IntegrableOn (fun _ : ℝ => (1 : ℝ)) (Icc 2 Y) :=
+    continuous_const.continuousOn.integrableOn_Icc
+  have hcut (n : ℕ) (hn : n ∈ S) : (n : ℝ) ≤ Y :=
+    (Nat.le_floor_iff (by linarith)).mp (Nat.le_of_lt_succ (Finset.mem_range.mp hn))
+  change _ = (∑ m ∈ S, ∑ n ∈ S, w m * w n *
+    ((max 2 (max (m : ℝ) (n : ℝ)))⁻¹ - Y⁻¹)) -
+    2 * (∑ n ∈ S, w n * Real.log (Y / max 2 (n : ℝ))) + (Y - 2)
+  calc
+    _ = ∫ x in Icc (2 : ℝ) Y, (∑ m ∈ S, ∑ n ∈ S, p m n x) - 2 * (∑ n ∈ S, q n x) + 1 := by
+      apply setIntegral_congr_fun measurableSet_Icc
+      intro x hx
+      have hx0 : 0 < x := lt_of_lt_of_le (by norm_num) hx.1
+      let f (n : ℕ) := if (n : ℝ) ≤ x then w n else 0
+      have hpn (m n : ℕ) : p m n x = (f m * f n) * (x ^ 2)⁻¹ := by
+        by_cases hm : (m : ℝ) ≤ x <;> by_cases hn : (n : ℝ) ≤ x <;>
+          simp [p, f, indicator, max_le_iff, hm, hn]
+      have hqn (n : ℕ) : q n x = f n * x⁻¹ := by
+        by_cases hn : (n : ℝ) ≤ x <;> simp [q, f, indicator, hn]
+      simp_rw [hpn, hqn, ← Finset.sum_mul]
+      rw [← Finset.sum_mul_sum, chebyshevPsi_eq_threshold_sum hx0.le hx.2]
+      change ((∑ n ∈ S, f n) - x) ^ 2 / x ^ 2 =
+        ((∑ n ∈ S, f n) * (∑ n ∈ S, f n)) * (x ^ 2)⁻¹ - 2 * ((∑ n ∈ S, f n) * x⁻¹) + 1
+      field_simp [hx0.ne']
+      ring
+    _ = _ := by
+      let P (x : ℝ) := ∑ m ∈ S, ∑ n ∈ S, p m n x
+      let Q (x : ℝ) := ∑ n ∈ S, q n x
+      let Q₂ (x : ℝ) := 2 * Q x
+      have hQ₂ : IntegrableOn Q₂ (Icc 2 Y) := hsumQ.const_mul (2 : ℝ)
+      have hPQ : IntegrableOn (fun x => P x - Q₂ x) (Icc 2 Y) := hsumP.sub hQ₂
+      refine (integral_add hPQ hone).trans ?_
+      rw [integral_sub (f := P) (g := Q₂) hsumP hQ₂]
+      dsimp only [P, Q, Q₂]
+      rw [integral_const_mul, integral_finset_sum S (fun m _ => integrable_finset_sum S (fun n _ => hp m n)),
+        integral_finset_sum S (fun n _ => hq n)]
+      congr 1
+      · congr 1
+        · refine Finset.sum_congr rfl fun m hm => ?_
+          rw [integral_finset_sum S (fun n _ => hp m n)]
+          refine Finset.sum_congr rfl fun n hn => ?_
+          have hr : 0 < max 2 (max (m : ℝ) (n : ℝ)) :=
+            lt_of_lt_of_le (by norm_num) (le_max_left _ _)
+          have hrY := max_le hY (max_le (hcut m hm) (hcut n hn))
+          dsimp only [p]
+          rw [setIntegral_Icc_threshold, integral_const_mul, setIntegral_Icc_inv_pow_two hr hrY]
+        · congr 1
+          refine Finset.sum_congr rfl fun n hn => ?_
+          have hr : 0 < max 2 (n : ℝ) := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
+          have hrY := max_le hY (hcut n hn)
+          dsimp only [q]
+          rw [setIntegral_Icc_threshold, integral_const_mul, integral_Icc_eq_integral_Ioc,
+            ← intervalIntegral.integral_of_le hrY, integral_inv_of_pos hr (hr.trans_le hrY)]
+      · rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hY]
+        simp
+
+#print axioms chebyshevEnergy_arithmetic_expansion
+end RiemannResearch

@@ -12,7 +12,8 @@ flowchart TD
   P["Finite Perron shift and signed residues · Lean"]
   X["Normalized Chebyshev fluctuation X"]
   W["Finite residue sum with boundary and truncation terms"]
-  E["Unconditional cumulative energy bound for X · open"]
+  E["Polylogarithmic cumulative energy bound for X · open"]
+  LF["Polylogarithmic bound for compensated low frequencies · open"]
   DE["Finite damped square energy at every positive rate"]
   M["Mellin continuation to Re s > 1/2"]
   B["One-sided prime-error bounds for every θ > 1/2"]
@@ -27,6 +28,7 @@ flowchart TD
   X -->|"finite contour representation with remainder"| W
   W -.->|"uniform control including cross terms"| E
   X -.->|"arithmetic estimate of the actual aggregate"| E
+  LF <-->|"round 43 taper and high-frequency bound · analysis"| E
   E -->|"§25 exponential damping · Lean"| DE
   DE -->|"absolute logarithmic integrability · Lean"| M
   H -->|"Chebyshev error bound with arbitrary positive epsilon · Lean"| DE
@@ -119,3 +121,6 @@ $$
 This is `norm_normalizedPerronZeroResidue` in Lean. The positive multiplicity and a positive radial offset give divergence of this single modulus, as checked by `norm_normalizedPerronZeroResidue_tendsto_atTop`. At fixed height the sum is finite. An estimate for the squared modulus of that sum as the height grows requires its cross terms and the boundary/truncation terms. The nonnegativity of the auxiliary radial sum is a separate statement about prime-indexed weights.
 
 The next mathematical obligation for the arithmetic route is an **unconditional** energy estimate for the actual fluctuation. In a finite Perron approach, it must control the cross terms together with boundary and truncation errors uniformly in the required range. Any estimate of the damped energy at every positive rate needs an independent arithmetic derivation because that finiteness is itself equivalent to RH. An independent functional or positive-real proof can replace this route if it establishes the necessary arithmetic identity without borrowing the zero locations.
+
+
+Round 43 expanded the actual Chebyshev energy into a finite arithmetic double sum, its mixed term with the continuous main term, and the interval length. The centered version reduces the real-variable estimate to weighted additive correlations. A tapered Fourier decomposition bounds the high-frequency tail and identifies the compensated low-frequency integral still requiring control. The zero-constraint projection in §40 retains only the integer diagonal, while the energy uses overlaps of distinct cumulative indicators. [Round 43 arithmetic analysis](v22-chebyshev-energy.md)

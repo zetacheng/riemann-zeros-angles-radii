@@ -5591,3 +5591,79 @@ theorem integral_sq_additiveWindow (S : Finset ℕ) (a : ℕ → ℝ) (h : ℝ) 
 
 #print axioms integral_sq_additiveWindow
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- Translations on the positive-integer basis, extended linearly by pushforward. -/
+def additiveBasisShift (h : ℕ) (n : ℕ+) : ℕ+ :=
+  ⟨(n : ℕ) + h, Nat.add_pos_left n.pos _⟩
+
+/-- Dilations on the positive-integer basis. -/
+def multiplicativeBasisShift (p n : ℕ+) : ℕ+ :=
+  ⟨(p : ℕ) * (n : ℕ), Nat.mul_pos p.pos n.pos⟩
+
+/-- The affine relation on finite-support vectors, before Hilbert-space completion. -/
+theorem affine_shifts_finsupp (p : ℕ+) (h : ℕ) (v : ℕ+ →₀ ℂ) :
+    Finsupp.mapDomain (multiplicativeBasisShift p) (Finsupp.mapDomain (additiveBasisShift h) v) =
+      Finsupp.mapDomain (additiveBasisShift ((p : ℕ) * h))
+        (Finsupp.mapDomain (multiplicativeBasisShift p) v) := by
+  rw [← Finsupp.mapDomain_comp, ← Finsupp.mapDomain_comp]
+  congr 1
+  funext n
+  apply Subtype.ext
+  exact Nat.mul_add _ _ _
+
+/-- Arithmetic restriction to the multiples of a prime, as read by its dilation adjoint. -/
+theorem vonMangoldt_prime_mul (p n : ℕ) (hp : p.Prime) :
+    letI := Classical.propDecidable
+    ArithmeticFunction.vonMangoldt (p * n) =
+      if ∃ k : ℕ, n = p ^ k then Real.log p else 0 := by
+  classical
+  by_cases hn : ∃ k : ℕ, n = p ^ k
+  · rw [if_pos hn]
+    obtain ⟨k, rfl⟩ := hn
+    rw [← pow_succ', ArithmeticFunction.vonMangoldt_apply_pow (Nat.succ_ne_zero _),
+      ArithmeticFunction.vonMangoldt_apply_prime hp]
+  · rw [if_neg hn, ArithmeticFunction.vonMangoldt_eq_zero_iff]
+    intro hs
+    obtain ⟨q, k, hq, _, hpow⟩ := (isPrimePow_nat_iff _).mp hs
+    have hpd : p ∣ q ^ k := ⟨n, hpow⟩
+    have he := (Nat.prime_dvd_prime_iff_eq hp hq).mp (hp.dvd_of_dvd_pow hpd)
+    rw [← he] at hpow
+    have hnd : n ∣ p ^ k := ⟨p, by simpa only [Nat.mul_comm n p] using hpow⟩
+    obtain ⟨j, _, hj⟩ := (Nat.dvd_prime_pow hp).mp hnd
+    exact hn ⟨j, hj⟩
+
+/-- A nonzero uncentered correlation at an odd gap requires a power of two
+at one of the two sites. -/
+theorem vonMangoldt_odd_gap_support (n h : ℕ) (hh : h % 2 = 1)
+    (hw : ArithmeticFunction.vonMangoldt n * ArithmeticFunction.vonMangoldt (n + h) ≠ 0) :
+    ∃ k : ℕ, n = 2 ^ (k + 1) ∨ n + h = 2 ^ (k + 1) := by
+  classical
+  have hpow (m : ℕ) (hm : 2 ∣ m) (hmw : ArithmeticFunction.vonMangoldt m ≠ 0) :
+      ∃ k : ℕ, m = 2 ^ (k + 1) := by
+    obtain ⟨r, rfl⟩ := hm
+    by_contra hn
+    apply hmw
+    rw [vonMangoldt_prime_mul 2 r Nat.prime_two]
+    apply if_neg
+    rintro ⟨k, rfl⟩
+    exact hn ⟨k, pow_succ' 2 k |>.symm⟩
+  by_cases hn : 2 ∣ n
+  · obtain ⟨k, hk⟩ := hpow n hn (left_ne_zero_of_mul hw)
+    exact ⟨k, Or.inl hk⟩
+  · have he : 2 ∣ n + h := by omega
+    obtain ⟨k, hk⟩ := hpow (n + h) he (right_ne_zero_of_mul hw)
+    exact ⟨k, Or.inr hk⟩
+
+/-- Dilation scales the triangular correlation weight by the same factor. -/
+theorem additive_triangle_weight_dilate (p H m n : ℝ) (hp : 0 ≤ p) :
+    max (p * H - |p * m - p * n|) 0 = p * max (H - |m - n|) 0 := by
+  rw [← mul_sub, abs_mul, abs_of_nonneg hp, ← mul_sub,
+    mul_max_of_nonneg _ _ hp, mul_zero]
+
+#print axioms affine_shifts_finsupp
+#print axioms vonMangoldt_prime_mul
+#print axioms vonMangoldt_odd_gap_support
+#print axioms additive_triangle_weight_dilate
+end RiemannResearch

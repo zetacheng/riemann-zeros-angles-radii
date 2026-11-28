@@ -6278,3 +6278,34 @@ theorem buffer_sawtooth_covariance_factor {ι : Type*} (s : Finset ι) (a : ι �
 #print axioms buffer_truncation_abs_error
 #print axioms buffer_sawtooth_covariance_factor
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- Uniform lower and upper symbol bounds for finite weighted real delay factors. -/
+theorem prime_delay_symbol_bounds {ι : Type*} (s : Finset ι) (w a θ : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (ha : ∀ i ∈ s, 0 ≤ a i) :
+    (∑ i ∈ s, w i * (1 - a i) ^ 2) ≤
+      (∑ i ∈ s, w i * (1 + a i ^ 2 - 2 * a i * Real.cos (θ i))) ∧
+    (∑ i ∈ s, w i * (1 + a i ^ 2 - 2 * a i * Real.cos (θ i))) ≤
+      ∑ i ∈ s, w i * (1 + a i) ^ 2 := by
+  constructor
+  · apply Finset.sum_le_sum
+    intro i hi
+    apply mul_le_mul_of_nonneg_left _ (hw i hi)
+    have h := mul_nonneg (ha i hi) (sub_nonneg.mpr (Real.cos_le_one (θ i)))
+    nlinarith only [h]
+  · apply Finset.sum_le_sum
+    intro i hi
+    apply mul_le_mul_of_nonneg_left _ (hw i hi)
+    have h := mul_nonneg (ha i hi) (add_nonneg
+      (by linarith [Real.neg_one_le_cos (θ i)] : 0 ≤ Real.cos (θ i) + 1) (le_refl (0 : ℝ)))
+    nlinarith only [h]
+
+/-- The diagonal and signed terms of the squared energy change across a jump. -/
+theorem arithmetic_jump_energy_change (x a : ℝ) :
+    (x + a) ^ 2 - x ^ 2 = a ^ 2 + 2 * a * x := by
+  ring
+
+#print axioms prime_delay_symbol_bounds
+#print axioms arithmetic_jump_energy_change
+end RiemannResearch

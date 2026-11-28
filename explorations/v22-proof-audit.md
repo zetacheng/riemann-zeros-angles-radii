@@ -42,6 +42,7 @@ flowchart TD
   AB["Factorial spectrum and complete parity-orbit capacity · round 56"]
   AD["Delayed charge accounting and centered-source jump cancellation · round 57"]
   AG["Sharp absolute grouping envelope and signed spectral gap assessment · round 58"]
+  CD["Arithmetic energy balance and detection-preserving dissipation · round 59"]
   A --> P
   A --> X
   P --> W
@@ -93,6 +94,8 @@ flowchart TD
   AD -.->|"pending charge and remaining coprime routes"| CC
   AD -->|"uniform orbit tails and full centered-source energy"| AG
   AG -.->|"linear and low-middle estimates still allow exponent one"| CC
+  AG -->|"retain pole detection under irreversible observation"| CD
+  CD -.->|"true signed memory exchange requires independent absorption"| E
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -207,3 +210,5 @@ Round 56 records Zeta’s acid–base buffering analogy. The factorial source ca
 Round 57 records Zeta’s request to deepen the original buffering mechanism. Complete leading ratios optimize by primorial selection under a completion budget. A delay ledger distinguishes entering routes, revaluation, and matched charge. A selected finite-prime delay product cancels actual centered-source jumps at integers sharing two selected primes up to finite initial corrections. The resulting translation and high-frequency bounds do not control the remaining signed coprime routes or the original common-mode energy. [Round 57 delayed buffering](v22-buffering-dynamics.md)
 
 Round 58 records Zeta’s request to quantify buffering sufficiency. For all complete-scale prime budgets the grouped absolute envelope has a matching leading optimum, including incomplete orbits. Centered jumps decrease while late-block sawtooth energy and the actual intermediate spectral gain can increase. A joint estimate includes the remaining coprime transfer and controls the high output, with the linear and low/middle estimates still allowing exponential rate one. The exact damped criterion is equivalent to rate zero, leaving an exponent gap in the upper bound and no lower bound on the true wave. [Round 58 gap assessment](v22-quantitative-buffering-gap.md)
+
+Round 59 records Zeta’s irreversible-observation and critical-damping proposal. The auxiliary prime Gram heat and critical position dissipate energy and preserve noncritical poles at fixed time, including the half-line boundary term. Fast or infinite cooling can hide growing modes. The actual normalization gives an exact first-order balance and a damped recurrence, with polynomial diagonal injection and an uncontrolled signed forcing norm. No independent absorption estimate is available, so the original growth-rate bound remains unchanged. [Round 59 critical damping assessment](v22-arithmetic-critical-damping.md)

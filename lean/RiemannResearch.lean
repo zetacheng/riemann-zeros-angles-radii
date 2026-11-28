@@ -6202,3 +6202,28 @@ theorem normalized_message_row_add_constant {ι : Type*} (s : Finset ι) (p a : 
 #print axioms normalized_cell_node_inverse
 #print axioms normalized_message_row_add_constant
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- A complete squarefree orbit with product weights has the signed Euler factor. -/
+theorem weighted_divisor_orbit_signed {ι : Type*} (s : Finset ι) (a : ι → ℝ) :
+    (∑ t ∈ s.powerset, (-1 : ℝ) ^ t.card * ∏ i ∈ t, a i) =
+      ∏ i ∈ s, (1 - a i) := by
+  classical
+  have h := (Finset.prod_add (fun i => (-1 : ℝ) * a i) (fun _ => 1) s).symm
+  simp only [Finset.prod_mul_distrib, Finset.prod_const, one_pow, mul_one] at h
+  rw [h]
+  apply Finset.prod_congr rfl
+  intro i _
+  ring
+
+/-- The unsigned Euler factor counts all product weights in a complete orbit. -/
+theorem weighted_divisor_orbit_unsigned {ι : Type*} (s : Finset ι) (a : ι → ℝ) :
+    (∑ t ∈ s.powerset, ∏ i ∈ t, a i) = ∏ i ∈ s, (1 + a i) := by
+  classical
+  simpa only [Finset.prod_const, one_pow, mul_one, add_comm] using
+    (Finset.prod_add a (fun _ => 1) s).symm
+
+#print axioms weighted_divisor_orbit_signed
+#print axioms weighted_divisor_orbit_unsigned
+end RiemannResearch

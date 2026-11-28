@@ -39,6 +39,7 @@ flowchart TD
   CC["Polylogarithmic cumulative density-cell means · open"]
   HC["Nested cell means with summably bounded finer levels · round 54"]
   AN["Invertible arithmetic tree and graph residuals · round 55"]
+  AB["Factorial spectrum and complete parity-orbit capacity · round 56"]
   A --> P
   A --> X
   P --> W
@@ -84,6 +85,8 @@ flowchart TD
   HC -.->|"signed retained means include the common mode"| CC
   HC -->|"keep the mean and all signed transitions"| AN
   AN -.->|"normalized graph preserves the common mode"| CC
+  AN -->|"exact causal inverse and signed source"| AB
+  AB -.->|"incomplete boundary and signed inter-orbit estimate"| CC
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -192,3 +195,5 @@ Round 53 records Zeta’s adaptive logarithmic kernel and finite-range collectiv
 Round 54 merged weighted density cells and retained every sibling detail and overlapping-window residual. The unconditional short-interval second moment extends summably controlled details to cells wider than the square-root scale by a subexponential factor. Exact Möbius covariance keeps a signed pairing on the dilated cells. The earlier perturbation places a fixed positive fraction of its growing energy in the invariant block mean. The continuously sliding mean retains possible off-line poles. The retained cumulative estimate is still open. [Round 54 hierarchical energy](v22-hierarchical-cell-energy.md)
 
 Round 55 records Zeta’s arithmetic tree-network proposal. The deterministic vertical nodes are weighted Haar transformations and the horizontal residual lift is an isometry. The actual prime-power near-pair graph is typically highly disconnected at sub-logarithmic lag. For regular coarse cells a growing number of local message steps has summable total residual energy. Exact signed Möbius routing and its causal inverse have sharp noncontractive gains on arbitrary sources. The invariant common mode and the actual signed arithmetic estimate remain unresolved. [Round 55 arithmetic network](v22-arithmetic-renormalization-network.md)
+
+Round 56 records Zeta’s acid–base buffering analogy. The factorial source carries a known main pole and a logarithmic centered tail. The exact signed transfer removes the main pole and retains each nontrivial zero pole. Complete divisor orbits have an explicit independent parity capacity, while incomplete singleton orbits obstruct an absolute grouping bound at the required scale. The exact causal delay equation has a sign-indefinite cross term on general inputs. A signed estimate across orbits at the common low frequencies remains open. [Round 56 arithmetic buffering](v22-arithmetic-buffering.md)

@@ -6249,3 +6249,32 @@ theorem buffer_merge_accounting (p₁ n₁ p₂ n₂ : ℝ) :
 #print axioms buffer_charge_accounting
 #print axioms buffer_merge_accounting
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- A truncated signed orbit changes its absolute residual by at most the omitted mass. -/
+theorem buffer_truncation_abs_error (a b : ℝ) :
+    abs (|a + b| - |a|) ≤ |b| := by
+  rw [abs_le]
+  constructor
+  · have h := abs_add_le (a + b) (-b)
+    rw [add_neg_cancel_right, abs_neg] at h
+    linarith
+  · linarith [abs_add_le a b]
+
+/-- Factoring the two-diagonal, two-off-diagonal contribution of each chosen prime. -/
+theorem buffer_sawtooth_covariance_factor {ι : Type*} (s : Finset ι) (a : ι → ℝ) :
+    (2 : ℝ) ^ s.card * (∑ t ∈ s.powerset, (-1 : ℝ) ^ t.card * ∏ i ∈ t, a i) =
+      ∏ i ∈ s, (2 - 2 * a i) := by
+  rw [weighted_divisor_orbit_signed]
+  calc
+    _ = (∏ _ ∈ s, (2 : ℝ)) * ∏ i ∈ s, (1 - a i) := by rw [Finset.prod_const]
+    _ = _ := by
+      rw [← Finset.prod_mul_distrib]
+      apply Finset.prod_congr rfl
+      intro i _
+      ring
+
+#print axioms buffer_truncation_abs_error
+#print axioms buffer_sawtooth_covariance_factor
+end RiemannResearch

@@ -41,6 +41,7 @@ flowchart TD
   AN["Invertible arithmetic tree and graph residuals · round 55"]
   AB["Factorial spectrum and complete parity-orbit capacity · round 56"]
   AD["Delayed charge accounting and centered-source jump cancellation · round 57"]
+  AG["Sharp absolute grouping envelope and signed spectral gap assessment · round 58"]
   A --> P
   A --> X
   P --> W
@@ -90,6 +91,8 @@ flowchart TD
   AB -.->|"incomplete boundary and signed inter-orbit estimate"| CC
   AB -->|"same divisor orbits and exact delays"| AD
   AD -.->|"pending charge and remaining coprime routes"| CC
+  AD -->|"uniform orbit tails and full centered-source energy"| AG
+  AG -.->|"linear and low-middle estimates still allow exponent one"| CC
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -202,3 +205,5 @@ Round 55 records Zeta’s arithmetic tree-network proposal. The deterministic ve
 Round 56 records Zeta’s acid–base buffering analogy. The factorial source carries a known main pole and a logarithmic centered tail. The exact signed transfer removes the main pole and retains each nontrivial zero pole. Complete divisor orbits have an explicit independent parity capacity, while incomplete singleton orbits obstruct an absolute grouping bound at the required scale. The exact causal delay equation has a sign-indefinite cross term on general inputs. A signed estimate across orbits at the common low frequencies remains open. [Round 56 arithmetic buffering](v22-arithmetic-buffering.md)
 
 Round 57 records Zeta’s request to deepen the original buffering mechanism. Complete leading ratios optimize by primorial selection under a completion budget. A delay ledger distinguishes entering routes, revaluation, and matched charge. A selected finite-prime delay product cancels actual centered-source jumps at integers sharing two selected primes up to finite initial corrections. The resulting translation and high-frequency bounds do not control the remaining signed coprime routes or the original common-mode energy. [Round 57 delayed buffering](v22-buffering-dynamics.md)
+
+Round 58 records Zeta’s request to quantify buffering sufficiency. For all complete-scale prime budgets the grouped absolute envelope has a matching leading optimum, including incomplete orbits. Centered jumps decrease while late-block sawtooth energy and the actual intermediate spectral gain can increase. A joint estimate includes the remaining coprime transfer and controls the high output, with the linear and low/middle estimates still allowing exponential rate one. The exact damped criterion is equivalent to rate zero, leaving an exponent gap in the upper bound and no lower bound on the true wave. [Round 58 gap assessment](v22-quantitative-buffering-gap.md)

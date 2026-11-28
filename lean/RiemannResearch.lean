@@ -6227,3 +6227,25 @@ theorem weighted_divisor_orbit_unsigned {ι : Type*} (s : Finset ι) (a : ι →
 #print axioms weighted_divisor_orbit_signed
 #print axioms weighted_divisor_orbit_unsigned
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- The residual absolute imbalance plus twice the matched charge is the initial charge. -/
+theorem buffer_charge_accounting (p n : ℝ) :
+    |p - n| + 2 * min p n = p + n := by
+  rcases le_total p n with h | h
+  · rw [min_eq_left h, abs_of_nonpos (sub_nonpos.mpr h)]
+    ring
+  · rw [min_eq_right h, abs_of_nonneg (sub_nonneg.mpr h)]
+    ring
+
+/-- Merging disjoint groups increases matched charge by precisely half the residual drop. -/
+theorem buffer_merge_accounting (p₁ n₁ p₂ n₂ : ℝ) :
+    |p₁ - n₁| + |p₂ - n₂| - |(p₁ + p₂) - (n₁ + n₂)| =
+      2 * (min (p₁ + p₂) (n₁ + n₂) - (min p₁ n₁ + min p₂ n₂)) := by
+  linarith [buffer_charge_accounting p₁ n₁, buffer_charge_accounting p₂ n₂,
+    buffer_charge_accounting (p₁ + p₂) (n₁ + n₂)]
+
+#print axioms buffer_charge_accounting
+#print axioms buffer_merge_accounting
+end RiemannResearch

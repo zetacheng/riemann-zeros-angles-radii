@@ -5772,3 +5772,80 @@ theorem chebyshevPsi_double_sub_twice_nat (N : ℕ) :
 #print axioms chebyshevWave_adjacent_dyadic_energy
 #print axioms chebyshevPsi_double_sub_twice_nat
 end RiemannResearch
+
+namespace RiemannResearch
+open Filter
+open scoped Topology
+
+/-- A generic dilation difference, with its linear background cancelled. -/
+def scaleDifference (f : ℝ → ℝ) (b x : ℝ) : ℝ := f (b * x) - b * f x
+
+theorem scaleDifference_comp (f : ℝ → ℝ) (b c x : ℝ) :
+    scaleDifference f (b * c) x =
+      scaleDifference f b (c * x) + b * scaleDifference f c x := by
+  simp only [scaleDifference, mul_assoc]
+  ring
+
+/-- The infinite reconstruction is an absolutely convergent telescoping series. -/
+theorem hasSum_successive_difference_of_summable_norm {E : Type*}
+    [NormedAddCommGroup E] [CompleteSpace E] (f : ℕ → E)
+    (hf : Summable fun n => ‖f n‖) :
+    HasSum (fun n => f (n + 1) - f n) (-f 0) := by
+  have hshift : Summable (fun n => ‖f (n + 1)‖) :=
+    (summable_nat_add_iff 1).mpr hf
+  have hdiff : Summable (fun n => ‖f (n + 1) - f n‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun _ => norm_sub_le _ _)
+      (hshift.add hf)
+  apply (hasSum_iff_tendsto_nat_of_summable_norm hdiff).mpr
+  simp only [Finset.sum_range_sub]
+  simpa only [zero_sub] using hf.of_norm.tendsto_atTop_zero.sub_const (f 0)
+
+/-- The relative Chebyshev residual, normalized by the cutoff. -/
+noncomputable def relativeChebyshevResidual (x : ℝ) : ℝ := (chebyshevPsi x - x) / x
+
+/-- An explicit inverse-log-squared prime number theorem envelope supplies
+absolute reconstruction along every fixed real dilation greater than one. -/
+theorem chebyshev_hasSum_backward_scale (b x C : ℝ) (hb : 1 < b) (hx : 1 ≤ x)
+    (hC : 0 ≤ C)
+    (hpnt : ∀ y : ℝ, 1 ≤ y →
+      ‖relativeChebyshevResidual y‖ ≤ C / (1 + Real.log y) ^ 2) :
+    HasSum (fun n : ℕ =>
+      scaleDifference chebyshevPsi b (x * b ^ n) / (x * b ^ (n + 1)))
+      (-relativeChebyshevResidual x) := by
+  let f (n : ℕ) := relativeChebyshevResidual (x * b ^ n)
+  let c := min (1 : ℝ) (Real.log b)
+  have hc : 0 < c := lt_min zero_lt_one (Real.log_pos hb)
+  have hb0 : 0 < b := zero_lt_one.trans hb
+  have hx0 : 0 < x := zero_lt_one.trans_le hx
+  have hs : Summable (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2) := by
+    have h := (Real.summable_one_div_nat_pow (p := 2)).mpr (by decide)
+    simpa only [Nat.cast_add, Nat.cast_one] using (summable_nat_add_iff 1).mpr h
+  have hnorm : Summable (fun n => ‖f n‖) := by
+    apply Summable.of_nonneg_of_le (fun _ => norm_nonneg _) _ (hs.mul_left (C / c ^ 2))
+    intro n
+    have hn : 1 ≤ x * b ^ n := one_le_mul_of_one_le_of_one_le hx (one_le_pow₀ hb.le)
+    have hscale : c * ((n : ℝ) + 1) ≤ 1 + Real.log (x * b ^ n) := by
+      rw [Real.log_mul hx0.ne' (pow_ne_zero _ hb0.ne'), Real.log_pow]
+      have h₁ : c ≤ 1 := min_le_left _ _
+      have h₂ : c ≤ Real.log b := min_le_right _ _
+      linarith [mul_le_mul_of_nonneg_left h₂ (Nat.cast_nonneg n), Real.log_nonneg hx]
+    calc
+      ‖f n‖ ≤ C / (1 + Real.log (x * b ^ n)) ^ 2 := hpnt _ hn
+      _ ≤ C / (c * ((n : ℝ) + 1)) ^ 2 := by
+        apply div_le_div_of_nonneg_left hC (sq_pos_of_pos (by positivity))
+        exact pow_le_pow_left₀ (by positivity) hscale _
+      _ = _ := by rw [mul_pow, div_mul_eq_div_div, div_eq_mul_one_div (C / c ^ 2)]
+  have hid (n : ℕ) : f (n + 1) - f n =
+      scaleDifference chebyshevPsi b (x * b ^ n) / (x * b ^ (n + 1)) := by
+    have hy : 0 < x * b ^ n := mul_pos hx0 (pow_pos hb0 _)
+    have hpow : x * b ^ (n + 1) = b * (x * b ^ n) := by rw [pow_succ]; ring
+    dsimp only [f, relativeChebyshevResidual, scaleDifference]
+    rw [hpow]
+    field_simp [hb0.ne', hy.ne']
+    ring
+  simpa only [hid, f, pow_zero, mul_one] using hasSum_successive_difference_of_summable_norm f hnorm
+
+#print axioms scaleDifference_comp
+#print axioms hasSum_successive_difference_of_summable_norm
+#print axioms chebyshev_hasSum_backward_scale
+end RiemannResearch

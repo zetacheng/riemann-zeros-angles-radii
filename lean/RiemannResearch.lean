@@ -6013,3 +6013,55 @@ theorem vonMangoldt_phase_divisor_sum (χ : ℕ → ℂ)
 #print axioms vonMangoldt_local_convolution_unique
 #print axioms vonMangoldt_phase_divisor_sum
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- The multiplier of the causal exponential averaging kernel. -/
+noncomputable def exponentialKernelTransfer (a : ℝ) (z : ℂ) : ℂ :=
+  (a : ℂ) / ((a : ℂ) + z)
+
+theorem exponentialKernelTransfer_ne_zero (a : ℝ) (ha : 0 < a)
+    (z : ℂ) (hz : 0 ≤ z.re) : exponentialKernelTransfer a z ≠ 0 := by
+  apply div_ne_zero (by exact_mod_cast ha.ne')
+  intro h
+  have hre := congrArg Complex.re h
+  simp at hre
+  linarith
+
+private theorem exponentialKernel_den_normSq (a t : ℝ) :
+    Complex.normSq ((a : ℂ) + (t : ℂ) * Complex.I) = a ^ 2 + t ^ 2 := by
+  simp [Complex.normSq_apply, Complex.mul_I_re, Complex.mul_I_im, pow_two]
+
+/-- The causal average and its residual split real-frequency energy exactly. -/
+theorem exponentialKernel_fourier_energy_partition (a t : ℝ) (ha : 0 < a) :
+    ‖exponentialKernelTransfer a ((t : ℂ) * Complex.I)‖ ^ 2 +
+      ‖1 - exponentialKernelTransfer a ((t : ℂ) * Complex.I)‖ ^ 2 = 1 := by
+  have hd : (a : ℂ) + (t : ℂ) * Complex.I ≠ 0 := by
+    intro h
+    have hre := congrArg Complex.re h
+    simp [Complex.mul_I_re, ha.ne'] at hre
+  have hres : 1 - exponentialKernelTransfer a ((t : ℂ) * Complex.I) =
+      (t : ℂ) * Complex.I / ((a : ℂ) + (t : ℂ) * Complex.I) := by
+    unfold exponentialKernelTransfer
+    field_simp [hd]
+  rw [hres]
+  simp only [exponentialKernelTransfer, Complex.sq_norm, Complex.normSq_div,
+    exponentialKernel_den_normSq, Complex.normSq_mul, Complex.normSq_I,
+    Complex.normSq_ofReal, mul_one, ← pow_two, ← add_div]
+  exact div_self (by positivity)
+
+/-- Inverting the exponential average up to its own rate costs at most two
+in squared energy. -/
+theorem exponentialKernel_fourier_lower (a t : ℝ) (ha : 0 < a) (ht : |t| ≤ a) :
+    1 ≤ 2 * ‖exponentialKernelTransfer a ((t : ℂ) * Complex.I)‖ ^ 2 := by
+  simp only [exponentialKernelTransfer, Complex.sq_norm, Complex.normSq_div,
+    exponentialKernel_den_normSq, Complex.normSq_ofReal, ← pow_two, ← mul_div_assoc]
+  rw [le_div_iff₀ (by positivity)]
+  have h := pow_le_pow_left₀ (abs_nonneg t) ht 2
+  rw [sq_abs] at h
+  linarith
+
+#print axioms exponentialKernelTransfer_ne_zero
+#print axioms exponentialKernel_fourier_energy_partition
+#print axioms exponentialKernel_fourier_lower
+end RiemannResearch

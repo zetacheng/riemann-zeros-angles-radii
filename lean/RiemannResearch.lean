@@ -5849,3 +5849,68 @@ theorem chebyshev_hasSum_backward_scale (b x C : ℝ) (hb : 1 < b) (hx : 1 ≤ x
 #print axioms hasSum_successive_difference_of_summable_norm
 #print axioms chebyshev_hasSum_backward_scale
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- A symmetric affine-invariant kernel on the positive-integer basis
+(indexed here by the integer minus one) has a constant diagonal and off-diagonal. -/
+theorem affine_invariant_real_kernel (G : ℕ → ℕ → ℝ)
+    (hT : ∀ i j, G (i + 1) (j + 1) = G i j)
+    (hS : ∀ a : ℕ, 1 ≤ a → ∀ i j,
+      G (a * i + (a - 1)) (a * j + (a - 1)) = G i j)
+    (hsymm : ∀ i j, G i j = G j i) (i j : ℕ) :
+    G i j = if i = j then G 0 0 else G 0 1 := by
+  have hshift (i j n : ℕ) : G (i + n) (j + n) = G i j := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [← Nat.add_assoc, ← Nat.add_assoc, hT]
+      exact ih
+  have hgap (n : ℕ) (hn : 0 < n) : G 0 n = G 0 1 := by
+    have hd := hS n hn 0 1
+    rw [mul_zero, zero_add, mul_one] at hd
+    have ht := hshift 0 n (n - 1)
+    rw [zero_add] at ht
+    exact ht.symm.trans hd
+  rcases lt_trichotomy i j with hij | rfl | hji
+  · rw [if_neg hij.ne, ← hgap (j - i) (Nat.sub_pos_of_lt hij)]
+    calc
+      G i j = G (0 + i) ((j - i) + i) := by rw [zero_add, Nat.sub_add_cancel hij.le]
+      _ = _ := hshift 0 (j - i) i
+  · rw [if_pos rfl]
+    simpa only [zero_add] using hshift 0 0 i
+  · rw [if_neg hji.ne.symm, hsymm i j, ← hgap (i - j) (Nat.sub_pos_of_lt hji)]
+    calc
+      G j i = G (0 + j) ((i - j) + j) := by rw [zero_add, Nat.sub_add_cancel hji.le]
+      _ = _ := hshift 0 (i - j) j
+
+/-- On zero-mass real vectors the affine-invariant metric is a scalar
+multiple of the usual square-sum, even without a boundedness assumption. -/
+theorem affine_invariant_kernel_balanced_energy (G : ℕ → ℕ → ℝ)
+    (hT : ∀ i j, G (i + 1) (j + 1) = G i j)
+    (hS : ∀ a : ℕ, 1 ≤ a → ∀ i j,
+      G (a * i + (a - 1)) (a * j + (a - 1)) = G i j)
+    (hsymm : ∀ i j, G i j = G j i)
+    (S : Finset ℕ) (v : ℕ → ℝ) (hv : ∑ i ∈ S, v i = 0) :
+    (∑ i ∈ S, ∑ j ∈ S, v i * v j * G i j) =
+      (G 0 0 - G 0 1) * ∑ i ∈ S, v i ^ 2 := by
+  have hentry (i j : ℕ) :
+      v i * v j * G i j =
+        v i * (v j * G 0 1) + (if j = i then (G 0 0 - G 0 1) * v i ^ 2 else 0) := by
+    rw [affine_invariant_real_kernel G hT hS hsymm i j]
+    by_cases h : i = j
+    · subst j
+      simp
+      ring
+    · rw [if_neg h, if_neg (Ne.symm h), add_zero]
+      ring
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp_rw [hentry]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul, hv, zero_mul, mul_zero, zero_add]
+  simp [hi]
+
+#print axioms affine_invariant_real_kernel
+#print axioms affine_invariant_kernel_balanced_energy
+end RiemannResearch

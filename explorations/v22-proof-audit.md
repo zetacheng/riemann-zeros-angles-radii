@@ -23,6 +23,10 @@ flowchart TD
   V["Auxiliary radial energy and reflection · Lean"]
   R["Independent positive spectral realization with every zero mode · open"]
   D["Positive-real completed response · classical equivalence"]
+  GS["Relative-residual unitary sphere · round 48 analysis"]
+  GE["Exact conserved discounted energy and complement"]
+  GA["Affine invariant metric on the finite core · Lean for real kernels"]
+  GO["Polynomially bounded undamped observation of the actual state · open"]
   A --> P
   A --> X
   P --> W
@@ -42,6 +46,12 @@ flowchart TD
   S -.-> R
   R -->|"conditional on complete faithful modes"| H
   D <-->|"§30 and classical criterion"| H
+  A -->|"unconditional prime number theorem and translation"| GS
+  GS -->|"fixed contractive masks"| GE
+  S -->|"translation and all integer dilations"| GA
+  GS -.->|"control the gain when undoing the discount"| GO
+  GA -.->|"estimate on the arithmetic orbit despite ambient large gain"| GO
+  GO -->|"invariant or slowly growing metric bounds the observed blocks"| E
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -134,3 +144,5 @@ Round 45 obtained exact additive gap decimation for the affine shifts and realiz
 Round 46 expanded adjacent dyadic energy differences into boundary values, main-term pairings and signed correlations. Exact decimation separates the power-of-two contribution. The diagonal has polynomial cumulative size, and a centered factorial convolution controls its small-divisor part. An exact backward transfer and a geometrically weighted telescoping sum follow from the unconditional prime number theorem. The remaining signed large-divisor and mixed-scale terms have no polynomial cumulative bound here. [Round 46 dyadic analysis](v22-dyadic-chebyshev-transfer.md)
 
 Round 47 formalized absolute backward reconstruction for every scale greater than one, using an explicit unconditional prime number theorem envelope as a premise in Lean. The joint dilation difference at scales 2 and 3 cancels the main and constant terms in the factorial kernel. Reduced rational frequency separation gives bounded block energy for the initial divisors up to the new cutoff. The remaining grouped signed Mertens increments still prevent a stronger bound for the whole energy. [Round 47 multiscale analysis](v22-multiscale-chebyshev.md)
+
+Round 48 tested Zeta’s spherical closure proposal. The actual relative residual gives a common unitary space and an independent nonnegative complement for discounted energy. The affine kernel is rigid on balanced vectors, where even prime-supported tests force increasing cumulative-observation gain. A critical-line zero prevents a compact observation of the weakly null translated states from controlling the undamped energy. Polynomial observation bounds on the actual arithmetic orbit remain open. [Round 48 geometry](v22-arithmetic-metric-closure.md)

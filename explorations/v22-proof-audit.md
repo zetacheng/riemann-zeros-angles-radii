@@ -29,6 +29,8 @@ flowchart TD
   GO["Polynomially bounded undamped observation of the actual state · open"]
   TP["Prime-phase, profinite-affine, and local-profile compact states"]
   TU["Finite upper-semicontinuous energy readout with bounded or polynomial gain · open"]
+  DI["Compact residue and phase lift with quotient and carry maps"]
+  RI["Rigid logarithmic convolution profile · Lean local inversion"]
   A --> P
   A --> X
   P --> W
@@ -57,6 +59,10 @@ flowchart TD
   A -->|"prime phases, residues and relative residual"| TP
   TP -.->|"signed undamped observation near limit points"| TU
   TU -->|"compact upper bound and block summation"| E
+  TP -->|"rational prime-log frequencies and compatible Euclidean quotients"| DI
+  A -->|"exact signed divisor equations"| RI
+  DI -.->|"uniform control after growing cutoffs"| TU
+  RI -.->|"actual signed high-prime and large-divisor tails"| TU
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -153,3 +159,5 @@ Round 47 formalized absolute backward reconstruction for every scale greater tha
 Round 48 tested Zeta’s spherical closure proposal. The actual relative residual gives a common unitary space and an independent nonnegative complement for discounted energy. The affine kernel is rigid on balanced vectors, where even prime-supported tests force increasing cumulative-observation gain. A critical-line zero prevents a compact observation of the weakly null translated states from controlling the undamped energy. Polynomial observation bounds on the actual arithmetic orbit remain open. [Round 48 geometry](v22-arithmetic-metric-closure.md)
 
 Round 49 recorded Zeta’s clarification of spherical closure as compact topology. The affine phase-and-residue closure admits all fixed affine maps, while joint multiplication is incompatible with its infinite-order additive characters. The actual relative-residual hull is a circle in local square norm, but its undamped two-sided block readout fails continuity. Perturbed blocks diverge on the same compact scale labels, and high-prime twists defeat uniform approximation of finite phase observations. A finite upper-semicontinuous undamped observation on the actual right-tail orbit remains an arithmetic requirement. [Round 49 compactness analysis](v22-compact-arithmetic-state.md)
+
+Round 50 constructed a compact refinement with exact quotient and carry maps. The fixed logarithmic convolution is locally rigid, while its phase-covariant version retains the twists. The normalized individual weights admit a profinite upper-semicontinuous readout, but finite-prime truncation fails uniformly even for the exact profile. The Möbius defect response has sharp block gain of order square root of the cutoff. A finite upper-semicontinuous majorant for the polynomially normalized actual block energies still requires the arithmetic estimate. [Round 50 intrinsic compactness](v22-intrinsic-arithmetic-compactness.md)

@@ -5968,3 +5968,48 @@ theorem compact_real_mul_image_constant {K : Type*} [TopologicalSpace K] [T2Spac
 #print axioms compact_open_sublevels_bddAbove
 #print axioms compact_real_mul_image_constant
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- Exact reconstruction from logarithmic convolution defects on a divisor-closed set. -/
+theorem vonMangoldt_local_convolution_defect (S : Set ℕ)
+    (hS : ∀ d n : ℕ, d ∣ n → n ∈ S → d ∈ S) (hzero : 0 ∉ S)
+    (a e : ℕ → ℝ)
+    (he : ∀ n ∈ S, (∑ d ∈ n.divisors, a d) = Real.log n + e n)
+    (n : ℕ) (hn : n ∈ S) :
+    a n - ArithmeticFunction.vonMangoldt n =
+      ∑ pair ∈ n.divisorsAntidiagonal, ArithmeticFunction.moebius pair.1 • e pair.2 := by
+  have hdiff (m : ℕ) (hm : m ∈ S) :
+      (∑ d ∈ m.divisors, (a d - ArithmeticFunction.vonMangoldt d)) = e m := by
+    rw [Finset.sum_sub_distrib, he m hm, ArithmeticFunction.vonMangoldt_sum]
+    ring
+  exact ((ArithmeticFunction.sum_eq_iff_sum_smul_moebius_eq_on'
+    (f := fun d => a d - ArithmeticFunction.vonMangoldt d) (g := e) S hS hzero).mp hdiff n hn).symm
+
+/-- The exact logarithmic divisor sums fix all local Mangoldt coefficients. -/
+theorem vonMangoldt_local_convolution_unique (S : Set ℕ)
+    (hS : ∀ d n : ℕ, d ∣ n → n ∈ S → d ∈ S) (hzero : 0 ∉ S)
+    (a : ℕ → ℝ)
+    (ha : ∀ n ∈ S, (∑ d ∈ n.divisors, a d) = Real.log n)
+    (n : ℕ) (hn : n ∈ S) : a n = ArithmeticFunction.vonMangoldt n := by
+  apply sub_eq_zero.mp
+  simpa using vonMangoldt_local_convolution_defect S hS hzero a (fun _ => 0)
+    (by simpa using ha) n hn
+
+/-- Multiplicative phases twist both factors of the divisor law and its right side. -/
+theorem vonMangoldt_phase_divisor_sum (χ : ℕ → ℂ)
+    (hχ : ∀ m n, χ (m * n) = χ m * χ n) (n : ℕ) :
+    (∑ d ∈ n.divisors, (ArithmeticFunction.vonMangoldt d : ℂ) * χ d * χ (n / d)) =
+      (Real.log n : ℂ) * χ n := by
+  calc
+    _ = ∑ d ∈ n.divisors, (ArithmeticFunction.vonMangoldt d : ℂ) * χ n := by
+      apply Finset.sum_congr rfl
+      intro d hd
+      rw [mul_assoc, ← hχ, Nat.mul_div_cancel' (Nat.dvd_of_mem_divisors hd)]
+    _ = _ := by
+      rw [← Finset.sum_mul, ← Complex.ofReal_sum, ArithmeticFunction.vonMangoldt_sum]
+
+#print axioms vonMangoldt_local_convolution_defect
+#print axioms vonMangoldt_local_convolution_unique
+#print axioms vonMangoldt_phase_divisor_sum
+end RiemannResearch

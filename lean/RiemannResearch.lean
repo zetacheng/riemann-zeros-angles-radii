@@ -6177,3 +6177,28 @@ theorem weighted_two_cell_affine_mean (w₀ w₁ a₀ a₁ r t : ℝ) (hw : w₀
 #print axioms weighted_two_cell_energy_merge
 #print axioms weighted_two_cell_affine_mean
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- A normalized two-cell node is its own inverse when both outputs are retained. -/
+theorem normalized_cell_node_inverse (p q x y : ℝ) (h : p ^ 2 + q ^ 2 = 1) :
+    (p * (p * x + q * y) + q * (q * x - p * y),
+      q * (p * x + q * y) - p * (q * x - p * y)) = (x, y) := by
+  apply Prod.ext
+  · calc
+      _ = (p ^ 2 + q ^ 2) * x := by ring
+      _ = x := by rw [h, one_mul]
+  · calc
+      _ = (p ^ 2 + q ^ 2) * y := by ring
+      _ = y := by rw [h, one_mul]
+
+/-- A mass-normalized message row carries an added constant without attenuation. -/
+theorem normalized_message_row_add_constant {ι : Type*} (s : Finset ι) (p a : ι → ℝ)
+    (c : ℝ) (h : ∑ i ∈ s, p i = 1) :
+    (∑ i ∈ s, p i * (a i + c)) = (∑ i ∈ s, p i * a i) + c := by
+  simp_rw [mul_add, Finset.sum_add_distrib]
+  rw [← Finset.sum_mul, h, one_mul]
+
+#print axioms normalized_cell_node_inverse
+#print axioms normalized_message_row_add_constant
+end RiemannResearch

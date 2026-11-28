@@ -5547,3 +5547,47 @@ theorem chebyshevEnergy_arithmetic_expansion (Y : ℝ) (hY : 2 ≤ Y) :
 
 #print axioms chebyshevEnergy_arithmetic_expansion
 end RiemannResearch
+
+namespace RiemannResearch
+open Set MeasureTheory
+
+/-- Additive short-window variance of finitely supported real weights.
+The off-diagonal weights are the lengths of the overlaps of the two windows. -/
+theorem integral_sq_additiveWindow (S : Finset ℕ) (a : ℕ → ℝ) (h : ℝ) :
+    (∫ x : ℝ, (∑ n ∈ S, (Ico ((n : ℝ) - h) n).indicator (fun _ => a n) x) ^ 2) =
+      ∑ m ∈ S, ∑ n ∈ S, a m * a n * max (h - |(m : ℝ) - n|) 0 := by
+  let I (n : ℕ) : Set ℝ := Ico ((n : ℝ) - h) n
+  let F (n : ℕ) := (I n).indicator (fun _ => a n)
+  let G (m n : ℕ) := (I m ∩ I n).indicator (fun _ => a m * a n)
+  have hGF (m n : ℕ) (x : ℝ) : F m x * F n x = G m n x := by
+    by_cases hm : x ∈ I m <;> by_cases hn : x ∈ I n <;>
+      simp [F, G, indicator, hm, hn]
+  have hset (m n : ℕ) :
+      I m ∩ I n = Ico (max ((m : ℝ) - h) (n - h)) (min (m : ℝ) n) := by
+    ext x
+    change ((m : ℝ) - h ≤ x ∧ x < m) ∧ ((n : ℝ) - h ≤ x ∧ x < n) ↔
+      max ((m : ℝ) - h) (n - h) ≤ x ∧ x < min (m : ℝ) n
+    rw [max_le_iff, lt_min_iff]
+    tauto
+  have hI (m n : ℕ) : Integrable (G m n) := by
+    dsimp only [G]
+    rw [hset, integrable_indicator_iff measurableSet_Ico]
+    exact integrableOn_const.mpr (Or.inr measure_Ico_lt_top)
+  change (∫ x : ℝ, (∑ n ∈ S, F n x) ^ 2) = _
+  simp_rw [pow_two, Finset.sum_mul_sum, hGF]
+  rw [integral_finset_sum S (fun m _ => integrable_finset_sum S (fun n _ => hI m n))]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [integral_finset_sum S (fun n _ => hI m n)]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  dsimp only [G]
+  rw [hset, integral_indicator measurableSet_Ico, setIntegral_const, Real.volume_real_Ico]
+  rw [smul_eq_mul, mul_comm]
+  congr 2
+  rcases le_total (m : ℝ) n with hmn | hnm
+  · rw [min_eq_left hmn, max_eq_right (sub_le_sub_right hmn h), abs_of_nonpos (sub_nonpos.mpr hmn)]
+    ring
+  · rw [min_eq_right hnm, max_eq_left (sub_le_sub_right hnm h), abs_of_nonneg (sub_nonneg.mpr hnm)]
+    ring
+
+#print axioms integral_sq_additiveWindow
+end RiemannResearch

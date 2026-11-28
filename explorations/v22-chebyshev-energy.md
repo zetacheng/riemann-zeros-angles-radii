@@ -97,12 +97,12 @@ The two kernels here specify which arithmetic sums must be estimated together on
 
 ## Local variation and the global means
 
-There is also a real-variable separation whose error costs only $O(log Y)$ in the original energy. Split $[2,Y]$ at dyadic points. In a dyadic block $[Z,min(2Z,Y)]$, form consecutive cells of length at most $H_Z=max(1,sqrt Z/log(2Z))$. For each cell $I$ write $w_I=int_I dx/x^2$ and let $overline R_I=w_I^{-1}int_I R(x),dx/x^2$ for $w_I>0$. The variance identity gives the exact decomposition
+There is also a real-variable separation whose error costs only $O(\log Y)$ in the original energy. Split $[2,Y]$ at dyadic points. In a dyadic block $[Z,\min(2Z,Y)]$, form consecutive cells of length at most $H_Z=\max(1,\sqrt Z/\log(2Z))$. For each cell $I$ write $w_I=\int_I dx/x^2$ and let $\overline R_I=w_I^{-1}\int_I R(x)\,dx/x^2$ for $w_I>0$. The variance identity gives the exact decomposition
 $$
-mathcal E(Y)=sum_I w_I|overline R_I|^2+
-        sum_Iint_I |R(x)-overline R_I|^2,rac{dx}{x^2}.
+\mathcal E(Y)=\sum_I w_I|\overline R_I|^2+
+        \sum_I\int_I |R(x)-\overline R_I|^2\,\frac{dx}{x^2}.
 $$
-The second sum is $O(log Y)$. Within one cell the variation of $R$ is at most $(H_Z+1)log(2Z)+H_Z=O(sqrt Z)$, using $Lambda(n)lelog n$ and counting the integers between two points. The weighted variance in the entire block is therefore bounded by $O(Z)int_Z^{2Z}dx/x^2=O(1)$. This controls local variation directly from the weights. The cell means still contain the deviation accumulated before each cell and need a global arithmetic estimate.
+The second sum is $O(\log Y)$. Within one cell the variation of $R$ is at most $(H_Z+1)\log(2Z)+H_Z=O(\sqrt Z)$, using $\Lambda(n)\le\log n$ and counting the integers between two points. The weighted variance in the entire block is therefore bounded by $O(Z)\int_Z^{2Z}dx/x^2=O(1)$. This controls local variation directly from the weights. The cell means still contain the deviation accumulated before each cell and need a global arithmetic estimate.
 
 ## What the two-channel model preserves
 
@@ -110,7 +110,7 @@ The operator $Q$ in §§40–41 acts on $|m,n\rangle$ with eigenvalue $\log(m/n)
 
 An exact representation can keep all the sectors. In $L^2([2,Y],dx)$ take $v_n(x)=\mathbf 1_{x\ge n}/x$ and the reference vector $\mathbf1(x)=1$. Then $K_Y(m,n)=\langle v_m,v_n\rangle$ and $\mathcal E(Y)=\|\sum_{n\le Y}\Lambda(n)v_n-\mathbf1\|_2^2$. The distance to the reference vector is the estimate to prove. The Gram representation supplies positivity and no orthogonality between distinct $v_n$ with $\max(m,n)<Y$. In particular, a self-adjoint logarithmic-scale operator on this space cannot have all these $v_n$ as eigenvectors of the distinct eigenvalues $\log n$. Eigenvectors for distinct eigenvalues would be orthogonal, whereas $K_Y(m,n)>0$ for $m\ne n$ strictly below the cutoff. So the map $|n\rangle\mapsto v_n$ does not intertwine the diagonal scale operator in §39 with a self-adjoint operator for the actual cumulative energy.
 
-A test for arguments using only phase labels is to replace $Lambda(n)$ for $nge2$ by $Lambda(n)(1+1/log n)$. The support, the exact multiplicative resonance rules, and the qualitative prime number theorem all survive. The perturbation adds $pi(x)+O(sqrt xlog x)$ to the prefix sum, because a prime adds $1$ and a proper power $p^j$ adds $1/j$. The classical quantitative prime number theorem gives $R(x)=o(x/log x)$, so the perturbed residual is asymptotic to $x/log x$ and its energy to $Y/(log Y)^2$. This tests what the phase-selection mechanism alone can imply. It leaves the actual coefficients and their cancellation problem in the preceding sections.
+A test for arguments using only phase labels is to replace $\Lambda(n)$ for $n\ge2$ by $\Lambda(n)(1+1/\log n)$. The support, the exact multiplicative resonance rules, and the qualitative prime number theorem all survive. The perturbation adds $\pi(x)+O(\sqrt x\log x)$ to the prefix sum, because a prime adds $1$ and a proper power $p^j$ adds $1/j$. The classical quantitative prime number theorem gives $R(x)=o(x/\log x)$, so the perturbed residual is asymptotic to $x/\log x$ and its energy to $Y/(\log Y)^2$. This tests what the phase-selection mechanism alone can imply. It leaves the actual coefficients and their cancellation problem in the preceding sections.
 
 ## Unconditional bound for the whole energy
 

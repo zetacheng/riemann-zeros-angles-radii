@@ -13,7 +13,8 @@ flowchart TD
   X["Normalized Chebyshev fluctuation X"]
   W["Finite residue sum with boundary and truncation terms"]
   E["Polylogarithmic cumulative energy bound for X · open"]
-  LF["Polylogarithmic bound for compensated low frequencies · open"]
+  LF["Polylogarithmic bound below the improved frequency cutoff · open"]
+  MV["Polylogarithmic weighted variance at a fixed relative interval length · open"]
   DE["Finite damped square energy at every positive rate"]
   M["Mellin continuation to Re s > 1/2"]
   B["One-sided prime-error bounds for every θ > 1/2"]
@@ -28,7 +29,8 @@ flowchart TD
   X -->|"finite contour representation with remainder"| W
   W -.->|"uniform control including cross terms"| E
   X -.->|"arithmetic estimate of the actual aggregate"| E
-  LF <-->|"round 43 taper and high-frequency bound · analysis"| E
+  LF <-->|"taper and unconditional frequency tail · analysis"| E
+  MV <-->|"weighted translation at fixed scale · round 44 analysis"| E
   E -->|"§25 exponential damping · Lean"| DE
   DE -->|"absolute logarithmic integrability · Lean"| M
   H -->|"Chebyshev error bound with arbitrary positive epsilon · Lean"| DE
@@ -124,3 +126,5 @@ The next mathematical obligation for the arithmetic route is an **unconditional*
 
 
 Round 43 expanded the actual Chebyshev energy into a finite arithmetic double sum, its mixed term with the continuous main term, and the interval length. The centered version reduces the real-variable estimate to weighted additive correlations. A tapered Fourier decomposition bounds the high-frequency tail and identifies the compensated low-frequency integral still requiring control. The zero-constraint projection in §40 retains only the integer diagonal, while the energy uses overlaps of distinct cumulative indicators. [Round 43 arithmetic analysis](v22-chebyshev-energy.md)
+
+Round 44 used the unconditional multiplicative Selberg integral to improve the high-frequency cutoff, and identified a fixed-scale short-interval variance bound that is equivalent to the full energy criterion. The continuous background has an exact mixed kernel, which fails the phase invariance of the scalar pairing associated with §40. The signed low-frequency estimate remains open. [Round 44 low-frequency analysis](v22-chebyshev-low-frequency.md)

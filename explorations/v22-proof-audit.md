@@ -33,6 +33,8 @@ flowchart TD
   RI["Rigid logarithmic convolution profile · Lean local inversion"]
   CK["Causal kernel and fine martingale transfer · round 51"]
   CO["Polylogarithmic coarse smoothed energy bound · open"]
+  HO["Mangoldt convolution powers and signed reciprocal hierarchy"]
+  HR["Repeated filter energy partition with all exits · Lean scalar identity"]
   A --> P
   A --> X
   P --> W
@@ -68,6 +70,9 @@ flowchart TD
   RI -->|"signed logarithmic convolution"| CK
   CK -.->|"signed cross-prime and large-divisor estimate still needed"| CO
   CO -->|"unconditional decaying reconstruction loss at growing resolution"| E
+  RI -->|"higher Dirichlet powers and derivatives of the exact inverse"| HO
+  CK -->|"convolution kernel repeated at controlled rates"| HR
+  HO -.->|"independent additive correlation estimate"| CO
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -168,3 +173,5 @@ Round 49 recorded Zeta’s clarification of spherical closure as compact topolog
 Round 50 constructed a compact refinement with exact quotient and carry maps. The fixed logarithmic convolution is locally rigid, while its phase-covariant version retains the twists. The normalized individual weights admit a profinite upper-semicontinuous readout, but finite-prime truncation fails uniformly even for the exact profile. The Möbius defect response has sharp block gain of order square root of the cutoff. A finite upper-semicontinuous majorant for the polynomially normalized actual block energies still requires the arithmetic estimate. [Round 50 intrinsic compactness](v22-intrinsic-arithmetic-compactness.md)
 
 Round 51 recorded Zeta’s collective convolution-kernel proposal. Exact logarithmic convolution gives a signed divisor Gram sum for the tapered signal. Exponential causal averaging has a complementary Fourier identity and preserves off-line poles. At the round 44 resolution both the discarded filter energy and the fine martingale energy decay unconditionally, leaving the smoothed coarse energy open. [Round 51 kernels and martingale analysis](v22-arithmetic-convolution-kernels.md)
+
+Round 52 recorded Zeta’s higher-order collective convolution proposal. Ordinary convolution powers and the generalized Mangoldt partition expansion are distinguished from additive connected correlations. A signed reciprocal hierarchy removes the pole at one while retaining the leading poles at zeros, with a uniform-order subexponential summatory estimate. The repeated kernel has exact complementary energy bookkeeping, and its growing-rate loss is controlled. Analytic resummation and damping can change detectability, and the actual low-frequency Gram estimate remains open. [Round 52 higher-order analysis](v22-higher-arithmetic-convolution.md)

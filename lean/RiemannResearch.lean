@@ -6065,3 +6065,62 @@ theorem exponentialKernel_fourier_lower (a t : ℝ) (ha : 0 < a) (ht : |t| ≤ a
 #print axioms exponentialKernel_fourier_energy_partition
 #print axioms exponentialKernel_fourier_lower
 end RiemannResearch
+
+namespace RiemannResearch
+open scoped LSeries.notation
+
+/-- The L-series of a Dirichlet convolution power on a common domain of absolute convergence. -/
+theorem lseries_dirichlet_power (f : ArithmeticFunction ℂ) (s : ℂ)
+    (hf : LSeriesSummable (f : ℕ → ℂ) s) (k : ℕ) :
+    LSeriesSummable (⇑(f ^ k)) s ∧ LSeries (⇑(f ^ k)) s = LSeries (f : ℕ → ℂ) s ^ k := by
+  induction k with
+  | zero =>
+    have hδ : (⇑(1 : ArithmeticFunction ℂ)) = LSeries.delta := by
+      funext n
+      simp [ArithmeticFunction.one_apply, LSeries.delta]
+    simpa only [pow_zero, hδ, LSeries_delta, Pi.one_apply] using
+      (show LSeriesSummable LSeries.delta s ∧ (1 : ℂ) = 1 from
+        ⟨by
+          rw [LSeriesSummable]
+          apply summable_of_ne_finset_zero (s := {1})
+          intro n hn
+          rw [LSeries.term_delta, if_neg (by simpa using hn)], rfl⟩)
+  | succ k ih =>
+    rw [pow_succ f, ← ArithmeticFunction.coe_mul, pow_succ (LSeries (f : ℕ → ℂ) s)]
+    exact ⟨ih.1.convolution hf, (LSeries_convolution' ih.1 hf).trans
+      (congrArg (fun x => x * LSeries (f : ℕ → ℂ) s) ih.2)⟩
+
+/-- The kth ordinary Mangoldt convolution power has transform
+the kth power of the negative zeta logarithmic derivative. -/
+theorem vonMangoldt_dirichlet_power_LSeries (s : ℂ) (hs : 1 < s.re) (k : ℕ) :
+    let f := toArithmeticFunction (fun n => (ArithmeticFunction.vonMangoldt n : ℂ))
+    LSeriesSummable (⇑(f ^ k)) s ∧
+      LSeries (⇑(f ^ k)) s = (-deriv riemannZeta s / riemannZeta s) ^ k := by
+  let f := toArithmeticFunction (fun n => (ArithmeticFunction.vonMangoldt n : ℂ))
+  have hcoe : (f : ℕ → ℂ) = fun n => (ArithmeticFunction.vonMangoldt n : ℂ) := by
+    funext n
+    by_cases hn : n = 0
+    · subst n
+      simp [f, toArithmeticFunction]
+    · simp [f, toArithmeticFunction, hn]
+  have h := lseries_dirichlet_power f s
+    (hcoe.symm ▸ ArithmeticFunction.LSeriesSummable_vonMangoldt hs) k
+  rw [hcoe, ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs] at h
+  exact h
+
+/-- Repeating one complementary filter preserves total squared gain when all
+exits are included. The parameter p is the squared gain of the retained channel. -/
+theorem repeated_filter_energy_partition (p : ℝ) (k : ℕ) :
+    p ^ k + ∑ j ∈ Finset.range k, (1 - p) * p ^ j = 1 := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, Finset.sum_range_succ]
+    calc
+      _ = p ^ k + ∑ j ∈ Finset.range k, (1 - p) * p ^ j := by ring
+      _ = 1 := ih
+
+#print axioms lseries_dirichlet_power
+#print axioms vonMangoldt_dirichlet_power_LSeries
+#print axioms repeated_filter_energy_partition
+end RiemannResearch

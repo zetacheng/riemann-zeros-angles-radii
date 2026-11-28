@@ -6309,3 +6309,367 @@ theorem arithmetic_jump_energy_change (x a : ℝ) :
 #print axioms prime_delay_symbol_bounds
 #print axioms arithmetic_jump_energy_change
 end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter Set MeasureTheory
+open scoped Topology BigOperators
+
+/-- Telescoping a damped recurrence controls the accumulated state energy. -/
+theorem damped_recurrence_sum (V Q : ℕ → ℝ) (r C : ℝ)
+    (hV : ∀ j, 0 ≤ V j) (hstep : ∀ j, V (j + 1) ≤ r * V j + C * Q j)
+    (N : ℕ) :
+    (1 - r) * (∑ j ∈ Finset.range N, V j) ≤
+      V 0 + C * ∑ j ∈ Finset.range N, Q j := by
+  have h (n : ℕ) :
+      (1 - r) * (∑ j ∈ Finset.range n, V j) + V n ≤
+        V 0 + C * ∑ j ∈ Finset.range n, Q j := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+        rw [Finset.sum_range_succ, Finset.sum_range_succ]
+        linarith only [ih, hstep n]
+  exact (le_add_of_nonneg_right (hV N)).trans (h N)
+
+/-- State and local injection bounds together control the sum of interval energies. -/
+theorem damped_recurrence_interval_sum (V Q E : ℕ → ℝ) (r C a b : ℝ)
+    (hr : r < 1) (ha : 0 ≤ a) (hV : ∀ j, 0 ≤ V j)
+    (hstep : ∀ j, V (j + 1) ≤ r * V j + C * Q j)
+    (hE : ∀ j, E j ≤ a * V j + b * Q j) (N : ℕ) :
+    (1 - r) * (∑ j ∈ Finset.range N, E j) ≤
+      a * V 0 + (a * C + (1 - r) * b) * ∑ j ∈ Finset.range N, Q j := by
+  have hs := Finset.sum_le_sum (fun j _ => hE j) (s := Finset.range N)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hs
+  have h := mul_le_mul_of_nonneg_left hs (sub_nonneg.mpr hr.le)
+  have hVsum := mul_le_mul_of_nonneg_left (damped_recurrence_sum V Q r C hV hstep N) ha
+  linarith only [h, hVsum]
+
+/-- A single exponential upper bound on the injection propagates to the state. -/
+theorem damped_recurrence_exp_bound (V Q : ℕ → ℝ) (r C ε B : ℝ)
+    (hr0 : 0 ≤ r) (hr : r < 1) (hC : 0 ≤ C) (hε : 0 ≤ ε) (hB : 0 ≤ B)
+    (hV : 0 ≤ V 0) (hstep : ∀ j, V (j + 1) ≤ r * V j + C * Q j)
+    (hQ : ∀ j, Q j ≤ B * Real.exp (ε * j)) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ j, V j ≤ M * Real.exp (ε * j) := by
+  let M := V 0 + C * B / (1 - r)
+  have hr1 : 0 < 1 - r := sub_pos.mpr hr
+  have hdiff : 0 ≤ C * B / (1 - r) := div_nonneg (mul_nonneg hC hB) hr1.le
+  have hM : 0 ≤ M := add_nonneg hV hdiff
+  have hcoeff : r * M + C * B ≤ M := by
+    have hmul : (C * B / (1 - r)) * (1 - r) = C * B := div_mul_cancel₀ _ hr1.ne'
+    dsimp [M]
+    nlinarith only [hmul, mul_nonneg hr1.le hV]
+  refine ⟨M, hM, ?_⟩
+  intro j
+  induction j with
+  | zero =>
+      simp only [Nat.cast_zero, mul_zero, Real.exp_zero, mul_one, M]
+      linarith only [hdiff]
+  | succ j ih =>
+      calc
+        _ ≤ r * V j + C * Q j := hstep j
+        _ ≤ r * (M * Real.exp (ε * j)) + C * (B * Real.exp (ε * j)) :=
+          add_le_add (mul_le_mul_of_nonneg_left ih hr0) (mul_le_mul_of_nonneg_left (hQ j) hC)
+        _ = (r * M + C * B) * Real.exp (ε * j) := by ring
+        _ ≤ M * Real.exp (ε * j) := mul_le_mul_of_nonneg_right hcoeff (Real.exp_nonneg _)
+        _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
+          (mul_le_mul_of_nonneg_left (by exact_mod_cast Nat.le_succ j) hε)) hM
+
+/-- Subexponential bounds on block masses yield integrability at every positive damping rate. -/
+theorem integrableOn_chebyshevWave_of_subexponential_blocks
+    (h : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ᶠ n : ℕ in atTop,
+      (∫ u in Icc (n : ℝ) ((n : ℝ) + 1), chebyshevWave u ^ 2) ≤ B * Real.exp (ε * n))
+    (δ : ℝ) (hδ : 0 < δ) :
+    IntegrableOn (fun u => chebyshevWave u ^ 2 * Real.exp (-δ * u)) (Ici 0) := by
+  obtain ⟨B, hB⟩ := h (δ / 2) (by linarith)
+  let F (u : ℝ) := chebyshevWave u ^ 2 * Real.exp (-δ * u)
+  let J (n : ℕ) := Icc (n : ℝ) ((n : ℝ) + 1)
+  have hcover : (⋃ n, J n) = Ici 0 := by
+    ext u
+    simp only [mem_iUnion, mem_Ici]
+    constructor
+    · rintro ⟨n, hu⟩
+      exact (Nat.cast_nonneg n).trans hu.1
+    · intro hu
+      exact ⟨⌊u⌋₊, Nat.floor_le hu, (Nat.lt_floor_add_one u).le⟩
+  have hJi (n : ℕ) : IntegrableOn F (J n) :=
+    integrableOn_chebyshevWave_damped_sq_Icc _ _ δ (Nat.cast_nonneg n) hδ.le
+  have hsum : Summable (fun n : ℕ => ∫ u in J n, ‖F u‖) := by
+    have hs : Summable (fun n : ℕ => B * Real.exp (-(δ / 2) * (n : ℝ))) := by
+      simpa only [pow_zero, one_mul] using
+        (Real.summable_pow_mul_exp_neg_nat_mul 0 (show 0 < δ / 2 by linarith)).mul_left B
+    apply Summable.of_norm_bounded_eventually_nat _ hs
+    filter_upwards [hB] with n hn
+    have hi : IntegrableOn (fun u => chebyshevWave u ^ 2) (J n) :=
+      integrableOn_chebyshevWave_sq_Icc _ _ (Nat.cast_nonneg n)
+    rw [Real.norm_of_nonneg (integral_nonneg (fun _ => norm_nonneg _))]
+    calc
+      _ ≤ ∫ u in J n, Real.exp (-δ * (n : ℝ)) * chebyshevWave u ^ 2 := by
+        apply integral_mono_ae (hJi n).norm (hi.const_mul _)
+        filter_upwards [ae_restrict_mem (s := J n) measurableSet_Icc] with u hu
+        rw [show F u = chebyshevWave u ^ 2 * Real.exp (-δ * u) by rfl,
+          Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (Real.exp_nonneg _)),
+          mul_comm (chebyshevWave u ^ 2)]
+        exact mul_le_mul_of_nonneg_right
+          (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hu.1 (neg_nonpos.mpr hδ.le)))
+          (sq_nonneg _)
+      _ = Real.exp (-δ * (n : ℝ)) * ∫ u in J n, chebyshevWave u ^ 2 := integral_const_mul _ _
+      _ ≤ Real.exp (-δ * (n : ℝ)) * (B * Real.exp (δ / 2 * n)) :=
+        mul_le_mul_of_nonneg_left hn (Real.exp_nonneg _)
+      _ = _ := by rw [← mul_assoc, mul_comm _ B, mul_assoc, ← Real.exp_add]; congr 2; ring
+  rw [← hcover]
+  exact integrableOn_iUnion_of_summable_integral_norm hJi hsum
+
+/-- Exponent zero for the continuous cumulative energy of the actual wave. -/
+def chebyshevEnergyGrowthZero : Prop :=
+  Tendsto (fun L : ℝ => Real.log (1 + ∫ u in Icc 0 L, chebyshevWave u ^ 2) / L)
+    atTop (𝓝 0)
+
+/-- Finite positively damped energies are equivalent to zero cumulative logarithmic rate. -/
+theorem chebyshevEnergyGrowthZero_iff_damped :
+    chebyshevEnergyGrowthZero ↔ ∀ δ : ℝ, 0 < δ →
+      IntegrableOn (fun u => chebyshevWave u ^ 2 * Real.exp (-δ * u)) (Ici 0) := by
+  constructor
+  · intro hg
+    apply integrableOn_chebyshevWave_of_subexponential_blocks
+    intro ε hε
+    have hlim := (tendsto_order.mp hg).2 ε hε
+    obtain ⟨L₀, hL₀⟩ := eventually_atTop.mp hlim
+    obtain ⟨n₀, hn₀⟩ := exists_nat_ge L₀
+    refine ⟨Real.exp ε, ?_⟩
+    filter_upwards [eventually_ge_atTop n₀] with n hn
+    have hL : 0 < (n : ℝ) + 1 := by positivity
+    have hn' : (n₀ : ℝ) ≤ n := by exact_mod_cast hn
+    have hlog := (div_lt_iff₀ hL).mp (hL₀ ((n : ℝ) + 1) (by linarith))
+    have hmass := Real.exp_lt_exp.mpr hlog
+    rw [Real.exp_log (by
+      have hi : 0 ≤ ∫ u in Icc (0 : ℝ) ((n : ℝ) + 1), chebyshevWave u ^ 2 :=
+        integral_nonneg (fun _ => sq_nonneg _)
+      linarith)] at hmass
+    have hle : (∫ u in Icc (n : ℝ) ((n : ℝ) + 1), chebyshevWave u ^ 2) ≤
+        ∫ u in Icc (0 : ℝ) ((n : ℝ) + 1), chebyshevWave u ^ 2 :=
+      setIntegral_mono_set (integrableOn_chebyshevWave_sq_Icc 0 _ le_rfl)
+        (Eventually.of_forall fun _ => sq_nonneg _) (Icc_subset_Icc_left (Nat.cast_nonneg n)).eventuallyLE
+    calc
+      _ ≤ ∫ u in Icc (0 : ℝ) ((n : ℝ) + 1), chebyshevWave u ^ 2 := hle
+      _ ≤ Real.exp (ε * ((n : ℝ) + 1)) := by linarith only [hmass]
+      _ = _ := by rw [← Real.exp_add]; congr 1; ring
+  · intro h
+    unfold chebyshevEnergyGrowthZero
+    apply tendsto_order.mpr
+    constructor
+    · intro ε hε
+      filter_upwards [eventually_ge_atTop (1 : ℝ)] with L hL
+      exact hε.trans_le (div_nonneg (Real.log_nonneg (by
+        have hi : 0 ≤ ∫ u in Icc (0 : ℝ) L, chebyshevWave u ^ 2 :=
+          integral_nonneg (fun _ => sq_nonneg _)
+        linarith)) (by linarith))
+    · intro ε hε
+      let δ := ε / 2
+      have hδ : 0 < δ := by dsimp [δ]; linarith
+      let F (u : ℝ) := chebyshevWave u ^ 2 * Real.exp (-δ * u)
+      let C := ∫ u in Ici (0 : ℝ), F u
+      have hF : IntegrableOn F (Ici 0) := h δ hδ
+      have hC : 0 ≤ C := integral_nonneg (fun _ => mul_nonneg (sq_nonneg _) (Real.exp_nonneg _))
+      have hthreshold : ∀ᶠ L : ℝ in atTop, max 1 ((Real.log (1 + C) + 1) / δ) ≤ L :=
+        eventually_ge_atTop _
+      filter_upwards [hthreshold] with L hL
+      have hLpos : 0 < L := zero_lt_one.trans_le ((le_max_left _ _).trans hL)
+      have hδL : 0 ≤ δ * L := mul_nonneg hδ.le hLpos.le
+      have hmass : (∫ u in Icc (0 : ℝ) L, chebyshevWave u ^ 2) ≤ Real.exp (δ * L) * C := by
+        have hsubset : Icc (0 : ℝ) L ⊆ Ici 0 := fun _ hu => hu.1
+        have hi : IntegrableOn F (Icc (0 : ℝ) L) := hF.mono_set hsubset
+        calc
+          _ ≤ ∫ u in Icc (0 : ℝ) L, Real.exp (δ * L) * F u := by
+            apply integral_mono_ae (integrableOn_chebyshevWave_sq_Icc 0 L le_rfl) (hi.const_mul _)
+            filter_upwards [ae_restrict_mem (s := Icc (0 : ℝ) L) measurableSet_Icc] with u hu
+            dsimp [F]
+            calc
+              _ = chebyshevWave u ^ 2 * 1 := by rw [mul_one]
+              _ ≤ chebyshevWave u ^ 2 * Real.exp (δ * L + -δ * u) := by
+                apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
+                apply Real.one_le_exp_iff.mpr
+                linarith only [mul_le_mul_of_nonneg_left hu.2 hδ.le]
+              _ = _ := by rw [Real.exp_add]; ring
+          _ = Real.exp (δ * L) * ∫ u in Icc (0 : ℝ) L, F u := integral_const_mul _ _
+          _ ≤ _ := mul_le_mul_of_nonneg_left
+            (setIntegral_mono_set hF (Eventually.of_forall fun _ =>
+              mul_nonneg (sq_nonneg _) (Real.exp_nonneg _)) hsubset.eventuallyLE) (Real.exp_nonneg _)
+      have hlog : Real.log (1 + ∫ u in Icc (0 : ℝ) L, chebyshevWave u ^ 2) ≤
+          Real.log (1 + C) + δ * L := by
+        rw [← Real.log_exp (δ * L), ← Real.log_mul (by linarith : 1 + C ≠ 0) (Real.exp_ne_zero _)]
+        apply Real.log_le_log (by
+          have hi : 0 ≤ ∫ u in Icc (0 : ℝ) L, chebyshevWave u ^ 2 :=
+            integral_nonneg (fun _ => sq_nonneg _)
+          linarith)
+        nlinarith only [hmass, Real.one_le_exp_iff.mpr hδL]
+      have hstep := (div_le_iff₀ hδ).mp ((le_max_right _ _).trans hL)
+      exact (div_lt_iff₀ hLpos).mpr (by dsimp [δ] at *; linarith only [hlog, hstep])
+
+/-- The growth-rate criterion joins the previously verified Mathlib RH equivalence. -/
+theorem chebyshevEnergyGrowthZero_iff_RH :
+    chebyshevEnergyGrowthZero ↔ RiemannHypothesis :=
+  chebyshevEnergyGrowthZero_iff_damped.trans
+    (riemannHypothesis_iff_chebyshevWave_damped_energy 0 le_rfl).symm
+
+/-- A damped state recurrence and subexponential injection suffice for zero wave-energy growth. -/
+theorem chebyshevEnergyGrowthZero_of_damped_recurrence
+    (V Q : ℕ → ℝ) (r C a b : ℝ)
+    (hr0 : 0 ≤ r) (hr : r < 1) (hC : 0 ≤ C) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hV : 0 ≤ V 0) (hstep : ∀ j, V (j + 1) ≤ r * V j + C * Q j)
+    (hE : ∀ j : ℕ, (∫ u in Icc (j : ℝ) ((j : ℝ) + 1), chebyshevWave u ^ 2) ≤ a * V j + b * Q j)
+    (hQ : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, 0 ≤ B ∧ ∀ j : ℕ, Q j ≤ B * Real.exp (ε * j)) :
+    chebyshevEnergyGrowthZero := by
+  apply chebyshevEnergyGrowthZero_iff_damped.mpr
+  apply integrableOn_chebyshevWave_of_subexponential_blocks
+  intro ε hε
+  obtain ⟨B, hB, hQB⟩ := hQ ε hε
+  obtain ⟨M, _, hM⟩ := damped_recurrence_exp_bound V Q r C ε B hr0 hr hC hε.le hB hV hstep hQB
+  exact ⟨a * M + b * B, Eventually.of_forall fun j => (hE j).trans (by
+    rw [add_mul, mul_assoc, mul_assoc]
+    exact add_le_add (mul_le_mul_of_nonneg_left (hM j) ha)
+      (mul_le_mul_of_nonneg_left (hQB j) hb))⟩
+
+
+/-- The part of the wave in a unit block generated after its left endpoint. -/
+noncomputable def chebyshevFreshResponse (j : ℕ) (u : ℝ) : ℝ :=
+  chebyshevWave u - Real.exp (-(u - (j : ℝ)) / 2) * chebyshevWave j
+
+/-- The fresh response energy including the terminal state retained after the block. -/
+noncomputable def chebyshevFreshEnergy (j : ℕ) : ℝ :=
+  (∫ u in Icc (j : ℝ) ((j : ℝ) + 1), chebyshevFreshResponse j u ^ 2) +
+    chebyshevFreshResponse j ((j : ℝ) + 1) ^ 2
+
+theorem chebyshevFreshEnergy_bounds (j : ℕ) :
+    chebyshevWave ((j : ℝ) + 1) ^ 2 ≤
+      (2 * Real.exp (-1)) * chebyshevWave j ^ 2 + 2 * chebyshevFreshEnergy j ∧
+    (∫ u in Icc (j : ℝ) ((j : ℝ) + 1), chebyshevWave u ^ 2) ≤
+      2 * chebyshevWave j ^ 2 + 2 * chebyshevFreshEnergy j := by
+  let I := Icc (j : ℝ) ((j : ℝ) + 1)
+  let A (u : ℝ) := Real.exp (-(u - (j : ℝ)) / 2) * chebyshevWave j
+  have hA (u : ℝ) (hu : (j : ℝ) ≤ u) : A u ^ 2 ≤ chebyshevWave j ^ 2 := by
+    dsimp [A]
+    rw [mul_pow]
+    apply mul_le_of_le_one_left (sq_nonneg _)
+    have hex : Real.exp (-(u - (j : ℝ)) / 2) ≤ 1 :=
+      Real.exp_le_one_iff.mpr (by linarith)
+    exact pow_le_one₀ (Real.exp_pos _).le hex
+  have hW : IntegrableOn (fun u => chebyshevWave u ^ 2) I :=
+    integrableOn_chebyshevWave_sq_Icc _ _ (Nat.cast_nonneg j)
+  have hc : IntegrableOn (fun _ : ℝ => 2 * chebyshevWave j ^ 2) I :=
+    integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top)
+  have hFresh : IntegrableOn (fun u => chebyshevFreshResponse j u ^ 2) I := by
+    have hm : Measurable (chebyshevFreshResponse j) :=
+      measurable_chebyshevWave.sub (by fun_prop)
+    apply Integrable.mono' ((hW.const_mul (2 : ℝ)).add hc) (hm.pow_const 2).aestronglyMeasurable
+    filter_upwards [ae_restrict_mem (s := I) measurableSet_Icc] with u hu
+    rw [Real.norm_of_nonneg (sq_nonneg _)]
+    change (chebyshevWave u - A u) ^ 2 ≤ 2 * chebyshevWave u ^ 2 + 2 * chebyshevWave j ^ 2
+    nlinarith only [sq_nonneg (chebyshevWave u + A u), hA u hu.1]
+  have hfi : 0 ≤ ∫ u in I, chebyshevFreshResponse j u ^ 2 :=
+    integral_nonneg fun _ => sq_nonneg _
+  have hv (u : ℝ) : chebyshevWave u ^ 2 ≤ 2 * A u ^ 2 + 2 * chebyshevFreshResponse j u ^ 2 := by
+    change chebyshevWave u ^ 2 ≤ 2 * A u ^ 2 + 2 * (chebyshevWave u - A u) ^ 2
+    nlinarith only [sq_nonneg (chebyshevWave u - 2 * A u)]
+  constructor
+  · have hs := hv ((j : ℝ) + 1)
+    have he : A ((j : ℝ) + 1) ^ 2 = Real.exp (-1) * chebyshevWave j ^ 2 := by
+      dsimp [A]
+      rw [mul_pow, ← Real.exp_nat_mul]
+      congr 2
+      ring
+    rw [he] at hs
+    unfold chebyshevFreshEnergy
+    linarith only [hs, hfi]
+  · change (∫ u in I, chebyshevWave u ^ 2) ≤ _
+    calc
+      _ ≤ ∫ u in I, (2 * chebyshevWave j ^ 2 + 2 * chebyshevFreshResponse j u ^ 2) := by
+        apply integral_mono_ae hW (hc.add (hFresh.const_mul (2 : ℝ)))
+        filter_upwards [ae_restrict_mem (s := I) measurableSet_Icc] with u hu
+        refine (hv u).trans ?_
+        change 2 * A u ^ 2 + 2 * chebyshevFreshResponse j u ^ 2 ≤
+          2 * chebyshevWave j ^ 2 + 2 * chebyshevFreshResponse j u ^ 2
+        linarith only [hA u hu.1]
+      _ = 2 * chebyshevWave j ^ 2 + 2 * ∫ u in I, chebyshevFreshResponse j u ^ 2 := by
+        have hvol : volume.real I = 1 := by
+          dsimp [I]
+          rw [Real.volume_real_Icc_of_le (by linarith)]
+          ring
+        have hadd := integral_add hc (hFresh.const_mul (2 : ℝ))
+        simp only [Pi.add_apply] at hadd
+        rw [hadd, setIntegral_const, hvol, integral_const_mul]
+        simp
+      _ ≤ _ := by
+        unfold chebyshevFreshEnergy
+        linarith only [sq_nonneg (chebyshevFreshResponse j ((j : ℝ) + 1))]
+
+/-- Decompose the continuous integral into intervals with integer endpoints. -/
+private theorem block_integral_sum (f : ℝ → ℝ) (N : ℕ)
+    (hf : ∀ j : ℕ, IntegrableOn f (Icc (j : ℝ) ((j : ℝ) + 1))) :
+    (∑ j ∈ Finset.range N, ∫ u in Icc (j : ℝ) ((j : ℝ) + 1), f u) =
+      ∫ u in Icc (0 : ℝ) (N : ℝ), f u := by
+  have hsplit (a b : ℝ) (h : a ≤ b) :
+      (∫ u in a..b, f u) = ∫ u in Icc a b, f u := by
+    rw [intervalIntegral.integral_of_le h, integral_Icc_eq_integral_Ioc]
+  have hs := intervalIntegral.sum_integral_adjacent_intervals
+    (a := fun j : ℕ => (j : ℝ)) (n := N) (f := f) (μ := volume) (fun j _ => by
+      change IntervalIntegrable f volume (j : ℝ) ((j + 1 : ℕ) : ℝ)
+      rw [Nat.cast_add, Nat.cast_one,
+        intervalIntegrable_iff_integrableOn_Icc_of_le (le_add_of_nonneg_right zero_le_one)]
+      exact hf j)
+  calc
+    _ = ∑ j ∈ Finset.range N, ∫ u in (j : ℝ)..((j + 1 : ℕ) : ℝ), f u := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [Nat.cast_add, Nat.cast_one, hsplit _ _ (le_add_of_nonneg_right zero_le_one)]
+    _ = ∫ u in (0 : ℝ)..(N : ℝ), f u := by simpa only [Nat.cast_zero] using hs
+    _ = _ := hsplit 0 (N : ℝ) (Nat.cast_nonneg N)
+
+/-- Accumulating the actual block inequalities gives a bound on the continuous integral. -/
+theorem chebyshevFreshEnergy_cumulative (N : ℕ) :
+    (1 - 2 * Real.exp (-1)) * (∫ u in Icc (0 : ℝ) (N : ℝ), chebyshevWave u ^ 2) ≤
+      2 * chebyshevWave 0 ^ 2 +
+        (4 + (1 - 2 * Real.exp (-1)) * 2) * ∑ j ∈ Finset.range N, chebyshevFreshEnergy j := by
+  have hr : 2 * Real.exp (-1) < 1 := by
+    rw [Real.exp_neg, ← div_eq_mul_inv, div_lt_iff₀ (Real.exp_pos _), one_mul]
+    linarith only [Real.add_one_lt_exp (x := 1) one_ne_zero]
+  have hsum := damped_recurrence_interval_sum (fun j : ℕ => chebyshevWave j ^ 2)
+      chebyshevFreshEnergy (fun j : ℕ => ∫ u in Icc (j : ℝ) ((j : ℝ) + 1), chebyshevWave u ^ 2)
+      (2 * Real.exp (-1)) 2 2 2 hr (by norm_num)
+      (fun _ => sq_nonneg _) (fun j => by
+        simpa only [Nat.cast_add, Nat.cast_one] using (chebyshevFreshEnergy_bounds j).1)
+      (fun j => (chebyshevFreshEnergy_bounds j).2) N
+  have hdecomp := block_integral_sum (fun u => chebyshevWave u ^ 2) N
+    (fun j => integrableOn_chebyshevWave_sq_Icc _ _ (Nat.cast_nonneg j))
+  rw [hdecomp, Nat.cast_zero, show (2 : ℝ) * 2 = 4 by norm_num] at hsum
+  exact hsum
+
+/-- Subexponential fresh injection for the actual wave suffices for Mathlib RH. -/
+theorem riemannHypothesis_of_subexponential_fresh_energy
+    (h : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, 0 ≤ B ∧ ∀ j : ℕ,
+      chebyshevFreshEnergy j ≤ B * Real.exp (ε * j)) : RiemannHypothesis := by
+  apply chebyshevEnergyGrowthZero_iff_RH.mp
+  apply chebyshevEnergyGrowthZero_of_damped_recurrence
+    (fun j : ℕ => chebyshevWave j ^ 2) chebyshevFreshEnergy (2 * Real.exp (-1)) 2 2 2
+  · positivity
+  · rw [Real.exp_neg, ← div_eq_mul_inv, div_lt_iff₀ (Real.exp_pos _), one_mul]
+    linarith only [Real.add_one_lt_exp (x := 1) one_ne_zero]
+  · norm_num
+  · norm_num
+  · norm_num
+  · exact sq_nonneg _
+  · intro j
+    simpa only [Nat.cast_add, Nat.cast_one] using (chebyshevFreshEnergy_bounds j).1
+  · exact fun j => (chebyshevFreshEnergy_bounds j).2
+  · exact h
+
+#print axioms damped_recurrence_sum
+#print axioms damped_recurrence_interval_sum
+#print axioms damped_recurrence_exp_bound
+#print axioms integrableOn_chebyshevWave_of_subexponential_blocks
+#print axioms chebyshevEnergyGrowthZero_iff_damped
+#print axioms chebyshevEnergyGrowthZero_iff_RH
+#print axioms chebyshevEnergyGrowthZero_of_damped_recurrence
+#print axioms chebyshevFreshEnergy_bounds
+#print axioms chebyshevFreshEnergy_cumulative
+#print axioms riemannHypothesis_of_subexponential_fresh_energy
+end RiemannResearch

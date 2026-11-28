@@ -43,6 +43,9 @@ flowchart TD
   AD["Delayed charge accounting and centered-source jump cancellation · round 57"]
   AG["Sharp absolute grouping envelope and signed spectral gap assessment · round 58"]
   CD["Arithmetic energy balance and detection-preserving dissipation · round 59"]
+  TY["Centered Type II low-frequency square · round 60 open estimate"]
+  FQ["Subexponential fresh Chebyshev block energies · open"]
+  GZ["Zero cumulative logarithmic energy growth · Lean criterion"]
   A --> P
   A --> X
   P --> W
@@ -96,6 +99,10 @@ flowchart TD
   AG -.->|"linear and low-middle estimates still allow exponent one"| CC
   AG -->|"retain pole detection under irreversible observation"| CD
   CD -.->|"true signed memory exchange requires independent absorption"| E
+  CD -->|"centered divisor split with controlled Type I and high bands"| TY
+  TY -.->|"subpower signed bound still required"| FQ
+  FQ -->|"actual damped recurrence and interval sums · Lean"| GZ
+  GZ <-->|"positive damping at every rate · Lean"| DE
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -212,3 +219,5 @@ Round 57 records Zeta’s request to deepen the original buffering mechanism. Co
 Round 58 records Zeta’s request to quantify buffering sufficiency. For all complete-scale prime budgets the grouped absolute envelope has a matching leading optimum, including incomplete orbits. Centered jumps decrease while late-block sawtooth energy and the actual intermediate spectral gain can increase. A joint estimate includes the remaining coprime transfer and controls the high output, with the linear and low/middle estimates still allowing exponential rate one. The exact damped criterion is equivalent to rate zero, leaving an exponent gap in the upper bound and no lower bound on the true wave. [Round 58 gap assessment](v22-quantitative-buffering-gap.md)
 
 Round 59 records Zeta’s irreversible-observation and critical-damping proposal. The auxiliary prime Gram heat and critical position dissipate energy and preserve noncritical poles at fixed time, including the half-line boundary term. Fast or infinite cooling can hide growing modes. The actual normalization gives an exact first-order balance and a damped recurrence, with polynomial diagonal injection and an uncontrolled signed forcing norm. No independent absorption estimate is available, so the original growth-rate bound remains unchanged. [Round 59 critical damping assessment](v22-arithmetic-critical-damping.md)
+
+Round 60 accepts Claude’s critique, as reported by Zeta, that the exponent gap is unchanged and the fresh-energy target is essentially equivalent at the RH threshold. The actual exchange is centered before the divisor split. A balanced Vaughan Type II integral survives after unconditional Type I and high-frequency controls. Lean verifies subexponential fresh injection to zero cumulative growth, and the latter is equivalent to Mathlib RH. There is no independent absorption estimate or improved energy exponent. [Round 60 assessment](v22-arithmetic-energy-absorption.md) · [Candidate manuscript section on obstructions](v22-chebyshev-energy-obstructions.md)

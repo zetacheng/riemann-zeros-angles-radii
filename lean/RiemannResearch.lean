@@ -5914,3 +5914,57 @@ theorem affine_invariant_kernel_balanced_energy (G : ℕ → ℕ → ℝ)
 #print axioms affine_invariant_real_kernel
 #print axioms affine_invariant_kernel_balanced_energy
 end RiemannResearch
+
+namespace RiemannResearch
+open Filter Set
+open scoped Topology
+
+/-- A finite-valued observable with open strict sublevels is bounded above
+on a compact state space. -/
+theorem compact_open_sublevels_bddAbove {K : Type*} [TopologicalSpace K] [CompactSpace K]
+    (E : K → ℝ) (hE : ∀ c : ℝ, IsOpen {x | E x < c}) : BddAbove (range E) := by
+  let U (n : ℕ) := {x : K | E x < (n : ℝ)}
+  have hcover : (univ : Set K) ⊆ ⋃ n, U n := by
+    intro x _
+    obtain ⟨n, hn⟩ := exists_nat_gt (E x)
+    exact mem_iUnion.mpr ⟨n, hn⟩
+  obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover U (fun n => hE n) hcover
+  refine ⟨∑ n ∈ s, (n : ℝ), ?_⟩
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨n, hn, hx⟩ := mem_iUnion₂.mp (hs (mem_univ x))
+  exact (show E x < (n : ℝ) from hx).le.trans
+    (Finset.single_le_sum (fun (m : ℕ) _ => Nat.cast_nonneg m) hn)
+
+/-- The ordinary real multiplication cannot extend jointly continuously
+to a sequentially compact nontrivial continuous image of real time. -/
+theorem compact_real_mul_image_constant {K : Type*} [TopologicalSpace K] [T2Space K]
+    [SeqCompactSpace K] (ι : ℝ → K) (hι : Continuous ι) (mulK : K × K → K)
+    (hmul : Continuous mulK) (hcompat : ∀ x y : ℝ, mulK (ι x, ι y) = ι (x * y))
+    (r : ℝ) : ι r = ι 0 := by
+  let small (n : ℕ) := ((n : ℝ) + 1)⁻¹
+  let large (n : ℕ) := ι (((n : ℝ) + 1) * r)
+  have hsmall : Tendsto small atTop (𝓝 0) := by
+    have h : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
+      tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
+    exact tendsto_inv_atTop_zero.comp h
+  obtain ⟨a, k, hk, hlarge⟩ := SeqCompactSpace.tendsto_subseq large
+  have hs : Tendsto (fun n => ι (small (k n))) atTop (𝓝 (ι 0)) :=
+    hι.continuousAt.tendsto.comp (hsmall.comp hk.tendsto_atTop)
+  have hzero : mulK (ι 0, a) = ι 0 := by
+    have hz : Tendsto (fun n => mulK (ι 0, large (k n))) atTop (𝓝 (mulK (ι 0, a))) :=
+      hmul.continuousAt.tendsto.comp (tendsto_const_nhds.prodMk_nhds hlarge)
+    have hc (n : ℕ) : mulK (ι 0, large (k n)) = ι 0 := by
+      simp only [large, hcompat, zero_mul]
+    exact tendsto_nhds_unique hz (by simp only [hc]; exact tendsto_const_nhds)
+  have hprod :
+      Tendsto (fun n => mulK (ι (small (k n)), large (k n))) atTop (𝓝 (ι 0)) := by
+    rw [← hzero]
+    exact hmul.continuousAt.tendsto.comp (hs.prodMk_nhds hlarge)
+  have hc (n : ℕ) : mulK (ι (small (k n)), large (k n)) = ι r := by
+    dsimp [small, large]
+    rw [hcompat, ← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
+  exact tendsto_nhds_unique (by simp only [hc]; exact tendsto_const_nhds) hprod
+
+#print axioms compact_open_sublevels_bddAbove
+#print axioms compact_real_mul_image_constant
+end RiemannResearch

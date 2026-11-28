@@ -27,6 +27,8 @@ flowchart TD
   GE["Exact conserved discounted energy and complement"]
   GA["Affine invariant metric on the finite core · Lean for real kernels"]
   GO["Polynomially bounded undamped observation of the actual state · open"]
+  TP["Prime-phase, profinite-affine, and local-profile compact states"]
+  TU["Finite upper-semicontinuous energy readout with bounded or polynomial gain · open"]
   A --> P
   A --> X
   P --> W
@@ -52,6 +54,9 @@ flowchart TD
   GS -.->|"control the gain when undoing the discount"| GO
   GA -.->|"estimate on the arithmetic orbit despite ambient large gain"| GO
   GO -->|"invariant or slowly growing metric bounds the observed blocks"| E
+  A -->|"prime phases, residues and relative residual"| TP
+  TP -.->|"signed undamped observation near limit points"| TU
+  TU -->|"compact upper bound and block summation"| E
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -146,3 +151,5 @@ Round 46 expanded adjacent dyadic energy differences into boundary values, main-
 Round 47 formalized absolute backward reconstruction for every scale greater than one, using an explicit unconditional prime number theorem envelope as a premise in Lean. The joint dilation difference at scales 2 and 3 cancels the main and constant terms in the factorial kernel. Reduced rational frequency separation gives bounded block energy for the initial divisors up to the new cutoff. The remaining grouped signed Mertens increments still prevent a stronger bound for the whole energy. [Round 47 multiscale analysis](v22-multiscale-chebyshev.md)
 
 Round 48 tested Zeta’s spherical closure proposal. The actual relative residual gives a common unitary space and an independent nonnegative complement for discounted energy. The affine kernel is rigid on balanced vectors, where even prime-supported tests force increasing cumulative-observation gain. A critical-line zero prevents a compact observation of the weakly null translated states from controlling the undamped energy. Polynomial observation bounds on the actual arithmetic orbit remain open. [Round 48 geometry](v22-arithmetic-metric-closure.md)
+
+Round 49 recorded Zeta’s clarification of spherical closure as compact topology. The affine phase-and-residue closure admits all fixed affine maps, while joint multiplication is incompatible with its infinite-order additive characters. The actual relative-residual hull is a circle in local square norm, but its undamped two-sided block readout fails continuity. Perturbed blocks diverge on the same compact scale labels, and high-prime twists defeat uniform approximation of finite phase observations. A finite upper-semicontinuous undamped observation on the actual right-tail orbit remains an arithmetic requirement. [Round 49 compactness analysis](v22-compact-arithmetic-state.md)

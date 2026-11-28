@@ -37,6 +37,7 @@ flowchart TD
   HR["Repeated filter energy partition with all exits · Lean scalar identity"]
   AC["Density-window projection with summable fine loss · round 53"]
   CC["Polylogarithmic cumulative density-cell means · open"]
+  HC["Nested cell means with summably bounded finer levels · round 54"]
   A --> P
   A --> X
   P --> W
@@ -78,6 +79,8 @@ flowchart TD
   CK -->|"weighted density cells and short-interval upper sieve"| AC
   AC -.->|"coarse means retain the signed divisor Gram form"| CC
   CC -->|"summable unconditional fine energy"| E
+  AC -->|"deterministic nesting and short-interval second moment"| HC
+  HC -.->|"signed retained means include the common mode"| CC
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -182,3 +185,5 @@ Round 51 recorded Zeta’s collective convolution-kernel proposal. Exact logarit
 Round 52 recorded Zeta’s higher-order collective convolution proposal. Ordinary convolution powers and the generalized Mangoldt partition expansion are distinguished from additive connected correlations. A signed reciprocal hierarchy removes the pole at one while retaining the leading poles at zeros, with a uniform-order subexponential summatory estimate. The repeated kernel has exact complementary energy bookkeeping, and its growing-rate loss is controlled. Analytic resummation and damping can change detectability, and the actual low-frequency Gram estimate remains open. [Round 52 higher-order analysis](v22-higher-arithmetic-convolution.md)
 
 Round 53 records Zeta’s adaptive logarithmic kernel and finite-range collective-interaction proposal. The density-coordinate cells use the exact energy Jacobian. Upper sieving bounds the fine reconstruction loss by a summable amount at fixed density width, and the Mellin correction is holomorphic across the detecting half-plane. Higher span moments and exact mixed congruences locate the signed divisor terms, including shifted Möbius weights. The perturbation shares the local construction and nearly the same normalized local responses but retains large coarse energy. Obtaining a polylogarithmic bound for the actual coarse cell means remains open. [Round 53 adaptive kernels](v22-logarithmic-adaptive-convolution.md)
+
+Round 54 merged weighted density cells and retained every sibling detail and overlapping-window residual. The unconditional short-interval second moment extends summably controlled details to cells wider than the square-root scale by a subexponential factor. Exact Möbius covariance keeps a signed pairing on the dilated cells. The earlier perturbation places a fixed positive fraction of its growing energy in the invariant block mean. The continuously sliding mean retains possible off-line poles. The retained cumulative estimate is still open. [Round 54 hierarchical energy](v22-hierarchical-cell-energy.md)

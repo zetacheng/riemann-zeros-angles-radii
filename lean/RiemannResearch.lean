@@ -6156,3 +6156,24 @@ theorem weighted_cell_pair_variance {α : Type*} (s : Finset α) (w f : α → �
 #print axioms weighted_cell_energy_partition
 #print axioms weighted_cell_pair_variance
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- Merging two weighted means preserves their level energy after adding the sibling contrast. -/
+theorem weighted_two_cell_energy_merge (w₀ w₁ a₀ a₁ : ℝ) (hw : w₀ + w₁ ≠ 0) :
+    w₀ * a₀ ^ 2 + w₁ * a₁ ^ 2 =
+      (w₀ + w₁) * ((w₀ * a₀ + w₁ * a₁) / (w₀ + w₁)) ^ 2 +
+        (w₀ * w₁ / (w₀ + w₁)) * (a₀ - a₁) ^ 2 := by
+  field_simp [hw]
+  ring
+
+/-- Sibling contrasts and the parent mean commute with an affine change of input. -/
+theorem weighted_two_cell_affine_mean (w₀ w₁ a₀ a₁ r t : ℝ) (hw : w₀ + w₁ ≠ 0) :
+    (w₀ * (r * a₀ + t) + w₁ * (r * a₁ + t)) / (w₀ + w₁) =
+      r * ((w₀ * a₀ + w₁ * a₁) / (w₀ + w₁)) + t := by
+  field_simp [hw]
+  ring
+
+#print axioms weighted_two_cell_energy_merge
+#print axioms weighted_two_cell_affine_mean
+end RiemannResearch

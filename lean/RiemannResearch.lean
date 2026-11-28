@@ -5667,3 +5667,108 @@ theorem additive_triangle_weight_dilate (p H m n : ℝ) (hp : 0 ≤ p) :
 #print axioms vonMangoldt_odd_gap_support
 #print axioms additive_triangle_weight_dilate
 end RiemannResearch
+
+namespace RiemannResearch
+open Set MeasureTheory
+
+/-- The change in the normalized Chebyshev wave beyond its factor of square root of two. -/
+noncomputable def chebyshevDyadicTransfer (u : ℝ) : ℝ :=
+  chebyshevWave (u + Real.log 2) - Real.exp (Real.log 2 / 2) * chebyshevWave u
+
+theorem chebyshevDyadicTransfer_eq (u : ℝ) :
+    chebyshevDyadicTransfer u =
+      Real.exp (-(u + Real.log 2) / 2) *
+        (chebyshevPsi (2 * Real.exp u) - 2 * chebyshevPsi (Real.exp u)) := by
+  have he : Real.exp (u + Real.log 2) = 2 * Real.exp u := by
+    rw [Real.exp_add, Real.exp_log (by norm_num : (0 : ℝ) < 2), mul_comm]
+  have hscale : Real.exp (Real.log 2 / 2) * Real.exp (-u / 2) =
+      2 * Real.exp (-(u + Real.log 2) / 2) := by
+    calc
+      _ = Real.exp (Real.log 2 + (-(u + Real.log 2) / 2)) := by
+        rw [← Real.exp_add]
+        congr 1
+        ring
+      _ = _ := by rw [Real.exp_add, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+  unfold chebyshevDyadicTransfer chebyshevWave
+  rw [he, ← mul_assoc, hscale]
+  ring
+
+/-- Exact signed energy transfer between adjacent log intervals of length log 2. -/
+theorem chebyshevWave_adjacent_dyadic_energy (a : ℝ) (ha : 0 ≤ a) :
+    (∫ u in Icc (a + Real.log 2) (a + Real.log 2 + Real.log 2), chebyshevWave u ^ 2) =
+      2 * (∫ u in Icc a (a + Real.log 2), chebyshevWave u ^ 2) +
+        ∫ u in Icc a (a + Real.log 2),
+          2 * Real.exp (Real.log 2 / 2) * chebyshevWave u * chebyshevDyadicTransfer u +
+            chebyshevDyadicTransfer u ^ 2 := by
+  let d : ℝ := Real.log 2
+  have hd : 0 ≤ d := Real.log_nonneg (by norm_num)
+  have hab : a ≤ a + d := le_add_of_nonneg_right hd
+  have hbc : a + d ≤ a + d + d := le_add_of_nonneg_right hd
+  have h₂ : Real.exp (d / 2) ^ 2 = 2 := by
+    rw [pow_two, ← Real.exp_add, show d / 2 + d / 2 = d by ring]
+    exact Real.exp_log (by norm_num)
+  change (∫ u in Icc (a + d) (a + d + d), chebyshevWave u ^ 2) = _
+  have hshift :
+      (∫ u in Icc a (a + d), chebyshevWave (u + d) ^ 2) =
+        ∫ u in Icc (a + d) (a + d + d), chebyshevWave u ^ 2 := by
+    rw [integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc,
+      ← intervalIntegral.integral_of_le hab, ← intervalIntegral.integral_of_le hbc]
+    exact intervalIntegral.integral_comp_add_right (fun u => chebyshevWave u ^ 2) d
+  have hv : IntegrableOn (fun u => chebyshevWave (u + d) ^ 2) (Icc a (a + d)) := by
+    rw [← intervalIntegrable_iff_integrableOn_Icc_of_le hab]
+    have h : IntervalIntegrable (fun u => chebyshevWave u ^ 2) volume (a + d) (a + d + d) :=
+      (intervalIntegrable_iff_integrableOn_Icc_of_le hbc).mpr
+        (integrableOn_chebyshevWave_sq_Icc _ _ (add_nonneg ha hd))
+    simpa only [add_sub_cancel_right] using h.comp_add_right d
+  have hw := (integrableOn_chebyshevWave_sq_Icc a (a + d) ha).const_mul (2 : ℝ)
+  have hpoint (u : ℝ) :
+      2 * Real.exp (d / 2) * chebyshevWave u * chebyshevDyadicTransfer u +
+        chebyshevDyadicTransfer u ^ 2 =
+      chebyshevWave (u + d) ^ 2 - 2 * chebyshevWave u ^ 2 := by
+    change 2 * Real.exp (d / 2) * chebyshevWave u *
+        (chebyshevWave (u + d) - Real.exp (d / 2) * chebyshevWave u) +
+          (chebyshevWave (u + d) - Real.exp (d / 2) * chebyshevWave u) ^ 2 = _
+    calc
+      _ = chebyshevWave (u + d) ^ 2 -
+          Real.exp (d / 2) ^ 2 * chebyshevWave u ^ 2 := by ring
+      _ = _ := by rw [h₂]
+  change _ = 2 * (∫ u in Icc a (a + d), chebyshevWave u ^ 2) +
+    ∫ u in Icc a (a + d), 2 * Real.exp (d / 2) * chebyshevWave u * chebyshevDyadicTransfer u +
+      chebyshevDyadicTransfer u ^ 2
+  simp_rw [hpoint]
+  rw [integral_sub hv hw, integral_const_mul, hshift]
+  ring
+
+private theorem sum_range_double_pairs (f : ℕ → ℝ) (N : ℕ) :
+    (∑ j ∈ Finset.range (2 * N + 1), f j) =
+      f 0 + ∑ n ∈ Finset.range N, (f (2 * n + 1) + f (2 * (n + 1))) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [show 2 * (N + 1) + 1 = (2 * N + 1) + 1 + 1 by omega,
+      Finset.sum_range_succ, Finset.sum_range_succ, ih]
+    rw [Finset.sum_range_succ (n := N)]
+    rw [show 2 * N + 1 + 1 = 2 * (N + 1) by omega]
+    ring
+
+/-- Integer decimation separates the odd sites and the exact weights of the powers of two. -/
+theorem chebyshevPsi_double_sub_twice_nat (N : ℕ) :
+    letI := Classical.propDecidable
+    chebyshevPsi ((2 * N : ℕ) : ℝ) - 2 * chebyshevPsi (N : ℝ) =
+      ∑ n ∈ Finset.range N, (ArithmeticFunction.vonMangoldt (2 * n + 1) +
+        (if ∃ k : ℕ, n + 1 = 2 ^ k then Real.log 2 else 0) -
+          2 * ArithmeticFunction.vonMangoldt (n + 1)) := by
+  classical
+  unfold chebyshevPsi
+  simp only [Nat.floor_natCast]
+  rw [sum_range_double_pairs, Finset.sum_range_succ', ArithmeticFunction.map_zero, zero_add,
+    add_zero, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro n _
+  rw [vonMangoldt_prime_mul 2 (n + 1) Nat.prime_two]
+  norm_num
+
+#print axioms chebyshevDyadicTransfer_eq
+#print axioms chebyshevWave_adjacent_dyadic_energy
+#print axioms chebyshevPsi_double_sub_twice_nat
+end RiemannResearch

@@ -150,3 +150,7 @@ Lean verifies scalar preimages and intersections of tests, and diagonal cost ari
 | H5–H7 | IntegralTargetForms.lean, targetLattice; ShortAndEnough.lean, indexLe_normalizedPoincare; Round 76 actual finite source inclusion | In a fixed local model, the ratio of the indicator norms for \(Up^h U\subseteq L^L\) is its index to the power \(-1/2\). The place normalization and lattice gauges are explicit. The same Haar identity holds for a full-lattice comparison of the all-twist target, with its own index. These are exact volume identities and do not change the known index budget. |
 
 The Spin and Fourier constructions introduce no new input to the pinned proof graph. [Source paths, declarations and derivation](round82-arithmetic-spinors-and-divisibility.md#8-the-precise-alpöge-comparison)
+
+## Round 83. Inert quaternion and sharpness comparison
+
+The source's odd Frobenius-iteration filter, unit lowest coefficient, partner coupling and simultaneous sharpness witness were checked at the primary pin. The separate quaternion valuation calculation uses opposite parity of the depths of two scalar terms. Cayley–Dickson doubling loses this property at every inert completion. The local even-unimodular comparison preserves two marked quaternion intersections without giving a replacement for the coefficient tests of A or C, or a new rank statement for B. [Pinned comparison and exact limits](round83-quaternionic-e8-arithmetic-compatibility.md#e-comparison-with-the-pinned-arithmetic-proof)

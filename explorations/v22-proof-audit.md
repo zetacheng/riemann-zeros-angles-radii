@@ -52,6 +52,10 @@ flowchart TD
   HM["Integer height budget · Lean"]
   DT["E8 Mellin detector · analytic identity"]
   SL["Zero-detecting nonzero minor with uniform height surplus · open"]
+  VD["Vandermonde layers and scaling balance · Lean"]
+  GR["Shell Gram rank and fixed-degree residual height · round 62"]
+  CP["Cusp complement with full rank and local Smith filtration · round 62"]
+  SM["Exact coefficient transfer to smoothed von Mangoldt data · round 62"]
   A --> P
   A --> X
   P --> W
@@ -114,7 +118,13 @@ flowchart TD
   ZF -->|"truncated Perron with arbitrarily small loss · analysis"| QE
   E8 -->|"weighted and unweighted level-one series"| DT
   E8 -->|"integer moments and local valuations"| HM
-  DT -.->|"link to the same arithmetic input and prescribed minors"| SL
+  E8 -->|"shell evaluations and spherical design"| GR
+  VD -->|"exact low-order cross-shell determinant"| HM
+  GR -->|"saturation and residual cost for fixed columns"| HM
+  E8 -->|"explicit order-eight cusp component"| CP
+  CP -->|"rank five with controlled local invariant factors"| HM
+  DT -->|"integral convolution and exact recovery of weights"| SM
+  SM -.->|"right-hand zero must force jets in the same nonzero image"| SL
   HM -.->|"independent local gain greater than total size after normalization"| SL
   SL -.->|"a verified nonzero obstruction would exclude the input zeros"| ZF
 ```
@@ -238,3 +248,6 @@ Round 60 accepts Claude’s critique, as reported by Zeta, that the exponent gap
 
 
 Round 61 closes the direct Chebyshev route at a fixed-power target. A zero-free half-plane gives the corresponding energy exponent with arbitrarily small loss by shifted Perron. The converse follows from weighted square-integrability and Mellin poles, with the fixed-weight implication checked in Lean. This identifies the low-frequency objective as quasi-RH in strength. The new E8 route gives exact shell moments and an analytic zero detector, but there is no link from a hypothetical right-hand zero to a nonzero minor with a strict height surplus. The external certificates and the conditional scale hypotheses in Rubinstein's working guide are recorded in the assessment and are separate from this graph's Lean proofs. [Round 61 assessment](v22-e8-arithmetic-height-engine.md) · [Chebyshev exponent comparison](v22-chebyshev-energy-obstructions.md#a-fixed-power-saving-is-a-zero-free-half-plane)
+
+
+Round 62 proves that the fixed low-order cross-shell moments have exactly the ordinary Vandermonde determinant and their separate row and column weights. The fixed-degree shell Gram family has residual height $3ah\log p+O(1)$ on $p^a$. The explicit cusp-augmented five-shell matrix has global rank five and rank two modulo $11$, with residual height $19a\log11+O(1)$. Lean verifies local Vandermonde layers and scaling balance, prescribed column determinant valuations, the low-order factorization and the evaluation Gram rank criterion. Exact coefficient transfer reaches the true smoothed von Mangoldt signal, while the unrestricted integral change of basis preserves determinantal divisors. A right-hand zero has a nonzero Mellin residue there, and the implication to local jet vanishing in the same nonzero lattice remains open. [Round 62 assessment](v22-e8-arithmetic-multiplicity.md)

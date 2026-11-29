@@ -6852,3 +6852,158 @@ theorem riemannZeta_ne_zero_of_chebyshevWave_damped_energy (δ : ℝ)
 #print axioms riemannZeta_ne_zero_of_chebyshevWave_damped_energy
 
 end RiemannResearch
+
+namespace RiemannResearch
+
+open Finset Matrix
+
+/-- A common affine rescaling multiplies the Vandermonde determinant by its full degree. -/
+theorem vandermonde_affine_det {R : Type*} [CommRing R] {h : ℕ}
+    (u : Fin h → R) (c b : R) :
+    (vandermonde (fun i => c + b * u i)).det =
+      b ^ h.choose 2 * (vandermonde u).det := by
+  rw [show (fun i => c + b * u i) = fun i => b * u i + c by ext i; ring,
+    det_vandermonde_add]
+  have hm : vandermonde (fun i => b * u i) =
+      vandermonde u * diagonal (fun j : Fin h => b ^ (j : ℕ)) := by
+    ext i j
+    simp [vandermonde_apply, mul_pow, mul_comm]
+  have hs : (∑ j : Fin h, (j : ℕ)) = h.choose 2 := by
+    simpa only [Finset.sum_range_id, Nat.choose_two_right] using
+      (Fin.sum_univ_eq_sum_range (fun j : ℕ => j) h)
+  rw [hm, det_mul, det_diagonal, prod_pow_eq_pow_sum, hs, mul_comm]
+
+/-- At the scaling prime, the entire height increase is accounted for by the local valuation. -/
+theorem vandermonde_primeScale_balance {h p : ℕ} [hp : Fact p.Prime]
+    (u : Fin h → ℤ) (c : ℤ) (a : ℕ) (hu : Function.Injective u) :
+    let A := (vandermonde u).det
+    let B := (vandermonde (fun i => c + (p : ℤ) ^ a * u i)).det
+    padicValInt p B = padicValInt p A + a * h.choose 2 ∧
+      Real.log |(B : ℝ)| = Real.log |(A : ℝ)| + (a * h.choose 2 : ℕ) * Real.log p := by
+  dsimp
+  have hA : (vandermonde u).det ≠ 0 := det_vandermonde_ne_zero_iff.mpr hu
+  have hpz : (p : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr hp.out.ne_zero
+  rw [vandermonde_affine_det, ← pow_mul]
+  constructor
+  · rw [padicValInt.mul (pow_ne_zero _ hpz) hA]
+    have hpow : padicValInt p ((p : ℤ) ^ (a * h.choose 2)) = a * h.choose 2 := by
+      rw [padicValInt, Int.natAbs_pow, Int.natAbs_natCast, padicValNat.pow _ hp.out.ne_zero,
+        padicValNat_self, mul_one]
+    rw [hpow, add_comm]
+  · simp only [Int.cast_mul, Int.cast_pow, Int.cast_natCast, Real.log_abs]
+    rw [Real.log_mul (pow_ne_zero _ (Nat.cast_ne_zero.mpr hp.out.ne_zero))
+      (Int.cast_ne_zero.mpr hA), Real.log_pow, add_comm]
+
+private theorem padicValInt_finset_prod {ι : Type*} {p : ℕ} [Fact p.Prime]
+    (s : Finset ι) (f : ι → ℤ) (hn : ∀ i ∈ s, f i ≠ 0) :
+    padicValInt p (∏ i ∈ s, f i) = ∑ i ∈ s, padicValInt p (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    have hs : ∀ j ∈ s, f j ≠ 0 := fun j hj => hn j (Finset.mem_insert_of_mem hj)
+    rw [prod_insert hi, sum_insert hi, padicValInt.mul
+      (hn _ (Finset.mem_insert_self _ _)) (Finset.prod_ne_zero_iff.mpr hs), ih hs]
+
+/-- Factoring prescribed integral column powers counts each local contribution once. -/
+theorem det_padicValInt_column_filtration {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {p : ℕ} [hp : Fact p.Prime] (B : Matrix ι ι ℤ) (e : ι → ℕ) (hB : B.det ≠ 0) :
+    padicValInt p (B * diagonal (fun j => (p : ℤ) ^ e j)).det =
+      padicValInt p B.det + ∑ j, e j := by
+  have hpz : (p : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr hp.out.ne_zero
+  have hne (j : ι) : (p : ℤ) ^ e j ≠ 0 := pow_ne_zero _ hpz
+  rw [det_mul, det_diagonal, padicValInt.mul hB (prod_ne_zero_iff.mpr (fun j _ => hne j)),
+    padicValInt_finset_prod _ _ (fun j _ => hne j)]
+  simp only [padicValInt, Int.natAbs_pow, Int.natAbs_natCast,
+    padicValNat.pow _ hp.out.ne_zero, padicValNat_self, mul_one]
+
+/-- An injective tuple makes the determinant valuation the sum of pair multiplicities. -/
+theorem vandermonde_padicValInt {h p : ℕ} [Fact p.Prime]
+    (u : Fin h → ℤ) (hu : Function.Injective u) :
+    padicValInt p (vandermonde u).det =
+      ∑ i : Fin h, ∑ j ∈ Ioi i, padicValInt p (u j - u i) := by
+  have hne (i j : Fin h) (hj : j ∈ Ioi i) : u j - u i ≠ 0 :=
+    sub_ne_zero.mpr (fun he => (Finset.mem_Ioi.mp hj).ne' (hu he))
+  rw [det_vandermonde, padicValInt_finset_prod _ _ (fun i _ => prod_ne_zero_iff.mpr (hne i))]
+  exact sum_congr rfl fun i _ => padicValInt_finset_prod _ _ (hne i)
+
+/-- A finite layer cutoff above all pair valuations gives the exact count of congruent pairs. -/
+theorem vandermonde_padicValInt_layers {h p : ℕ} [Fact p.Prime]
+    (u : Fin h → ℤ) (hu : Function.Injective u) (L : ℕ)
+    (hL : ∀ i j : Fin h, i < j → padicValInt p (u j - u i) ≤ L) :
+    padicValInt p (vandermonde u).det =
+      ∑ k ∈ range L, ∑ i : Fin h,
+        ((Ioi i).filter (fun j => (p : ℤ) ^ (k + 1) ∣ u j - u i)).card := by
+  classical
+  rw [vandermonde_padicValInt u hu]
+  simp_rw [Finset.card_filter]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hij : i < j := Finset.mem_Ioi.mp hj
+  have hne : u j - u i ≠ 0 := sub_ne_zero.mpr (fun he => hij.ne' (hu he))
+  simp_rw [padicValInt_dvd_iff, or_iff_right hne, Nat.succ_le_iff]
+  rw [← Finset.card_filter]
+  have hset : (range L).filter (fun k => k < padicValInt p (u j - u i)) =
+      range (padicValInt p (u j - u i)) := by
+    ext k
+    simp only [mem_filter, mem_range]
+    exact ⟨And.right, fun h => ⟨lt_of_lt_of_le h (hL i j hij), h⟩⟩
+  rw [hset, card_range]
+
+/-- The specified low-order moments factor as two diagonal matrices and a Vandermonde matrix. -/
+theorem lowShellMoments_det (m σ : Fin 3 → ℤ) (K : Fin 3 → ℤ) :
+    (Matrix.of (fun i j : Fin 3 => K j * m i ^ ((j : ℕ) + 1) * σ i)).det =
+      (∏ i, m i * σ i) * (vandermonde m).det * ∏ j, K j := by
+  have hm : Matrix.of (fun i j : Fin 3 => K j * m i ^ ((j : ℕ) + 1) * σ i) =
+      diagonal (fun i => m i * σ i) * vandermonde m * diagonal K := by
+    ext i j
+    simp [vandermonde_apply, pow_succ]
+    ring
+  rw [hm, det_mul, det_mul, det_diagonal, det_diagonal]
+
+/-- Over the reals an evaluation Gram matrix is positive, and has exactly the same kernel
+as the evaluation map. -/
+theorem shellGram_posSemidef_and_kernel {s h : Type*} [Fintype s] [Fintype h]
+    (E : Matrix s h ℝ) :
+    (Eᴴ * E).PosSemidef ∧ ∀ x : h → ℝ, (Eᴴ * E) *ᵥ x = 0 ↔ E *ᵥ x = 0 := by
+  refine ⟨posSemidef_conjTranspose_mul_self E, fun x => ⟨?_, ?_⟩⟩
+  · intro hx
+    have hzero : star x ⬝ᵥ (Eᴴ * E) *ᵥ x = 0 := by rw [hx, dotProduct_zero]
+    rwa [← Matrix.mulVec_mulVec, dotProduct_mulVec, vecMul_conjTranspose, star_star,
+      dotProduct_star_self_eq_zero] at hzero
+  · intro hx
+    rw [← Matrix.mulVec_mulVec, hx, mulVec_zero]
+
+/-- The full Gram determinant is nonzero exactly when the evaluation columns are independent. -/
+theorem shellGram_det_ne_zero_iff {s h : Type*} [Fintype s] [Fintype h] [DecidableEq h]
+    (E : Matrix s h ℝ) : (Eᴴ * E).det ≠ 0 ↔ Function.Injective E.mulVec := by
+  rw [← isUnit_iff_ne_zero, ← Matrix.isUnit_iff_isUnit_det, ← Matrix.mulVec_injective_iff_isUnit]
+  have hker := (shellGram_posSemidef_and_kernel E).2
+  constructor
+  · intro h x y hxy
+    apply sub_eq_zero.mp
+    apply h
+    rw [Matrix.mulVec_zero]
+    apply (hker (x - y)).mpr
+    rw [Matrix.mulVec_sub, hxy, sub_self]
+  · intro h x y hxy
+    apply sub_eq_zero.mp
+    apply h
+    rw [Matrix.mulVec_zero]
+    apply (hker (x - y)).mp
+    rw [Matrix.mulVec_sub, hxy, sub_self]
+
+#print axioms vandermonde_affine_det
+#print axioms det_padicValInt_column_filtration
+#print axioms vandermonde_primeScale_balance
+#print axioms vandermonde_padicValInt
+#print axioms vandermonde_padicValInt_layers
+#print axioms lowShellMoments_det
+#print axioms shellGram_posSemidef_and_kernel
+#print axioms shellGram_det_ne_zero_iff
+
+end RiemannResearch

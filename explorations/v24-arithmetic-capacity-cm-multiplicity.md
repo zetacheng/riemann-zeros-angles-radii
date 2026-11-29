@@ -105,6 +105,8 @@ Minkowski's convex body theorem gives a nonzero vector at norm at most a dimensi
 
 ## 7. Rubinstein comparison and the chain ceiling
 
+Round 70 connects this table to the fixed-weight detector and the guide’s scale quantifiers. [H0–H12 weighted-detector cross-reference](round70-galois-weights-pole-preservation.md#h0h12-cross-reference)
+
 For the thirteen hypotheses of Part III, §III.11 of the guide, the table distinguishes source provenance from what has been established here. “Derived” means that the guide proves an implication from named inputs it takes from the source. It is neither an independent proof of those inputs nor an assertion that they are false.
 
 | Input | Role | Source and scope in this round |

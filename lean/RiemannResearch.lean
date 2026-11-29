@@ -8643,3 +8643,609 @@ theorem rightZeroFree_iff_smoothedGlobalBound (k θ : ℝ) (hk : k ≠ 0)
 
 #print axioms rightZeroFree_iff_smoothedGlobalBound
 end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter Set
+open scoped Topology BigOperators
+
+/-- The local germ of a function with at most a simple pole. -/
+def SimplePrincipalPart (f : ℂ → ℂ) (z r : ℂ) : Prop :=
+  ∃ H : ℂ → ℂ, AnalyticAt ℂ H z ∧
+    ∀ᶠ s in 𝓝[≠] z, f s = r / (s-z) + H s
+
+theorem SimplePrincipalPart.residue_limit {f : ℂ → ℂ} {z r : ℂ}
+    (h : SimplePrincipalPart f z r) :
+    Tendsto (fun s => (s-z)*f s) (𝓝[≠] z) (𝓝 r) := by
+  obtain ⟨H, hH, h⟩ := h
+  have ht : Tendsto (fun s : ℂ => s-z) (𝓝[≠] z) (𝓝 0) := by
+    have hc : Continuous (fun s : ℂ => s-z) := by fun_prop
+    simpa only [sub_self] using hc.continuousAt.tendsto.mono_left
+      (nhdsWithin_le_nhds (s := ({z}ᶜ : Set ℂ)) (a := z))
+  have hlim := (ht.mul (hH.continuousAt.continuousWithinAt (s := ({z}ᶜ : Set ℂ)))).const_add r
+  rw [zero_mul, add_zero] at hlim
+  apply hlim.congr'
+  filter_upwards [h, self_mem_nhdsWithin] with s hs hn
+  have hn' : s ≠ z := hn
+  rw [hs, mul_add, mul_div_cancel₀ _ (sub_ne_zero.mpr hn')]
+
+theorem SimplePrincipalPart.unique {f : ℂ → ℂ} {z r v : ℂ}
+    (hr : SimplePrincipalPart f z r) (hv : SimplePrincipalPart f z v) : r = v :=
+  tendsto_nhds_unique hr.residue_limit hv.residue_limit
+
+theorem SimplePrincipalPart.removable_iff {f : ℂ → ℂ} {z r : ℂ}
+    (h : SimplePrincipalPart f z r) : SimplePrincipalPart f z 0 ↔ r = 0 :=
+  ⟨h.unique, fun he => he ▸ h⟩
+
+theorem SimplePrincipalPart.smul {f : ℂ → ℂ} {z r : ℂ}
+    (h : SimplePrincipalPart f z r) (a : ℂ) :
+    SimplePrincipalPart (fun s => a*f s) z (a*r) := by
+  obtain ⟨H, hH, he⟩ := h
+  refine ⟨fun s => a*H s, analyticAt_const.mul hH, ?_⟩
+  filter_upwards [he] with s hs
+  rw [hs, mul_add, mul_div_assoc]
+
+theorem SimplePrincipalPart.add {f g : ℂ → ℂ} {z r v : ℂ}
+    (hf : SimplePrincipalPart f z r) (hg : SimplePrincipalPart g z v) :
+    SimplePrincipalPart (fun s => f s + g s) z (r+v) := by
+  obtain ⟨H, hH, hf⟩ := hf
+  obtain ⟨K, hK, hg⟩ := hg
+  refine ⟨fun s => H s + K s, hH.add hK, ?_⟩
+  filter_upwards [hf,hg] with s hs ht
+  rw [hs, ht, add_div]
+  ring
+
+theorem simplePrincipalPart_of_analyticAt {f : ℂ → ℂ} {z : ℂ} (h : AnalyticAt ℂ f z) :
+    SimplePrincipalPart f z 0 :=
+  ⟨f, h, Eventually.of_forall fun s => by simp⟩
+
+/-- The logarithmic derivative of a local factor with exact vanishing order. -/
+theorem negLogDeriv_principalPart_of_factor (f H : ℂ → ℂ) (z : ℂ) (m : ℕ)
+    (hH : AnalyticAt ℂ H z) (hn : H z ≠ 0)
+    (hfactor : f =ᶠ[𝓝 z] fun s => (s-z)^m * H s) :
+    SimplePrincipalPart (fun s => -deriv f s / f s) z (-(m : ℂ)) := by
+  refine ⟨fun s => -(deriv H s / H s), (hH.deriv.div hH hn).neg, ?_⟩
+  filter_upwards [self_mem_nhdsWithin, hfactor.eventuallyEq_nhds.filter_mono nhdsWithin_le_nhds,
+    (hH.continuousAt.eventually_ne hn).filter_mono nhdsWithin_le_nhds,
+    hH.eventually_analyticAt.filter_mono nhdsWithin_le_nhds] with s hs hseq hHs hHa
+  have hd : s-z ≠ 0 := sub_ne_zero.mpr hs
+  cases m with
+  | zero =>
+      have hh : f =ᶠ[𝓝 s] H := by simpa using hseq
+      rw [hh.deriv_eq, hh.eq_of_nhds]
+      simp [neg_div]
+  | succ k =>
+      have hsub : HasDerivAt (fun v : ℂ => v-z) 1 s := (hasDerivAt_id s).sub_const z
+      have hprod := (hsub.pow (k + 1)).mul hHa.differentiableAt.hasDerivAt
+      rw [hseq.deriv_eq, hprod.deriv, hseq.eq_of_nhds]
+      simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel, mul_one, pow_succ]
+      field_simp
+      ring
+
+theorem negLogDeriv_principalPart_order {f : ℂ → ℂ} {z : ℂ}
+    (hf : AnalyticAt ℂ f z) (hn : ¬ f =ᶠ[𝓝 z] 0) :
+    SimplePrincipalPart (fun s => -deriv f s / f s) z (-(hf.order.toNat : ℂ)) := by
+  obtain ⟨m, H, hH, hHn, hfact⟩ := hf.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hn
+  have horder := hf.order_eq_nat_iff.mpr ⟨H, hH, hHn, hfact⟩
+  have he : hf.order.toNat = m := by rw [horder]; rfl
+  rw [he]
+  exact negLogDeriv_principalPart_of_factor f H z m hH hHn (by simpa only [smul_eq_mul] using hfact)
+
+/-- Finite linear measurements yield the signed dot product of the orders. -/
+theorem weightedNegLogDeriv_principalPart {ι : Type*} [Fintype ι] (a : ι → ℂ)
+    (f : ι → ℂ → ℂ) (m : ι → ℕ) (z : ℂ)
+    (h : ∀ i, SimplePrincipalPart (fun s => -deriv (f i) s / f i s) z (-(m i : ℂ))) :
+    SimplePrincipalPart (fun s => ∑ i, a i * (-deriv (f i) s / f i s)) z
+      (-(∑ i, a i * (m i : ℂ))) := by
+  classical
+  have hs (S : Finset ι) : SimplePrincipalPart
+      (fun s => ∑ i ∈ S, a i * (-deriv (f i) s / f i s)) z
+      (∑ i ∈ S, a i * (-(m i : ℂ))) := by
+    induction S using Finset.induction_on with
+    | empty => simpa using simplePrincipalPart_of_analyticAt (f := fun _ => 0) analyticAt_const
+    | insert i S hi ih =>
+        simpa only [Finset.sum_insert hi] using ((h i).smul (a i)).add ih
+  simpa only [mul_neg, Finset.sum_neg_distrib] using hs Finset.univ
+
+/-- The announced cancellation criterion for the weight `1 − χ`, at a zeta zero. -/
+theorem zeta_sub_twist_removable_iff {L : ℂ → ℂ} {ρ : ℂ}
+    (hρ : riemannZeta ρ = 0) (hρ1 : ρ ≠ 1) (hL : AnalyticAt ℂ L ρ)
+    (hLn : ¬ L =ᶠ[𝓝 ρ] 0) :
+    SimplePrincipalPart (fun s => -deriv riemannZeta s / riemannZeta s + deriv L s / L s)
+        ρ 0 ↔ riemannZetaZeroOrder ρ = hL.order.toNat := by
+  obtain ⟨_, hζ⟩ := neg_logDeriv_riemannZeta_at_zero ρ hρ hρ1
+  have hζ' : SimplePrincipalPart (fun s => -deriv riemannZeta s / riemannZeta s)
+      ρ (-(riemannZetaZeroOrder ρ : ℂ)) := hζ
+  have hTw := (negLogDeriv_principalPart_order hL hLn).smul (-1)
+  simp only [neg_mul, one_mul, neg_div, neg_neg] at hTw
+  have h := (hζ'.add hTw).removable_iff
+  rw [h, neg_add_eq_sub, sub_eq_zero]
+  exact ⟨fun he => by exact_mod_cast he.symm, fun he => by exact_mod_cast he.symm⟩
+
+/-- Analytic smoothing and analytic corrections preserve the principal coefficient. -/
+theorem SimplePrincipalPart.mul_analytic {f P : ℂ → ℂ} {z r : ℂ}
+    (hf : SimplePrincipalPart f z r) (hP : AnalyticAt ℂ P z) :
+    SimplePrincipalPart (fun s => P s * f s) z (P z * r) := by
+  obtain ⟨H, hH, he⟩ := hf
+  have hDs : AnalyticAt ℂ (dslope P z) z := by
+    apply Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt
+    · filter_upwards [self_mem_nhdsWithin, hP.eventually_analyticAt.filter_mono
+        nhdsWithin_le_nhds] with s hs hPs
+      exact (differentiableAt_dslope_of_ne hs).mpr hPs.differentiableAt
+    · exact continuousAt_dslope_same.mpr hP.differentiableAt
+  refine ⟨fun s => P s * H s + r * dslope P z s,
+    (hP.mul hH).add (analyticAt_const.mul hDs), ?_⟩
+  filter_upwards [he, self_mem_nhdsWithin] with s hs hn
+  have hn' : s ≠ z := hn
+  rw [hs, dslope_of_ne P hn', slope_def_field]
+  field_simp [sub_ne_zero.mpr hn']
+  ring
+
+theorem smoothedWeightedTransform_principalPart {F : ℂ → ℂ} {z r a b : ℂ}
+    (h : SimplePrincipalPart F z r) (h0 : z ≠ 0) (h1 : z ≠ 1) :
+    SimplePrincipalPart (fun s => F s / (s*(s-1)) - a/(s-1)^2 + (a-b)/(s-1))
+      z (r/(z*(z-1))) := by
+  let P (s : ℂ) := (s*(s-1))⁻¹
+  have hlin : AnalyticAt ℂ (fun s : ℂ => s-1) z := analyticAt_id.sub analyticAt_const
+  have hP : AnalyticAt ℂ P z :=
+    (analyticAt_id.mul hlin).inv (mul_ne_zero h0 (sub_ne_zero.mpr h1))
+  have hA : AnalyticAt ℂ (fun s : ℂ => -(a/(s-1)^2) + (a-b)/(s-1)) z :=
+    ((analyticAt_const.div (hlin.pow 2) (pow_ne_zero _ (sub_ne_zero.mpr h1))).neg).add
+      (analyticAt_const.div hlin (sub_ne_zero.mpr h1))
+  convert (h.mul_analytic hP).add (simplePrincipalPart_of_analyticAt hA) using 1
+  · funext s
+    dsimp [P]
+    simp only [div_eq_mul_inv]
+    ring
+  · simp [P, div_eq_mul_inv, mul_comm]
+
+/-- A measurement matrix detects the principal coordinate if its common kernel
+misses the positive-principal part of the nonnegative cone. -/
+def DetectsPrincipal {ι κ : Type*} [Fintype ι] (A : κ → ι → ℂ) (i₀ : ι) : Prop :=
+  ∀ m : ι → ℕ, 0 < m i₀ → ∃ j, (∑ i, A j i * (m i : ℂ)) ≠ 0
+
+theorem not_detectsPrincipal_of_identity_vanishing {ι κ : Type*} [Fintype ι]
+    (A : κ → ι → ℂ) (i₀ : ι) (d : ι → ℕ) (hd : 0 < d i₀)
+    (h : ∀ j, (∑ i, A j i * (d i : ℂ)) = 0) : ¬ DetectsPrincipal A i₀ := by
+  intro hD
+  obtain ⟨j,hj⟩ := hD d hd
+  exact hj (h j)
+
+theorem principal_detected_of_nonneg_coefficients {ι : Type*} [Fintype ι]
+    (a : ι → ℝ) (i₀ : ι) (m : ι → ℕ)
+    (ha : ∀ i, 0 ≤ a i) (hp : 0 < a i₀) (hm : 0 < m i₀) :
+    (∑ i, (a i : ℂ) * (m i : ℂ)) ≠ 0 := by
+  have h : 0 < ∑ i, a i * (m i : ℝ) :=
+    Finset.sum_pos' (fun i _ => mul_nonneg (ha i) (Nat.cast_nonneg _))
+      ⟨i₀, Finset.mem_univ _, mul_pos hp (Nat.cast_pos.mpr hm)⟩
+  intro he
+  have hh := congrArg Complex.re he
+  simp [Complex.mul_re] at hh
+  exact h.ne' hh
+
+theorem principal_detected_of_row_reconstruction {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
+    (A : κ → ι → ℂ) (i₀ : ι) (c : κ → ℂ) (m : ι → ℕ)
+    (hm : 0 < m i₀)
+    (hr : ∀ i, (∑ j, c j * A j i) = if i = i₀ then 1 else 0) :
+    ∃ j, ∑ i, A j i * (m i : ℂ) ≠ 0 := by
+  classical
+  by_contra h
+  push_neg at h
+  have he : (∑ j, c j * (∑ i, A j i * (m i : ℂ))) = (m i₀ : ℂ) := by
+    simp_rw [Finset.mul_sum, ← mul_assoc]
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.sum_mul, hr, ite_mul, zero_mul, one_mul]
+    simp
+  simp [h] at he
+  exact (Nat.cast_ne_zero.mpr hm.ne') he.symm
+
+/-- The zero-detection half-plane follows from preservation and removability.
+The arithmetic estimates that give removability are separate inputs. -/
+theorem right_zero_free_of_pole_preservation {κ : Type*} (T : κ → ℂ → ℂ) (θ : ℝ)
+    (hRemove : ∀ j z, θ < z.re → SimplePrincipalPart (T j) z 0)
+    (hDetect : ∀ z, θ < z.re → riemannZeta z = 0 →
+      ∃ j r, r ≠ 0 ∧ SimplePrincipalPart (T j) z r) :
+    ∀ z, θ < z.re → riemannZeta z ≠ 0 := by
+  intro z hz hζ
+  obtain ⟨j,r,hr,hpart⟩ := hDetect z hz hζ
+  exact hr (hpart.unique (hRemove j z hz))
+
+theorem riemannHypothesis_of_pole_preservation {κ : Type*} (T : κ → ℂ → ℂ)
+    (hRemove : ∀ j z, 1/2 < z.re → SimplePrincipalPart (T j) z 0)
+    (hDetect : ∀ z, 1/2 < z.re → riemannZeta z = 0 →
+      ∃ j r, r ≠ 0 ∧ SimplePrincipalPart (T j) z r) :
+    RiemannHypothesis :=
+  riemannHypothesis_of_right_zero_free (right_zero_free_of_pole_preservation T (1/2) hRemove hDetect)
+
+#print axioms SimplePrincipalPart.residue_limit
+#print axioms SimplePrincipalPart.removable_iff
+#print axioms negLogDeriv_principalPart_order
+#print axioms weightedNegLogDeriv_principalPart
+#print axioms zeta_sub_twist_removable_iff
+#print axioms smoothedWeightedTransform_principalPart
+#print axioms not_detectsPrincipal_of_identity_vanishing
+#print axioms principal_detected_of_nonneg_coefficients
+#print axioms principal_detected_of_row_reconstruction
+#print axioms right_zero_free_of_pole_preservation
+#print axioms riemannHypothesis_of_pole_preservation
+
+end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter Set ArithmeticFunction
+open scoped Topology BigOperators
+
+theorem dirichletL_analyticAt_of_ne_one {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) {z : ℂ} (hz : z ≠ 1) :
+    AnalyticAt ℂ (DirichletCharacter.LFunction χ) z :=
+  DifferentiableOn.analyticAt
+    (fun s hs => (χ.differentiableAt_LFunction s (.inl hs)).differentiableWithinAt)
+    (isOpen_compl_singleton.mem_nhds (show z ∈ ({1}ᶜ : Set ℂ) from hz))
+
+theorem dirichletL_negLogDeriv_principalPart {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) {z : ℂ} (hz : z ≠ 1) :
+    SimplePrincipalPart (fun s => -deriv (DirichletCharacter.LFunction χ) s /
+      DirichletCharacter.LFunction χ s) z
+      (-((dirichletL_analyticAt_of_ne_one χ hz).order.toNat : ℂ)) := by
+  apply negLogDeriv_principalPart_order
+  intro he
+  have hχa : AnalyticOnNhd ℂ (DirichletCharacter.LFunction χ) ({1}ᶜ : Set ℂ) :=
+    fun _ hs => dirichletL_analyticAt_of_ne_one χ hs
+  have hcon : IsPreconnected ({1}ᶜ : Set ℂ) :=
+    (isConnected_compl_singleton_of_one_lt_rank (by simp) (1 : ℂ)).isPreconnected
+  have ht : (2 : ℂ) ∈ ({1}ᶜ : Set ℂ) := by norm_num
+  exact χ.LFunction_ne_zero_of_one_le_re (.inr ht) (by norm_num)
+    (hχa.eqOn_zero_of_preconnected_of_eventuallyEq_zero hcon hz he ht)
+
+/-- The order criterion specialized to the actual Dirichlet L-function in Mathlib. -/
+theorem zeta_sub_dirichletTwist_removable_iff {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) {z : ℂ} (hζ : riemannZeta z = 0) (hz : z ≠ 1) :
+    SimplePrincipalPart (fun s => -deriv riemannZeta s / riemannZeta s +
+        deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s) z 0 ↔
+        riemannZetaZeroOrder z = (dirichletL_analyticAt_of_ne_one χ hz).order.toNat := by
+  obtain ⟨_, hpart⟩ := neg_logDeriv_riemannZeta_at_zero z hζ hz
+  have hζpart : SimplePrincipalPart (fun s => -deriv riemannZeta s / riemannZeta s)
+      z (-(riemannZetaZeroOrder z : ℂ)) := hpart
+  have ht := (dirichletL_negLogDeriv_principalPart χ hz).smul (-1)
+  simp only [neg_mul, one_mul, neg_div, neg_neg] at ht
+  rw [(hζpart.add ht).removable_iff, neg_add_eq_sub, sub_eq_zero]
+  exact ⟨fun he => by exact_mod_cast he.symm, fun he => by exact_mod_cast he.symm⟩
+
+theorem weightedDirichletSeries_eq_logDeriv {ι : Type*} [Fintype ι] {q : ℕ} [NeZero q]
+    (a : ι → ℂ) (χ : ι → DirichletCharacter ℂ q) {s : ℂ} (hs : 1 < s.re) :
+    LSeries (fun n : ℕ => (∑ i, a i * χ i n) * (vonMangoldt n : ℂ)) s =
+      ∑ i, a i * (-deriv (DirichletCharacter.LFunction (χ i)) s /
+        DirichletCharacter.LFunction (χ i) s) := by
+  classical
+  let term (i : ι) : ℕ → ℂ := (fun n : ℕ => χ i n) * (fun n : ℕ => (vonMangoldt n : ℂ))
+  calc
+    _ = LSeries (∑ i, a i • term i) s := by
+      apply LSeries_congr s
+      intro n _
+      rw [Finset.sum_mul]
+      simp only [Finset.sum_apply, Pi.smul_apply, Pi.mul_apply, smul_eq_mul, term, mul_assoc]
+    _ = ∑ i, a i * LSeries (term i) s := by
+      have hsum (i : ι) (_ : i ∈ (Finset.univ : Finset ι)) :
+          LSeriesSummable (a i • term i) s :=
+        (DirichletCharacter.LSeriesSummable_twist_vonMangoldt (χ i) hs).smul (a i)
+      rw [LSeries_sum hsum]
+      simp only [LSeries_smul]
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [DirichletCharacter.deriv_LFunction_eq_deriv_LSeries _ hs,
+        DirichletCharacter.LFunction_eq_LSeries _ hs]
+      exact congrArg (a i * ·) (DirichletCharacter.LSeries_twist_vonMangoldt_eq _ hs)
+
+theorem weightedDirichletLogDeriv_principalPart {ι : Type*} [Fintype ι] {q : ℕ} [NeZero q]
+    (a : ι → ℂ) (χ : ι → DirichletCharacter ℂ q) {z : ℂ} (hz : z ≠ 1) :
+    SimplePrincipalPart (fun s => ∑ i, a i * (-deriv (DirichletCharacter.LFunction (χ i)) s /
+        DirichletCharacter.LFunction (χ i) s)) z
+      (-(∑ i, a i * ((dirichletL_analyticAt_of_ne_one (χ i) hz).order.toNat : ℂ))) :=
+  weightedNegLogDeriv_principalPart a _ _ z (fun i => dirichletL_negLogDeriv_principalPart (χ i) hz)
+
+#print axioms weightedDirichletLogDeriv_principalPart
+
+#print axioms dirichletL_negLogDeriv_principalPart
+#print axioms zeta_sub_dirichletTwist_removable_iff
+#print axioms weightedDirichletSeries_eq_logDeriv
+
+end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter Set
+open scoped Topology
+
+/-- The two Laurent terms of the arithmetic series determine the centering
+that removes the singularity at one. -/
+theorem smoothedWeightedTransform_removable_one {F H : ℂ → ℂ} {a b : ℂ}
+    (hH : AnalyticAt ℂ H 1) (hb : H 1 = b)
+    (he : ∀ᶠ s in 𝓝[≠] (1 : ℂ), F s = a/(s-1) + H s) :
+    SimplePrincipalPart (fun s => F s/(s*(s-1)) - a/(s-1)^2 + (a-b)/(s-1)) 1 0 := by
+  let P (s : ℂ) := (H s-a)/s + (a-b)
+  have hP : AnalyticAt ℂ P 1 :=
+    ((hH.sub analyticAt_const).div analyticAt_id one_ne_zero).add analyticAt_const
+  have hP1 : P 1 = 0 := by simp [P, hb]
+  have hDs : AnalyticAt ℂ (dslope P 1) 1 := by
+    apply Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt
+    · filter_upwards [self_mem_nhdsWithin, hP.eventually_analyticAt.filter_mono
+        nhdsWithin_le_nhds] with s hs hPs
+      exact (differentiableAt_dslope_of_ne hs).mpr hPs.differentiableAt
+    · exact continuousAt_dslope_same.mpr hP.differentiableAt
+  refine ⟨_, hDs, ?_⟩
+  filter_upwards [he, self_mem_nhdsWithin,
+    eventually_ne_nhdsWithin (one_ne_zero : (1 : ℂ) ≠ 0)] with s hs h1 h0
+  have hne : s ≠ (1 : ℂ) := h1
+  rw [zero_div, zero_add, hs, dslope_of_ne P hne, slope_def_field, hP1, sub_zero]
+  dsimp [P]
+  have hd : s-1 ≠ 0 := sub_ne_zero.mpr hne
+  field_simp [h0, hd, mul_ne_zero h0 hd]
+  ring
+
+#print axioms smoothedWeightedTransform_removable_one
+
+end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter Set MeasureTheory Asymptotics ArithmeticFunction
+open scoped Topology Interval BigOperators
+
+noncomputable def weightedChebyshevPsi (w : ℕ → ℝ) (x : ℝ) : ℝ :=
+  ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, w n * vonMangoldt n
+
+/-- The weighted ramp in logarithmic coordinates. -/
+noncomputable def smoothedWeightedPrimeSum (w : ℕ → ℝ) (a b x : ℝ) : ℝ :=
+  x * ((∫ u in (0:ℝ)..Real.log x, weightedChebyshevPsi w (Real.exp u) * Real.exp (-u) - a)
+    + (a-b))
+
+private theorem weightedPsi_bounds (w : ℕ → ℝ) (M : ℝ) (hw : ∀ n, 0 ≤ w n ∧ w n ≤ M)
+    (x : ℝ) : 0 ≤ weightedChebyshevPsi w x ∧ weightedChebyshevPsi w x ≤ M*chebyshevPsi x := by
+  unfold weightedChebyshevPsi
+  rw [chebyshevPsi_eq_sum_Icc, Finset.mul_sum]
+  exact ⟨Finset.sum_nonneg (fun i _ => mul_nonneg (hw i).1 vonMangoldt_nonneg),
+    Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hw i).2 vonMangoldt_nonneg⟩
+
+/-- Weighted prime-sum Mellin identity. The input stores the Laurent
+coefficients as parameters so the formula also applies before centering. -/
+theorem smoothedWeightedPrimeSum_mellin (w : ℕ → ℝ) (M a b : ℝ)
+    (hw : ∀ n, 0 ≤ w n ∧ w n ≤ M) (s : ℂ) (hs : 1 < s.re) :
+    IntegrableOn (fun u => (smoothedWeightedPrimeSum w a b (Real.exp u) : ℂ) *
+      Complex.exp (-s * (u:ℂ))) (Ici 0) ∧
+    complexMellinOn (smoothedWeightedPrimeSum w a b) (Ici 0) s =
+      LSeries (fun n => ((w n * vonMangoldt n : ℝ) : ℂ)) s/(s*(s-1)) -
+      (a:ℂ)/(s-1)^2 + ((a:ℂ)-b)/(s-1) := by
+  have hm : 0 ≤ M := (hw 0).1.trans (hw 0).2
+  let g := weightedChebyshevPsi w
+  let D (u : ℝ) := g (Real.exp u) * Real.exp (-u) - a
+  have hg : Measurable g :=
+    (measurable_of_countable (f := fun n : ℕ => ∑ k ∈ Finset.Icc 1 n, w k * vonMangoldt k)).comp
+      measurable_id.nat_floor
+  have hD : Measurable D := ((hg.comp Real.continuous_exp.measurable).mul (by fun_prop)).sub_const _
+  have hh : 0 < (s-1).re := by simpa using sub_pos.mpr hs
+  have hInt : IntegrableOn (fun u => g (Real.exp u) * Real.exp (-s.re*u)) (Ici 0) := by
+    have hbase := (complexMellinOn_integrable_iff chebyshevPsi (Ici 0) s
+      (by
+        unfold chebyshevPsi
+        exact (measurable_of_countable (f := fun n : ℕ => ∑ k ∈ Finset.range (n+1),
+          vonMangoldt k)).comp measurable_id.nat_floor)).mp (mellin_chebyshevPsi_log_integrable s hs)
+    apply (hbase.const_mul M).mono' (((hg.comp Real.continuous_exp.measurable).mul
+      (by fun_prop)).aestronglyMeasurable)
+    filter_upwards with u
+    have h := weightedPsi_bounds w M hw (Real.exp u)
+    change ‖g (Real.exp u) * Real.exp (-s.re*u)‖ ≤ _
+    rw [Real.norm_of_nonneg (mul_nonneg h.1 (Real.exp_pos _).le), ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right h.2 (Real.exp_pos _).le
+  have hE : IntegrableOn (fun u : ℝ => a * Real.exp (-(s-1).re*u)) (Ici 0) :=
+    (integrableOn_Ici_iff_integrableOn_Ioi.mpr
+      (integrableOn_exp_mul_Ioi (a := -(s-1).re) (neg_lt_zero.mpr hh) 0)).const_mul _
+  have hker (u : ℝ) : Real.exp (-u)*Real.exp (-(s-1).re*u) = Real.exp (-s.re*u) := by
+    rw [← Real.exp_add]
+    congr 1
+    simp only [Complex.sub_re, Complex.one_re]
+    ring
+  have hID : IntegrableOn (fun u => D u * Real.exp (-(s-1).re*u)) (Ici 0) := by
+    apply (hInt.sub hE).congr
+    exact Eventually.of_forall fun u => by simp only [Pi.sub_apply, D, sub_mul, mul_assoc, hker]
+  obtain ⟨hA, hB⟩ := laplace_primitive D hD (s-1) hh hID
+  have hConst (c : ℂ) : IntegrableOn (fun u : ℝ => c * Complex.exp (-(s-1)*(u:ℂ))) (Ici 0) :=
+    (integrableOn_Ici_iff_integrableOn_Ioi.mpr
+      (integrableOn_exp_mul_complex_Ioi (a := -(s-1)) (by simpa using hh) 0)).const_mul _
+  have hK (u : ℝ) : Complex.exp (-(s-1)*(u:ℂ)) =
+      Complex.exp (u:ℂ)*Complex.exp (-s*(u:ℂ)) := by
+    rw [← Complex.exp_add]
+    congr 1
+    ring
+  have hsignal (u : ℝ) : (smoothedWeightedPrimeSum w a b (Real.exp u) : ℂ) *
+      Complex.exp (-s*(u:ℂ)) =
+      ((∫ v in (0:ℝ)..u, D v) : ℂ)*Complex.exp (-(s-1)*(u:ℂ)) +
+        ((a:ℂ)-b)*Complex.exp (-(s-1)*(u:ℂ)) := by
+    simp only [smoothedWeightedPrimeSum, Real.log_exp, Complex.ofReal_mul, Complex.ofReal_add,
+      Complex.ofReal_sub, hK, Complex.ofReal_exp]
+    rw [← intervalIntegral.integral_ofReal]
+    change Complex.exp (u:ℂ) * (((∫ v in (0:ℝ)..u, D v) : ℂ) + _) * _ = _
+    ring
+  have hden (u : ℝ) : (D u : ℂ)*Complex.exp (-(s-1)*(u:ℂ)) =
+      (g (Real.exp u) : ℂ)*Complex.exp (-s*(u:ℂ)) - (a:ℂ)*Complex.exp (-(s-1)*(u:ℂ)) := by
+    simp only [D, Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_exp,
+      sub_mul, mul_assoc, hK, ← Complex.exp_add]
+    simp
+  have hG : IntegrableOn (fun u => (g (Real.exp u) : ℂ)*Complex.exp (-s*(u:ℂ))) (Ici 0) :=
+    (complexMellinOn_integrable_iff g (Ici 0) s hg).mpr hInt
+  have hSeries : LSeries (fun n => ((w n * vonMangoldt n : ℝ) : ℂ)) s =
+      s * complexMellinOn g (Ici 0) s := by
+    let ε := (s.re - 1)/2
+    have hε : 0 < ε := by dsimp [ε]; linarith
+    have hgrowth : (fun n : ℕ => ∑ k ∈ Finset.Icc 1 n, w k * vonMangoldt k)
+        =O[atTop] fun n => (n : ℝ) * Real.log n := by
+      apply IsBigO.of_bound M
+      filter_upwards [eventually_ge_atTop (1:ℕ)] with n hn
+      have hn' : (1:ℝ) ≤ n := by exact_mod_cast hn
+      have hp := weightedPsi_bounds w M hw (n:ℝ)
+      rw [weightedChebyshevPsi, Nat.floor_natCast] at hp
+      dsimp
+      rw [abs_of_nonneg hp.1, abs_of_nonneg
+        (mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hn'))]
+      exact hp.2.trans (mul_le_mul_of_nonneg_left (chebyshevPsi_bounds _ hn').2 hm)
+    have hLog := (isLittleO_log_rpow_atTop hε).isBigO.natCast_atTop
+    have hpow : (fun n : ℕ => (n:ℝ) * Real.log n) =O[atTop] fun n => (n:ℝ)^(1+ε) := by
+      refine ((isBigO_refl (fun n : ℕ => (n:ℝ)) atTop).mul hLog).congr' EventuallyEq.rfl ?_
+      filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+      rw [Real.rpow_add (Nat.cast_pos.mpr hn), Real.rpow_one]
+    have h := LSeries_eq_mul_integral_of_nonneg (fun n => w n * vonMangoldt n)
+      (show 0 ≤ 1+ε by linarith) (show 1+ε < s.re by dsimp [ε]; linarith)
+      (hgrowth.trans hpow) (fun n => mul_nonneg (hw n).1 vonMangoldt_nonneg)
+    simpa only [← Complex.ofReal_sum, weightedChebyshevPsi, g,
+      mellin_integral_comp_exp, complexMellinOn] using h
+  refine ⟨(hA.add (hConst ((a:ℂ)-b))).congr (Eventually.of_forall fun u => (hsignal u).symm), ?_⟩
+  rw [complexMellinOn]
+  simp_rw [hsignal]
+  rw [integral_add hA (hConst _), hB, integral_const_mul]
+  simp_rw [hden]
+  rw [integral_sub hG (hConst _), integral_const_mul, mellin_complex_integral_Ici _ _ hh,
+    ← complexMellinOn, hSeries]
+  simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, one_div]
+  have h0 : s ≠ 0 := Complex.ne_zero_of_re_pos (zero_lt_one.trans hs)
+  have h1 : s-1 ≠ 0 := Complex.ne_zero_of_re_pos hh
+  field_simp [h0, h1, mul_ne_zero h0 h1]
+  ring
+
+#print axioms smoothedWeightedPrimeSum_mellin
+
+end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter Set MeasureTheory ArithmeticFunction
+open scoped Topology Interval BigOperators
+
+private theorem weightedPsi_eq_threshold_sum (w : ℕ → ℝ) {x Y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ Y) :
+    weightedChebyshevPsi w x =
+      ∑ n ∈ Finset.Icc 1 ⌊Y⌋₊, if (n:ℝ) ≤ x then w n * vonMangoldt n else 0 := by
+  have hS : Finset.Icc 1 ⌊x⌋₊ ⊆ Finset.Icc 1 ⌊Y⌋₊ :=
+    Finset.Icc_subset_Icc le_rfl (Nat.floor_mono hxy)
+  unfold weightedChebyshevPsi
+  calc
+    _ = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, if (n:ℝ) ≤ x then w n * vonMangoldt n else 0 := by
+      refine Finset.sum_congr rfl fun n hn => ?_
+      rw [if_pos ((Nat.le_floor_iff hx).mp (Finset.mem_Icc.mp hn).2)]
+    _ = _ := Finset.sum_subset hS (fun n hn hout => if_neg fun hp =>
+      hout (Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hn).1, (Nat.le_floor_iff hx).mpr hp⟩))
+
+theorem smoothedWeightedPrimeSum_eq_ramp (w : ℕ → ℝ) (a b x : ℝ) (hx : 1 ≤ x) :
+    smoothedWeightedPrimeSum w a b x =
+      (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, w n * vonMangoldt n * (x/n-1)) -
+        a*x*Real.log x + (a-b)*x := by
+  let t := Real.log x
+  have ht : 0 ≤ t := Real.log_nonneg hx
+  have hxt : x = Real.exp t := (Real.exp_log (zero_lt_one.trans_le hx)).symm
+  let S := Finset.Icc 1 ⌊x⌋₊
+  let f (n : ℕ) : ℝ → ℝ :=
+    (Ici (Real.log (n:ℝ))).indicator (fun u => w n * vonMangoldt n * Real.exp (-u))
+  have hi (n : ℕ) : IntegrableOn (f n) (Icc 0 t) :=
+    ((continuous_const.mul (Real.continuous_exp.comp continuous_neg)).continuousOn.integrableOn_Icc).indicator
+      measurableSet_Ici
+  have hf (u : ℝ) (hu : u ∈ Icc 0 t) :
+      weightedChebyshevPsi w (Real.exp u) * Real.exp (-u) - a = (∑ n ∈ S, f n u) - a := by
+    rw [weightedPsi_eq_threshold_sum w (Real.exp_pos u).le
+      ((Real.exp_le_exp.mpr hu.2).trans hxt.symm.le), Finset.sum_mul]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro n hn
+    have hn' : 0 < (n:ℝ) := Nat.cast_pos.mpr ((Finset.mem_Icc.mp hn).1)
+    have hl : Real.log (n:ℝ) ≤ u ↔ (n:ℝ) ≤ Real.exp u := by
+      have hh := Real.log_le_log_iff hn' (Real.exp_pos u)
+      rwa [Real.log_exp] at hh
+    by_cases h : Real.log (n:ℝ) ≤ u
+    · simp [f, h, hl.mp h]
+    · have h' : ¬ (n:ℝ) ≤ Real.exp u := fun hh => h (hl.mpr hh)
+      simp [f, h, h']
+  have hcalc (n : ℕ) (hn : n ∈ S) :
+      x * (∫ u in Icc 0 t, f n u) = w n * vonMangoldt n * (x/n-1) := by
+    have hn0 : 0 < n := (Finset.mem_Icc.mp hn).1
+    have hn' : 0 < (n:ℝ) := Nat.cast_pos.mpr hn0
+    have hnx : (n:ℝ) ≤ x := (Nat.le_floor_iff (zero_le_one.trans hx)).mp (Finset.mem_Icc.mp hn).2
+    have hlog : Real.log (n:ℝ) ≤ t := Real.log_le_log hn' hnx
+    have hn1 : (1:ℝ) ≤ n := by exact_mod_cast hn0
+    change x * (∫ u in Icc 0 t, (Ici (Real.log (n:ℝ))).indicator
+      (fun u => w n * vonMangoldt n * Real.exp (-u)) u) = _
+    rw [setIntegral_Icc_threshold, max_eq_right (Real.log_nonneg hn1), integral_const_mul,
+      integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hlog]
+    have he (u : ℝ) : Real.exp (-u) = Real.exp (-(1:ℝ)*u) := by ring_nf
+    simp_rw [he]
+    rw [mellin_exp_interval 1 _ _ one_ne_zero]
+    simp only [neg_mul, one_mul, Real.exp_neg, Real.exp_log hn', ← hxt]
+    field_simp [(zero_lt_one.trans_le hx).ne', hn'.ne']
+    ring
+  have hs := integrable_finset_sum S (fun n _ => hi n)
+  have hc : IntegrableOn (fun _ : ℝ => a) (Icc 0 t) :=
+    continuous_const.continuousOn.integrableOn_Icc
+  have hI :
+      (∫ u in (0:ℝ)..t, weightedChebyshevPsi w (Real.exp u) * Real.exp (-u) - a) =
+        (∑ n ∈ S, ∫ u in Icc 0 t, f n u) - t*a := by
+    rw [intervalIntegral.integral_of_le ht, ← integral_Icc_eq_integral_Ioc,
+      setIntegral_congr_fun measurableSet_Icc hf, integral_sub hs hc,
+      integral_finset_sum S (fun n _ => hi n), setIntegral_const, Real.volume_real_Icc]
+    simp [max_eq_left ht, smul_eq_mul]
+  rw [smoothedWeightedPrimeSum, hI]
+  have hsum : x * (∑ n ∈ S, ∫ u in Icc 0 t, f n u) =
+      ∑ n ∈ S, w n * vonMangoldt n * (x/n-1) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl hcalc
+  change x * ((_ - t*a) + _) = (∑ n ∈ S, w n * vonMangoldt n * (x/n-1)) - a*x*t + _
+  linear_combination hsum
+
+#print axioms smoothedWeightedPrimeSum_eq_ramp
+end RiemannResearch
+
+namespace RiemannResearch
+
+open Set MeasureTheory ArithmeticFunction
+open scoped BigOperators
+
+/-- The identity obstruction applied to a character expansion at the group identity. -/
+theorem identityVanish_weights_blind {G ι κ : Type*} [Fintype ι]
+    (e : G) (χ : ι → G → ℂ) (d : ι → ℕ) (i₀ : ι) (hd : 0 < d i₀)
+    (hdeg : ∀ i, χ i e = (d i : ℂ))
+    (A : κ → ι → ℂ) (w : κ → G → ℂ)
+    (hexp : ∀ j g, w j g = ∑ i, A j i * χ i g)
+    (hvan : ∀ j, w j e = 0) : ¬ DetectsPrincipal A i₀ := by
+  apply not_detectsPrincipal_of_identity_vanishing A i₀ d hd
+  intro j
+  simpa only [hdeg] using (hexp j e).symm.trans (hvan j)
+
+theorem smoothedWeightedPrimeSum_one (x : ℝ) :
+    smoothedWeightedPrimeSum (fun _ => 1) 1 (-Real.eulerMascheroniConstant) x =
+      smoothedPrimeSum x := by
+  have hD (u : ℝ) : weightedChebyshevPsi (fun _ => 1) (Real.exp u) * Real.exp (-u) - 1 =
+      smoothPrimeDensity u := by
+    rw [smoothPrimeDensity, primeError, neg_sub, sub_mul, ← Real.exp_add, add_neg_cancel,
+      Real.exp_zero]
+    simp [weightedChebyshevPsi, chebyshevPsi_eq_sum_Icc]
+  simp only [smoothedWeightedPrimeSum, smoothedPrimeSum, hD, sub_neg_eq_add]
+
+/-- The arithmetic-variable Mellin formula for a fixed Dirichlet family. -/
+theorem smoothedWeightedPrimeSum_mellin_dirichlet {ι : Type*} [Fintype ι] {q : ℕ} [NeZero q]
+    (w : ℕ → ℝ) (M a b : ℝ) (hw : ∀ n, 0 ≤ w n ∧ w n ≤ M)
+    (c : ι → ℂ) (χ : ι → DirichletCharacter ℂ q)
+    (hexp : ∀ n : ℕ, (w n : ℂ) = ∑ i, c i * χ i n) (s : ℂ) (hs : 1 < s.re) :
+    (∫ x in Ioi (1 : ℝ), (smoothedWeightedPrimeSum w a b x : ℂ) * (x:ℂ)^(-(s+1))) =
+      (∑ i, c i * (-deriv (DirichletCharacter.LFunction (χ i)) s /
+        DirichletCharacter.LFunction (χ i) s))/(s*(s-1)) -
+        (a:ℂ)/(s-1)^2 + ((a:ℂ)-b)/(s-1) := by
+  rw [mellin_integral_comp_exp]
+  change complexMellinOn (smoothedWeightedPrimeSum w a b) (Ici 0) s = _
+  rw [(smoothedWeightedPrimeSum_mellin w M a b hw s hs).2]
+  have hseq : (fun n => ((w n * vonMangoldt n : ℝ) : ℂ)) =
+      fun n : ℕ => (∑ i, c i * χ i n) * (vonMangoldt n : ℂ) := by
+    funext n
+    rw [Complex.ofReal_mul, hexp]
+  rw [hseq, weightedDirichletSeries_eq_logDeriv c χ hs]
+
+#print axioms identityVanish_weights_blind
+#print axioms smoothedWeightedPrimeSum_one
+#print axioms smoothedWeightedPrimeSum_mellin_dirichlet
+
+end RiemannResearch

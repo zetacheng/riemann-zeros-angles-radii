@@ -374,3 +374,19 @@ The formal manuscript baseline is v25 at `9642a41`. The weighted finite Mangoldt
 | Control of $R$ on a finite interval | Control of the truncated part of $G$ | A separate signed tail estimate is required |
 
 The general implication graph and the older $q=1$ and energy paths coexist. The new ledger interface takes either orientation for $G$ itself. [Round 69 report](v25-smoothed-prime-sum-window-criterion.md) · [Research map](RESEARCH_MAP.md)
+
+## Round 70. Weighted pole preservation
+
+Round 70 uses the v25 manuscript as its formal baseline. The Round 69 window quantifier lemma still requires a localized oscillation premise.
+
+| Input | Output | Status |
+|---|---|---|
+| Nonnegative bounded arithmetic weight and normalized ramp | Weighted Mellin formula and centering at one | Written and Lean transform results, with exact hypotheses in the report |
+| Finite Dirichlet character expansions and local analytic orders | Residue vector $-A\mathbf m$ and equal-order cancellation | Lean |
+| Character dimensions at the identity | Common blind direction for weights supported away from the identity | Lean evaluation theorem and written exact kernel when all other classes are available |
+| Character orthogonality and Hurwitz first moment | A nonvanishing auxiliary character at a fixed point of a full prime-power tower | Written. Full nonidentity support then suffices |
+| Good quadratic twist, proved by the external source's zero-density argument | The principal pole survives and real residues have the sign for upper detection in that family | Checked in the maintained original-proof source, with no final RH theorem imported |
+| Signed global or fixed-window detection and a capacity bound for the same weight | Right-zero exclusion and zero-circle bound | Written detectors. Lean transfer takes removability and preservation as inputs. The capacity bound remains a separate premise |
+| Guide (M), H12 and same-point absolute bounds for the three twists | Uniform bounds for the fixed original $G$ on complete windows | Source-level reconstruction; weighted capacities are not new results of this project |
+
+[Round 70 report and H0–H12 cross-reference](round70-galois-weights-pole-preservation.md) · [Research map](RESEARCH_MAP.md)

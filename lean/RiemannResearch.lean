@@ -9248,4 +9248,98 @@ theorem smoothedWeightedPrimeSum_mellin_dirichlet {ι : Type*} [Fintype ι] {q :
 #print axioms smoothedWeightedPrimeSum_one
 #print axioms smoothedWeightedPrimeSum_mellin_dirichlet
 
+/-- The reciprocal and increasing multiplicity costs have a sharp balance. -/
+theorem multiplicityCapacity_gap {x m : ℝ} (hx : 0 ≤ x) (hm : 0 < m) :
+    x / m + m - 2 * Real.sqrt x = (m - Real.sqrt x)^2 / m := by
+  have hs := Real.sq_sqrt hx
+  field_simp
+  nlinarith
+
+theorem multiplicityCapacity_sqrt_le {x m : ℝ} (hx : 0 ≤ x) (hm : 0 < m) :
+    2 * Real.sqrt x ≤ x / m + m := by
+  have h := multiplicityCapacity_gap hx hm
+  have h₀ : 0 ≤ (m - Real.sqrt x)^2 / m := by positivity
+  linarith
+
+theorem multiplicityCapacity_eq_iff {x m : ℝ} (hx : 0 ≤ x) (hm : 0 < m) :
+    x / m + m = 2 * Real.sqrt x ↔ m = Real.sqrt x := by
+  have h := multiplicityCapacity_gap hx hm
+  constructor
+  · intro he
+    rw [he, sub_self, eq_comm, div_eq_zero_iff, pow_eq_zero_iff (by decide : 2 ≠ 0)] at h
+    exact sub_eq_zero.mp (h.resolve_right hm.ne')
+  · intro he
+    rw [he, sub_self, zero_pow (by decide : 2 ≠ 0), zero_div] at h
+    rw [he]
+    linarith
+
+/-- Necessity for fitting the level-loss majorant into the stated budget. -/
+theorem multiplicity_level_budget {x m f b L logN C : ℝ}
+    (hm : 0 ≤ m) (hf : 0 < f) (hb : 0 < b) (hL : 0 < L)
+    (hN : m * L ≤ logN) (hCap : 2 * m * f * b * logN ≤ C * f * (x * b) * L^3) :
+    2 * m^2 ≤ C * x * L^2 := by
+  have h := (mul_le_mul_of_nonneg_left hN (by positivity : 0 ≤ 2 * m * f * b)).trans hCap
+  have h' : (2 * m^2) * (f * b * L) ≤ (C * x * L^2) * (f * b * L) := by
+    convert h using 1 <;> ring
+  exact le_of_mul_le_mul_right h' (by positivity)
+
+/-- Least width for the leading M9 exponents with the word-supply constraint. -/
+theorem multiplicity_four_cost_feasible {α γ T : ℝ} :
+    (∃ β : ℝ, 1 - α ≤ T ∧ 1 + α - β ≤ T ∧ α ≤ T ∧
+      β - 2 * γ ≤ T ∧ 5 * α + γ ≤ β) ↔
+    (1 - α ≤ T ∧ α ≤ T ∧ 1 + α ≤ 2 * γ + 2 * T ∧ 5 * α ≤ γ + T) := by
+  constructor
+  · rintro ⟨β, h₁, h₂, h₃, h₄, hw⟩
+    exact ⟨h₁, h₃, by linarith, by linarith⟩
+  · rintro ⟨h₁, h₃, h₂, hw⟩
+    refine ⟨2 * γ + T, h₁, ?_, h₃, ?_, ?_⟩ <;> linarith
+
+/-- The signed main term may be discarded when the surviving dimension is at most the target. -/
+theorem multiplicity_remainder_budget {q m R M S C I : ℝ}
+    (hq : 1 ≤ q) (hm : 0 < m) (hM : 0 ≤ M)
+    (h : m * R ≤ (1 - q) * M + S + q * (C + 2 * I)) :
+    R ≤ (S + q * (C + 2 * I)) / m := by
+  have hdrop : (1 - q) * M ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) hM
+  apply (le_div_iff₀ hm).2
+  linarith
+
+/-- Either global bound below the real part of a known zeta zero is impossible. -/
+theorem not_smoothed_bound_below_zero {ρ : ℂ} (hρ : riemannZeta ρ = 0)
+    (k C θ x₀ : ℝ) (hk : k ≠ 0) (hθ0 : 0 ≤ θ) (hθ : θ < 1)
+    (hx₀ : 1 ≤ x₀) (hre : θ < ρ.re) :
+    ¬ ∀ x ≥ x₀, 0 ≤ smoothedAdjustment k C θ x := by
+  intro h
+  exact riemannZeta_ne_zero_of_smoothed_bound k C θ x₀ hk hθ0 hθ hx₀ h ρ hre hρ
+
+/-- A protected critical pole contradicts any verified removal cutoff below one half. -/
+theorem not_removable_below_protected_critical_pole {κ : Type*} (T : κ → ℂ → ℂ)
+    {ρ r : ℂ} {θ : ℝ} (j : κ) (hre : ρ.re = 1 / 2) (hθ : θ < 1 / 2)
+    (hr : r ≠ 0) (hP : SimplePrincipalPart (T j) ρ r) :
+    ¬ ∀ k z, θ < z.re → SimplePrincipalPart (T k) z 0 := by
+  intro hRemove
+  exact hr (hP.unique (hRemove j ρ (hre ▸ hθ)))
+
+/-- An established bound on the magnitude of the real displacement gives the annulus. -/
+theorem circleCoordinate_annulus_of_re_displacement {ρ : ℂ} {t η : ℝ}
+    (ht : 0 ≤ t) (hρ : |ρ.re - 1 / 2| ≤ η) :
+    Real.exp (-(t * η)) ≤ ‖circleCoordinate t ρ‖ ∧
+      ‖circleCoordinate t ρ‖ ≤ Real.exp (t * η) := by
+  rcases abs_le.mp hρ with ⟨hl, hu⟩
+  rw [circleCoordinate_norm]
+  constructor
+  · apply Real.exp_le_exp.mpr
+    simpa only [mul_neg] using mul_le_mul_of_nonneg_left hl ht
+  · exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hu ht)
+
+#print axioms multiplicityCapacity_gap
+#print axioms multiplicityCapacity_sqrt_le
+#print axioms multiplicityCapacity_eq_iff
+#print axioms multiplicity_level_budget
+#print axioms multiplicity_four_cost_feasible
+#print axioms multiplicity_remainder_budget
+
+#print axioms not_smoothed_bound_below_zero
+#print axioms not_removable_below_protected_critical_pole
+#print axioms circleCoordinate_annulus_of_re_displacement
+
 end RiemannResearch

@@ -390,3 +390,18 @@ Round 70 uses the v25 manuscript as its formal baseline. The Round 69 window qua
 | Guide (M), H12 and same-point absolute bounds for the three twists | Uniform bounds for the fixed original $G$ on complete windows | Source-level reconstruction; weighted capacities are not new results of this project |
 
 [Round 70 report and H0–H12 cross-reference](round70-galois-weights-pole-preservation.md) · [Research map](RESEARCH_MAP.md)
+
+
+## Round 72. Multiplicity and capacity
+
+| Input | Output | Status |
+|---|---|---|
+| Level gauge and chosen level size | The specified loss majorant uses $2mfb\log N$, which must fit the A and index budgets | Pinned source checked. The necessary comparison for fitting the majorant is proved in this repository's Lean. |
+| Per-lift compression determinant and local clearing bounds | The retained C estimate contains quadratic accumulated costs before final division by $m$ | Pinned source checked. Actual loss sharpness and wider data are open. |
+| Same nonzero independent family, rank ratio, independent size/index/completion budgets | Generalized signed main-term cancellation | Lean here, independent of the square-root band. |
+| M9's four scalar costs and the separate word-count inequality | Sharp leading square-root exponent for that objective and feasibility relation | Written, with exact rational experiment and Lean feasibility and AM–GM components. |
+| Original smoothed detector and a critical-line zero | Failure of a global fixed-power improvement of either sign | Written with Hardy's zero existence. Lean proves the implication given the zero. |
+| Favorable real sign and one surviving critical-line pole of a fixed weighted transform | Failure of a corresponding global weighted improvement | Conditional. The pinned right-side good-twist selection does not supply the endpoint input. |
+| Independent real-part cutoff and reflection | Reciprocal annulus for the zero circle | Written and Lean radius transport from a two-sided displacement bound. |
+
+[Round 72 report](round72-square-root-barrier.md) · [Pinned proof graph and H0–H12 follow-up](round71-star-inequality.md#round-72-follow-up)

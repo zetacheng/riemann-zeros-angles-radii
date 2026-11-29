@@ -200,3 +200,32 @@ The first two columns and the Round 70 column are kept from Round 70. The new co
 2. Read Theorem A(a) down to `jetSize`, to see why the ceiling is independent of the primes and where the actual divisibility `−m·rem` is proved (`Derivatives/Divisibility`).
 3. Read the single-lift height (`OneLift/LiftVolumeHeight`), the "one block per lift" of step 4(a).
 4. Only then ask whether the zero-circle picture and the closed arithmetic system give a more natural or more general frame.
+
+
+## Round 72 follow-up
+
+Round 71's dependency graph and H0–H12 identifications above record the state of that round. The follow-up reads the theorem bodies for the following cost paths.
+
+- A(a): `gaugeLe_compositeLift_at_N` → `allowedLoss N` and `sum_allowedLoss_mul_log_le` → `log_invGainFactor_le` → `span_short_integralRamified_eq_top`.
+- A(b): the same loss sum → `indexLe_of_mem_image_normalizedPoincare` → `indexLe_normalizedPoincare`. B's translate count converts the per-source index into a per-target budget.
+- B: `abs_log_mainSecondMoment_div_identitySecondMoment_sub_le` → `mainSecondMoment_div_identitySecondMoment_mem_Icc` and the second-moment estimates → `isSpread_goodPoincare` → `enough_forms`. The surviving rank controls both the dimension ratio and completion cost.
+- C: `sum_clearingBound_add_padicValNat_le` and the comparison determinant and Hecke-value bounds → `heightLe_liftDeterminant_ratio` → `exists_hasSmallRatios_heightLe_liftDeterminant_div` → `heightLe_chainDeterminant_one_div` → `integral_forms_long`.
+- The three branches enter `star_inequality` on one family, then `Data.primeRemainder_le` provides the final normalization. Neither the capacity cutoff nor the weighted detection sign may be inferred from the scalar optimization alone.
+
+| H input | Checked effect of $m$ on the readable-edition counterpart | Kind and exponent impact |
+|---|---|---|
+| H0 | `Data.m_mem` directly has both square-root bounds. `mul_rank_lt_two_pow` uses the lower bound to fund sparsity. `towerExp_le` and $k=r+1-m$ leave room above $1/2$. | Prescribed feasibility and a separate weaker lower scale in the scalar sparsity estimate. |
+| H1 | `span_short_integralRamified_eq_top` consumes the level allowance. `sqrt_weylNormSq_jetMap_le` imports the upper bound for jet step size. | The allowed level loss affects the exponent. The Gaussian/jet input needs a new check for wider data. |
+| H2 | `log_N_mem_Icc` gives $mL\le\log N\le30mL$. The lower bound on the chosen level cancels the archimedean long-jet term as specified in `mul_jetSize_sub_mainPrimeSum_sub_le`. | With level losses proportional to $m$, the cost in log units is quadratic. |
+| H3 | The historical word-count condition links $k$ to $m^5(2N_R)x^\epsilon$. The readable comparison determinant has per-lift charge $3fmbL^2$. | Both affect exponent models. Their objects and parameters are distinct. |
+| H4 | `abs_log_mainSecondMoment_div_identitySecondMoment_sub_le` displays $fm^2L$ against $fkL$. | Accumulated mass/degree error. At $k\asymp x^5$ this displayed comparison alone has wide slack. |
+| H5 | `mul_completion_cost_le` charges the missing rank with $(2x_1^2b^2+b)$ per form. | Coupled to B, rather than to a hard bound on $m$. |
+| H6 | `sum_clearingBound_add_padicValNat_le` compares $f(m/k)bL$ to $faL^3/(mk)$; A(b) also uses `allowedLoss`. | A budget requirement of order $m^2\ll xL^2$. |
+| H7 | `gaugeLe_compositeLift_at_N`, `allowedLoss` and `sum_allowedLoss_mul_log_le` use the composite $2mfb\log N$ charge. | The harmonic allocation requires $m^2\le2xL\log x_1$. This affects the leading exponent in the retained budget. |
+| H8 | `star_inequality` divides by $m$ after canceling a common main amount. The generalized algebra keeps A, C and index errors separate. | Amplification by $m$ after the rank ratio. No square-root condition is needed for this algebra. |
+| H9 | The checked capacity comparison uses `covolume_add_index_nonneg` and explicit heights. | No new identification of a separate historical slope-range input was made. |
+| H10 | The normalized Poincaré image and `heightLe_liftDeterminant_ratio` retain projection and comparison terms. | The comparison bound forces a square-root-scale budget. A sharp lower bound for the true projection/compression loss is open. |
+| H11 | `enough_forms` and the completion step retain at least $(1-4/b^2)d_T$ dimensions. | Quantitative rank check at pinned data. No proof of its extension or of a new sharp cap on $m$. |
+| H12 | `eventually_exists_data_scales` proves supply at original scales for every sufficiently large integer, and `eventually_primeRemainder_natCast_le` uses the lower square-root bound. | Re-prove supply after changing the admissible band. This is independent of the historical H12 windows and auxiliary prime choices. |
+
+The minimal dependencies needed to see the exposed budget obstruction are H0's retained scale choices, the level dependence in H2 with the A/H7 local loss, or C's H6/H10 denominator and comparison budget, followed by the normalization in H8. The complete arithmetic result still needs the full A–C and scale supply. [Round 72 source audit](round72-square-root-barrier.md)

@@ -355,3 +355,22 @@ Round 67 tests Zeta's proposed inner–outer radial annihilation against the de 
 
 
 Round 68 adopts v24 and suspends the dynamical branch. Exact local Smith exponents identify which dyadic multiplicities survive smaller Hankel minors. The positive restored factorial-content quotient has every target exponent, with full height equal to the dyadic prime mass times the multiplicity up to edge costs. A leading coefficient of one follows from the existing prime number theorem; a new desired remainder for this quotient would require the corresponding prime-sum bound. The CM iteration gives an exact weighted Gauss lower polygon, a linear integral specialization law and a quantified B4 jet transfer. A fixed twist works on a positive-density prime class, and finite CRT gluing gives an exact index with no general bound on short nonzero projected rank. The missing comparison is a prime-sensitive nonzero image with a separate archimedean capacity estimate. [Round 68 assessment](v24-arithmetic-capacity-cm-multiplicity.md)
+
+## Round 69. Smoothed prime-sum detection on the v25 baseline
+
+The formal manuscript baseline is v25 at `9642a41`. The weighted finite Mangoldt ramp and the logarithmic primitive are two expressions for the same $G$. The new proof dependencies are as follows.
+
+| Input | Output | Scope |
+|---|---|---|
+| Finite threshold sum for $\psi$ and integration of each step | Arithmetic ramp equals the logarithmic primitive | All real $x\ge1$, including integers |
+| Absolute Laplace–Fubini and the existing Chebyshev Mellin formula | Full Mellin identity for $G$ | $\Re s>1$ |
+| Euler–Mascheroni derivative at one and the fractional-part identity for regularized zeta | Removable singularity at one and positive-real regularity | Includes the real boundary if the zero supremum is one |
+| Zeta's local logarithmic derivative | Nonzero simple principal part at a zero of arbitrary positive multiplicity | The residue is $-m_\rho/[\rho(\rho-1)]$ |
+| A nonnegative adjusted tail, real-axis regularity and the Landau abscissa lemma | Either global one-sided bound excludes zeros to its right | Finite prefix and eventual sign thresholds are accounted for |
+| A zero-free half-plane, existing Perron estimates and the smoothed tail identity | Both global bounds at exponents above the cutoff | Lean equivalence for each $1/2\le\theta<1$ |
+| Classical zero counts, contour shift, and the two powers of decay in the ramp kernel | A zero bound $\Re\rho\le\theta$ gives $G(x)=O(x^\theta)$ | Written proof |
+| Meromorphic Kaczorowski–Pintz with real-boundary regularity | Both strict violations in every sufficiently late full window when $\Theta>\sigma$ | Written proof, using both shifts of $G$ separately |
+| Strict violations and a uniform window constant | Arbitrarily late full windows imply the zero bound | The quantifier step is independent of the oscillation theorem |
+| Control of $R$ on a finite interval | Control of the truncated part of $G$ | A separate signed tail estimate is required |
+
+The general implication graph and the older $q=1$ and energy paths coexist. The new ledger interface takes either orientation for $G$ itself. [Round 69 report](v25-smoothed-prime-sum-window-criterion.md) · [Research map](RESEARCH_MAP.md)

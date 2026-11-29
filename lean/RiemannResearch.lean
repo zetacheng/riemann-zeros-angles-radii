@@ -3318,10 +3318,10 @@ theorem vonMangoldtPerronIntegral_shift_of_RH (hRH : RiemannHypothesis)
   rw [uIcc_of_le (ha1.trans hb).le] at hz
   exact riemannZeta_ne_zero_right_of_riemannHypothesis hRH z (ha.trans_le hz.1)
 
-/-- Combining truncation with the RH contour shift bounds the Chebyshev
-error by the new vertical edge, the two horizontal edges, and truncation. -/
-theorem chebyshevPsi_halfInteger_bound_of_RH (hRH : RiemannHypothesis) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ) (a T : ℝ), 1 / 2 < a → a < 1 → 0 < T →
+/-- A zero-free strip bounds the Chebyshev error by the contour edges and truncation. -/
+theorem chebyshevPsi_halfInteger_bound_of_zero_free (θ : ℝ) (hθ : 1 / 2 ≤ θ)
+    (hfree : ∀ z : ℂ, θ < z.re → riemannZeta z ≠ 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ) (a T : ℝ), θ < a → a < 1 → 0 < T →
       let x : ℝ := (m : ℝ) + 1 / 2
       let b := 1 + (Real.log x)⁻¹
       1 ≤ Real.log x →
@@ -3338,7 +3338,11 @@ theorem chebyshevPsi_halfInteger_bound_of_RH (hRH : RiemannHypothesis) :
   intro hxlog
   have hx : 0 < x := by dsimp [x]; positivity
   have hb : 1 < b := lt_add_of_pos_right 1 (inv_pos.mpr (zero_lt_one.trans_le hxlog))
-  have hshift := vonMangoldtPerronIntegral_shift_of_RH hRH x a b T hx ha ha1 hb hT
+  have hshift := vonMangoldtPerronIntegral_shift x a b T hx
+    (((by norm_num : (0 : ℝ) < 1 / 2).trans_le hθ).trans ha) ha1 hb hT (by
+      intro z hz _
+      rw [uIcc_of_le (ha1.trans hb).le] at hz
+      exact hfree z (ha.trans_le hz.1))
   let V := vonMangoldtPerronIntegral x a T
   let U := perronHorizontal (zetaPerronIntegrand x) a b T
   let L := perronHorizontal (zetaPerronIntegrand x) a b (-T)
@@ -3360,6 +3364,18 @@ theorem chebyshevPsi_halfInteger_bound_of_RH (hRH : RiemannHypothesis) :
     rw [norm_neg]
     exact add_le_add (htrunc m T hT hxlog) hEdges)
 
+theorem chebyshevPsi_halfInteger_bound_of_RH (hRH : RiemannHypothesis) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ) (a T : ℝ), 1 / 2 < a → a < 1 → 0 < T →
+      let x : ℝ := (m : ℝ) + 1 / 2
+      let b := 1 + (Real.log x)⁻¹
+      1 ≤ Real.log x →
+      ‖2 * (Real.pi : ℂ) * ((chebyshevPsi x : ℂ) - (x : ℂ))‖ ≤
+        C * x * (1 + Real.log (2 * x)) ^ 2 / T +
+          (‖vonMangoldtPerronIntegral x a T‖ +
+            ‖perronHorizontal (zetaPerronIntegrand x) a b T‖ +
+            ‖perronHorizontal (zetaPerronIntegrand x) a b (-T)‖) :=
+  chebyshevPsi_halfInteger_bound_of_zero_free (1/2) le_rfl (riemannZeta_ne_zero_right_of_riemannHypothesis hRH)
+
 #print axioms perronRectangleBetween_eq_zero
 #print axioms perronRectangle_eq_zero
 #print axioms perronVertical_inv_pos
@@ -3372,6 +3388,7 @@ theorem chebyshevPsi_halfInteger_bound_of_RH (hRH : RiemannHypothesis) :
 #print axioms perronRectangle_of_real_pole
 #print axioms vonMangoldtPerronIntegral_shift
 #print axioms vonMangoldtPerronIntegral_shift_of_RH
+#print axioms chebyshevPsi_halfInteger_bound_of_zero_free
 #print axioms chebyshevPsi_halfInteger_bound_of_RH
 end RiemannResearch
 
@@ -3502,8 +3519,9 @@ theorem perronHorizontal_le_of_logDeriv_bound (x a b h M : ℝ)
 
 /-- The edge bounds turn a pointwise strip estimate into an explicit
 Chebyshev error estimate at each admissible Perron height. -/
-theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound (hRH : RiemannHypothesis) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ) (a T M : ℝ), 1 / 2 < a → a < 1 → 0 < T →
+theorem chebyshevPsi_halfInteger_bound_of_zero_free_of_logDeriv_bound (θ : ℝ) (hθ : 1 / 2 ≤ θ)
+    (hfree : ∀ z : ℂ, θ < z.re → riemannZeta z ≠ 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ) (a T M : ℝ), θ < a → a < 1 → 0 < T →
       let x : ℝ := (m : ℝ) + 1 / 2
       let b := 1 + (Real.log x)⁻¹
       1 ≤ Real.log x →
@@ -3512,7 +3530,7 @@ theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound (hRH : RiemannHyp
       ‖2 * (Real.pi : ℂ) * ((chebyshevPsi x : ℂ) - (x : ℂ))‖ ≤
         C * x * (1 + Real.log (2 * x)) ^ 2 / T +
           (4 * x ^ a * M * Real.log (1 + T / a) + 2 * (x ^ b * M / T) * (b - a)) := by
-  obtain ⟨C, hC, hbound⟩ := chebyshevPsi_halfInteger_bound_of_RH hRH
+  obtain ⟨C, hC, hbound⟩ := chebyshevPsi_halfInteger_bound_of_zero_free θ hθ hfree
   refine ⟨C, hC, fun m a T M ha ha1 hT => ?_⟩
   let x : ℝ := (m : ℝ) + 1 / 2
   let b : ℝ := 1 + (Real.log x)⁻¹
@@ -3522,7 +3540,7 @@ theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound (hRH : RiemannHyp
     ‖deriv riemannZeta z / riemannZeta z‖ ≤ M at hM
   have hx0 : 0 < x := by dsimp [x]; positivity
   have hx : 1 ≤ x := Real.log_nonneg_iff hx0 |>.mp (by linarith)
-  have ha0 : 0 < a := (by norm_num : (0 : ℝ) < 1 / 2).trans ha
+  have ha0 : 0 < a := ((by norm_num : (0 : ℝ) < 1 / 2).trans_le hθ).trans ha
   have hab : a ≤ b := ha1.le.trans (le_add_of_nonneg_right (by
     exact inv_nonneg.mpr (by linarith)))
   have hv t (ht : t ∈ Icc (-T) T) :
@@ -3534,7 +3552,7 @@ theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound (hRH : RiemannHyp
     · left
       simp [Complex.mul_re]
   have hV := vonMangoldtPerronIntegral_le_of_logDeriv_bound x a T M hx0 ha0 hT.le
-    (fun t _ => riemannZeta_ne_zero_right_of_riemannHypothesis hRH _ (by simpa [Complex.mul_re] using ha))
+    (fun t _ => hfree _ (by simpa [Complex.mul_re] using ha))
     ha1.ne hv
   have hH (h : ℝ) (hh : |h| = T) :
       ‖perronHorizontal (zetaPerronIntegrand x) a b h‖ ≤ (x ^ b * M / T) * (b - a) := by
@@ -3552,10 +3570,23 @@ theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound (hRH : RiemannHyp
   convert add_le_add (add_le_add hV hU) hL using 1
   ring
 
+theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound (hRH : RiemannHypothesis) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ) (a T M : ℝ), 1 / 2 < a → a < 1 → 0 < T →
+      let x : ℝ := (m : ℝ) + 1 / 2
+      let b := 1 + (Real.log x)⁻¹
+      1 ≤ Real.log x →
+      (∀ z : ℂ, z.re ∈ Icc a b → |z.im| ≤ T → (z.re = a ∨ |z.im| = T) →
+        ‖deriv riemannZeta z / riemannZeta z‖ ≤ M) →
+      ‖2 * (Real.pi : ℂ) * ((chebyshevPsi x : ℂ) - (x : ℂ))‖ ≤
+        C * x * (1 + Real.log (2 * x)) ^ 2 / T +
+          (4 * x ^ a * M * Real.log (1 + T / a) + 2 * (x ^ b * M / T) * (b - a)) :=
+  chebyshevPsi_halfInteger_bound_of_zero_free_of_logDeriv_bound (1/2) le_rfl (riemannZeta_ne_zero_right_of_riemannHypothesis hRH)
+
 /-- The Perron estimate at height x has a constant affine in the
 logarithmic derivative constant, uniformly in the left edge. -/
-theorem chebyshevPsi_halfInteger_uniform_log_sq_of_RH (hRH : RiemannHypothesis) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ a K : ℝ, 1 / 2 < a → a < 1 → 0 ≤ K →
+theorem chebyshevPsi_halfInteger_uniform_log_sq_of_zero_free (θ : ℝ) (hθ : 1 / 2 ≤ θ)
+    (hfree : ∀ z : ℂ, θ < z.re → riemannZeta z ≠ 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ a K : ℝ, θ < a → a < 1 → 0 ≤ K →
       (∀ z : ℂ, z.re ∈ Icc a 2 → (z.re = a ∨ 1 ≤ |z.im|) →
         ‖deriv riemannZeta z / riemannZeta z‖ ≤ K * (1 + Real.log (1 + |z.im|))) →
       ∀ m : ℕ,
@@ -3564,7 +3595,7 @@ theorem chebyshevPsi_halfInteger_uniform_log_sq_of_RH (hRH : RiemannHypothesis) 
         |chebyshevPsi x - x| ≤
           ((C + 8 * K + 4 * Real.exp 1 * K) / (2 * Real.pi)) *
             x ^ a * (1 + Real.log (2 * x)) ^ 2 := by
-  obtain ⟨C, hC, h⟩ := chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound hRH
+  obtain ⟨C, hC, h⟩ := chebyshevPsi_halfInteger_bound_of_zero_free_of_logDeriv_bound θ hθ hfree
   refine ⟨C, hC, fun a K ha ha1 hK hD m => ?_⟩
   have hp : 0 < 2 * Real.pi := by positivity
   let E := Real.exp 1
@@ -3579,7 +3610,7 @@ theorem chebyshevPsi_halfInteger_uniform_log_sq_of_RH (hRH : RiemannHypothesis) 
   have hlog : 0 < Real.log x := zero_lt_one.trans_le hxlog
   have hx : 1 ≤ x := (Real.log_nonneg_iff hx0).mp hlog.le
   have hL : 1 ≤ L := le_add_of_nonneg_right (Real.log_nonneg (by linarith))
-  have ha0 : 0 < a := (show (0 : ℝ) < 1 / 2 by norm_num).trans ha
+  have ha0 : 0 < a := ((by norm_num : (0 : ℝ) < 1 / 2).trans_le hθ).trans ha
   have hxa : 1 ≤ x ^ a := Real.one_le_rpow hx ha0.le
   have hb2 : b ≤ 2 := by
     dsimp [b]
@@ -3642,6 +3673,18 @@ theorem chebyshevPsi_halfInteger_uniform_log_sq_of_RH (hRH : RiemannHypothesis) 
   rw [mul_comm]
   exact hh'.trans_eq (by dsimp only [D]; ring)
 
+theorem chebyshevPsi_halfInteger_uniform_log_sq_of_RH (hRH : RiemannHypothesis) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ a K : ℝ, 1 / 2 < a → a < 1 → 0 ≤ K →
+      (∀ z : ℂ, z.re ∈ Icc a 2 → (z.re = a ∨ 1 ≤ |z.im|) →
+        ‖deriv riemannZeta z / riemannZeta z‖ ≤ K * (1 + Real.log (1 + |z.im|))) →
+      ∀ m : ℕ,
+        let x : ℝ := (m : ℝ) + 1 / 2
+        1 ≤ Real.log x →
+        |chebyshevPsi x - x| ≤
+          ((C + 8 * K + 4 * Real.exp 1 * K) / (2 * Real.pi)) *
+            x ^ a * (1 + Real.log (2 * x)) ^ 2 :=
+  chebyshevPsi_halfInteger_uniform_log_sq_of_zero_free (1/2) le_rfl (riemannZeta_ne_zero_right_of_riemannHypothesis hRH)
+
 /-- A logarithmic pointwise estimate on a fixed right-of-critical strip
 gives the expected power and logarithms from the contour with height x. -/
 theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_log_bound
@@ -3659,7 +3702,9 @@ theorem chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_log_bound
 #print axioms integral_inv_add_abs
 #print axioms vonMangoldtPerronIntegral_le_of_logDeriv_bound
 #print axioms perronHorizontal_le_of_logDeriv_bound
+#print axioms chebyshevPsi_halfInteger_bound_of_zero_free_of_logDeriv_bound
 #print axioms chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_bound
+#print axioms chebyshevPsi_halfInteger_uniform_log_sq_of_zero_free
 #print axioms chebyshevPsi_halfInteger_uniform_log_sq_of_RH
 #print axioms chebyshevPsi_halfInteger_bound_of_RH_of_logDeriv_log_bound
 end RiemannResearch
@@ -4143,12 +4188,13 @@ theorem norm_regularizedZeta_le_quadratic (s : ℂ) (hs : 1 / 2 ≤ s.re) :
   nlinarith [norm_nonneg s, sq_nonneg ‖s‖]
 
 /-- A uniform logarithmic derivative estimate displaying the dependence
-on the distance of the left edge from the critical line and the pole. -/
-theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ a : ℝ, 1 / 2 < a → a < 1 →
+on the distance of the left edge from the zero cutoff and the pole. -/
+theorem norm_logDeriv_riemannZeta_uniform_of_zero_free (θ : ℝ) (hθ : 1 / 2 ≤ θ)
+    (hfree : ∀ z : ℂ, θ < z.re → riemannZeta z ≠ 0) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ a : ℝ, θ < a → a < 1 →
       ∀ z : ℂ, z.re ∈ Icc a 2 → (z.re = a ∨ 1 ≤ |z.im|) →
         ‖deriv riemannZeta z / riemannZeta z‖ ≤
-          (B / (a - 1 / 2) ^ 2 + (1 - a)⁻¹ + 1) * (1 + Real.log (1 + |z.im|)) := by
+          (B / (a - θ) ^ 2 + (1 - a)⁻¹ + 1) * (1 + Real.log (1 + |z.im|)) := by
   obtain ⟨δ, hδ, hlower⟩ := exists_pos_le_norm_riemannZeta_of_two_le_re
   let δ' := min δ 1
   let A := 75 / δ'
@@ -4157,12 +4203,12 @@ theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
     simpa only [one_mul] using (min_le_right δ (1 : ℝ)).trans (by norm_num : (1 : ℝ) ≤ 75))
   have hK0 : 0 ≤ Real.log A := Real.log_nonneg hA
   refine ⟨6 * (3 + Real.log A), by positivity, fun a ha ha1 z hz hpole => ?_⟩
-  let d := a - 1 / 2
+  let d := a - θ
   have hd : 0 < d := sub_pos.mpr ha
   have hgap : 0 < 1 - a := sub_pos.mpr ha1
   let t := |z.im|
   let c : ℂ := 2 + (z.im : ℂ) * Complex.I
-  let R : ℝ := 3 / 2
+  let R : ℝ := 2 - θ
   let M := A * (1 + t) ^ 2
   let L := 1 + Real.log (1 + t)
   have ht1 : 1 ≤ 1 + t := le_add_of_nonneg_right (abs_nonneg _)
@@ -4191,7 +4237,7 @@ theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
     rw [Metric.mem_ball, hdist]
     dsimp only [R]
     linarith [hz.1]
-  have hRc : R ≤ c.re - 1 / 2 := by rw [hc]; norm_num [R]
+  have hRpos : 0 < R := dist_nonneg.trans_lt (Metric.mem_ball.mp hzB)
   have hM (w : ℂ) (hw : w ∈ Metric.ball c R) : ‖regularizedZeta w‖ / ‖regularizedZeta c‖ ≤ M := by
     have hnormc : ‖c‖ ≤ 2 + t := by
       simpa [c, t, norm_mul, Complex.norm_real, Real.norm_eq_abs] using
@@ -4202,7 +4248,8 @@ theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
     have hRe := neg_abs_le (w.re - c.re)
     have hRe' := Complex.abs_re_le_norm (w - c)
     rw [Complex.sub_re] at hRe'
-    have hwre : 1 / 2 ≤ w.re := by dsimp only [R] at hdw; linarith
+    have hwright : θ < w.re := by dsimp only [R] at hdw; linarith
+    have hwre : 1 / 2 ≤ w.re := hθ.trans hwright.le
     have hpow : (1 + ‖w‖) ^ 2 ≤ (5 * (1 + t)) ^ 2 := by
       have h : 1 + ‖w‖ ≤ 5 * (1 + t) := by
         dsimp only [R] at hnormw
@@ -4220,7 +4267,23 @@ theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
     · rw [he, Complex.one_re] at h
       linarith
     · norm_num [he] at h
-  have h := norm_logDeriv_riemannZeta_le_of_RH hRH c z R M hzB hRc h1 hM
+  have hNoZero (w : ℂ) (hw : w ∈ Metric.ball c R) : regularizedZeta w ≠ 0 := by
+    by_cases hw1 : w = 1
+    · simp [hw1]
+    have hdw : ‖w - c‖ < R := by simpa [Metric.mem_ball, dist_eq_norm] using hw
+    have hre := Complex.abs_re_le_norm (w-c)
+    rw [Complex.sub_re] at hre
+    have hright : θ < w.re := by dsimp only [R] at hdw; linarith [neg_abs_le (w.re-c.re)]
+    rw [(regularizedZeta_eventuallyEq w hw1).eq_of_nhds]
+    exact mul_ne_zero (sub_ne_zero.mpr hw1) (hfree w hright)
+  have hζ := hfree z (ha.trans_le hz.1)
+  have h := norm_logDeriv_le_of_ball regularizedZeta c z R M hzB
+    (fun w _ => regularizedZeta_analyticAt w) hNoZero hM
+  rw [riemannZeta_logDeriv_eq_regularized z h1 hζ]
+  have htarget : ‖deriv regularizedZeta z / regularizedZeta z - (z-1)⁻¹‖ ≤
+      2 * (1 + Real.log M) * (R + dist z c) / (R - dist z c)^2 + ‖z-1‖⁻¹ := by
+    rw [← norm_inv]
+    exact (norm_sub_le _ _).trans (add_le_add_right h _)
   have hlog : 1 + Real.log M ≤ (3 + Real.log A) * L := by
     have ht : 0 < 1 + t := by dsimp only [t]; positivity
     dsimp only [M, L]
@@ -4246,7 +4309,7 @@ theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
       calc
         _ ≤ (2 * ((3 + Real.log A) * L)) * 3 :=
           mul_le_mul (mul_le_mul_of_nonneg_left hlog (by norm_num)) hRn
-            (by dsimp only [R]; positivity) (by positivity)
+            (add_nonneg hRpos.le dist_nonneg) (by positivity)
         _ = _ := by ring
     calc
       _ ≤ (6 * (3 + Real.log A) * L) / (R - dist z c) ^ 2 :=
@@ -4266,7 +4329,14 @@ theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
       exact (inv_le_one_of_one_le₀ (ht.trans hn)).trans
         (le_add_of_nonneg_left (inv_nonneg.mpr hgap.le))
   have hp' := hp.trans (le_mul_of_one_le_right (by positivity : 0 ≤ (1 - a)⁻¹ + 1) hL)
-  exact h.trans ((add_le_add hFrac hp').trans_eq (by change _ = (6 * (3 + Real.log A) / d ^ 2 + (1 - a)⁻¹ + 1) * L; ring))
+  exact htarget.trans ((add_le_add hFrac hp').trans_eq (by change _ = (6 * (3 + Real.log A) / d ^ 2 + (1 - a)⁻¹ + 1) * L; ring))
+
+theorem norm_logDeriv_riemannZeta_uniform_of_RH (hRH : RiemannHypothesis) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ a : ℝ, 1 / 2 < a → a < 1 →
+      ∀ z : ℂ, z.re ∈ Icc a 2 → (z.re = a ∨ 1 ≤ |z.im|) →
+        ‖deriv riemannZeta z / riemannZeta z‖ ≤
+          (B / (a - 1 / 2) ^ 2 + (1 - a)⁻¹ + 1) * (1 + Real.log (1 + |z.im|)) :=
+  norm_logDeriv_riemannZeta_uniform_of_zero_free (1/2) le_rfl (riemannZeta_ne_zero_right_of_riemannHypothesis hRH)
 
 /-- Under RH, the zeta logarithmic derivative grows at most logarithmically
 on the fixed right-hand strip away from its pole. -/
@@ -4361,27 +4431,45 @@ theorem primeError_isBigO_power_log_sq_of_RH (hRH : RiemannHypothesis)
   obtain ⟨C, hC, h⟩ := chebyshevPsi_halfInteger_log_sq_bound_of_RH hRH a ha ha1
   exact primeError_isBigO_of_halfInteger a (by linarith) 2 C hC h
 
-/-- RH gives the two-sided Chebyshev error exponent 1/2 + ε for every ε > 0. -/
-theorem primeError_isBigO_of_RH (hRH : RiemannHypothesis) (θ : ℝ) (hθ : 1 / 2 < θ) :
-    primeError =O[atTop] fun x => x ^ θ := by
-  let a := (1 / 2 + min θ 1) / 2
-  have hm : 1 / 2 < min θ 1 := lt_min hθ (by norm_num)
-  have ha : 1 / 2 < a := by dsimp only [a]; linarith
-  have haθ : a < θ := by dsimp only [a]; linarith [min_le_left θ 1]
-  have ha1 : a < 1 := by dsimp only [a]; linarith [min_le_right θ 1]
-  let ε := (θ - a) / 2
+/-- A zero-free half-plane gives Chebyshev's remainder bound at every larger exponent. -/
+theorem primeError_isBigO_of_zero_free (θ η : ℝ) (hθ : 1/2 ≤ θ)
+    (hθ1 : θ < 1) (hθη : θ < η)
+    (hfree : ∀ z : ℂ, θ < z.re → riemannZeta z ≠ 0) :
+    primeError =O[atTop] (fun x => x ^ η) := by
+  let a := (θ + min η 1) / 2
+  have hm : θ < min η 1 := lt_min hθη hθ1
+  have ha : θ < a := by dsimp only [a]; linarith
+  have haη : a < η := by dsimp only [a]; linarith [min_le_left η 1]
+  have ha1 : a < 1 := by dsimp only [a]; linarith [min_le_right η 1]
+  obtain ⟨B, hB, hL⟩ := norm_logDeriv_riemannZeta_uniform_of_zero_free θ hθ hfree
+  let K := B / (a-θ)^2 + (1-a)⁻¹ + 1
+  have hK : 0 ≤ K := add_nonneg
+    (add_nonneg (div_nonneg hB (sq_nonneg _)) (inv_nonneg.mpr (sub_nonneg.mpr ha1.le))) zero_le_one
+  obtain ⟨C, hC, hP⟩ := chebyshevPsi_halfInteger_uniform_log_sq_of_zero_free θ hθ hfree
+  have hco : 0 ≤ (C + 8 * K + 4 * Real.exp 1 * K) / (2 * Real.pi) := by positivity
+  have hBig := primeError_isBigO_of_halfInteger a (by linarith) 2 _ hco
+    (hP a K ha ha1 hK (hL a ha ha1))
+  let ε := (η-a)/2
   have hε : 0 < ε := by dsimp only [ε]; linarith
   have hlog := (isLittleO_log_rpow_atTop hε).isBigO
   have hlog₂ : (fun x : ℝ => Real.log x ^ 2) =O[atTop] fun x => (x ^ ε) * (x ^ ε) := by
     simpa only [pow_two] using hlog.mul hlog
-  have hweight : (fun x : ℝ => x ^ a * Real.log x ^ 2) =O[atTop] fun x => x ^ θ := by
+  have hweight : (fun x : ℝ => x ^ a * Real.log x ^ 2) =O[atTop] fun x => x ^ η := by
     refine ((isBigO_refl (fun x : ℝ => x ^ a) atTop).mul hlog₂).congr' EventuallyEq.rfl ?_
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
     rw [← Real.rpow_add hx, ← Real.rpow_add hx]
     congr 1
     dsimp only [ε]
     ring
-  exact (primeError_isBigO_power_log_sq_of_RH hRH a ha ha1).trans hweight
+  exact hBig.trans hweight
+
+#print axioms primeError_isBigO_of_zero_free
+
+/-- RH gives the two-sided Chebyshev error exponent 1/2 + ε for every ε > 0. -/
+theorem primeError_isBigO_of_RH (hRH : RiemannHypothesis) (θ : ℝ) (hθ : 1 / 2 < θ) :
+    primeError =O[atTop] fun x => x ^ θ :=
+  primeError_isBigO_of_zero_free (1/2) θ le_rfl (by norm_num) hθ
+    (riemannZeta_ne_zero_right_of_riemannHypothesis hRH)
 
 /-- The one-sided prime-error criterion for q = 1 is equivalent to RH. -/
 theorem riemannHypothesis_iff_oneSidedBounds :
@@ -4490,6 +4578,7 @@ theorem primeError_isBigO_sqrt_log_four_of_RH (hRH : RiemannHypothesis) :
 #print axioms regularizedZeta_eq_fract_mellin
 #print axioms norm_regularizedZeta_le
 #print axioms norm_regularizedZeta_le_quadratic
+#print axioms norm_logDeriv_riemannZeta_uniform_of_zero_free
 #print axioms norm_logDeriv_riemannZeta_uniform_of_RH
 #print axioms norm_logDeriv_riemannZeta_log_growth_of_RH
 #print axioms chebyshevPsi_halfInteger_log_sq_bound_of_RH
@@ -7683,4 +7772,874 @@ theorem cmMixedKernel_specialization_dvd {R : Type*} [CommRing R] (p x y z k : R
 #print axioms heightTwo_truncated_iterate_reduce
 #print axioms cmMixedKernel_specialization_dvd
 
+end RiemannResearch
+
+namespace RiemannResearch
+
+open MeasureTheory Filter Set Asymptotics
+open scoped Topology
+
+theorem regularizedZeta_deriv_one_eq_euler :
+    deriv regularizedZeta 1 = (Real.eulerMascheroniConstant : ℂ) := by
+  have h := (regularizedZeta_analyticAt 1).differentiableAt.hasDerivAt
+  apply tendsto_nhds_unique (hasDerivAt_iff_tendsto_slope.mp h)
+  apply tendsto_riemannZeta_sub_one_div.congr'
+  filter_upwards [self_mem_nhdsWithin] with z hz
+  have hne : z ≠ 1 := hz
+  rw [slope_fun_def_field]
+  change riemannZeta z - 1 / (z-1) = (regularizedZeta z - regularizedZeta 1) / (z-1)
+  rw [(regularizedZeta_eventuallyEq z hne).eq_of_nhds, regularizedZeta_one]
+  field_simp [sub_ne_zero.mpr hne]
+  ring
+
+/-- Fractional-part summation gives a positive regularized zeta on the positive real axis. -/
+theorem regularizedZeta_ne_zero_pos_real (x : ℝ) (hx : 0 < x) :
+    regularizedZeta (x : ℂ) ≠ 0 := by
+  rcases lt_trichotomy x 1 with hl | rfl | hu
+  · rw [regularizedZeta_eq_fract_mellin _ (by simpa using hx)]
+    have hInt : complexMellinOn Int.fract (Ici 0) (x : ℂ) =
+        ((∫ t in Ici (0 : ℝ), Int.fract (Real.exp t) * Real.exp (-x*t)) : ℂ) := by
+      simp only [complexMellinOn, ← integral_complex_ofReal, Complex.ofReal_mul,
+        Complex.ofReal_exp, Complex.ofReal_neg]
+    have hInt' : complexMellinOn Int.fract (Ici 0) (x : ℂ) =
+        Complex.ofReal (∫ t in Ici (0 : ℝ), Int.fract (Real.exp t) * Real.exp (-x*t)) := by rw [hInt]; simp_rw [← Complex.ofReal_mul]; exact integral_complex_ofReal
+    rw [hInt', ← Complex.ofReal_one, ← Complex.ofReal_sub, ← Complex.ofReal_mul,
+      ← Complex.ofReal_mul, ← Complex.ofReal_sub]
+    apply Complex.ofReal_ne_zero.mpr (ne_of_gt ?_)
+    have hpos : 0 ≤ ∫ t in Ici (0 : ℝ), Int.fract (Real.exp t) * Real.exp (-x*t) :=
+      integral_nonneg fun _ => mul_nonneg (Int.fract_nonneg _) (Real.exp_pos _).le
+    nlinarith [mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hx.le
+      (sub_nonpos.mpr hl.le)) hpos]
+  · simp
+  · have hne : (x : ℂ) ≠ 1 := by exact_mod_cast hu.ne'
+    rw [(regularizedZeta_eventuallyEq _ hne).eq_of_nhds]
+    exact mul_ne_zero (sub_ne_zero.mpr hne)
+      (riemannZeta_ne_zero_of_one_le_re (by simpa using hu.le))
+
+/-- Mellin-side continuation of the smoothed signal. At one the indicated singularity is removable. -/
+noncomputable def smoothPrimeTransform (z : ℂ) : ℂ :=
+  (1 + (Real.eulerMascheroniConstant : ℂ) -
+    (1 + deriv regularizedZeta z / regularizedZeta z) / z) / (z - 1)
+
+theorem smoothPrimeTransform_formula (z : ℂ) (hz0 : z ≠ 0) (hz1 : z ≠ 1)
+    (hζ : riemannZeta z ≠ 0) :
+    smoothPrimeTransform z =
+      (-deriv riemannZeta z / riemannZeta z) / (z*(z-1)) -
+      1 / (z-1)^2 + (1 + (Real.eulerMascheroniConstant : ℂ)) / (z-1) := by
+  unfold smoothPrimeTransform
+  rw [sub_eq_add_neg, ← neg_div, regularizedZeta_mellin_eq z hz0 hz1 hζ]
+  simp only [add_div, sub_div, div_div, pow_two]
+  ring
+
+private noncomputable def smoothPrimeNumerator (z : ℂ) : ℂ :=
+  1 + (Real.eulerMascheroniConstant : ℂ) -
+    (1 + deriv regularizedZeta z / regularizedZeta z) / z
+
+private theorem smoothPrimeNumerator_analytic {z : ℂ} (h0 : z ≠ 0)
+    (hU : regularizedZeta z ≠ 0) : AnalyticAt ℂ smoothPrimeNumerator z := by
+  exact analyticAt_const.sub ((analyticAt_const.add ((regularizedZeta_analyticAt z).deriv.div
+    (regularizedZeta_analyticAt z) hU)).div analyticAt_id h0)
+
+theorem smoothPrimeTransform_removable_one :
+    ∃ F : ℂ → ℂ, AnalyticAt ℂ F 1 ∧ F =ᶠ[𝓝[≠] 1] smoothPrimeTransform := by
+  have hN := smoothPrimeNumerator_analytic (z := 1) one_ne_zero (by simp)
+  have hzero : smoothPrimeNumerator 1 = 0 := by
+    simp [smoothPrimeNumerator, regularizedZeta_deriv_one_eq_euler]
+  by_cases hloc : ∀ᶠ z in 𝓝 (1 : ℂ), smoothPrimeNumerator z = 0
+  · refine ⟨0, analyticAt_const, ?_⟩
+    filter_upwards [hloc.filter_mono nhdsWithin_le_nhds] with z hz
+    change 0 = smoothPrimeNumerator z / (z-1)
+    rw [hz, zero_div]
+  obtain ⟨n, U, hU, hU0, hEq⟩ := hN.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hloc
+  have hn : n ≠ 0 := by
+    intro hn
+    have h := (show smoothPrimeNumerator =ᶠ[𝓝 (1 : ℂ)] fun z => (z-1)^n • U z from hEq).eq_of_nhds
+    simp [hzero, hn] at h
+    exact hU0 h.symm
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
+  refine ⟨fun z => (z-1)^n * U z, ((analyticAt_id.sub analyticAt_const).pow n).mul hU, ?_⟩
+  filter_upwards [hEq.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with z hz hne
+  change (z-1)^n * U z = smoothPrimeNumerator z / (z-1)
+  rw [hz, smul_eq_mul]
+  have hne' : z ≠ (1 : ℂ) := hne
+  field_simp [sub_ne_zero.mpr hne', pow_succ]
+  ring
+
+#print axioms regularizedZeta_deriv_one_eq_euler
+#print axioms regularizedZeta_ne_zero_pos_real
+#print axioms smoothPrimeTransform_formula
+#print axioms smoothPrimeTransform_removable_one
+end RiemannResearch
+
+namespace RiemannResearch
+open MeasureTheory Filter Set Asymptotics
+open scoped Topology
+
+/-- Laplace transform of a primitive on the positive ray, with absolute convergence. -/
+theorem laplace_primitive (g : ℝ → ℝ) (hg : Measurable g) (z : ℂ) (hz : 0 < z.re)
+    (hgInt : IntegrableOn (fun u => g u * Real.exp (-z.re*u)) (Ici 0)) :
+    IntegrableOn (fun t => ((∫ u in (0:ℝ)..t, g u) : ℂ) * Complex.exp (-z * (t:ℂ))) (Ici 0) ∧
+    (∫ t in Ici (0 : ℝ), ((∫ u in (0:ℝ)..t, g u) : ℂ) * Complex.exp (-z * (t:ℂ))) =
+      (∫ u in Ici (0 : ℝ), (g u : ℂ) * Complex.exp (-z*(u:ℂ))) / z := by
+  let μ := volume.restrict (Ici (0 : ℝ))
+  let H (u t : ℝ) : ℂ :=
+    (Ici u).indicator (fun t => (g u : ℂ) * Complex.exp (-z*(t:ℂ))) t
+  have hmeas : Measurable (Function.uncurry H) := by
+    let S : Set (ℝ × ℝ) := {w | w.1 ≤ w.2}
+    have hS : MeasurableSet S := measurableSet_le measurable_fst measurable_snd
+    change Measurable (S.indicator (fun w : ℝ × ℝ =>
+      (g w.1 : ℂ) * Complex.exp (-z * (w.2 : ℂ))))
+    exact ((Complex.continuous_ofReal.measurable.comp (hg.comp measurable_fst)).mul
+      (by fun_prop)).indicator hS
+  have hExp : ∀ u : ℝ, IntegrableOn (fun t : ℝ => Complex.exp (-z*(t:ℂ))) (Ici u) := fun u =>
+    integrableOn_Ici_iff_integrableOn_Ioi.mpr
+      (integrableOn_exp_mul_complex_Ioi (a := -z) (by simpa using hz) u)
+  have hNorm (u : ℝ) (hu : 0 ≤ u) :
+      (∫ t, ‖H u t‖ ∂μ) = |g u * Real.exp (-z.re*u)| / z.re := by
+    have hEq : (fun t => ‖H u t‖) =
+        (Ici u).indicator (fun t => |g u| * Real.exp (-z.re*t)) := by
+      funext t
+      by_cases ht : t ∈ Ici u
+      · simp [H, ht, norm_mul, Complex.norm_exp, Complex.mul_re, Real.norm_eq_abs]
+      · simp [H, ht]
+    rw [hEq, integral_indicator measurableSet_Ici, Measure.restrict_restrict measurableSet_Ici,
+      inter_eq_left.mpr (Ici_subset_Ici.mpr hu), integral_const_mul, integral_Ici_eq_integral_Ioi]
+    rw [integral_exp_mul_Ioi (a := -z.re) (by linarith) u, abs_mul,
+      abs_of_pos (Real.exp_pos _)]
+    ring
+  have hH : Integrable (Function.uncurry H) (μ.prod μ) := by
+    refine (integrable_prod_iff hmeas.aestronglyMeasurable).mpr ⟨?_, ?_⟩
+    · filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ici] with u hu
+      change Integrable (H u) μ
+      rw [show H u = (Ici u).indicator (fun t => (g u : ℂ) * Complex.exp (-z*(t:ℂ))) by rfl,
+        integrable_indicator_iff measurableSet_Ici]
+      change Integrable _ ((volume.restrict (Ici (0:ℝ))).restrict (Ici u))
+      rw [Measure.restrict_restrict measurableSet_Ici, inter_eq_left.mpr (Ici_subset_Ici.mpr hu)]
+      exact (hExp u).const_mul (g u : ℂ)
+    · apply ((hgInt.norm).div_const z.re).congr
+      filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ici] with u hu
+      simpa [Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _)] using (hNorm u hu).symm
+  have hInner (t : ℝ) (ht : 0 ≤ t) :
+      (∫ u, H u t ∂μ) = ((∫ u in (0:ℝ)..t, g u) : ℂ) * Complex.exp (-z * (t:ℂ)) := by
+    have hEq : (fun u => H u t) = (Iic t).indicator
+        (fun u => (g u : ℂ) * Complex.exp (-z*(t:ℂ))) := by
+      funext u
+      by_cases hu : u ≤ t <;> simp [H, hu]
+    rw [hEq, integral_indicator measurableSet_Iic, Measure.restrict_restrict measurableSet_Iic,
+      Iic_inter_Ici, integral_mul_const, integral_complex_ofReal,
+      intervalIntegral.integral_of_le ht]
+    rw [← integral_complex_ofReal, integral_Icc_eq_integral_Ioc]
+  have hOuter (u : ℝ) (hu : 0 ≤ u) :
+      (∫ t, H u t ∂μ) = ((g u : ℂ) * Complex.exp (-z * (u:ℂ))) / z := by
+    change (∫ t, (Ici u).indicator _ t ∂μ) = _
+    rw [integral_indicator measurableSet_Ici, Measure.restrict_restrict measurableSet_Ici,
+      inter_eq_left.mpr (Ici_subset_Ici.mpr hu), integral_const_mul,
+      mellin_complex_integral_Ici _ _ hz, mul_div_assoc]
+  have hA : (fun t => ∫ u, H u t ∂μ) =ᵐ[μ]
+      (fun t => ((∫ u in (0:ℝ)..t, g u) : ℂ) * Complex.exp (-z * (t:ℂ))) := by
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ici] with t ht
+    exact hInner t ht
+  have hB : (fun u => ∫ t, H u t ∂μ) =ᵐ[μ]
+      (fun u => ((g u : ℂ) * Complex.exp (-z*(u:ℂ))) / z) := by
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ici] with u hu
+    exact hOuter u hu
+  refine ⟨hH.swap.integral_prod_left.congr hA, ?_⟩
+  change (∫ t, _ ∂μ) = (∫ u, _ ∂μ) / z
+  rw [← integral_congr_ae hA, ← integral_integral_swap hH, integral_congr_ae hB, integral_div]
+
+#print axioms laplace_primitive
+end RiemannResearch
+
+namespace RiemannResearch
+open MeasureTheory Filter Set Asymptotics
+open scoped Topology
+
+/-- The logarithmic density of the Chebyshev remainder. -/
+noncomputable def smoothPrimeDensity (u : ℝ) : ℝ :=
+  -primeError (Real.exp u) * Real.exp (-u)
+
+/-- The smoothed Chebyshev sum in integral coordinates. -/
+noncomputable def smoothedPrimeSum (x : ℝ) : ℝ :=
+  x * ((∫ u in (0:ℝ)..Real.log x, smoothPrimeDensity u) + (1 + Real.eulerMascheroniConstant))
+
+theorem measurable_smoothPrimeDensity : Measurable smoothPrimeDensity :=
+  (measurable_primeError.neg.comp Real.continuous_exp.measurable).mul (by fun_prop)
+
+theorem measurable_smoothedPrimeSum : Measurable smoothedPrimeSum := by
+  have hmeas : Measurable (fun t : ℝ => ∫ u in (0:ℝ)..t, smoothPrimeDensity u) := by
+    let A : Set (ℝ × ℝ) := {p | 0 < p.1 ∧ p.1 ≤ p.2}
+    let B : Set (ℝ × ℝ) := {p | p.2 < p.1 ∧ p.1 ≤ 0}
+    have hA : MeasurableSet A :=
+      (measurableSet_lt measurable_const measurable_fst).inter (measurableSet_le measurable_fst measurable_snd)
+    have hB : MeasurableSet B :=
+      (measurableSet_lt measurable_snd measurable_fst).inter (measurableSet_le measurable_fst measurable_const)
+    have ha := ((measurable_smoothPrimeDensity.comp measurable_fst).indicator hA).stronglyMeasurable.integral_prod_left' (μ := (volume : Measure ℝ))
+    have hb := ((measurable_smoothPrimeDensity.comp measurable_fst).indicator hB).stronglyMeasurable.integral_prod_left' (μ := (volume : Measure ℝ))
+    convert ha.measurable.sub hb.measurable using 1
+    funext t
+    change intervalIntegral smoothPrimeDensity 0 t volume = _
+    simp only [intervalIntegral]
+    rw [← integral_indicator measurableSet_Ioc, ← integral_indicator measurableSet_Ioc]
+    rfl
+  exact measurable_id.mul ((hmeas.comp Real.measurable_log).add measurable_const)
+
+theorem smoothedPrimeSum_mellin (z : ℂ) (hz : 1 < z.re) :
+    IntegrableOn (fun t => (smoothedPrimeSum (Real.exp t) : ℂ) *
+      Complex.exp (-z * (t:ℂ))) (Ici 0) ∧
+    complexMellinOn smoothedPrimeSum (Ici 0) z = smoothPrimeTransform z := by
+  have hw : 0 < (z-1).re := by simpa using sub_pos.mpr hz
+  have hi : IntegrableOn (fun t => primeError (Real.exp t) * Real.exp (-z.re*t)) (Ici 0) := by
+    apply (complexMellinOn_integrable_iff primeError (Ici 0) z
+      measurable_primeError).mp
+    have h := (adjustedPrimeError_mellin 0 0 z zero_le_one hz).1.neg
+    apply h.congr
+    apply Eventually.of_forall
+    intro t
+    simp
+  have hReal (t : ℝ) : smoothPrimeDensity t * Real.exp (-(z-1).re*t) =
+      -(primeError (Real.exp t) * Real.exp (-z.re*t)) := by
+    rw [smoothPrimeDensity, neg_mul, neg_mul, mul_assoc, ← Real.exp_add]
+    congr 2
+    simp only [Complex.sub_re, Complex.one_re]
+    ring
+  have hInt := hi.neg.congr (Eventually.of_forall fun t => (hReal t).symm)
+  obtain ⟨hA, hB⟩ := laplace_primitive smoothPrimeDensity measurable_smoothPrimeDensity (z-1) hw hInt
+  have hExp : IntegrableOn (fun t : ℝ => (1 + (Real.eulerMascheroniConstant : ℂ)) *
+      Complex.exp (-(z-1)*(t:ℂ))) (Ici 0) :=
+    (integrableOn_Ici_iff_integrableOn_Ioi.mpr
+      (integrableOn_exp_mul_complex_Ioi (a := -(z-1)) (by simpa using hw) 0)).const_mul _
+  have hkernel (t : ℝ) :
+      (smoothedPrimeSum (Real.exp t) : ℂ) * Complex.exp (-z*(t:ℂ)) =
+      ((∫ u in (0:ℝ)..t, smoothPrimeDensity u) : ℂ) * Complex.exp (-(z-1)*(t:ℂ)) +
+      (1 + (Real.eulerMascheroniConstant : ℂ)) * Complex.exp (-(z-1)*(t:ℂ)) := by
+    simp only [smoothedPrimeSum, Real.log_exp, Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_one]
+    have hE : Complex.exp (-(z-1)*(t:ℂ)) =
+        Complex.exp (t:ℂ) * Complex.exp (-z*(t:ℂ)) := by
+      rw [← Complex.exp_add]; congr 1; ring
+    rw [hE, Complex.ofReal_exp, ← intervalIntegral.integral_ofReal]
+    ring
+  have hker2 (t : ℝ) : (smoothPrimeDensity t : ℂ) * Complex.exp (-(z-1)*(t:ℂ)) =
+      -((primeError (Real.exp t) : ℂ) * Complex.exp (-z*(t:ℂ))) := by
+    simp only [smoothPrimeDensity, Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_exp]
+    rw [neg_mul, neg_mul, mul_assoc, ← Complex.exp_add]
+    congr 2
+    ring
+  refine ⟨(hA.add hExp).congr (Eventually.of_forall fun t => (hkernel t).symm), ?_⟩
+  unfold complexMellinOn
+  simp_rw [hkernel]
+  rw [integral_add hA hExp, hB, integral_const_mul, mellin_complex_integral_Ici _ _ hw]
+  simp_rw [hker2, integral_neg]
+  rw [← complexMellinOn, primeError_mellin_eq_zeta z hz]
+  have hz0 : z ≠ 0 := Complex.ne_zero_of_re_pos (zero_lt_one.trans hz)
+  have hz1 : z ≠ 1 := fun he => by simp [he] at hz
+  have h := regularizedZeta_mellin_eq z hz0 hz1 (riemannZeta_ne_zero_of_one_le_re hz.le)
+  have h' : (1/(z-1) + (deriv riemannZeta z / riemannZeta z)/z) =
+      (1 + deriv regularizedZeta z / regularizedZeta z) / z := by
+    linear_combination h
+  rw [h']
+  simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, mul_one]
+  unfold smoothPrimeTransform
+  simp only [sub_div, div_eq_mul_inv, one_mul]
+  ring
+
+#print axioms measurable_smoothPrimeDensity
+#print axioms measurable_smoothedPrimeSum
+#print axioms smoothedPrimeSum_mellin
+end RiemannResearch
+
+namespace RiemannResearch
+open MeasureTheory Set
+
+/-- The arithmetic-variable Mellin identity for the smoothed Mangoldt sum. -/
+theorem smoothedPrimeSum_mellin_arithmetic (z : ℂ) (hz : 1 < z.re) :
+    (∫ x in Ioi (1 : ℝ), (smoothedPrimeSum x : ℂ) * (x : ℂ) ^ (-(z+1))) =
+      (-deriv riemannZeta z / riemannZeta z) / (z*(z-1)) -
+      1/(z-1)^2 + (1+(Real.eulerMascheroniConstant:ℂ))/(z-1) := by
+  rw [mellin_integral_comp_exp]
+  change complexMellinOn smoothedPrimeSum (Ici 0) z = _
+  rw [(smoothedPrimeSum_mellin z hz).2]
+  exact smoothPrimeTransform_formula z (Complex.ne_zero_of_re_pos (zero_lt_one.trans hz))
+    (fun he => by simp [he] at hz) (riemannZeta_ne_zero_of_one_le_re hz.le)
+
+#print axioms smoothedPrimeSum_mellin_arithmetic
+end RiemannResearch
+
+namespace RiemannResearch
+open Filter Set
+open scoped Topology
+
+set_option maxHeartbeats 800000 in
+/-- The smoothed transform has a simple pole at a zeta zero of any positive order. -/
+theorem smoothPrimeTransform_at_zero (ρ : ℂ) (hρ : riemannZeta ρ = 0)
+    (hρ0 : ρ ≠ 0) (hρ1 : ρ ≠ 1) :
+    -((riemannZetaZeroOrder ρ : ℂ) / (ρ*(ρ-1))) ≠ 0 ∧
+      ∃ H : ℂ → ℂ, AnalyticAt ℂ H ρ ∧ ∀ᶠ z in 𝓝[≠] ρ,
+        smoothPrimeTransform z =
+          -((riemannZetaZeroOrder ρ : ℂ) / (ρ*(ρ-1))) / (z-ρ) + H z := by
+  obtain ⟨hm, H, hH, hh⟩ := neg_logDeriv_riemannZeta_at_zero ρ hρ hρ1
+  let m : ℂ := riemannZetaZeroOrder ρ
+  let d (z : ℂ) := z*(z-1)
+  have hd : AnalyticAt ℂ d ρ := analyticAt_id.mul (analyticAt_id.sub analyticAt_const)
+  have hd0 : d ρ ≠ 0 := mul_ne_zero hρ0 (sub_ne_zero.mpr hρ1)
+  have hm0 : m ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hm)
+  refine ⟨neg_ne_zero.mpr (div_ne_zero hm0 hd0),
+    fun z => H z / d z + m*(z+ρ-1)/(d z*d ρ) - 1/(z-1)^2 +
+      (1+(Real.eulerMascheroniConstant : ℂ))/(z-1), ?_, ?_⟩
+  · have hlin : AnalyticAt ℂ (fun z : ℂ => z-1) ρ := analyticAt_id.sub analyticAt_const
+    exact (((hH.div hd hd0).add ((analyticAt_const.mul
+      ((analyticAt_id.add analyticAt_const).sub analyticAt_const)).div
+      (hd.mul analyticAt_const) (mul_ne_zero hd0 hd0))).sub
+      (analyticAt_const.div (hlin.pow 2) (pow_ne_zero _ (sub_ne_zero.mpr hρ1)))).add
+      (analyticAt_const.div hlin (sub_ne_zero.mpr hρ1))
+  filter_upwards [hh, self_mem_nhdsWithin, regularizedZeta_eventually_ne_zero ρ,
+    eventually_ne_nhdsWithin hρ0, eventually_ne_nhdsWithin hρ1] with z hz hne hU h0 h1
+  have hzeta : riemannZeta z ≠ 0 := by
+    rw [(regularizedZeta_eventuallyEq z h1).eq_of_nhds] at hU
+    exact right_ne_zero_of_mul hU
+  rw [smoothPrimeTransform_formula z h0 h1 hzeta, hz]
+  have hne' : z ≠ ρ := hne
+  have hden : d z ≠ 0 := mul_ne_zero h0 (sub_ne_zero.mpr h1)
+  have hdiff : z - ρ ≠ 0 := sub_ne_zero.mpr hne'
+  have he : -(m / d ρ) / (z-ρ) + m*(z+ρ-1)/(d z*d ρ) =
+      (-m / (z-ρ)) / d z := by
+    field_simp [hd0, hden, hdiff]
+    dsimp [d]
+    ring
+  change ((-m / (z-ρ) + H z)/d z) - 1/(z-1)^2 +
+    (1+(Real.eulerMascheroniConstant:ℂ))/(z-1) =
+    -(m/d ρ)/(z-ρ) + (H z/d z + m*(z+ρ-1)/(d z*d ρ) - 1/(z-1)^2 +
+      (1+(Real.eulerMascheroniConstant:ℂ))/(z-1))
+  rw [add_div]
+  linear_combination -he
+
+#print axioms smoothPrimeTransform_at_zero
+end RiemannResearch
+
+namespace RiemannResearch
+open MeasureTheory Filter Set Asymptotics
+
+/-- At all real cutoffs the integral definition is precisely the finite Mangoldt ramp. -/
+theorem smoothedPrimeSum_eq_ramp (x : ℝ) (hx : 1 ≤ x) :
+    smoothedPrimeSum x =
+      (∑ n ∈ Finset.range (⌊x⌋₊ + 1), ArithmeticFunction.vonMangoldt n * (x/n-1)) -
+        x * Real.log x + (1+Real.eulerMascheroniConstant)*x := by
+  let t := Real.log x
+  have ht : 0 ≤ t := Real.log_nonneg hx
+  have hxt : x = Real.exp t := (Real.exp_log (zero_lt_one.trans_le hx)).symm
+  let S := Finset.range (⌊x⌋₊ + 1)
+  let w := ArithmeticFunction.vonMangoldt
+  let f (n : ℕ) : ℝ → ℝ :=
+    (Ici (Real.log (n:ℝ))).indicator (fun u => w n * Real.exp (-u))
+  have hi (n : ℕ) : IntegrableOn (f n) (Icc 0 t) :=
+    ((continuous_const.mul (Real.continuous_exp.comp continuous_neg)).continuousOn.integrableOn_Icc).indicator
+      measurableSet_Ici
+  have hf (u : ℝ) (hu : u ∈ Icc 0 t) :
+      smoothPrimeDensity u = (∑ n ∈ S, f n u) - 1 := by
+    have hψ := chebyshevPsi_eq_threshold_sum (Real.exp_pos u).le
+      ((Real.exp_le_exp.mpr hu.2).trans hxt.symm.le)
+    have hE : Real.exp u * Real.exp (-u) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+    simp only [smoothPrimeDensity, primeError]
+    rw [neg_sub, sub_mul, hE, hψ, Finset.sum_mul]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro n _
+    rcases n.eq_zero_or_pos with rfl | hn
+    · simp [f, w]
+    · have hn' : 0 < (n:ℝ) := Nat.cast_pos.mpr hn
+      have hle : Real.log (n:ℝ) ≤ u ↔ (n:ℝ) ≤ Real.exp u := by
+        have h := Real.log_le_log_iff hn' (Real.exp_pos u)
+        rwa [Real.log_exp] at h
+      by_cases h : Real.log (n:ℝ) ≤ u
+      · simp [f, w, h, hle.mp h]
+      · have h' : ¬ (n:ℝ) ≤ Real.exp u := fun hh => h (hle.mpr hh)
+        simp [f, h, h']
+  have hcalc (n : ℕ) (hn : n ∈ S) :
+      x * (∫ u in Icc 0 t, f n u) = w n * (x/n-1) := by
+    rcases n.eq_zero_or_pos with rfl | hn0
+    · simp [w, f]
+    have hn' : 0 < (n:ℝ) := Nat.cast_pos.mpr hn0
+    have hnx : (n:ℝ) ≤ x :=
+      (Nat.le_floor_iff (zero_le_one.trans hx)).mp (Nat.le_of_lt_succ (Finset.mem_range.mp hn))
+    have hlog : Real.log (n:ℝ) ≤ t := Real.log_le_log hn' hnx
+    have hn1 : (1:ℝ) ≤ n := by exact_mod_cast hn0
+    change x * (∫ u in Icc 0 t, (Ici (Real.log (n:ℝ))).indicator
+      (fun u => w n * Real.exp (-u)) u) = _
+    rw [setIntegral_Icc_threshold,
+      max_eq_right (Real.log_nonneg hn1), integral_const_mul, integral_Icc_eq_integral_Ioc,
+      ← intervalIntegral.integral_of_le hlog]
+    have he (u : ℝ) : Real.exp (-u) = Real.exp (-(1:ℝ)*u) := by ring_nf
+    simp_rw [he]
+    rw [mellin_exp_interval 1 _ _ one_ne_zero]
+    simp only [neg_mul, one_mul, Real.exp_neg, Real.exp_log hn', ← hxt]
+    have hx0 : x ≠ 0 := (zero_lt_one.trans_le hx).ne'
+    field_simp [hx0, hn'.ne']
+    ring
+  have hs := integrable_finset_sum S (fun n _ => hi n)
+  have h1 : IntegrableOn (fun _ : ℝ => (1:ℝ)) (Icc 0 t) :=
+    continuous_const.continuousOn.integrableOn_Icc
+  have hI :
+      (∫ u in (0:ℝ)..t, smoothPrimeDensity u) =
+        (∑ n ∈ S, ∫ u in Icc 0 t, f n u) - t := by
+    rw [intervalIntegral.integral_of_le ht, ← integral_Icc_eq_integral_Ioc,
+      setIntegral_congr_fun measurableSet_Icc hf, integral_sub hs h1,
+      integral_finset_sum S (fun n _ => hi n), setIntegral_const, Real.volume_real_Icc]
+    simp [max_eq_left ht]
+  rw [smoothedPrimeSum, hI]
+  have hsum : x * (∑ n ∈ S, ∫ u in Icc 0 t, f n u) =
+      ∑ n ∈ S, w n * (x/n-1) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl hcalc
+  change x * ((_ - t) + _) = (∑ n ∈ S, w n * (x/n-1)) - x*t + _
+  linear_combination hsum
+
+#print axioms smoothedPrimeSum_eq_ramp
+end RiemannResearch
+
+namespace RiemannResearch
+open MeasureTheory Filter Set Asymptotics
+open scoped Topology
+
+/-- Either choice of sign can be used to obtain a nonnegative adjusted tail. -/
+noncomputable def smoothedAdjustment (k C θ : ℝ) (x : ℝ) : ℝ :=
+  C * x ^ θ + k * smoothedPrimeSum x
+
+theorem smoothedAdjustment_mellin (k C θ : ℝ) (hθ : θ ≤ 1) (z : ℂ) (hz : 1 < z.re) :
+    IntegrableOn (fun t : ℝ => (smoothedAdjustment k C θ (Real.exp t) : ℂ) *
+      Complex.exp (-z*(t:ℂ))) (Ici 0) ∧
+      complexMellinOn (smoothedAdjustment k C θ) (Ici 0) z =
+        (C:ℂ)/(z-(θ:ℂ)) + (k:ℂ)*smoothPrimeTransform z := by
+  have hθz : 0 < (z-(θ:ℂ)).re := by simp only [Complex.sub_re, Complex.ofReal_re]; linarith
+  have hExp : IntegrableOn (fun t : ℝ => (C:ℂ) * Complex.exp (-(z-(θ:ℂ))*(t:ℂ))) (Ici 0) :=
+    (integrableOn_Ici_iff_integrableOn_Ioi.mpr
+      (integrableOn_exp_mul_complex_Ioi (a := -(z-(θ:ℂ))) (by simpa using hθz) 0)).const_mul _
+  obtain ⟨hi, he⟩ := smoothedPrimeSum_mellin z hz
+  have hkernel (t : ℝ) :
+      (smoothedAdjustment k C θ (Real.exp t) : ℂ) * Complex.exp (-z*(t:ℂ)) =
+      (C:ℂ) * Complex.exp (-(z-(θ:ℂ))*(t:ℂ)) +
+      (k:ℂ) * ((smoothedPrimeSum (Real.exp t) : ℂ)*Complex.exp (-z*(t:ℂ))) := by
+    simp only [smoothedAdjustment, Complex.ofReal_add, Complex.ofReal_mul, ← Real.exp_mul,
+      Complex.ofReal_exp, add_mul, mul_assoc, ← Complex.exp_add]
+    congr 4
+    ring
+  refine ⟨(hExp.add (hi.const_mul (k:ℂ))).congr (Eventually.of_forall fun t => (hkernel t).symm), ?_⟩
+  unfold complexMellinOn at he ⊢
+  simp_rw [hkernel]
+  rw [integral_add hExp (hi.const_mul _), integral_const_mul, integral_const_mul, he,
+    mellin_complex_integral_Ici _ _ hθz]
+  simp [div_eq_mul_inv]
+
+private theorem regularizedZeta_eq_log_smoothed_adjustment (k C θ : ℝ) (hk : k ≠ 0)
+    (z : ℂ) (hθ : θ ≤ 1) (hz : 1 < z.re) :
+    (z-1)*(complexMellinOn (smoothedAdjustment k C θ) (Ici 0) z - (C:ℂ)/(z-(θ:ℂ))) /
+      (k:ℂ) - (1 + (Real.eulerMascheroniConstant : ℂ)) =
+      -1/(z-1) + (-deriv riemannZeta z / riemannZeta z)/z := by
+  have hz1 : z ≠ 1 := fun he => by simp [he] at hz
+  have h0 := Complex.ne_zero_of_re_pos (zero_lt_one.trans hz)
+  have hζ := riemannZeta_ne_zero_of_one_le_re hz.le
+  have hK := Complex.ofReal_ne_zero.mpr hk
+  rw [(smoothedAdjustment_mellin k C θ hθ z hz).2, add_sub_cancel_left, smoothPrimeTransform]
+  rw [← mul_div_assoc, mul_comm (z-1) _, div_mul_cancel₀ _ (sub_ne_zero.mpr hz1),
+    mul_div_cancel_left₀ _ hK]
+  rw [show (1 + (Real.eulerMascheroniConstant : ℂ) -
+      (1 + deriv regularizedZeta z / regularizedZeta z) / z) -
+      (1 + (Real.eulerMascheroniConstant : ℂ)) =
+      -(1 + deriv regularizedZeta z / regularizedZeta z)/z by ring]
+  rw [regularizedZeta_mellin_eq z h0 hz1 hζ]
+
+/-- Either global smoothed one-sided bound excludes all zeta zeros to its right. -/
+theorem riemannZeta_ne_zero_of_smoothed_bound (k C θ x₀ : ℝ) (hk : k ≠ 0)
+    (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hx₀ : 1 ≤ x₀)
+    (hbound : ∀ x ≥ x₀, 0 ≤ smoothedAdjustment k C θ x)
+    (ρ : ℂ) (hρ : θ < ρ.re) : riemannZeta ρ ≠ 0 := by
+  classical
+  let a := Real.log x₀
+  have ha : 0 ≤ a := Real.log_nonneg hx₀
+  let g := smoothedAdjustment k C θ
+  have hg : Measurable g :=
+    ((show Measurable (fun x : ℝ => x ^ θ) by fun_prop).const_mul C).add
+      (measurable_smoothedPrimeSum.const_mul k)
+  have hnonneg : ∀ t ≥ a, 0 ≤ g (Real.exp t) := by
+    intro t ht
+    apply hbound
+    exact (Real.exp_log (zero_lt_one.trans_le hx₀)).symm.le.trans (Real.exp_le_exp.mpr ht)
+  have h0a : Ico (0 : ℝ) a ⊆ Ici 0 := fun _ ht => ht.1
+  have haa : Ici a ⊆ Ici 0 := Ici_subset_Ici.mpr ha
+  let P := complexMellinOn g (Ico 0 a)
+  let T := complexMellinOn g (Ici a)
+  let F := fun z => P z + T z
+  have hp : ∀ z, AnalyticAt ℂ P z := complexMellinOn_prefix_entire g a 2 hg
+    (((complexMellinOn_integrable_iff g (Ici 0) (2:ℂ) hg).mp
+      (smoothedAdjustment_mellin k C θ hθ.le 2 (by norm_num)).1).mono_set h0a)
+  have hfull (z : ℂ) (hz : 1 < z.re) : F z = complexMellinOn g (Ici 0) z := by
+    have hI := (smoothedAdjustment_mellin k C θ hθ.le z hz).1
+    have hd : Disjoint (Ico (0 : ℝ) a) (Ici a) :=
+      Set.disjoint_left.mpr fun _ ht₁ ht₂ => not_lt_of_ge ht₂ ht₁.2
+    dsimp [F, P, T, complexMellinOn]
+    rw [← setIntegral_union hd measurableSet_Ici (hI.mono_set h0a) (hI.mono_set haa),
+      Ico_union_Ici_eq_Ici ha]
+  let V (z : ℂ) := (z-1)*(F z - (C:ℂ)/(z-(θ:ℂ))) / (k:ℂ) -
+    (1 + (Real.eulerMascheroniConstant : ℂ))
+  have hVinit (z : ℂ) (hz : 1 < z.re) :
+      V z = (0:ℂ) / (z-(0:ℂ)) - 1/(z-1) + (-deriv riemannZeta z / riemannZeta z)/z := by
+    simp only [V, zero_div, zero_sub]
+    rw [hfull z hz]
+    simpa only [neg_div] using regularizedZeta_eq_log_smoothed_adjustment k C θ hk z hθ.le hz
+  have hVana (β : ℝ) (hβ : θ ≤ β) (hf : AnalyticOnNhd ℂ F {z : ℂ | β < z.re}) :
+      AnalyticOnNhd ℂ V {z : ℂ | β < z.re} := by
+    intro z hz
+    have hne : z ≠ (θ:ℂ) := fun he => (not_lt_of_ge hβ) (by simpa [he] using hz)
+    exact (((analyticAt_id.sub analyticAt_const).mul ((hf z hz).sub
+      (analyticAt_const.div (analyticAt_id.sub analyticAt_const) (sub_ne_zero.mpr hne)))).div
+      analyticAt_const (Complex.ofReal_ne_zero.mpr hk)).sub analyticAt_const
+  have hana (β : ℝ)
+      (hh : ∀ s > β, IntegrableOn (fun t => g (Real.exp t) * Real.exp (-s*t)) (Ici a)) :
+      AnalyticOnNhd ℂ F {z : ℂ | β < z.re} := by
+    intro z hz
+    obtain ⟨s, hs, hsz⟩ := exists_between (show β < z.re from hz)
+    exact (hp z).add (complexMellinOn_tail_analyticOnNhd g a s ha hg (hh s hs) z hsz)
+  have hc (v : ℝ) (hv : θ < v) :
+      IntegrableOn (fun t => g (Real.exp t) * Real.exp (-v*t)) (Ici a) := by
+    by_contra hnot
+    let S : Set ℝ := {s | IntegrableOn (fun t => g (Real.exp t) * Real.exp (-s*t)) (Ici a)}
+    have hS (s : ℝ) (hs : 1 < s) : s ∈ S := by
+      simpa only [Complex.ofReal_re] using
+        (complexMellinOn_integrable_iff g (Ici a) (s:ℂ) hg).mp
+          ((smoothedAdjustment_mellin k C θ hθ.le s (by simpa)).1.mono_set haa)
+    have hne : S.Nonempty := ⟨2, hS 2 (by norm_num)⟩
+    have hlow (s : ℝ) (hs : s ∈ S) : v ≤ s := by
+      by_contra! h
+      exact hnot (mellin_integrable_right g a s v ha h.le hg hs)
+    have hbdd : BddBelow S := ⟨v, hlow⟩
+    let β := sInf S
+    have hβv : v ≤ β := le_csInf hne hlow
+    have hβθ : θ < β := hv.trans_le hβv
+    have hβ1 : β ≤ 1 := by
+      apply le_of_not_gt
+      intro h
+      obtain ⟨s, hs, hs'⟩ := exists_between h
+      exact (not_le_of_gt hs') (csInf_le hbdd (hS s hs))
+    have hupper (s : ℝ) (hs : β < s) : s ∈ S := by
+      obtain ⟨r, hr, hrs⟩ := exists_lt_of_csInf_lt hne hs
+      exact mellin_integrable_right g a r s ha hrs.le hg hr
+    have hbpos : 0 < β := hθ0.trans_lt hβθ
+    have hV := hVana β hβθ.le (hana β hupper)
+    have hboundary : ∃ W : ℂ → ℂ, AnalyticAt ℂ W (β:ℂ) ∧ W =ᶠ[𝓝[≠] (β:ℂ)] smoothPrimeTransform := by
+      by_cases h : β = 1
+      · rw [h, Complex.ofReal_one]
+        exact smoothPrimeTransform_removable_one
+      · have h0 := Complex.ofReal_ne_zero.mpr hbpos.ne'
+        have h1 : (β:ℂ) ≠ 1 := by exact_mod_cast h
+        exact ⟨smoothPrimeTransform, (smoothPrimeNumerator_analytic h0
+          (regularizedZeta_ne_zero_pos_real β hbpos)).div (analyticAt_id.sub analyticAt_const)
+          (sub_ne_zero.mpr h1), EventuallyEq.rfl⟩
+    obtain ⟨W, hW, hWeq⟩ := hboundary
+    have h_axis : Tendsto (fun s : ℝ => (s:ℂ)) (𝓝[>] β) (𝓝[≠] (β:ℂ)) := by
+      apply tendsto_nhdsWithin_iff.mpr
+      refine ⟨Complex.continuous_ofReal.continuousAt.tendsto.mono_left nhdsWithin_le_nhds, ?_⟩
+      filter_upwards [self_mem_nhdsWithin] with s hs
+      exact fun he => (show β < s from hs).ne' (Complex.ofReal_injective he)
+    have h_axis1 : ∀ᶠ s : ℝ in 𝓝[>] β, (s:ℂ) ≠ 1 := by
+      have hN : ∀ᶠ z : ℂ in 𝓝[≠] (β:ℂ), z ≠ 1 := by
+        by_cases h : (β:ℂ) = 1
+        · rw [← h]; exact self_mem_nhdsWithin
+        · exact eventually_ne_nhdsWithin h
+      exact h_axis.eventually hN
+    apply mellinTail_not_complex_analyticAt_abscissa g a β ha hg hnonneg hupper
+      (fun s hs => csInf_le hbdd hs)
+    refine ⟨fun z => (C:ℂ)/(z-(θ:ℂ)) + (k:ℂ)*W z - P z, ?_, ?_⟩
+    · have hbne : (β:ℂ) ≠ (θ:ℂ) := by exact_mod_cast hβθ.ne'
+      exact ((analyticAt_const.div (analyticAt_id.sub analyticAt_const)
+        (sub_ne_zero.mpr hbne)).add (analyticAt_const.mul hW)).sub (hp _)
+    · filter_upwards [self_mem_nhdsWithin, h_axis.eventually hWeq, h_axis1] with s hs hWs hs1
+      have hbs : β < s := hs
+      have hsp : 0 < s := hbpos.trans hbs
+      have h0 := Complex.ofReal_ne_zero.mpr hsp.ne'
+      have hU := regularizedZeta_ne_zero_pos_real s hsp
+      have hEq := adjustedPrimeError_mellin_continuation 0 0 β zero_le_one hβ1 V hV hVinit
+        (s:ℂ) (by simpa) h0 h0 hU
+      change _ = T (s:ℂ)
+      rw [hWs]
+      simp only [Complex.ofReal_zero, zero_div, zero_sub, sub_zero, V] at hEq
+      unfold smoothPrimeTransform
+      have hne : (s:ℂ) ≠ 1 := hs1
+      have hK : (k:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hk
+      let c := (C:ℂ)/((s:ℂ)-(θ:ℂ))
+      let d := (s:ℂ)-1
+      let N := 1 + (Real.eulerMascheroniConstant : ℂ) -
+        (1 + deriv regularizedZeta (s:ℂ) / regularizedZeta (s:ℂ)) / (s:ℂ)
+      have hprod : d * (F (s:ℂ) - c) = (k:ℂ)*N := by
+        have h' : d * (F (s:ℂ) - c) / (k:ℂ) = N := by
+          dsimp [d,c,N]
+          linear_combination hEq
+        simpa [mul_comm] using (div_eq_iff hK).mp h'
+      have hF : F (s:ℂ) = c + (k:ℂ)*(N/d) := by
+        apply mul_left_cancel₀ (sub_ne_zero.mpr hne : d ≠ 0)
+        calc
+          d * F (s:ℂ) = d*c + (k:ℂ)*N := by linear_combination hprod
+          _ = d*(c + (k:ℂ)*(N/d)) := by
+            rw [mul_add]
+            congr 1
+            calc
+              (k:ℂ)*N = (k:ℂ)*(N/d*d) := by rw [div_mul_cancel₀ _ (sub_ne_zero.mpr hne : d ≠ 0)]
+              _ = d*((k:ℂ)*(N/d)) := by ring
+      change c + (k:ℂ)*(N/d) - P (s:ℂ) = T (s:ℂ)
+      rw [← hF]
+      exact add_sub_cancel_left _ _
+  let U (z : ℂ) := (1:ℂ)/(z-(θ:ℂ)) + V z
+  have hU : AnalyticOnNhd ℂ U {z : ℂ | θ < z.re} := by
+    intro z hz
+    have hn : z ≠ (θ:ℂ) := by rintro rfl; simpa using hz
+    exact (analyticAt_const.div (analyticAt_id.sub analyticAt_const) (sub_ne_zero.mpr hn)).add
+      (hVana θ le_rfl (hana θ hc) z hz)
+  refine riemannZeta_ne_zero_of_analytic_mellin_formula 1 θ hθ0 hθ.le U hU ?_ ρ hρ
+  intro z hz
+  dsimp [U]
+  rw [hVinit z hz]
+  ring
+
+end RiemannResearch
+
+namespace RiemannResearch
+open MeasureTheory Filter Set Asymptotics
+open scoped Topology
+
+/-- The cancellation at one identifies the total when the remainder is integrable
+slightly to the left of one. This hypothesis is automatic under the prime error bound from RH. -/
+theorem smoothPrimeDensity_total_of_integrable (v : ℝ) (hv : v < 1)
+    (hi : IntegrableOn (fun t => primeError (Real.exp t) * Real.exp (-v*t)) (Ici 0)) :
+    (∫ u in Ici (0:ℝ), smoothPrimeDensity u) = -(1 + Real.eulerMascheroniConstant) := by
+  let F := complexMellinOn primeError (Ici 0)
+  let U (s : ℂ) := (1 + deriv regularizedZeta s / regularizedZeta s) / s
+  have hF : ContinuousAt F 1 :=
+    (complexMellinOn_tail_analyticOnNhd primeError 0 v le_rfl measurable_primeError hi
+      1 (by simpa using hv)).continuousAt
+  have hU : ContinuousAt U 1 := by
+    exact ((analyticAt_const.add ((regularizedZeta_analyticAt 1).deriv.div
+      (regularizedZeta_analyticAt 1) (by simp))).div analyticAt_id one_ne_zero).continuousAt
+  have hfU : F =ᶠ[𝓝[{s : ℂ | 1 < s.re}] 1] U := by
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    change 1 < s.re at hs
+    have hn : s ≠ 1 := fun he => by simp [he] at hs
+    rw [show F s = _ from primeError_mellin_eq_zeta s hs]
+    have h := regularizedZeta_mellin_eq s (Complex.ne_zero_of_re_pos (zero_lt_one.trans hs))
+      hn (riemannZeta_ne_zero_of_one_le_re hs.le)
+    dsimp [U]
+    linear_combination h
+  have haxis : Tendsto (fun x : ℝ => (x:ℂ)) (𝓝[>] (1:ℝ)) (𝓝[{s : ℂ | 1 < s.re}] 1) := by
+    apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+    · simpa only [Complex.ofReal_one] using
+        (Complex.continuous_ofReal.tendsto (1:ℝ)).mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin] with x hx
+      simpa only [mem_setOf_eq, Complex.ofReal_re] using hx
+  have heq := tendsto_nhds_unique
+    (((hF.tendsto.mono_left nhdsWithin_le_nhds).congr' hfU).comp haxis)
+    ((hU.tendsto.mono_left nhdsWithin_le_nhds).comp haxis)
+  have hval : F 1 = (-(∫ u in Ici (0:ℝ), smoothPrimeDensity u) : ℂ) := by
+    unfold F complexMellinOn
+    rw [← Complex.ofReal_neg, ← integral_neg, ← integral_complex_ofReal]
+    apply setIntegral_congr_fun measurableSet_Ici
+    intro t _
+    simp [smoothPrimeDensity, Complex.ofReal_mul, Complex.ofReal_exp]
+  rw [hval] at heq
+  simp [U, regularizedZeta_deriv_one_eq_euler] at heq
+  exact neg_eq_iff_eq_neg.mp (by exact_mod_cast heq)
+
+theorem smoothedPrimeSum_tail_log (t : ℝ) (ht : 0 ≤ t)
+    (hi : IntegrableOn smoothPrimeDensity (Ici 0))
+    (hC : (∫ u in Ici (0:ℝ), smoothPrimeDensity u) = -(1 + Real.eulerMascheroniConstant)) :
+    smoothedPrimeSum (Real.exp t) = -Real.exp t * (∫ u in Ici t, smoothPrimeDensity u) := by
+  have hd : Disjoint (Ico (0:ℝ) t) (Ici t) :=
+    Set.disjoint_left.mpr fun _ ha hb => not_lt_of_ge hb ha.2
+  have h := setIntegral_union hd measurableSet_Ici
+    (hi.mono_set (fun _ hx => hx.1)) (hi.mono_set (Ici_subset_Ici.mpr ht))
+  rw [Ico_union_Ici_eq_Ici ht, hC] at h
+  rw [smoothedPrimeSum, Real.log_exp, intervalIntegral.integral_of_le ht,
+    ← integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ico]
+  have he : (∫ u in Ico (0:ℝ) t, smoothPrimeDensity u) +
+      (1+Real.eulerMascheroniConstant) = -(∫ u in Ici t, smoothPrimeDensity u) := by linarith
+  rw [he]
+  ring
+
+set_option maxHeartbeats 600000 in
+/-- A two-sided power bound on the remainder transfers to the smoothed sum. -/
+theorem smoothedPrimeSum_isBigO_of_primeError (η : ℝ) (hη1 : η < 1)
+    (hError : primeError =O[atTop] (fun x => x ^ η)) :
+    smoothedPrimeSum =O[atTop] (fun x => x ^ η) := by
+  obtain ⟨C, hC, hc⟩ := hError.exists_pos
+  obtain ⟨b, hb⟩ := eventually_atTop.mp hc.bound
+  let a := Real.log (max 1 b)
+  have ha : 0 ≤ a := Real.log_nonneg (le_max_left _ _)
+  have hlarge (t : ℝ) (ht : a ≤ t) :
+      ‖primeError (Real.exp t)‖ ≤ C * Real.exp (η*t) := by
+    have hr := (Real.exp_log (zero_lt_one.trans_le (le_max_left 1 b))).symm.le.trans
+      (Real.exp_le_exp.mpr ht)
+    have h := hb _ ((le_max_right 1 b).trans hr)
+    rwa [Real.norm_of_nonneg (Real.rpow_nonneg (Real.exp_pos _).le _), ← Real.exp_mul, mul_comm t η] at h
+  have hweighted (v : ℝ) (hv : η < v) :
+      IntegrableOn (fun t => primeError (Real.exp t) * Real.exp (-v*t)) (Ici 0) := by
+    have htail : IntegrableOn (fun t => primeError (Real.exp t) * Real.exp (-v*t)) (Ici a) := by
+      have hExp := (integrableOn_Ici_iff_integrableOn_Ioi.mpr
+        (integrableOn_exp_mul_Ioi (a := η-v) (by linarith) a)).const_mul C
+      apply hExp.mono' (((measurable_primeError.comp Real.continuous_exp.measurable).mul
+        (by fun_prop)).aestronglyMeasurable)
+      filter_upwards [ae_restrict_mem measurableSet_Ici] with t ht
+      rw [norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le]
+      have h := mul_le_mul_of_nonneg_right (hlarge t ht) (Real.exp_pos (-v*t)).le
+      simpa only [mul_assoc, ← Real.exp_add, show η*t + -v*t = (η-v)*t by ring] using h
+    have hud : IntegrableOn (fun t => (primeError (Real.exp t):ℂ) * Complex.exp (-(2:ℂ)*(t:ℂ))) (Ici 0) := by
+      have h := (adjustedPrimeError_mellin 0 0 2 zero_le_one (by norm_num)).1.neg
+      apply h.congr
+      exact Eventually.of_forall fun t => by simp
+    have hInit : IntegrableOn (fun t => primeError (Real.exp t) * Real.exp (-2*t)) (Ici 0) := by
+      convert (complexMellinOn_integrable_iff primeError (Ici 0) (2:ℂ)
+        measurable_primeError).mp hud using 1
+    have hLocal : IntegrableOn (fun t => primeError (Real.exp t) * Real.exp (-2*t)) (Ico 0 a) :=
+      hInit.mono_set (fun _ hx => hx.1)
+    have hPrefix : IntegrableOn (fun t => primeError (Real.exp t) * Real.exp (-v*t)) (Ico 0 a) := by
+      simpa only [pow_zero, mul_one] using mellin_prefix_moment_integrable primeError a 2 v 0 hLocal
+    rw [← Ico_union_Ici_eq_Ici ha]
+    exact hPrefix.union htail
+  have hInt : IntegrableOn smoothPrimeDensity (Ici 0) := (hweighted 1 hη1).neg.congr
+    (Eventually.of_forall fun _ => by simp [smoothPrimeDensity, neg_mul])
+  have hTot := smoothPrimeDensity_total_of_integrable ((η+1)/2) (by linarith)
+    (hweighted _ (by linarith))
+  apply IsBigO.of_bound (C/(1-η))
+  filter_upwards [eventually_ge_atTop (Real.exp a)] with x hx
+  have hx0 : 0 < x := (Real.exp_pos _).trans_le hx
+  let t := Real.log x
+  have ht : a ≤ t := by
+    apply Real.exp_le_exp.mp
+    simpa [t, Real.exp_log hx0] using hx
+  change ‖smoothedPrimeSum x‖ ≤ (C/(1-η)) * ‖x^η‖
+  have hxt : Real.exp t = x := Real.exp_log hx0
+  rw [← hxt, smoothedPrimeSum_tail_log t (ha.trans ht) hInt hTot]
+  have hExp : IntegrableOn (fun u : ℝ => C * Real.exp ((η-1)*u)) (Ici t) :=
+    (integrableOn_Ici_iff_integrableOn_Ioi.mpr
+      (integrableOn_exp_mul_Ioi (a := η-1) (by linarith) t)).const_mul C
+  have hle : ‖∫ u in Ici t, smoothPrimeDensity u‖ ≤ C*Real.exp ((η-1)*t)/(1-η) := by
+    refine (norm_integral_le_integral_norm _).trans ?_
+    refine (setIntegral_mono_on (hInt.mono_set (Ici_subset_Ici.mpr (ha.trans ht))).norm hExp
+      measurableSet_Ici ?_).trans_eq ?_
+    · intro u hu
+      have h := mul_le_mul_of_nonneg_right (hlarge u (ht.trans hu)) (Real.exp_pos (-u)).le
+      simpa [smoothPrimeDensity, norm_mul, mul_assoc, ← Real.exp_add,
+        show η*u + -u = (η-1)*u by ring] using h
+    · rw [integral_const_mul, integral_Ici_eq_integral_Ioi,
+        integral_exp_mul_Ioi (a := η-1) (by linarith) t]
+      rw [show 1-η = -(η-1) by ring, div_neg]
+      ring
+  rw [norm_mul, norm_neg, Real.norm_of_nonneg (Real.exp_pos t).le,
+    Real.norm_of_nonneg (Real.rpow_nonneg (Real.exp_pos t).le _), ← Real.exp_mul]
+  refine (mul_le_mul_of_nonneg_left hle (Real.exp_pos t).le).trans_eq ?_
+  rw [show Real.exp t * (C*Real.exp ((η-1)*t)/(1-η)) =
+    (C/(1-η)) * (Real.exp t * Real.exp ((η-1)*t)) by ring,
+    ← Real.exp_add, show t+(η-1)*t=t*η by ring]
+
+theorem smoothedPrimeSum_isBigO_of_RH (hRH : RiemannHypothesis)
+    (η : ℝ) (hη : 1/2 < η) (hη1 : η < 1) :
+    smoothedPrimeSum =O[atTop] (fun x => x ^ η) :=
+  smoothedPrimeSum_isBigO_of_primeError η hη1 (primeError_isBigO_of_RH hRH η hη)
+
+#print axioms smoothedPrimeSum_isBigO_of_primeError
+end RiemannResearch
+
+namespace RiemannResearch
+open MeasureTheory Filter Set Asymptotics
+open scoped Topology
+
+/-- A small-exponent formulation. With k=-1 this is an upper bound and
+with k=1 a lower bound on the smoothed arithmetic sum. -/
+def SmoothedGlobalBound (k θ : ℝ) : Prop :=
+  ∀ σ : ℝ, θ < σ → σ < 1 → ∃ C x₀ : ℝ, 0 ≤ C ∧ 1 ≤ x₀ ∧
+    ∀ x ≥ x₀, 0 ≤ smoothedAdjustment k C σ x
+
+def SmoothedWindowBound (k θ : ℝ) : Prop :=
+  ∀ σ : ℝ, θ < σ → σ < 1 → ∃ C : ℝ, 0 ≤ C ∧
+    ∀ X > 1, ∃ Y ≥ X, ∀ x ∈ Icc Y (Y ^ (3/2:ℝ)), 0 ≤ smoothedAdjustment k C σ x
+
+theorem riemannZeta_ne_zero_of_smoothedGlobalBound (k θ : ℝ) (hk : k ≠ 0)
+    (hθ : 0 ≤ θ) (hθ1 : θ < 1) (h : SmoothedGlobalBound k θ) (ρ : ℂ)
+    (hρ : θ < ρ.re) : riemannZeta ρ ≠ 0 := by
+  obtain ⟨σ, hσ, hσ'⟩ := exists_between (lt_min hθ1 hρ)
+  have hσ1 := hσ'.trans_le (min_le_left _ _)
+  obtain ⟨C, x₀, _, hx₀, hbound⟩ := h σ hσ hσ1
+  exact riemannZeta_ne_zero_of_smoothed_bound k C σ x₀ hk
+    (hθ.trans hσ.le) hσ1 hx₀ hbound ρ (hσ'.trans_le (min_le_right _ _))
+
+theorem smoothedGlobalBound_of_asymptotic (k θ : ℝ)
+    (hG : ∀ σ : ℝ, θ < σ → σ < 1 → smoothedPrimeSum =O[atTop] (fun x => x ^ σ)) :
+    SmoothedGlobalBound k θ := by
+  intro σ hσ hσ1
+  obtain ⟨C, hC, hc⟩ := (hG σ hσ hσ1).exists_pos
+  obtain ⟨b, hb⟩ := eventually_atTop.mp hc.bound
+  refine ⟨|k| * C, max 1 b, mul_nonneg (abs_nonneg _) hC.le, le_max_left _ _, ?_⟩
+  intro x hx
+  have hx0 : 0 ≤ x := zero_le_one.trans ((le_max_left 1 b).trans hx)
+  have h := hb x ((le_max_right 1 b).trans hx)
+  rw [Real.norm_of_nonneg (Real.rpow_nonneg hx0 _), Real.norm_eq_abs] at h
+  have h' : -(k * smoothedPrimeSum x) ≤ (|k| * C) * x^σ := by
+    calc
+      _ ≤ |k * smoothedPrimeSum x| := neg_le_abs _
+      _ = |k| * |smoothedPrimeSum x| := abs_mul _ _
+      _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left h (abs_nonneg _)
+  dsimp [smoothedAdjustment]
+  linarith
+
+theorem smoothedGlobalBound_of_RH (hRH : RiemannHypothesis) (k : ℝ) :
+    SmoothedGlobalBound k (1/2) :=
+  smoothedGlobalBound_of_asymptotic k (1/2) (smoothedPrimeSum_isBigO_of_RH hRH)
+
+theorem riemannHypothesis_iff_smoothedGlobalBound (k : ℝ) (hk : k ≠ 0) :
+    RiemannHypothesis ↔ SmoothedGlobalBound k (1/2) := by
+  refine ⟨fun h => smoothedGlobalBound_of_RH h k, fun h => riemannHypothesis_of_right_zero_free ?_⟩
+  exact riemannZeta_ne_zero_of_smoothedGlobalBound k (1/2) hk (by norm_num) (by norm_num) h
+
+theorem smoothedWindowBound_of_global (k θ : ℝ) (h : SmoothedGlobalBound k θ) :
+    SmoothedWindowBound k θ := by
+  intro σ hσ hσ1
+  obtain ⟨C, x₀, hC, _, ht⟩ := h σ hσ hσ1
+  refine ⟨C, hC, fun X _ => ⟨max x₀ X, le_max_right _ _, ?_⟩⟩
+  intro x hx
+  exact ht x ((le_max_left x₀ X).trans hx.1)
+
+/-- Quantifier transfer only. The required eventual window oscillation is an explicit premise. -/
+theorem right_zero_free_of_smoothedWindowBound_of_oscillation (k θ : ℝ)
+    (hθ : θ < 1) (h : SmoothedWindowBound k θ)
+    (hosc : ∀ ρ : ℂ, riemannZeta ρ = 0 → ∀ σ : ℝ, θ < σ → σ < 1 → σ < ρ.re →
+      ∀ C ≥ 0, ∃ X > 1, ∀ Y ≥ X, ∃ x ∈ Icc Y (Y ^ (3/2:ℝ)),
+        smoothedAdjustment k C σ x < 0) :
+    ∀ ρ : ℂ, θ < ρ.re → riemannZeta ρ ≠ 0 := by
+  intro ρ hρ hz
+  obtain ⟨σ, hσ, hσ'⟩ := exists_between (lt_min hθ hρ)
+  have hσ1 := hσ'.trans_le (min_le_left _ _)
+  obtain ⟨C, hC, hwin⟩ := h σ hσ hσ1
+  obtain ⟨X, hX, hbad⟩ := hosc ρ hz σ hσ hσ1 (hσ'.trans_le (min_le_right _ _)) C hC
+  obtain ⟨Y, hY, hy⟩ := hwin X hX
+  obtain ⟨x, hx, hx'⟩ := hbad Y hY
+  exact (not_lt_of_ge (hy x hx)) hx'
+
+#print axioms riemannZeta_ne_zero_of_smoothed_bound
+#print axioms smoothPrimeDensity_total_of_integrable
+#print axioms smoothedPrimeSum_tail_log
+#print axioms smoothedPrimeSum_isBigO_of_RH
+#print axioms riemannZeta_ne_zero_of_smoothedGlobalBound
+#print axioms smoothedGlobalBound_of_RH
+#print axioms riemannHypothesis_iff_smoothedGlobalBound
+#print axioms smoothedWindowBound_of_global
+#print axioms right_zero_free_of_smoothedWindowBound_of_oscillation
+end RiemannResearch
+
+namespace RiemannResearch
+open Set Filter Asymptotics
+
+/-- The two orientations of the global smoothed criterion at an arbitrary cutoff. -/
+theorem rightZeroFree_iff_smoothedGlobalBound (k θ : ℝ) (hk : k ≠ 0)
+    (hθ : 1/2 ≤ θ) (hθ1 : θ < 1) :
+    (∀ ρ : ℂ, θ < ρ.re → riemannZeta ρ ≠ 0) ↔ SmoothedGlobalBound k θ := by
+  refine ⟨fun h => smoothedGlobalBound_of_asymptotic k θ (fun σ hσ hσ1 => ?_), ?_⟩
+  · exact smoothedPrimeSum_isBigO_of_primeError σ hσ1
+      (primeError_isBigO_of_zero_free θ σ hθ hθ1 hσ h)
+  · exact fun h => riemannZeta_ne_zero_of_smoothedGlobalBound k θ hk (by linarith) hθ1 h
+
+#print axioms rightZeroFree_iff_smoothedGlobalBound
 end RiemannResearch

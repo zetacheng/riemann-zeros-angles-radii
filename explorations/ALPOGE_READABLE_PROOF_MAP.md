@@ -182,3 +182,13 @@ The integer-indexed Riemann seed has a genuine rational-prime parity split and s
 | C | The trace determinant comparison is a scalar product-formula identity for a fixed rational space. The pinned Rallis adjoint composite uses a twist-dependent operator and Hermitian pairings on different spaces. A matching ramified test vector with the actual coefficient gauges is still missing. |
 
 These are comparison boundaries for the existing H0–H12 assignments. [Round 86, actual interfaces and pins](round86-double-cm-filtered-e8.md#g-i-theta-volume-and-the-pinned-proof)
+
+## Round 88. Theta mean, norm operator and reciprocal heights
+
+| Interface | Pinned mechanism |
+|---|---|
+| H5, H10–H11 | The common completed basis cancels in the twist volume ratio. Conjugate finite embeddings give two carrying determinants; the rank deficit is charged separately through auxiliary vectors. |
+| H6–H9 | The good-space Hecke determinants transfer across signatures. The chain determinant is a product of one-step Gram determinants with additional quotient-character ratios. Compression and the four-factor main-pair height retain the jet size and sharp coefficient measurements. |
+| Theorem C | Same-twist forward and inverse height certificates multiply to the constant family one. Its nonnegative budget follows from the rational product formula for the norm of the common multiplier. |
+
+[Round 88 declaration-level dependency map](round88-siegel-weil-rallis-norm.md)

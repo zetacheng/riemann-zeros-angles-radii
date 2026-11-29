@@ -1,6 +1,6 @@
 # Where the divisibility comes from: a reading of Theorems A, B and C
 
-*Written by Claude (Anthropic, Claude Opus 5.5), 29 November 2026, at Zeta's request, after the review of rounds 77–82. This is a reading guide, not a new result. The source is the readable edition `leanprover-community/riemann-hypothesis` at `5b395ffb49b628e2f373f664a8160f4fbfb7e88c`; file paths below are relative to its `src/`. Labels: **(L)** stated in the Lean source; **(O)** checked or computed here; **(I)** our interpretation.*
+*Written by Claude (Anthropic, Claude Opus 5.5), 29 November 2026, at Zeta's request, after the review of rounds 77–82; second version the same day, after tracing the lower bound of Theorem C, the long-row accounting and the role of the height-2 formal group. This is a reading guide, not a new result. The source is the readable edition `leanprover-community/riemann-hypothesis` at `5b395ffb49b628e2f373f664a8160f4fbfb7e88c`; file paths below are relative to its `src/`. Labels: **(L)** stated in the Lean source; **(O)** checked or computed here; **(I)** our interpretation.*
 
 The three questions (from ChatGPT's note of 29 November) are:
 
@@ -12,9 +12,9 @@ The three questions (from ChatGPT's note of 29 November) are:
 
 1. Derivatives of the theta function of a CM elliptic curve are divisible, at every prime p that does not split in K = ℚ(√−d), by p to a power fixed by Legendre's count of p in a factorial. At such a prime the curve is supersingular, and its formal group removes exactly the even powers of p, so what remains is weighted by 1 − χ_K(pᵉ). **(L, mechanism; I, phrasing)**
 2. Summed over primes, these exponents form a prime sum. The weights placed on the infinite places of the field turn it into exactly the detection weight of the proof: n ≡ 1 (mod q₀), times (1 − (n/d)), times the ramp (x/n − 1). **(L)**
-3. Dividing by the guaranteed divisibility leaves a vector that is still integral and shorter by the prime sum. Its length is "size minus expected divisibility minus the excess of primes". Size and expected divisibility are two evaluations of Chebyshev's identity log a! = Σ Λ(n)⌊a/n⌋, so only the excess survives. **(L for the bound; I for the Chebyshev reading)**
+3. Dividing by the guaranteed divisibility leaves a vector that is still integral and shorter by the prime sum. In the long rows, the size and the expected divisibility share their Stirling term a log a and their constant c₁ exactly; the latter enters once through the Chowla–Selberg period and once through the twisted Mertens constant. The leftover a·log(κ̄·M·rd_E/2π) per lift is paid for by the divisibility at the level prime N, whose size is chosen to match. Only the excess of primes over expectation survives, with a minus sign. **(L)**
 4. Dividing a whole map by one scalar does not change its rank. So divisibility costs nothing in Theorem B, which is a separate equidistribution statement about translates of Poincaré series. **(L)**
-5. Theorem C computes, independently through Hecke L-values and the product formula, that the lattice of integral target forms is as coarse as the main amount says. If there were more primes than expected, Theorem A's vectors would be shorter than that lattice allows. **(L)**
+5. Theorem C computes, independently through Hecke L-values and the product formula, that the lattice of integral target forms is as coarse as the main amount says. It does so by bounding the same theta jets from the *other* side: Theorem A uses "size at most s_∞, divisibility at least s_fin", while Theorem C uses "size exactly s_∞" (a period formula) and "divisibility at most s_fin" (a sharpness theorem). If there were more primes than expected, Theorem A's vectors would be shorter than that lattice allows. **(L)**
 
 ## 1. The single picture: Hadamard against the covolume
 
@@ -117,9 +117,28 @@ A source vector is differentiated in two kinds of direction:
 
 The proof subtracts the expected value s_main = a(log a − log κ̄ + c₁), where c₁ is the constant of the mean of −L′/L. What is left is the deviation, giving A(a): ‖Θ₁y‖² ≤ exp(𝒜 − m·rem + S).
 
-**(I)** The long row's size is computed from log a! and from log Ω, which contains L′/L(1, χ_K). Its expected divisibility is the main term of Σ Λ(n)(1 − χ_K(n))(a/n − κ)₊. Both are evaluations of the χ_K-twisted Chebyshev identity of 2.1, one archimedean and one p-adic, so the main terms match and only the excess of primes over expectation remains. *More primes than expected means more divisibility, hence shorter vectors.* That is the sign of −m·rem.
+**The exact accounting (L, `UpperBound/Size/ArchimedeanSize.lean`).**
 
-We have checked the definitions and the statement of A(a). We have not traced the line-by-line cancellation of the long row's main term inside `UpperBound/Size`.
+1. **Size.** The chain of m lifts has size m·#Φ_a·s_∞(a) from the long rows plus m·k·Σ_τ s_∞(κ_τ) from the other rows (`rowSizeSum`, `chainSize`). Round 78 noticed that only k − 1 of the latter rows are actually needed.
+2. **Divisibility at the small primes** (`two_mul_sum_gain_mul_log`):
+   2Σ_{p<x₁} gain_p log p = m·Σ_{τ∈Φ_a} s_fin(a, τ) + m·k·Σ_τ s_fin(κ_τ, τ).
+3. **Regrouping is an identity** (`mainAmount_sub_add_two_mul_sum_gain`):
+   𝒜 − m·rem + 2Σ gain_p log p = m·#Φ_a·s_main + m·k·Σ_τ s_∞(κ_τ).
+4. **The long row against its expected divisibility** (`jetSize_sub_mainPrimeSum_le`):
+   s_∞(a) − s_main ≤ a·( log κ̄ + log(M·rd_E/2π) ) + 1 + ½ log a.
+   - The Stirling term a log a appears on both sides.
+   - The constant c₁, the mean of −L′/L at 1 with the χ_K twist, cancels **exactly** ("The constant c₁ cancels"). On the size side it enters through log Ω = −1 − c₁ + log(2π/rd_E), the Chowla–Selberg period. On the divisibility side it is the Mertens-type constant of Σ Λ(n)(1 − χ_K(n))/n.
+5. **The level pays for the rest** (`mul_jetSize_sub_mainPrimeSum_sub_le`, "The level compensates the excess"):
+   m·(s_∞(a) − s_main) − a·log N ≤ 32·a·log b.
+   The level N is a prime with log N in a window just above log N₋ = m log κ̄ + (m − 1)·log(M·rd_E/2π) − (15/2) log b. **This is why log N ≈ m log b**, and why the allowed loss 2mfb at N costs about fm²b log b. That is the first of round 72's two quadratic costs.
+
+Putting 1–5 together, the squared length after dividing by c_B is at most exp(𝒜 − m·rem + S).
+
+*So the long row is where the primes are compared with their expectation.*
+
+- Its archimedean size and its expected p-adic divisibility agree in their Stirling and L′/L(1, χ_K) terms. **(I)** This is the χ_K-twisted Chebyshev identity of 2.1 read once at infinity and once at the primes.
+- What is left over is a known quantity, paid for exactly by one extra prime, the level.
+- More primes than expected means more divisibility, hence shorter vectors: the sign of −m·rem.
 
 ### 2.5 Multiplicity
 
@@ -130,8 +149,37 @@ The m lifts exist because theta correspondences between unitary groups of growin
 ### 2.6 Not traced here
 
 - Exceptional inert primes, where the partner of an a-place is again an a-place: `UpperBound/Divisibility/HeckeEdges.lean`, `MarkOperator.lean` (a Hecke operator recovers the loss).
-- The level N and its allowed loss 2mfb, which is the square-root cost of round 72.
 - The seesaw identity that rewrites the Poincaré image as the composite lift (`UpperBound/Seesaw`).
+
+### 2.7 Why height 2, and what is exact
+
+**What is exact (L or classical).**
+
+- **Legendre.** v_p(j!) = Σ_e ⌊j/pᵉ⌋ = (j − s_p(j))/(p − 1), where s_p is the digit sum.
+- **The scaling.** In `Exponent.lean` the scaling ϖ has valuation exactly ρ_p = v(π_p)/(q_p − 1). For inert p this is 1/(p² − 1).
+  - This is the valuation of the nonzero p-torsion points of a Lubin–Tate formal group of height 2, whose multiplication by p has leading terms pz + (unit)·z^{p²}. For a height-1 group the torsion has valuation 1/(p − 1), and the gain γ_p vanishes.
+- **The count, with errors** (`Derivatives/Divisibility/Count.lean`). Valuations "up to an error term", plus the partner deduction, give a lower bound for the valuation of a jet of order j. The main term is j·(1/(p − 1) − ρ_p) = j·p/(p² − 1), and the digit sums, floors and box counts are absorbed into explicit error terms (the loss card(Φ)·N³·(1 + log_p(…)) in `Vacuum/Divisibility.lean`).
+- **Sharpness** (`Sharpness/BoundAttained.lean`). The bound is attained: the slope p/(p² − 1) is reached in infinitely many degrees for one curve, and for the data some Taylor coefficient has valuation at most S_p + v(t). Theorem C needs this (section 4).
+
+**What is only a density statement (O).**
+
+- The expansion p/(p² − 1) = Σ_{e odd} p^{−e} is an identity of real numbers.
+- The finite count Σ_{e odd} ⌊j/pᵉ⌋ differs from j·p/(p² − 1) by O(log j). In the example above, 36 against 37.5.
+- The source never uses the floors. Its prime sums use the smooth (y/n − κ)₊, and the floors are absorbed into errors.
+- The **filter** "keep the odd e" is exact as a statement about which partner couplings occur: Ξ₁ modulo π_p contains only odd e, and so does the partner set I_p. The *weights* 1/pᵉ are densities.
+
+**Why height exactly 2 (classical; Deuring).**
+
+- An elliptic curve with CM by K has supersingular reduction at p exactly when p does not split in K. Supersingular means formal group of height 2, the largest possible for an elliptic curve.
+- In that case the reduction is defined over F_{p²}, and its p²-power Frobenius is multiplication by an element of O_K of norm p², namely ±p up to a unit. So **"Frobenius applied twice equals multiplication by p"**: one Frobenius step maps the curve to a conjugate, which in the source is, **in our reading (I)**, a partner place −pᵉτ with e odd, and the second step returns to the same curve scaled by p. For even e there is no partner, and the factor p is exactly what the scaling ϖ absorbs.
+- So the "double structure" is the same fact as χ_K(p) = −1. Gal(K/ℚ) has order 2, Frobenius at an inert prime is its nontrivial element, and the height of the formal group is the residue degree 2 of p in K. **It is not an additional structure, and it is not a spin double cover.** It is a quadratic character, which is what Zeta's "turn twice to return" literally describes here, with the return carrying a factor p.
+
+**(I, speculative) Other heights.**
+
+- Algebraically, 1/(p − 1) − 1/(p^h − 1) = Σ_{h∤e} p^{−e}.
+- For a Lubin–Tate group of height h, with CM by a field in which p has residue degree h, the surviving weight would be 1 − 1_{h|e}. For a cyclic decomposition group this is 1 − (1/h)·Σ_{χ^h=1} χ(pᵉ).
+- The quadratic character would thus be replaced by a family of characters of order dividing h.
+- Elliptic curves only allow h ≤ 2. Higher h needs CM abelian varieties of higher dimension, and nothing in the source uses or suggests this. We note it only because it is the precise form of the question "is height 2 essential?".
 
 ## 3. Theorem B: why divisibility does not cost independence
 
@@ -165,9 +213,34 @@ Then, for any subspace W already reached, some translate has a small preimage of
 
 The main amount enters with a minus sign, so step 3 becomes covolume + 2δ ≥ d_T·𝒜 − errors.
 
-**Where 𝒜 comes from in C (L).** The single-lift ratio equals a ratio of comparison determinants times the d-th power of a ratio of Hecke L-values. These are critical values of CM Hecke characters, realised as squared norms of rank-one theta lifts from U(1) (`OneLift/HeckeValues/*`). `heightLe_inv_ratio` bounds the inverse ratio for a main pair by 6·budget − directionAmount. The main pairs have weights near the lift weights κ_j, and their jets have the same sizes s_∞ and the same divisibility s_fin as in Theorem A.
+**Where 𝒜 comes from in C (L), traced.**
 
-**(I)** This is why the main amount cancels exactly. **A and C measure the same theta jets twice:** A as vectors, through size and divisibility, and C as L-values, through the Rallis inner product formula and the product formula. We have read the statements; the construction of the test forms in `TwistedValueHeights.lean`, which produces the bound, is the step we have not yet traced. *It is the most important next reading task, because it is where the lower bound gets its arithmetic.*
+The single-lift ratio Z_j(1)/Z_j(ξ^j) equals a ratio of comparison determinants times the d-th power of a ratio of Hecke L-values. These are critical values of CM Hecke characters, realised as squared norms ‖φ‖² of rank-one theta lifts from U(1) to U(2z) (`OneLift/HeckeValues/*`).
+
+For a *main pair* (point z, character of weight near the lift weight κ_j), `heightLe_inv_ratio` bounds the inverse ratio ‖φ₁‖²/‖φ_ξ‖² (untwisted over twisted) by 6·budget − directionAmount. Its proof writes the ratio as a product of four factors and adds their heights:
+
+| Factor | Height bound | Source |
+|---|---|---|
+| ‖φ₁‖², the untwisted L-value | budget − Σ_τ s_∞(κ_τ) | `heightLe_norm_trivialLift_sq` |
+| ⟨pr Ξ, pr Ξ′⟩, test forms projected to the line of φ_ξ | budget ("few congruences") | regular family, `HasDenominatorsLe` |
+| ρ^{−2}, a ratio of L-values of a ramified flat pair | 2x₁ | `IsRegularFamily` |
+| ρ²/(⟨Ξ, φ_ξ⟩⟨φ_ξ, Ξ′⟩) | 2·budget + Σ_τ s_fin(κ_τ, τ) | `exists_isTestForm_le_norm_inner_trivialLift` |
+
+The two factors that carry the main amount are the first and the last.
+
+- **First factor: size, computed exactly.** `exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` (`AlgebraicPartSize.lean`) proves that every conjugate of the untwisted L-value satisfies log‖σ‖φ₁‖²‖ = c + r + Σ_τ s_∞(negWeight_τ − z), with |r| ≤ 4f and c a constant independent of the pair. This is an **equality up to O(f)**, not an upper bound. Comparing with a flat pair, whose jet sizes vanish and whose algebraic part is integral, isolates Σ_τ s_∞.
+- **Last factor: divisibility, bounded from above.** For each prime ℓ there is an integral test form Ξ whose pairing with the twisted lift has valuation **at most** v(c₀·ρ) + S_ℓ, where S_ℓ = Σ_τ localPrimeSum is exactly the divisibility forced on derivatives of order κ. The constant c₀ contains the number t of `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`, the **sharpness theorem** of `Derivatives/Sharpness/BoundAttained.lean`. This is the statement that the forced divisibility is attained, not exceeded.
+
+**So A and C bound the same theta jets from opposite sides (L, assembled from the statements above).**
+
+| | Size | Divisibility | Result |
+|---|---|---|---|
+| Theorem A | ≤ s_∞ (archimedean bound of the chain) | ≥ s_fin (Legendre and formal group) | vectors of length² ≤ exp(𝒜 − m·rem + S) |
+| Theorem C | = s_∞ + O(f) (period of the untwisted L-value) | ≤ s_fin (sharpness, via a test form) | covolume + 2δ ≥ d_T(𝒜 − 3S) |
+
+The main amount s_∞ − s_fin is thus the *exact* net size of a theta jet, measured once from above and once from below. That is why it cancels, and why the only thing left is the long-row comparison of 2.4, which appears in A but not in C.
+
+**(I)** In this sense there is a genuine two-sidedness. It is not a duality in any technical sense: it is the same quantity estimated by complementary inequalities.
 
 **Why twists (I).** A single lattice gives only covolume + 2δ ≥ 0, the trivial bound of the toy with covol = 1. To see that the lattice is coarse, one needs a second integral structure to compare with at each prime. The twists supply one per prime, and the product formula glues the comparisons. This also explains the per-lift cost exp(3fmb log² b) of round 72: it is the price of making the comparison operator integral.
 
@@ -177,9 +250,9 @@ The main amount enters with a minus sign, so step 3 becomes covolume + 2δ ≥ d
 
 1. **A source of guaranteed divisibility whose total is a prime sum** with the right weights. Here this is the CM theta derivatives at supersingular primes: Legendre filtered by χ_K, with partner weights producing the residue class and the ramp.
 2. **Multiplicity:** a chain of maps between spaces of growing rank along which the divisibility accumulates linearly, here m theta lifts. Without it the remainder is not amplified, and the bound is no better than Chebyshev's.
-3. **An independent second evaluation of the same main amount,** giving a lower bound. Here this is L-values as norms of the same theta lifts, glued by the product formula.
+3. **An independent second evaluation of the same main amount from the other side,** giving a lower bound. It needs the size *exactly* (here a period formula for untwisted L-values) and the divisibility *at most* (here a sharpness theorem for the same jets). Here this is L-values as norms of the same theta lifts, glued by the product formula.
 
-The theta correspondence supplies all three *from the same functions*. That is why the main terms match to all orders and only the prime excess survives.
+The theta correspondence supplies all three *from the same functions*. That is why the main terms match and only the prime excess survives.
 
 A smaller structure would have to reproduce this coincidence. For example, an auxiliary-polynomial argument (Stepanov) supplies 1 and 2 but has no counterpart of 3 over ℚ; this was the missing operation of Section 12 of the paper. So our provisional answer is that the automorphic structure is used for requirement 3, the matching lower bound, and probably cannot be replaced by a purely elementary device there.
 
@@ -191,7 +264,11 @@ This is consistent with round 82's finding. Spinor and metaplectic signs are pha
 
 ## 7. Suggested next reading (no new research round needed)
 
-1. `OneLift/HeckeValues/TwistedValueHeights.lean`: how the test forms produce −directionAmount in C (section 4).
-2. `UpperBound/Size/ShortColumns` and `ArchimedeanSize`: the cancellation of the long row against s_main (section 2.4).
+Done in this version: the lower bound in C (section 4) and the long-row accounting (section 2.4).
+
+Still open:
+
+1. `Derivatives/Sharpness`: how the sharpness of the divisibility is proved for the data (the reduction to one curve and the coupling cases). It is the least familiar ingredient and the one C depends on.
+2. `AlgebraicPartSize.lean`, the exact size formula: which period identity gives log‖σ‖φ₁‖²‖ = c + r + Σ s_∞, and where Chowla–Selberg enters.
 3. `Derivatives/Divisibility/Count.lean`: the deduction formula, which makes the partner subtraction (y/n − κ(−nτ))₊ exact.
 4. `Lib/SiegelWeil`: where the metaplectic cover enters requirement 3 (section 6).

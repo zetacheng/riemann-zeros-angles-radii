@@ -62,6 +62,12 @@ flowchart TD
   FT["Local E8 Fourier tower and group-ring Frobenius · round 63"]
   DM["Primitive minor in the full integral dilation orbit · round 63"]
   NB["Independent subexponential bound for the same zero modes or exact trace · open"]
+  ER["Euler-regularized theta preserves the zero divisor · round 64"]
+  LC["Unitary critical L2 quotient is zero · round 64 obstruction"]
+  JB["Analytic-band Hilbert quotient retains every finite jet prescription"]
+  EV["Nonzero exact and approximate spectral readout inequalities · Lean"]
+  HX["Compact and adelic Haar Fourier isometries · round 64"]
+  VT["Exact prime trace in a weighted translation space · round 64"]
   A --> P
   A --> X
   P --> W
@@ -142,6 +148,16 @@ flowchart TD
   MQ -.->|"product topology has no global power estimate"| NB
   TR -.->|"independent arithmetic upper bound still required"| NB
   NB -->|"conditional individual-mode or cancellation-safe trace bound"| H
+  DT -->|"boundary cancellation by E(E+4)"| ER
+  ER -->|"Mellin multiplier is nonzero almost everywhere"| LC
+  ER -->|"interior evaluations retain the zero modes"| JB
+  JB -->|"normalized dilation with every finite jet retained"| MQ
+  JB -.->|"need a bound below the exponential ambient width"| NB
+  FT -->|"consistent Haar completions and restricted product"| HX
+  HX -.->|"no comparison with the same complex zero mode"| NB
+  TR -->|"prime formula defines a fixed Sobolev vector"| VT
+  VT -.->|"tested vector grows at the original rightmost rate"| NB
+  EV -->|"sufficient once the total cost has sublinear log"| NB
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -207,7 +223,7 @@ The alternative spectral route needs an independent construction from the intege
    $$
    |1-1/\rho|^2-1=\frac{1-2\Re\rho}{|\rho|^2}.
    $$
-   The left half of the strip maps **outside**, the right half **inside**. Use those directions for the stated coordinate, or use its reciprocal where defined. The unit-circle identity is unchanged.
+   The left half of the strip maps **outside**, the right half **inside**. Use those directions for the stated coordinate, or use its reciprocal where defined. The unit-circle identity is unchanged. The orientation noted again in round 63 remains queued for the next formal manuscript revision. v22 is kept unchanged in round 64.
 2. **Reflection versus conservation, §§25, 28 and 36.** For any $a\ne0$ and $u\ne0$, $e^{2au}+e^{-2au}>2$. The difference of squares of the sum and difference is still $4$, so the indefinite invariant is compatible with genuine growth of the positive sum. The Lean declaration `reflected_pair_energy_gt_initial` checks the strict inequality for arbitrary real $a,u$. This is a model counterexample to an implication from symmetry, with no assertion that the chosen pair consists of zeta zeros.
 3. **Cumulative energy versus pointwise size, §25.** A test function taking value $e^j$ on $[j,j+e^{-4j}]$ for positive integers $j$, and zero elsewhere, has finite integrated square, yet has exponentially high spikes. Tent-shaped versions are continuous and have the same obstruction. Thus a direct bound on the pointwise error from cumulative energy needs an arithmetic or regularity argument. The Mellin proof avoids that inference.
 4. **Cross terms, §§15, 26 and 27.** Put coefficients $1,i$ on two distinct labels in one residue class. For these coefficients the class contribution has squared modulus $2$, which equals the sum of the two squared moduli even though there is a collision. Replace $i$ by $1$ and the class contribution is $4$; replace it by $-1$ and it is $0$. The exact equality criterion in §15 is zero total real cross term. For the amplifier, labels include `ℓ p^k`; an upper bound by `LP` requires $k=1$ or a cutoff on $p^k$. Equal integer products such as `2·3 = 3·2` must be grouped even below modulus $q$. In the prime Fourier model distinct frequencies may be arbitrarily close as the product cutoff grows. A fixed-window bound needs quantitative control of the sinc terms, independently of exact infinite-time orthogonality.
@@ -269,3 +285,6 @@ Round 62 proves that the fixed low-order cross-shell moments have exactly the or
 
 
 Round 63 returns to Zeta's normalized zero circle and Turning the Circle. Two distinct prime bases retain the entire complex zero parameter, and the Gaussian explicit formula detects the exact rightmost rate with continuous or bounded-offset sampling. The $E_8$ holomorphic Mellin ideal quotient has zero jets as its spectral factors, with normalized inverse dilation giving the circle time action. Its ideal equals the zeta ideal and its product topology gives no global norm estimate. The finite $E_8$ tower realizes powers of its own characters and the full integral dilation orbit has a primitive minor, so ordinary dilation supplies no local multiplicity for the missing arithmetic comparison. Lean verifies the circle dynamics, the joint injection, and the conditional radial and RH transfer. [Round 63 assessment](v22-circle-arithmetic-dynamics.md)
+
+
+Round 64 regularizes the theta function by Euler differentiation, preserving its zeta zero divisor in the critical strip. The resulting critical $L^2$ unitary translation orbit is dense, so its closed cyclic quotient has no nonzero zero readout. The analytic-band Hilbert quotient intertwines the flow and retains all finite jet data but is controlled only by the exponential ambient width. The independent prime-formula trace has an exact weighted Sobolev realization at the original vector growth exponent. The local isometries survive Haar completion without giving a bounded comparison on the same spectral modes. Lean verifies the exact and approximate readout costs, contraction residual and the integrating-factor bound. [Round 64 assessment](v22-e8-spectral-norm-transfer.md)

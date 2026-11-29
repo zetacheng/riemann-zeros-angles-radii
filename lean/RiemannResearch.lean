@@ -7144,3 +7144,145 @@ theorem riemannHypothesis_iff_circleCoordinate_norm_one (t : ℝ) (ht : 0 < t) :
 #print axioms riemannHypothesis_iff_circleCoordinate_norm_one
 
 end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter
+
+section Readout
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+
+/-- A nonzero input readout charges both the functional norm and the absolute error. -/
+theorem norm_circleCoordinate_pow_le_of_approximate_readout
+    (t : ℝ) (z : ℂ) (n : ℕ) (ell : E →L[ℂ] ℂ) (v out : E)
+    (hSignal : ell v ≠ 0) (err : ℝ)
+    (hErr : ‖circleCoordinate t z ^ n * ell v - ell out‖ ≤ err) :
+    ‖circleCoordinate t z ^ n‖ ≤ (‖ell‖ * ‖out‖ + err) / ‖ell v‖ := by
+  apply (le_div_iff₀ (norm_pos_iff.mpr hSignal)).mpr
+  rw [← norm_mul]
+  have hdecomp : circleCoordinate t z ^ n * ell v =
+      (circleCoordinate t z ^ n * ell v - ell out) + ell out := by ring
+  rw [hdecomp]
+  exact (norm_add_le _ _).trans ((add_le_add hErr (ell.le_opNorm out)).trans_eq (add_comm _ _))
+
+/-- Scale-dependent approximate comparisons suffice when their total normalized cost is sublinear
+in the logarithm after removing the prescribed growth allowance. -/
+theorem circleCoordinate_re_le_of_approximate_readouts
+    (t η : ℝ) (ht : 0 < t) (z : ℂ) (ell : ℕ → E →L[ℂ] ℂ) (v out : ℕ → E)
+    (err slack : ℕ → ℝ)
+    (hslack : Tendsto (fun n : ℕ => slack n / (n : ℝ)) atTop (nhds 0))
+    (hSignal : ∀ᶠ n : ℕ in atTop, ell n (v n) ≠ 0)
+    (hErr : ∀ᶠ n : ℕ in atTop, ‖circleCoordinate t z ^ n * ell n (v n) - ell n (out n)‖ ≤ err n)
+    (hCost : ∀ᶠ n : ℕ in atTop,
+      ‖ell n‖ * ‖out n‖ + err n ≤ ‖ell n (v n)‖ * Real.exp (η * (n : ℝ) * t + slack n)) :
+    z.re ≤ 1 / 2 + η := by
+  apply circleCoordinate_re_le_of_sublinear_power t η ht z slack hslack
+  filter_upwards [hSignal, hErr, hCost] with n hsig he hc
+  have hm := norm_circleCoordinate_pow_le_of_approximate_readout t z n
+    (ell n) (v n) (out n) hsig (err n) he
+  have hb : ‖circleCoordinate t z ^ n‖ ≤ Real.exp (η * (n : ℝ) * t + slack n) := by
+    apply hm.trans
+    apply (div_le_iff₀ (norm_pos_iff.mpr hsig)).mpr
+    simpa only [mul_comm] using hc
+  have hp : 0 < ‖circleCoordinate t z ^ n‖ := by
+    rw [circleCoordinate_pow, circleCoordinate_norm]
+    exact Real.exp_pos _
+  simpa only [Real.log_exp] using Real.log_le_log hp hb
+
+/-- A fixed nonzero continuous observation transfers a vector growth bound to its zero mode. -/
+theorem circleCoordinate_re_le_of_exact_readout
+    (t η : ℝ) (ht : 0 < t) (z : ℂ) (ell : E →L[ℂ] ℂ) (v : E) (out : ℕ → E)
+    (hSignal : ell v ≠ 0)
+    (hEq : ∀ᶠ n : ℕ in atTop, ell (out n) = circleCoordinate t z ^ n * ell v)
+    (slack : ℕ → ℝ)
+    (hslack : Tendsto (fun n : ℕ => slack n / (n : ℝ)) atTop (nhds 0))
+    (hGrowth : ∀ᶠ n : ℕ in atTop, ‖out n‖ ≤ Real.exp (η * (n : ℝ) * t + slack n)) :
+    z.re ≤ 1 / 2 + η := by
+  have hEll : 0 < ‖ell‖ := norm_pos_iff.mpr (fun hz => hSignal (by simp [hz]))
+  have hC : 0 < ‖ell‖ / ‖ell v‖ := div_pos hEll (norm_pos_iff.mpr hSignal)
+  let c := Real.log (‖ell‖ / ‖ell v‖)
+  have hc : Tendsto (fun n : ℕ => c / (n : ℝ)) atTop (nhds 0) :=
+    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  have hs : Tendsto (fun n : ℕ => (slack n + c) / (n : ℝ)) atTop (nhds 0) := by
+    simpa only [add_div, add_zero] using hslack.add hc
+  apply circleCoordinate_re_le_of_approximate_readouts t η ht z (fun _ => ell)
+      (fun _ => v) out (fun _ => 0) (fun n => slack n + c) hs
+  · exact Eventually.of_forall fun _ => hSignal
+  · filter_upwards [hEq] with n hn
+    simp [hn]
+  · filter_upwards [hGrowth] with n hn
+    simp only [add_zero]
+    rw [← add_assoc, Real.exp_add, Real.exp_log hC]
+    have he : ‖ell v‖ * (Real.exp (η * (n : ℝ) * t + slack n) * (‖ell‖ / ‖ell v‖)) =
+        ‖ell‖ * Real.exp (η * (n : ℝ) * t + slack n) := by
+      field_simp [norm_ne_zero_iff.mpr hSignal]
+      ring
+    rw [he]
+    exact mul_le_mul_of_nonneg_left hn (norm_nonneg _)
+
+/-- A positive norm preserved on a nonzero eigenvector forces unit modulus. -/
+theorem norm_eigenvalue_eq_one_of_norm_conservation
+    (V : E →L[ℂ] E) (v : E) (lambda : ℂ) (hv : v ≠ 0)
+    (he : V v = lambda • v) (hNorm : ‖V v‖ = ‖v‖) : ‖lambda‖ = 1 := by
+  rw [he, norm_smul, ← one_mul ‖v‖] at hNorm
+  exact (mul_right_cancel₀ (norm_ne_zero_iff.mpr hv) (by simpa only [one_mul] using hNorm))
+
+/-- A contraction cannot approximate an expansive dual eigenvalue with a vanishing
+relative functional residual. -/
+theorem dual_eigenvalue_residual_lower_bound (V : E →L[ℂ] E) (ell : E →L[ℂ] ℂ)
+    (lambda : ℂ) (hV : ‖V‖ ≤ 1) :
+    (‖lambda‖ - 1) * ‖ell‖ ≤ ‖lambda • ell - ell.comp V‖ := by
+  have hcomp : ‖ell.comp V‖ ≤ ‖ell‖ := by
+    calc
+      _ ≤ ‖ell‖ * ‖V‖ := ell.opNorm_comp_le V
+      _ ≤ ‖ell‖ * 1 := mul_le_mul_of_nonneg_left hV (norm_nonneg _)
+      _ = _ := mul_one _
+  have hsum : ‖lambda‖ * ‖ell‖ ≤ ‖lambda • ell - ell.comp V‖ + ‖ell.comp V‖ := by
+    calc
+      _ = ‖lambda • ell‖ := (norm_smul lambda ell).symm
+      _ = ‖(lambda • ell - ell.comp V) + ell.comp V‖ := by rw [sub_add_cancel]
+      _ ≤ _ := norm_add_le _ _
+  linarith only [sub_mul ‖lambda‖ 1 ‖ell‖, one_mul ‖ell‖, hsum, hcomp]
+
+end Readout
+
+/-- The exponential of a cumulative dissipation bound controls the energy. The
+primitive formulation separates the differential estimate from construction of the flow. -/
+theorem energy_le_exp_of_deriv_le (energy energy' budget rate : ℝ → ℝ)
+    (hE : ∀ t, HasDerivAt energy (energy' t) t)
+    (hB : ∀ t, HasDerivAt budget (rate t) t) (hB0 : budget 0 = 0)
+    (hI : ∀ t, 0 ≤ t → energy' t ≤ 2 * rate t * energy t)
+    (t : ℝ) (ht : 0 ≤ t) :
+    energy t ≤ energy 0 * Real.exp (2 * budget t) := by
+  let f := fun u => Real.exp (-2 * budget u) * energy u
+  let d := fun u => Real.exp (-2 * budget u) *
+    (energy' u - 2 * rate u * energy u)
+  have hd (u : ℝ) : HasDerivAt f (d u) u := by
+    have hc := ((hB u).const_mul (-2)).exp.mul (hE u)
+    convert hc using 1
+    dsimp [d]
+    ring
+  have hf : ContinuousOn f (Set.Ici (0 : ℝ)) :=
+    fun u _ => (hd u).continuousAt.continuousWithinAt
+  have hm : AntitoneOn f (Set.Ici (0 : ℝ)) := by
+    apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici _) hf
+    · intro u _
+      exact (hd u).hasDerivWithinAt
+    · intro u hu
+      have hu0 : 0 ≤ u := Set.mem_Ici.mp (interior_subset hu)
+      exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_nonneg _) (sub_nonpos.mpr (hI u hu0))
+  have hb := hm (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr ht) ht
+  have hb' : Real.exp (-2 * budget t) * energy t ≤ energy 0 := by
+    simpa [f, hB0] using hb
+  rw [show -2 * budget t = -(2 * budget t) by ring, Real.exp_neg,
+    ← div_eq_inv_mul] at hb'
+  exact (div_le_iff₀ (Real.exp_pos _)).mp hb'
+
+#print axioms norm_circleCoordinate_pow_le_of_approximate_readout
+#print axioms circleCoordinate_re_le_of_approximate_readouts
+#print axioms circleCoordinate_re_le_of_exact_readout
+#print axioms norm_eigenvalue_eq_one_of_norm_conservation
+#print axioms dual_eigenvalue_residual_lower_bound
+#print axioms energy_le_exp_of_deriv_le
+
+end RiemannResearch

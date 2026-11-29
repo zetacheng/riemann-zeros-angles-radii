@@ -168,3 +168,7 @@ The source's odd Frobenius-iteration filter, unit lowest coefficient, partner co
 ## Round 87. Limits of complexification
 
 Exponent's ordinary product belongs to a two-index sector, while the associative skew rule concerns composition. On the actual quotient modulo \(p\), absolute Frobenius multiplies a surviving valuation by \(p\). This quotient cannot be transported additively into the complex octonions. No new A gain bound, B surviving-rank result, or C comparison with the simultaneous witness follows from the Hermitian geometry. [Source comparisons](round87-complexified-octonions.md#c-arithmetic-bidegrees-and-coefficient-loss)
+
+## Round 85. Curvature does not replace a coefficient comparison
+
+The integer-indexed Riemann seed has a genuine rational-prime parity split and separate Mellin multipliers. Neither sector inherits the original scalar Poisson normalization. There is no transport of odd-coupling units and partner deductions to its signed cosine moments, no survival or saturation comparison, and no Hermitian or height inequality implying the real Laguerre sign. The certified analytical counterexamples and the low-frequency window therefore do not change any A–C proof input. [Round 85 source audit](round85-arithmetic-curvature-positivity.md#c-a-genuine-parity-split-of-the-riemann-seed-and-its-first-missing-comparison)

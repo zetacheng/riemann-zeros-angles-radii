@@ -205,6 +205,24 @@ theorem proportional_loss_of_minor {ι : Type*} [Fintype ι] (value : ι → ℤ
   rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] at h
   omega
 
+/-- A reverse for the lower lift recovers the range of the projected source map. -/
+theorem recover_on_image_of_factorization {S Y Z : Type*}
+    (direct : S → Z) (lower : Y → Z) (projected : S → Y) (reverse : Z → Y)
+    (hfactor : direct = lower ∘ projected) (hreverse : Function.LeftInverse reverse lower) :
+    reverse ∘ direct = projected := by
+  rw [hfactor]
+  funext x
+  exact hreverse (projected x)
+
+/-- Loss scalars multiply when two controlled reverse maps compose. -/
+theorem reverse_compose {R : Type*} [CommRing R]
+    {X Y Z : Type*} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z]
+    [Module R X] [Module R Y] [Module R Z]
+    (F : X →ₗ[R] Y) (G : Y →ₗ[R] Z) (U : Y →ₗ[R] X) (V : Z →ₗ[R] Y)
+    (a b : R) (hU : ∀ x, U (F x) = a • x) (hV : ∀ y, V (G y) = b • y)
+    (x : X) : U (V (G (F x))) = (b * a) • x := by
+  rw [hV, map_smul, hU, smul_smul]
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -222,3 +240,5 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.passesTests_smul
 #print axioms RiemannResearch.LocalCost.determinant_bound_of_reverse
 #print axioms RiemannResearch.LocalCost.proportional_loss_of_minor
+#print axioms RiemannResearch.LocalCost.recover_on_image_of_factorization
+#print axioms RiemannResearch.LocalCost.reverse_compose

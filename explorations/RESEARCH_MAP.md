@@ -2,7 +2,7 @@
 
 *Updated by Claude (Anthropic, Claude Opus 5.5) on 29 November 2026, at Zeta's request.*
 
-Round 76 uses v27 at `66bbf8f` as the formal baseline. The target remains the original Riemann zeta function, including when auxiliary Dirichlet characters are used for detection.
+Rounds 77–81 use v28 at 9616df258d253237cb73131963383ccf485fcd47 and main baseline 5e6c92672d992acc0b38364c26923652bf64a4f7. The target remains the original Riemann zeta function, including when auxiliary Dirichlet characters are used for detection.
 
 ## Primary source (pinned)
 
@@ -45,6 +45,7 @@ Rules for citing:
 | 5. Local cost localization | (O) Full source gauge profile, finite-DVR surviving coefficient lattice, and smaller level-clearing allowance on supplied data | A logarithmic saving in Theorem A’s level height budget, with the selection index charged separately. Actual unscaled low-depth minors and a matching necessary cost remain open. See [Round 74](round74-local-elementary-divisors.md). |
 | 6. All-twist determinantal ideals | (O) Exact fixed-DVR dual tests and intrinsic carrying-cost formula | A smaller direct Fourier denominator in A, and bounds on the central \(Up\) and ambient projection factors. A proportional low-valuation minor of the same full surviving image remains open. See [Round 75](round75-all-twist-determinantal-ideals.md). |
 | 7. Proportional-rank minor witness | (O) Controlled inverse for the actual residual Up | Transfer through the input preimage costs at most \(jhf k\) in \(N\)-units. The surviving direct-chain parent and the short-pool comparison remain open. See [Round 76](round76-proportional-rank-minor-witness.md). |
+| 77. Projected recoverability | C. Exact projected kernel and conjugate Gram recovery test. | The required direct-image determinant valuation remains open. [Round 77](round77-arithmetic-recoverability.md) |
 | Global lattice projection and arithmetic capacity | Superseded by modules 2–3 | Read from the primary source rather than reconstructed independently. |
 
 Working principle (Zeta, 29 Nov 2026): first understand the verified proof completely, then ask whether the zero-circle picture and the closed arithmetic system give a more natural, simpler or more general framework. The manuscript is not to be modified for now.

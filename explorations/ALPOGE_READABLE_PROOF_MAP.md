@@ -83,3 +83,15 @@ Lean verifies scalar preimages and intersections of tests, and diagonal cost ari
 | H10 | (L) The actual good projection has the ambient bounds from Round 75. The projection on the preceding direct image and the local effect of stacking translates remain open. |
 | H11 | (L) Theorem B supplies near-full complex rank. (O, written) A same-rank finite-colength selection with index \(I\) adds at most \(I\) to an upper valuation estimate for the minors. Comparing the fixed selection to the required parent is still open. |
 | H12 | (L) The trimmed scale supply persists. (O) The source reverse exponent is negligible on those scales; there is no proved change to the main budget or exponent. |
+
+## Round 77. Projected recoverability
+
+| H0–H12 edges | Status |
+|---|---|
+| H0, H2–H4, H12 | Same supplied data, levels, translates and scales. |
+| H1, H5 | Short family and index persist. The new test needs conjugate-integral rows. |
+| H6–H7 | The seesaw and glued rewrite transfer the kernel and give the stated mixed determinant test. |
+| H8–H9 | The pinned Rallis identity applies on the lower target. It leaves a local valuation estimate open. |
+| H10–H11 | Good action commutes with lifting. The lower lift preserves rank; projected lattice saturation remains open. |
+
+[Round 77](round77-arithmetic-recoverability.md)

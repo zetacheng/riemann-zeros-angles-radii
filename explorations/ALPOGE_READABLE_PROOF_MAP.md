@@ -65,3 +65,21 @@ The new identities are (O). The pinned declarations remain (L). The links to Rub
 | H12 | (L) The original supply persists. (O) No new scale restriction, effective conductor bound for finite tests, or \(m\)-exponent improvement. |
 
 Lean verifies scalar preimages and intersections of tests, and diagonal cost arithmetic. The actual all-twist row module, Fourier refinement and selection interface are written proofs.
+
+## Round 76 source inverse and surviving comparison
+
+[Round 76 proof and candidate chapter](round76-proportional-rank-minor-witness.md)
+
+| Input | Pinned input and independent update |
+|---|---|
+| H0 | (L) Trimmed admissible data and the same translates specify the local \(Up\) and full surviving comparison. No new scale choice. |
+| H1 | (L) The source's global short-vector property is retained. (O, written) Selection from the actual short pool keeps the existing bounds at every archimedean automorphism. |
+| H2–H4 | (L) Level size, Hecke data and translate supply. (O, written) The actual opposite coset has a controlled inverse on the ramified block; the original absolute size and rank estimates are unchanged. |
+| H5 | (L) The preimage colength witness from Theorem A. (O, written) The forward image of that preimage contains \(N^{hf k}L^L\), which is a separate comparison from the original carrying budget. |
+| H6 | (L) The glued scalar connects the upper chain to the lower target tests. (O, written) The residual \(Up\) has no positive slope of the glued-scalar order in the stated source gauge. The actual projected direct image is unresolved. |
+| H7 | (O) \(D_j(T_U)\le D_j(T_L)+jhf k\) holds on the compatible parents. This is an upper valuation estimate and can transfer a lower cost once a parent witness exists. Lean checks the finite valuation transfer and inverse determinant bound. |
+| H8 | (L) Theorem C uses the same family in both index and covolume. (O, written) A locally nearly saturated legal selection exists against the actual short pool at one embedding. A simultaneous selection or a bound against the larger local direct parent is open. |
+| H9 | (O, written) The source inverse bounds its largest elementary exponent. The low-depth profile of the full surviving direct chain still lacks a witness. |
+| H10 | (L) The actual good projection has the ambient bounds from Round 75. The projection on the preceding direct image and the local effect of stacking translates remain open. |
+| H11 | (L) Theorem B supplies near-full complex rank. (O, written) A same-rank finite-colength selection with index \(I\) adds at most \(I\) to an upper valuation estimate for the minors. Comparing the fixed selection to the required parent is still open. |
+| H12 | (L) The trimmed scale supply persists. (O) The source reverse exponent is negligible on those scales; there is no proved change to the main budget or exponent. |

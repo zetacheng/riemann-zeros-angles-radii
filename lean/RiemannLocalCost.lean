@@ -177,6 +177,34 @@ theorem passesTests_smul {ι K V W : Type*} [Semiring K] [AddCommMonoid V] [AddC
   ext v
   simp [passesTests]
 
+/-- An integral reverse matrix for a scalar multiple of the identity bounds the
+determinant of the forward matrix in additive valuation units. -/
+theorem determinant_bound_of_reverse {R : Type*} [CommRing R]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (forward reverse : Matrix ι ι R)
+    (scalar : R) (valuation : R → ℤ)
+    (hprod : ∀ a b, a ≠ 0 → b ≠ 0 → valuation (a * b) = valuation a + valuation b)
+    (hforward : forward.det ≠ 0) (hreverseDet : reverse.det ≠ 0)
+    (hpower : valuation (scalar ^ Fintype.card ι) =
+      (Fintype.card ι : ℤ) * valuation scalar)
+    (hcomp : reverse * forward = scalar • (1 : Matrix ι ι R))
+    (hreverse : 0 ≤ valuation reverse.det) :
+    valuation forward.det ≤ (Fintype.card ι : ℤ) * valuation scalar := by
+  have hdet := congrArg (fun (A : Matrix ι ι R) => valuation A.det) hcomp
+  simp only [Matrix.det_mul, Matrix.det_smul, Matrix.det_one, mul_one] at hdet
+  rw [hprod _ _ hreverseDet hforward, hpower] at hdet
+  omega
+
+/-- A proportional-rank witness for the glue-free profile transfers the
+unabsorbed part to the net denominator budget. -/
+theorem proportional_loss_of_minor {ι : Type*} [Fintype ι] (value : ι → ℤ)
+    (scalarLoss minor loss : ℤ) (directions : Finset ι)
+    (hminor : (∑ i ∈ directions, value i) ≤ minor)
+    (hloss : loss ≤ (directions.card : ℤ) * scalarLoss - minor) :
+    loss ≤ denominatorLoss value scalarLoss := by
+  have h := sum_sub_le_denominatorLoss value scalarLoss directions
+  rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] at h
+  omega
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -192,3 +220,5 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.passesTests_antitone
 #print axioms RiemannResearch.LocalCost.passesTests_union
 #print axioms RiemannResearch.LocalCost.passesTests_smul
+#print axioms RiemannResearch.LocalCost.determinant_bound_of_reverse
+#print axioms RiemannResearch.LocalCost.proportional_loss_of_minor

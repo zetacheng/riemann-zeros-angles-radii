@@ -56,6 +56,12 @@ flowchart TD
   GR["Shell Gram rank and fixed-degree residual height · round 62"]
   CP["Cusp complement with full rank and local Smith filtration · round 62"]
   SM["Exact coefficient transfer to smoothed von Mangoldt data · round 62"]
+  WC["Normalized circle and faithful pair of primes · Lean"]
+  TR["Continuous smoothed trace with exact rightmost rate · round 63"]
+  MQ["E8 Mellin ideal quotient with zero jets and dilation · round 63"]
+  FT["Local E8 Fourier tower and group-ring Frobenius · round 63"]
+  DM["Primitive minor in the full integral dilation orbit · round 63"]
+  NB["Independent subexponential bound for the same zero modes or exact trace · open"]
   A --> P
   A --> X
   P --> W
@@ -127,6 +133,15 @@ flowchart TD
   SM -.->|"right-hand zero must force jets in the same nonzero image"| SL
   HM -.->|"independent local gain greater than total size after normalization"| SL
   SL -.->|"a verified nonzero obstruction would exclude the input zeros"| ZF
+  A -->|"explicit formula with fixed tests and bounded offsets"| TR
+  DT -->|"closed Mellin ideal and holomorphic division"| MQ
+  MQ -->|"generator and time eigenvalues with zero multiplicity"| WC
+  E8 -->|"additive finite quotients and character duals"| FT
+  E8 -->|"integral theta dilations have unit determinant on selected coefficients"| DM
+  FT -.->|"need normed arithmetic-to-spectral intertwining"| NB
+  MQ -.->|"product topology has no global power estimate"| NB
+  TR -.->|"independent arithmetic upper bound still required"| NB
+  NB -->|"conditional individual-mode or cancellation-safe trace bound"| H
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -251,3 +266,6 @@ Round 61 closes the direct Chebyshev route at a fixed-power target. A zero-free 
 
 
 Round 62 proves that the fixed low-order cross-shell moments have exactly the ordinary Vandermonde determinant and their separate row and column weights. The fixed-degree shell Gram family has residual height $3ah\log p+O(1)$ on $p^a$. The explicit cusp-augmented five-shell matrix has global rank five and rank two modulo $11$, with residual height $19a\log11+O(1)$. Lean verifies local Vandermonde layers and scaling balance, prescribed column determinant valuations, the low-order factorization and the evaluation Gram rank criterion. Exact coefficient transfer reaches the true smoothed von Mangoldt signal, while the unrestricted integral change of basis preserves determinantal divisors. A right-hand zero has a nonzero Mellin residue there, and the implication to local jet vanishing in the same nonzero lattice remains open. [Round 62 assessment](v22-e8-arithmetic-multiplicity.md)
+
+
+Round 63 returns to Zeta's normalized zero circle and Turning the Circle. Two distinct prime bases retain the entire complex zero parameter, and the Gaussian explicit formula detects the exact rightmost rate with continuous or bounded-offset sampling. The $E_8$ holomorphic Mellin ideal quotient has zero jets as its spectral factors, with normalized inverse dilation giving the circle time action. Its ideal equals the zeta ideal and its product topology gives no global norm estimate. The finite $E_8$ tower realizes powers of its own characters and the full integral dilation orbit has a primitive minor, so ordinary dilation supplies no local multiplicity for the missing arithmetic comparison. Lean verifies the circle dynamics, the joint injection, and the conditional radial and RH transfer. [Round 63 assessment](v22-circle-arithmetic-dynamics.md)

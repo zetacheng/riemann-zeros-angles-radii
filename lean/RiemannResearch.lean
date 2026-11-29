@@ -7007,3 +7007,140 @@ theorem shellGram_det_ne_zero_iff {s h : Type*} [Fintype s] [Fintype h] [Decidab
 #print axioms shellGram_det_ne_zero_iff
 
 end RiemannResearch
+
+namespace RiemannResearch
+
+open Filter
+
+/-- The normalized zero coordinate at log-base t. -/
+noncomputable def circleCoordinate (t : ℝ) (z : ℂ) : ℂ :=
+  Complex.exp ((t : ℂ) * (z - (1 / 2 : ℂ)))
+
+theorem circleCoordinate_norm (t : ℝ) (z : ℂ) :
+    ‖circleCoordinate t z‖ = Real.exp (t * (z.re - 1 / 2)) := by
+  rw [circleCoordinate, Complex.norm_exp]
+  congr 1
+  simp [Complex.mul_re, Complex.sub_re]
+
+theorem circleCoordinate_pow (t : ℝ) (z : ℂ) (n : ℕ) :
+    circleCoordinate t z ^ n = circleCoordinate ((n : ℝ) * t) z := by
+  rw [circleCoordinate, ← Complex.exp_nat_mul, circleCoordinate]
+  push_cast
+  ring_nf
+
+theorem circlePower_comp (m n : ℕ) (w : ℂ) : (w ^ n) ^ m = w ^ (m * n) := by
+  rw [← pow_mul, Nat.mul_comm]
+
+theorem circleCoordinate_reflect (t : ℝ) (z : ℂ) :
+    circleCoordinate t (1 - (star z)) = (star (circleCoordinate t z))⁻¹ := by
+  simp only [circleCoordinate, ← Complex.exp_conj, ← Complex.exp_neg, Complex.star_def,
+    map_mul, Complex.conj_ofReal, map_sub, map_div₀, map_one, map_ofNat]
+  congr 1
+  ring
+
+theorem circleCoordinate_reflect_pow (t : ℝ) (z : ℂ) (n : ℕ) :
+    circleCoordinate t (1 - star z) ^ n = (star (circleCoordinate t z ^ n))⁻¹ := by
+  rw [circleCoordinate_reflect, inv_pow, star_pow]
+
+/-- Two log-bases with no common nonzero period distinguish the complex parameters. -/
+theorem circleCoordinate_pair_injective (t u : ℝ) (ht : t ≠ 0)
+    (hperiod : ∀ k l : ℤ, (k : ℝ) * u = (l : ℝ) * t → k = 0) :
+    Function.Injective (fun z : ℂ => (circleCoordinate t z, circleCoordinate u z)) := by
+  intro z w h
+  obtain ⟨k, hk⟩ := Complex.exp_eq_exp_iff_exists_int.mp (congrArg Prod.fst h)
+  obtain ⟨l, hl⟩ := Complex.exp_eq_exp_iff_exists_int.mp (congrArg Prod.snd h)
+  change (t : ℂ) * (z - 1 / 2) = (t : ℂ) * (w - 1 / 2) +
+    (k : ℂ) * (2 * Real.pi * Complex.I) at hk
+  change (u : ℂ) * (z - 1 / 2) = (u : ℂ) * (w - 1 / 2) +
+    (l : ℂ) * (2 * Real.pi * Complex.I) at hl
+  have hku : ((k : ℂ) * u - (l : ℂ) * t) * (2 * Real.pi * Complex.I) = 0 := by
+    linear_combination -(u : ℂ) * hk + (t : ℂ) * hl
+  have hc : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
+      Complex.I_ne_zero
+  have hh := sub_eq_zero.mp ((mul_eq_zero.mp hku).resolve_right hc)
+  have hk0 : k = 0 := hperiod k l (by exact_mod_cast hh)
+  rw [hk0] at hk
+  simp only [Int.cast_zero, zero_mul, add_zero] at hk
+  exact sub_left_injective (mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr ht) hk)
+
+/-- Distinct prime bases have no common nonzero imaginary period. -/
+theorem circleCoordinate_prime_pair_injective {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) :
+    Function.Injective (fun z : ℂ =>
+      (circleCoordinate (Real.log p) z, circleCoordinate (Real.log q) z)) := by
+  have hpl : 0 < Real.log (p : ℝ) := Real.log_pos (by exact_mod_cast hp.one_lt)
+  have hql : 0 < Real.log (q : ℝ) := Real.log_pos (by exact_mod_cast hq.one_lt)
+  apply circleCoordinate_pair_injective _ _ hpl.ne'
+  intro k l h
+  have ha := congrArg abs h
+  simp only [abs_mul, abs_of_pos hpl, abs_of_pos hql, ← Int.cast_abs,
+    ← Int.cast_natAbs] at ha
+  have he : ((q : ℝ) ^ k.natAbs) = (p : ℝ) ^ l.natAbs := by
+    have hqR : 0 < (q : ℝ) := by exact_mod_cast hq.pos
+    have hpR : 0 < (p : ℝ) := by exact_mod_cast hp.pos
+    apply Real.log_injOn_pos (Set.mem_Ioi.mpr (pow_pos hqR _))
+      (Set.mem_Ioi.mpr (pow_pos hpR _))
+    simpa only [Real.log_pow] using ha
+  have hn : q ^ k.natAbs = p ^ l.natAbs := by exact_mod_cast he
+  have hf := congrArg (fun n : ℕ => n.factorization q) hn
+  simp only [hq.factorization_pow, hp.factorization_pow, Finsupp.single_eq_same,
+    Finsupp.single_eq_of_ne hpq, mul_one, mul_zero] at hf
+  exact Int.natAbs_eq_zero.mp hf
+
+/-- A log-norm bound with sublinear error restricts the real exponent without taking traces. -/
+theorem circleCoordinate_re_le_of_sublinear_power (t η : ℝ) (ht : 0 < t) (z : ℂ)
+    (err : ℕ → ℝ) (he : Tendsto (fun n : ℕ => err n / (n : ℝ)) atTop (nhds 0))
+    (h : ∀ᶠ n : ℕ in atTop, Real.log ‖circleCoordinate t z ^ n‖ ≤ η * (n : ℝ) * t + err n) :
+    z.re ≤ 1 / 2 + η := by
+  have hb : ∀ᶠ n : ℕ in atTop, t * (z.re - 1 / 2 - η) ≤ err n / (n : ℝ) := by
+    filter_upwards [h, eventually_gt_atTop (0 : ℕ)] with n hn hn0
+    rw [circleCoordinate_pow, circleCoordinate_norm, Real.log_exp] at hn
+    apply (le_div_iff₀ (Nat.cast_pos.mpr hn0)).mpr
+    linarith only [hn,
+      show t * (z.re - 1 / 2 - η) * (n : ℝ) =
+        ((n : ℝ) * t) * (z.re - 1 / 2) - η * (n : ℝ) * t by ring]
+  have hh := ge_of_tendsto he hb
+  by_contra! htoo
+  exact (not_lt_of_ge hh) (mul_pos ht (by linarith only [htoo]))
+
+/-- A two-sided reflected spectrum with sublinear log-norm bounds lies on the critical line. -/
+theorem circleCoordinate_re_eq_of_reflected_sublinear_power
+    (t : ℝ) (ht : 0 < t) (z : ℂ)
+    (h : ∀ w ∈ ({z, 1 - star z} : Set ℂ), ∃ err : ℕ → ℝ,
+      Tendsto (fun n : ℕ => err n / (n : ℝ)) atTop (nhds 0) ∧
+      ∀ᶠ n : ℕ in atTop, Real.log ‖circleCoordinate t w ^ n‖ ≤ err n) :
+    z.re = 1 / 2 := by
+  have bound (w : ℂ) (hw : w ∈ ({z, 1 - star z} : Set ℂ)) : w.re ≤ 1 / 2 := by
+    obtain ⟨err, he, hb⟩ := h w hw
+    simpa using circleCoordinate_re_le_of_sublinear_power t 0 ht w err he (by simpa using hb)
+  have hz := bound z (by simp)
+  have hr := bound (1 - star z) (by simp)
+  simp only [Complex.sub_re, Complex.one_re, Complex.star_def, Complex.conj_re] at hr
+  linarith
+
+/-- The unit-circle formulation uses the exact Mathlib predicate for nontrivial zeros. -/
+theorem riemannHypothesis_iff_circleCoordinate_norm_one (t : ℝ) (ht : 0 < t) :
+    RiemannHypothesis ↔ ∀ z : ℂ, riemannZeta z = 0 →
+      (¬ ∃ n : ℕ, z = -2 * (n + 1)) → z ≠ 1 → ‖circleCoordinate t z‖ = 1 := by
+  constructor
+  · intro h z hz hn h1
+    simp [circleCoordinate_norm, h z hz hn h1]
+  · intro h z hz hn h1
+    have hw := h z hz hn h1
+    rw [circleCoordinate_norm, Real.exp_eq_one_iff,
+      mul_eq_zero, or_iff_right ht.ne', sub_eq_zero] at hw
+    exact hw
+
+#print axioms circleCoordinate_norm
+#print axioms circleCoordinate_pow
+#print axioms circlePower_comp
+#print axioms circleCoordinate_reflect
+#print axioms circleCoordinate_reflect_pow
+#print axioms circleCoordinate_pair_injective
+#print axioms circleCoordinate_prime_pair_injective
+#print axioms circleCoordinate_re_le_of_sublinear_power
+#print axioms circleCoordinate_re_eq_of_reflected_sublinear_power
+#print axioms riemannHypothesis_iff_circleCoordinate_norm_one
+
+end RiemannResearch

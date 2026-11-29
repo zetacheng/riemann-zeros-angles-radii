@@ -7423,3 +7423,110 @@ theorem dyadic_logBudget_of_height_certificate (n m : ℕ) (hm : 0 < m)
 #print axioms dyadic_logBudget_of_height_certificate
 
 end RiemannResearch
+
+namespace RiemannResearch
+
+open Finset
+
+/-- The radial logarithm is linear in logarithmic scale, with opposite slopes at reflected points. -/
+theorem log_circleCoordinate_norm_deriv (z : ℂ) (t : ℝ) :
+    HasDerivAt (fun u => Real.log ‖circleCoordinate u z‖) (z.re - 1 / 2) t := by
+  simp only [circleCoordinate_norm, Real.log_exp]
+  simpa only [id_eq, one_mul] using (hasDerivAt_id t).mul_const (z.re - 1 / 2)
+
+theorem log_circleCoordinate_reflected_sum (t : ℝ) (z : ℂ) :
+    Real.log ‖circleCoordinate t z‖ + Real.log ‖circleCoordinate t (1 - star z)‖ = 0 := by
+  simp only [circleCoordinate_norm, Real.log_exp, Complex.sub_re, Complex.one_re,
+    Complex.star_def, Complex.conj_re]
+  ring
+
+/-- The numerator and denominator determine the places needed for the rational product formula. -/
+def rationalLedgerSupport (a : ℚ) : Finset ℕ :=
+  a.num.natAbs.factorization.support ∪ a.den.factorization.support
+
+theorem rationalLedgerSupport_prime {a : ℚ} {p : ℕ} (hp : p ∈ rationalLedgerSupport a) :
+    p.Prime := by
+  rcases mem_union.mp hp with hn | hd
+  · exact Nat.prime_of_mem_primeFactors hn
+  · exact Nat.prime_of_mem_primeFactors hd
+
+/-- A rational step balances its signed valuations, with denominator contributions retained. -/
+theorem rationalLedger_product_formula (a : ℚ) (ha : a ≠ 0) (P : Finset ℕ)
+    (hP : rationalLedgerSupport a ⊆ P) (hprime : ∀ p ∈ P, p.Prime) :
+    Real.log |(a : ℝ)| = ∑ p ∈ P, (padicValRat p a : ℝ) * Real.log p := by
+  have hn : (a.num : ℝ) ≠ 0 := by
+    exact_mod_cast (show a.num ≠ 0 by simpa using ha)
+  have hd : (a.den : ℝ) ≠ 0 := by exact_mod_cast a.den_nz
+  have hnum : a.num.natAbs.factorization.support ⊆ P := fun _ hp =>
+    hP (mem_union_left _ hp)
+  have hden : a.den.factorization.support ⊆ P := fun _ hp =>
+    hP (mem_union_right _ hp)
+  rw [Rat.cast_def, Real.log_abs, Real.log_div hn hd,
+    ← Real.log_abs (a.num : ℝ), ← Int.cast_abs, ← Int.cast_natAbs, Real.log_nat_eq_sum_factorization,
+    Real.log_nat_eq_sum_factorization, Finsupp.sum_of_support_subset _ hnum _ (by simp),
+    Finsupp.sum_of_support_subset _ hden _ (by simp), ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro p hp
+  rw [padicValRat_def, padicValInt, ← Nat.factorization_def _ (hprime p hp),
+    ← Nat.factorization_def _ (hprime p hp), Int.cast_sub, Int.cast_natCast, Int.cast_natCast,
+    sub_mul]
+
+/-- Archimedean impulses telescope along a nonzero rational chain. -/
+theorem rationalLedger_archImpulse_sum (a : ℕ → ℚ) (ha : ∀ j, a j ≠ 0) (m : ℕ) :
+    (∑ j ∈ range m, Real.log |((a (j + 1) / a j : ℚ) : ℝ)|) =
+      Real.log |(a m : ℝ)| - Real.log |(a 0 : ℝ)| := by
+  simp_rw [Rat.cast_div, Real.log_abs, Real.log_div
+    (Rat.cast_ne_zero.mpr (ha _)) (Rat.cast_ne_zero.mpr (ha _))]
+  exact Finset.sum_range_sub (fun j => Real.log (a j : ℝ)) m
+
+/-- At each prime the increments telescope, including negative increments. -/
+theorem rationalLedger_localImpulse_sum (p : ℕ) [Fact p.Prime]
+    (a : ℕ → ℚ) (ha : ∀ j, a j ≠ 0) (m : ℕ) :
+    (∑ j ∈ range m, padicValRat p (a (j + 1) / a j)) =
+      padicValRat p (a m) - padicValRat p (a 0) := by
+  simp_rw [padicValRat.div (ha _) (ha _)]
+  exact Finset.sum_range_sub (fun j => padicValRat p (a j)) m
+
+/-- Closed finite impulse balance for one common set of prime places. -/
+theorem rationalLedger_totalImpulse (a : ℕ → ℚ) (ha : ∀ j, a j ≠ 0) (m : ℕ)
+    (P : Finset ℕ) (hp : ∀ p ∈ P, p.Prime)
+    (hP : ∀ j ∈ range m, rationalLedgerSupport (a (j + 1) / a j) ⊆ P) :
+    (∑ j ∈ range m, (Real.log |((a (j + 1) / a j : ℚ) : ℝ)| -
+      ∑ p ∈ P, (padicValRat p (a (j + 1) / a j) : ℝ) * Real.log p)) = 0 := by
+  apply Finset.sum_eq_zero
+  intro j hj
+  rw [rationalLedger_product_formula _ (div_ne_zero (ha _) (ha _)) P (hP j hj) hp, sub_self]
+
+/-- Unit determinant permits an expanding diagonal mode. -/
+theorem reciprocal_determinant_one_with_expanding_mode (d : ℝ) (hd : 0 < d) :
+    (Matrix.diagonal (![Real.exp d, Real.exp (-d)] : Fin 2 → ℝ)).det = 1 ∧
+      1 < (Matrix.diagonal (![Real.exp d, Real.exp (-d)] : Fin 2 → ℝ)) 0 0 := by
+  constructor
+  · rw [Matrix.det_diagonal, Fin.prod_univ_two]
+    change Real.exp d * Real.exp (-d) = 1
+    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  · simpa [Matrix.diagonal_apply] using Real.one_lt_exp_iff.mpr hd
+
+/-- Numerator divisibility is one-sided once the full rational denominator is charged. -/
+theorem rationalLedger_numerator_budget (a : ℚ) (ha : a ≠ 0) (P : Finset ℕ)
+    (e : ℕ → ℕ) (hp : ∀ p ∈ P, p.Prime)
+    (hdvd : ∀ p ∈ P, p ^ e p ∣ a.num.natAbs) :
+    (∑ p ∈ P, (e p : ℝ) * Real.log p) ≤ Real.log |(a : ℝ)| + Real.log a.den := by
+  have hn : a.num ≠ 0 := by simpa using ha
+  have hnR : (a.num : ℝ) ≠ 0 := by exact_mod_cast hn
+  have hdR : (a.den : ℝ) ≠ 0 := by exact_mod_cast a.den_nz
+  rw [Rat.cast_def, Real.log_abs, Real.log_div hnR hdR, sub_add_cancel,
+    ← Real.log_abs (a.num : ℝ), ← Int.cast_abs, ← Int.cast_natAbs]
+  exact arithmeticHeight_divisibility_le a.num hn P e hp hdvd
+
+#print axioms log_circleCoordinate_norm_deriv
+#print axioms log_circleCoordinate_reflected_sum
+#print axioms rationalLedgerSupport_prime
+#print axioms rationalLedger_product_formula
+#print axioms rationalLedger_archImpulse_sum
+#print axioms rationalLedger_localImpulse_sum
+#print axioms rationalLedger_totalImpulse
+#print axioms reciprocal_determinant_one_with_expanding_mode
+#print axioms rationalLedger_numerator_budget
+
+end RiemannResearch

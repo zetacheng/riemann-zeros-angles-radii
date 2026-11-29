@@ -1,6 +1,6 @@
-# Version 22 proof audit and dependency graph
+# Proof audit and dependency graph
 
-The research baseline is version 22, dated 26 November 2026, introduced in commit `0191102`. Round 41 audited the manuscript on `9f0e4e9`, and round 42 verified the §25 implication in Lean. The section numbers below refer to this text. The target is Mathlib's `RiemannHypothesis` for the actual zeta function. The work in the repository supplies the $q=1$ endpoint and finite Perron identities. The paper's reports of external proofs and its numerical tables supply context for this audit. [Version 22 source](../paper/Angles_and_Radii_of_the_Riemann_Zeros.tex)
+Round 66 adopts v23 at commit `6b5e1f2` as the formal baseline. The historical section audit below uses version 22, dated 26 November 2026, introduced in commit `0191102`. Round 41 audited the manuscript on `9f0e4e9`, and round 42 verified the §25 implication in Lean. The section numbers below refer to this text. The target is Mathlib's `RiemannHypothesis` for the actual zeta function. The work in the repository supplies the $q=1$ endpoint and finite Perron identities. The paper's reports of external proofs and its numerical tables supply context for this audit. [Current manuscript](../paper/Angles_and_Radii_of_the_Riemann_Zeros.tex)
 
 ## Dependency graph
 
@@ -72,6 +72,12 @@ flowchart TD
   LL["Height-two normalized inverse log and conditional B4 weight · round 65"]
   GH["Uniform dyadic height certificate with increasing shared multiplicity · open"]
   LG["Signed Landau test for smoothed or unsmoothed Mangoldt error"]
+  PL["Rational product formula and closed impulse · Lean"]
+  RE["Reflected log radii and reciprocal determinant-one example · Lean"]
+  BH["Twisted lemniscate satisfies B4 in all degrees · written, round 66"]
+  MH["Mixed Hankel exact valuations and full restoration cost · obstruction"]
+  DY["Right-hand pole forces excess dyadic prime mass along a sequence"]
+  CO["Certified nonzero object with same-prime gains exceeding full capacity · open"]
   HX["Compact and adelic Haar Fourier isometries · round 64"]
   VT["Exact prime trace in a weighted translation space · round 64"]
   A --> P
@@ -171,6 +177,16 @@ flowchart TD
   LL -.->|"require a common nonzero arithmetic lift retaining the local gain"| GH
   GH -->|"conditional strict-interval bound and prime-power accounting"| LG
   LG -->|"nonzero Mellin residues force the conditional cutoff"| ZF
+  WC -->|"logarithmic derivative and reflection"| RE
+  PL -.->|"signed balance supplies no individual radial bound"| RE
+  CB -->|"both endpoint weights with integral coefficients"| MH
+  LL -->|"Le12 and Le14, addition kernel and tame projection"| BH
+  LG -->|"one-sided test and dyadic summation in the contrapositive"| DY
+  CB -->|"prime mass occurs on the same binomial integer"| DY
+  DY -.->|"current height has linear unused capacity"| CO
+  BH -.->|"require simultaneous local lifts and compatible global rank"| CO
+  MH -.->|"even minimal integer restoration exceeds the target coefficient"| CO
+  CO -->|"conditional one-sided capacity certificate"| LG
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -236,7 +252,7 @@ The alternative spectral route needs an independent construction from the intege
    $$
    |1-1/\rho|^2-1=\frac{1-2\Re\rho}{|\rho|^2}.
    $$
-   The left half of the strip maps **outside**, the right half **inside**. Use those directions for the stated coordinate, or use its reciprocal where defined. The unit-circle identity is unchanged. The orientation noted again in round 63 remains queued for the next formal manuscript revision. v22 is kept unchanged in round 64.
+   The left half of the strip maps **outside**, the right half **inside**. Use those directions for the stated coordinate, or use its reciprocal where defined. The unit-circle identity is unchanged. The orientation noted again in round 63 remains queued for the next formal manuscript revision. v22 was kept unchanged in round 64. v23 at `6b5e1f2` corrected these directions.
 2. **Reflection versus conservation, §§25, 28 and 36.** For any $a\ne0$ and $u\ne0$, $e^{2au}+e^{-2au}>2$. The difference of squares of the sum and difference is still $4$, so the indefinite invariant is compatible with genuine growth of the positive sum. The Lean declaration `reflected_pair_energy_gt_initial` checks the strict inequality for arbitrary real $a,u$. This is a model counterexample to an implication from symmetry, with no assertion that the chosen pair consists of zeta zeros.
 3. **Cumulative energy versus pointwise size, §25.** A test function taking value $e^j$ on $[j,j+e^{-4j}]$ for positive integers $j$, and zero elsewhere, has finite integrated square, yet has exponentially high spikes. Tent-shaped versions are continuous and have the same obstruction. Thus a direct bound on the pointwise error from cumulative energy needs an arithmetic or regularity argument. The Mellin proof avoids that inference.
 4. **Cross terms, §§15, 26 and 27.** Put coefficients $1,i$ on two distinct labels in one residue class. For these coefficients the class contribution has squared modulus $2$, which equals the sum of the two squared moduli even though there is a collision. Replace $i$ by $1$ and the class contribution is $4$; replace it by $-1$ and it is $0$. The exact equality criterion in §15 is zero total real cross term. For the amplifier, labels include `ℓ p^k`; an upper bound by `LP` requires $k=1$ or a cutoff on $p^k$. Equal integer products such as `2·3 = 3·2` must be grouped even below modulus $q$. In the prime Fourier model distinct frequencies may be arbitrarily close as the product cutoff grows. A fixed-window bound needs quantitative control of the sinc terms, independently of exact infinite-time orthogonality.
@@ -304,3 +320,6 @@ Round 64 regularizes the theta function by Euler differentiation, preserving its
 
 
 Round 65 connects the Chebyshev auxiliary integer with Haar constant terms and proves the prime-wise congruence lift. The unshifted Hankel determinant has height $(h-1)\log2$ and only the prime $2$, while a shifted matrix restoring the interval prime factors has leading height $nh\log4$ at the required multiplicity. Rubinstein v2's height-two inverse-logarithm integrality is rederived, and the Gauss-weight improvement is derived from the stated B4 premise. The new work supplies no common auxiliary integer at the ideal dyadic budget. If a uniform budget were proved, the strict prime interval and the prime powers would give a one-sided Chebyshev estimate with the correct Landau test and a conditional annulus bound. The formal v22 Li orientation remains queued for the next manuscript revision. [Round 65 assessment](v22-chebyshev-circle-height-engine.md)
+
+
+Round 66 adopts v23 and distinguishes the logarithmic scale velocity of the zero circle from the log absolute-value increments of an actual arithmetic chain. Lean verifies the rational product formula, its chain identities, the numerator comparison with denominator cost, and that determinant one permits reciprocal expansion. In the concrete twisted lemniscatic example both B4 kernel differences are integral in all degrees by the invariant differential, addition identity, functional equation and tame root-of-unity projection. The mixed Hankel determinant's local deficit and exact minimal integer restoration rule out its proposed leading budget. A right-hand pole implies one-sided excess dyadic prime mass on a sequence, measured by an actual component of the binomial ledger. This gives neither a new bound for that ledger nor a common nonzero auxiliary object with enough local multiplicity at lower height. The candidate v24 chapter documents the sign, window and scope corrections separately from the formal manuscript. [Round 66 assessment](v23-radial-momentum-impulse-ledger.md)

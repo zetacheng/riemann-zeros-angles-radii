@@ -154,3 +154,13 @@ The Spin and Fourier constructions introduce no new input to the pinned proof gr
 ## Round 83. Inert quaternion and sharpness comparison
 
 The source's odd Frobenius-iteration filter, unit lowest coefficient, partner coupling and simultaneous sharpness witness were checked at the primary pin. The separate quaternion valuation calculation uses opposite parity of the depths of two scalar terms. Cayley–Dickson doubling loses this property at every inert completion. The local even-unimodular comparison preserves two marked quaternion intersections without giving a replacement for the coefficient tests of A or C, or a new rank statement for B. [Pinned comparison and exact limits](round83-quaternionic-e8-arithmetic-compatibility.md#e-comparison-with-the-pinned-arithmetic-proof)
+
+## Round 84. Exponent weights and the graded CM–Fock interface
+
+| Pinned stage | Checked connection | Limitation |
+|---|---|---|
+| FrobeniusCongruence and Exponent | Odd/even support in the actual normalized coefficient quotient and a unit witness at degree \(p+1\). | Multiplication of the theta layers uses a two-index sector. Composition gives the single-index skew quaternion model. |
+| Count, predictedDivisibility and mul_tsum_deductionAt | Exact weighted occupation trace on the actual inert count data. | The trace repackages the count. The jet inequality still requires admissible charges and factorial control. |
+| Sharpness, OneCurve and Couplings | The valuation at the formal-parameter degrees \(p^{2j}\) equals the odd floor sum there. The first odd coupling has the actual negative scale \(1/(p-1)-1\). | The residue model does not preserve the coefficient algebra or the fractional scale. It gives no substitute for BoundAttained or the comparison determinants. |
+
+[Valuation proof, quotient obstruction and source declarations](round84-cm-fock-correspondence.md)

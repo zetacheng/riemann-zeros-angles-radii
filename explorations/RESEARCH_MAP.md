@@ -65,3 +65,7 @@ Round 82 uses v29 at aff5a42cb1edddb9c74c5c650b9770dc542d4a47. Divisibility meas
 ## Round 83. Quaternionic and \(E_8\) compatibility
 
 Against v33 at 8d0d00c7312c74e808e3093790e2a2ca4bd52168, the unramified inert quaternion norm retains exact depth by parity. Every nonzero \(p\)-adic Cayley–Dickson weight allows cancellation, even arbitrarily deep scalar cancellation on primitive pairs. The double is rationally compatible with the positive \(E_8\) quadratic space for positive rational parameters, and an odd-inert unit-parameter gluing preserves both marked local quaternion sublattices. Scalar depth still fails on that lattice. The proposed arithmetic bridge to FrobeniusCongruence, Exponent and Sharpness remains open. [Round 83 report and Claude handoff](round83-quaternionic-e8-arithmetic-compatibility.md)
+
+## Round 84. CM–Fock and filtered jets
+
+V12 §§2–4 were checked directly. Its rational-prime occupation space and square-lattice Mellin transform were separated from the prime-ideal extension. The inert trace encodes the geometric slope, and the actual source Count has an exact weighted diagonal trace with the partner data included. The quaternion comparison is an isomorphism on the specified skew graded residue model under additive-series composition. The upstream coefficient quotient has nilpotents and the required fractional scale lies outside the original quaternion value group. The surviving family and simultaneous Sharpness witness have no transport through this model. [Round 84 report and review handoff](round84-cm-fock-correspondence.md)

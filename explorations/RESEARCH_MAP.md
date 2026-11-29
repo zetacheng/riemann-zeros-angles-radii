@@ -38,11 +38,14 @@ Rules for citing:
 | 1a. Global smoothed prime-sum detection | (O) Both orientations proved in Lean for $1/2\le\theta<1$ | The stronger endpoint $O(x^\theta)$ contour bound remains a written result. |
 | 1b. Localized smoothed prime-sum detection | (O) Both full-window orientations proved in writing | Lean formalization of the Kaczorowski–Pintz argument. Deprioritized: the goal is understanding the proof, not re-formalizing classical inputs. |
 | Finite-window Chebyshev input | (O) Tail estimate open | A finite-window bound for $R$ controls the truncated part only. |
-| Positive Galois weights and pole preservation | (O) Partial; (L) mechanism identified | Round 70 found an exact finite obstruction and full-tower preservation. In the primary source a good quadratic twist is chosen by zero density, after which the orders are compared. |
+| Positive Galois weights and pole preservation | (O) Partial; (L) mechanism identified | Round 70 found the finite obstruction and full-tower preservation. The pinned forward good-twist theorem concerns boxes strictly right of $1/2$. Round 73 certifies a fixed admissible boundary witness for the reverse direction. |
 | **2. Main inequality** (`star_inequality`) | **(L) read and translated in Round 71** ([report](round71-star-inequality.md)); Round 72 located the square-root scale in the retained loss and height budgets | Statement, definitions (covolume, index, main amount, total remainder), inputs A, B and C, cancellations, amplification by multiplicity, error table and directions; comparison with the ledger of Part VI of v25; whether the index-corrected covolume is the global capacity sought, and how it replaces the single-integer model $A$ of Round 68. |
 | 3. Theorems A, B, C | (L/O) Round 72 tracked the main $m$-dependent bounds and costs | The level-$N$ scalar and lift gauges and the per-lift comparison height enforce a square-root scale for the retained budgets. The source gives a sharper local index witness and direct-lift charge. The remaining glued scalar and generalized data supply are open. See [Round 72](round72-square-root-barrier.md). |
+| 4. Signed resolution optimality | (O) Fixed-weight certificate and signed detector | The upper-family index is $1/2$ once the fixed critical-line pole and real-axis sign are combined with the pinned arithmetic bound. One fixed witness suffices. See [Round 73](round73-arithmetic-resolution-optimality.md). |
 | Global lattice projection and arithmetic capacity | Superseded by modules 2–3 | Read from the primary source rather than reconstructed independently. |
 
 Working principle (Zeta, 29 Nov 2026): first understand the verified proof completely, then ask whether the zero-circle picture and the closed arithmetic system give a more natural, simpler or more general framework. The manuscript is not to be modified for now.
 
 [Round 69 proof and verification boundary](v25-smoothed-prime-sum-window-criterion.md) · [Round 70 weighted detector](round70-galois-weights-pole-preservation.md) · [Proof dependencies](v22-proof-audit.md)
+
+[Readable proof map and extended H0–H12 audit](ALPOGE_READABLE_PROOF_MAP.md)

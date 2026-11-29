@@ -229,3 +229,5 @@ Round 71's dependency graph and H0–H12 identifications above record the state 
 | H12 | `eventually_exists_data_scales` proves supply at original scales for every sufficiently large integer, and `eventually_primeRemainder_natCast_le` uses the lower square-root bound. | Re-prove supply after changing the admissible band. This is independent of the historical H12 windows and auxiliary prime choices. |
 
 The minimal dependencies needed to see the exposed budget obstruction are H0's retained scale choices, the level dependence in H2 with the A/H7 local loss, or C's H6/H10 denominator and comparison budget, followed by the normalization in H8. The complete arithmetic result still needs the full A–C and scale supply. [Round 72 source audit](round72-square-root-barrier.md)
+
+Round 73 adds the fixed boundary witness, the exact valuation of the chosen level scalar, and a separate net-image question. See the [extended H0–H12 audit](ALPOGE_READABLE_PROOF_MAP.md) and [Round 73 report](round73-arithmetic-resolution-optimality.md).

@@ -314,6 +314,16 @@ The pinned calculation joins two independent collections of six variable copies.
 
 The scale count can be reduced locally. Three normalized square-zero scales exist at every odd prime by Hensel, and five are necessary and sufficient at \(2\) within this construction. The coupling proof accepts an arbitrary number of scales. Replacing both odd-prime blocks by triples and tracking the split case gives a six-copy local valuation bound with the original loss allowance. The twelve-row automorphic realization and its global bounds still use the pinned theorem. [Written reduction and Lean verification scope](round89-theta-unit-sharpness.md#f-six-total-copies-suffice-at-the-local-comparison-stage)
 
+### 4.4 From six local copies to a global height certificate
+
+Write \(S_p=\mathrm{localPrimeSumTotal}(p)\) and \(L_p=\sum_\tau v_p(B_\tau)\). The local comparison gives \(V_6(l)\le S_p+2L_p-v_p(l!)\). At split primes build an uncoupled witness and pad. For large inert primes allocate three copies to coupling and one to the span witness. In the small nonsplit case allocate three copies to each of two independent blocks. A witness for a coefficient of the resulting series gives a monomial and hence a degree \(e_{bi}\) on each row \(b\) and frame member \(i\). The entire section in that slot is \(\theta^{c_i-3e_{bi}}(y\theta^3)^{e_{bi}}\). The original degree allowance makes its exponent nonnegative, and the tight-frame identity gives the same translation law on every row.
+
+Finite Fourier extraction on \(w\) rows uses \(M^{wf}\), since the residue module has that cardinality. The integral vacuum value \(c_{0,w}\) is fixed before the prime. Together they give a common multiplier \(t_w=M^{wf}c_{0,w}\prod_\tau B_\tau^2\). Each finite place can choose its own monomial and residue indicator. The same \(t_w\) controls every such choice and has a uniform bound at all complex conjugates.
+
+For the rank-one test pairing, keep the original \(U(2z)\) and its character lift. Use block sizes \(6,4,4,2z-14\) in the same index set, sending the unused derivative rows to the last flat block. The period identity and the column test still apply to these blocks. The flat contributions use vacuum exponent \(2z-6\), and the derivative block supplies the remaining six. Thus the norm comparison uses the same total vacuum exponent and the same Hecke ratios.
+
+Let \(B\) denote the denominator budget and \(s\) the direction amount. If \(Q_w\) bounds the logarithm of the common pairing multiplier at every conjugate, the two finite pairings charge \(2Q_w\). The other factors give inverse height budget \(2B+2x_1+2Q_w-s\). On changing from twelve to six rows the explicit envelope drops by \(\Delta=12(f\log M+P.\mathrm{constantBound}\,q_1^2)\). The same forward certificate and the product formula give an additive \(mk\Delta\) tightening of the final main inequality. This changes the explicit budget within the established asymptotic error scale. [Round 90 written derivation, source map and Lean scope](round90-six-row-global-sharpness.md)
+
 ## 5. Are the automorphic forms a tool, or intrinsic?
 
 **(I) — a hypothesis to test, not a result.** Reading the three theorems, any proof of this shape needs three things.

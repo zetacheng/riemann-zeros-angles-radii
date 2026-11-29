@@ -89,3 +89,7 @@ The convergent-range Siegel–Weil mean enters the Rallis formula through clean 
 ## Round 89. Theta units and local sharpness width
 
 Six scales in the pinned unit calculation come from a normalized square-zero tuple with one padding slot. Twelve counts the two independent blocks in the local valuation proof. A written variant uses three scales at odd primes and five at two, and gives the same local bound with six total copies. The global indicator realization still uses the pinned twelve rows. The sharp coefficient enters the finite Hecke test pairing in Theorem C. [Round 89 report](round89-theta-unit-sharpness.md)
+
+## Round 90. Six rows and the paired arithmetic height
+
+The written construction realizes the six-copy local witness by width-generic Fourier extraction and keeps the common multiplier uniform over finite places. The rank-one test pairing retains its ambient space by enlarging the final flat block. The two finite pairings then yield an additive height-budget saving while preserving the original Hecke ratios and asymptotic error scale. Lean checks the finite assembly and budget algebra. The written comparison awaits independent review. [Round 90 report](round90-six-row-global-sharpness.md) · [Tutorial §4.4](tutorial-abc-divisibility.md#44-from-six-local-copies-to-a-global-height-certificate)

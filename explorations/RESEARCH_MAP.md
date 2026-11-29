@@ -56,7 +56,7 @@ Working principle (Zeta, 29 Nov 2026): first understand the verified proof compl
 
 [Round 69 proof and verification boundary](v25-smoothed-prime-sum-window-criterion.md) · [Round 70 weighted detector](round70-galois-weights-pole-preservation.md) · [Proof dependencies](v22-proof-audit.md)
 
-[Readable proof map and extended H0–H12 audit](ALPOGE_READABLE_PROOF_MAP.md)
+[Readable proof map and extended H0–H12 audit](ALPOGE_READABLE_PROOF_MAP.md) · [Where the divisibility comes from: reading A, B, C](tutorial-abc-divisibility.md)
 
 ## Round 82. Divisibility and double covers
 

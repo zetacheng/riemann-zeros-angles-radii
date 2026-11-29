@@ -256,6 +256,30 @@ The two factors that carry the main amount are the first and the last.
 
 The main amount s_∞ − s_fin is thus the *exact* net size of a theta jet, measured once from above and once from below. That is why it cancels, and why the only thing left is the long-row comparison of 2.4, which appears in A but not in C.
 
+### 4.1 How the sharpness is proved (L, `Derivatives/Sharpness`)
+
+Theorem C needs: *for every prime ℓ, some jet of the right degree is divisible by ℓ no more than the forced amount S_ℓ, with one algebraic number t that works for all primes at once.* The source proves it in four layers.
+
+1. **One curve: the slope is attained.** `katz_divisibility_limit` (`OneCurve.lean`): for every n, some g ∈ 𝒪[[y]] has v(g⁽ⁿ⁾(0)) ≤ γ_p·n. This is Katz's rate (Katz 1981).
+   - At degrees n = q_pᵏ the bound comes from the formal parameter itself: modulo π_p it is Y ≡ Σ_j z^{q_pʲ} **with unit coefficients**, so the coefficient of z^{q_pᵏ} is a unit times ϖ^{−(q_pᵏ−1)}. For inert p this gives v = v((q_pᵏ)!) − (q_pᵏ − 1)/(p² − 1) = (q_pᵏ − 1)·γ_p exactly. **(O, arithmetic)**
+   - The least valuation is subadditive in n by the integrality of the group law, written multiplicatively as "submultiplicativity carries it to every n". That extends the bound to all n.
+   - So the unit coefficients of Y = Y₊ at z^{p^{2k}}, which is the leading term of [p] of a height-2 Lubin–Tate group, are exactly what makes the lower bound of 2.2 attained.
+2. **Couplings: the partner deduction is attained too.** `Couplings.lean`, `leastValLE_six_of_isCouplingFamily`. For each selected place the source picks its lowest odd coupling z_τ^{pᵉ}·z_{τ⁺} and substitutes so that the variable raised to pᵉ is separated from the one that occurs linearly.
+   - In F = W·exp(κΞ) the scalar κ = c_ϖ = ϖ^{p+1}/p has **negative** valuation, (p + 1)/(p² − 1) − 1 = 1/(p − 1) − 1. "The term in which every derivative in z″ brings down κ dominates." Each such derivative lowers the valuation, so the partner really does remove the divisibility that the deduction subtracts.
+   - This needs the coupling to be present with a unit coefficient. `Exponent.lean` step 4: "the coefficient of z^{p+1} in Ξ₁ is a unit, and so is λ", together with the unit coefficient of z^{p−1} in x from `FrobeniusCongruence.lean`. The lowest term z·z^p (e = 1) of Ξ₁ ≡ λY₊Y₋ is the one that matters.
+3. **Many places: frames and sparsity.** `LeastValuation.lean`, `Cases.lean`, `NearPairs.lean`.
+   - Six scaled copies of the theta product multiply to a unit, and a tight frame of length M gives a resolution of the identity. With twelve copies this yields v(l!) + val₁₂(l) ≤ S_p + 2Σ_τ v(B_τ) for every prime p and every degree l with κ ≤ l ≤ κ + x⁴², where B_τ is a product of ⌈6b/k⌉ consecutive integers.
+   - The loss terms come from **near pairs**: a b-place whose partner at a small odd exponent is again a b-place. The b-places are a Behrend-type sparse set ("no σ, ±ℓⁱσ, ±ℓʲσ all lie in it"), and this is used exactly here. For p ≤ k no place occurs twice among near pairs, and the remaining terms are covered by v(B_τ) (`mul_sum_weight_sub_localPrimeSumTotal`: γ_p|κ| − S_p = v(π_p)Σ_τ R_τ). *So the sparse set of b-places exists for the sharpness, not for the detection.*
+4. **One number for all primes.** `BoundAttained.lean`, `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`: there is **one** t ≠ 0 with small conjugates such that, at every prime, some Taylor coefficient of an indicator datum, times Π l! and the vacuum scale, has valuation at most S_p + v(t). This uniformity lets the bound enter a height and the product formula. In Theorem C, t is part of the constant c₀, whose conjugates are at most exp(fmb/k + 3x³⁴).
+
+**Answer to ChatGPT's question "does sharpness use an irreducible part of the two-mode coupling?"**
+
+- **Partly yes, in a precise sense (L).** Sharpness uses that the two-mode structure is *nondegenerate modulo p*: Y has unit coefficients at z^{p^{2k}}, and the coupling Ξ₁ ≡ λY₊Y₋ has λ a unit.
+- **The functional equation is not where the saturation comes from.** The identity Y₊^{p²} − Y₊ + z = 0 (the Artin–Schreier form) is used only as the functional equation that produces the normal form. The saturation comes from the nonvanishing of these coefficients and from the negative valuation of c_ϖ.
+- **For a height-1 (split) prime** γ_p = 0: there is no gain and nothing to saturate.
+
+**The exact size, for comparison (L, `AlgebraicPartSize.lean`).** The conjugate of the squared norm of the untwisted lift is an explicit multiple: a vacuum factor times M^{Σℓ_τ} times Ω^{−Σℓ_τ} times a number N with log N = c + r + Σ_τ log(ℓ_τ!), where ℓ_τ are the row lengths. The factorials are exactly the Taylor-to-derivative conversion, and the powers of Ω are the CM period. So the archimedean size is computed, not estimated, from the same jets.
+
 **(I)** In this sense there is a genuine two-sidedness. It is not a duality in any technical sense: it is the same quantity estimated by complementary inequalities.
 
 **Why twists (I).** A single lattice gives only covolume + 2δ ≥ 0, the trivial bound of the toy with covol = 1. To see that the lattice is coarse, one needs a second integral structure to compare with at each prime. The twists supply one per prime, and the product formula glues the comparisons. This also explains the per-lift cost exp(3fmb log² b) of round 72: it is the price of making the comparison operator integral.
@@ -284,7 +308,7 @@ Done in this version: the lower bound in C (section 4) and the long-row accounti
 
 Still open:
 
-1. `Derivatives/Sharpness`: how the sharpness of the divisibility is proved for the data (the reduction to one curve and the coupling cases). It is the least familiar ingredient and the one C depends on.
-2. `AlgebraicPartSize.lean`, the exact size formula: which period identity gives log‖σ‖φ₁‖²‖ = c + r + Σ s_∞, and where Chowla–Selberg enters.
+1. Sharpness and the exact size are now traced at the level of their statements and proof structure (section 4.1). Still open are the theta-product unit identity (six copies) in `LeastValuation.lean`, and the Siegel–Weil step that turns the L-value into the norm of a jet.
+2. Whether the definite quaternion algebra of the supersingular reduction (section 2.7) appears implicitly in the definite hermitian spaces of the proof.
 3. `Derivatives/Divisibility/Count.lean`: the deduction formula, which makes the partner subtraction (y/n − κ(−nτ))₊ exact.
 4. `Lib/SiegelWeil`: where the metaplectic cover enters requirement 3 (section 6).

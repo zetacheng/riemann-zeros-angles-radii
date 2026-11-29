@@ -118,3 +118,15 @@ Lean verifies scalar preimages and intersections of tests, and diagonal cost ari
 | H6–H9 | Recovery and local slope estimates are separate. The sharpened rank deficit can enter C's completion cost. |
 
 [Round 79](round79-theorem-b-rank-survival.md)
+
+## Round 80. Global arithmetic balance
+
+| H0–H12 edges | Status |
+|---|---|
+| H0, H2–H4, H12 | Same regular family and scales; the rank input can use the alternative Round 79 supply. |
+| H1, H5 | A's squared norm and per-prime index envelope enter the same completed basis. |
+| H6–H7 | The single-lift compression ratio and the actual number of quotient factors give the unabsorbed C budget. |
+| H8–H9 | Product formula on the matching forward/inverse ratios. Written signed invariance under coherent basis transport. |
+| H10–H11 | Actual projection compression and an explicit completion charge; Lean verifies its deficit transfer. |
+
+[Round 80](round80-theorem-c-global-balance.md)

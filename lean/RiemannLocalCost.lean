@@ -244,6 +244,19 @@ theorem greedy_rank_deficit (deficit : ℕ → ℝ) (q floor : ℝ) (hq : 0 ≤ 
       _ ≤ q * (q ^ n * (deficit 0 - floor)) := mul_le_mul_of_nonneg_left ih hq
       _ = q ^ (n + 1) * (deficit 0 - floor) := by rw [pow_succ]; ring
 
+/-- The Gram determinant scales by the square of a real basis determinant. -/
+theorem gram_det_change_of_basis {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+    (G Q : Matrix ι ι R) :
+    (Q.transpose * G * Q).det = Q.det ^ 2 * G.det := by
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+  ring
+
+/-- The completion charge enters with the actual deficit. -/
+theorem completion_cost_from_deficit (d n deficit cost : ℝ)
+    (h : (1 - deficit) * d ≤ n) (hcost : 0 ≤ cost) :
+    (d - n) * cost ≤ deficit * d * cost := by
+  exact mul_le_mul_of_nonneg_right (by linarith) hcost
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -265,3 +278,5 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.reverse_compose
 #print axioms RiemannResearch.LocalCost.shortness_recenter
 #print axioms RiemannResearch.LocalCost.greedy_rank_deficit
+#print axioms RiemannResearch.LocalCost.gram_det_change_of_basis
+#print axioms RiemannResearch.LocalCost.completion_cost_from_deficit

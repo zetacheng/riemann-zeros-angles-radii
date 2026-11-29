@@ -46,6 +46,12 @@ flowchart TD
   TY["Centered Type II low-frequency square · round 60 open estimate"]
   FQ["Subexponential fresh Chebyshev block energies · open"]
   GZ["Zero cumulative logarithmic energy growth · Lean criterion"]
+  QE["Fixed Chebyshev energy exponent · round 61"]
+  ZF["Corresponding right-hand zero-free half-plane"]
+  E8["E8 Gaussian control and integral shell moments"]
+  HM["Integer height budget · Lean"]
+  DT["E8 Mellin detector · analytic identity"]
+  SL["Zero-detecting nonzero minor with uniform height surplus · open"]
   A --> P
   A --> X
   P --> W
@@ -103,6 +109,14 @@ flowchart TD
   TY -.->|"subpower signed bound still required"| FQ
   FQ -->|"actual damped recurrence and interval sums · Lean"| GZ
   GZ <-->|"positive damping at every rate · Lean"| DE
+  TY -.->|"fixed power saving would establish a quasi-RH bound"| QE
+  QE -->|"Mellin pole test · analytic exponent bridge; weighted square in Lean"| ZF
+  ZF -->|"truncated Perron with arbitrarily small loss · analysis"| QE
+  E8 -->|"weighted and unweighted level-one series"| DT
+  E8 -->|"integer moments and local valuations"| HM
+  DT -.->|"link to the same arithmetic input and prescribed minors"| SL
+  HM -.->|"independent local gain greater than total size after normalization"| SL
+  SL -.->|"a verified nonzero obstruction would exclude the input zeros"| ZF
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -221,3 +235,6 @@ Round 58 records Zeta’s request to quantify buffering sufficiency. For all com
 Round 59 records Zeta’s irreversible-observation and critical-damping proposal. The auxiliary prime Gram heat and critical position dissipate energy and preserve noncritical poles at fixed time, including the half-line boundary term. Fast or infinite cooling can hide growing modes. The actual normalization gives an exact first-order balance and a damped recurrence, with polynomial diagonal injection and an uncontrolled signed forcing norm. No independent absorption estimate is available, so the original growth-rate bound remains unchanged. [Round 59 critical damping assessment](v22-arithmetic-critical-damping.md)
 
 Round 60 accepts Claude’s critique, as reported by Zeta, that the exponent gap is unchanged and the fresh-energy target is essentially equivalent at the RH threshold. The actual exchange is centered before the divisor split. A balanced Vaughan Type II integral survives after unconditional Type I and high-frequency controls. Lean verifies subexponential fresh injection to zero cumulative growth, and the latter is equivalent to Mathlib RH. There is no independent absorption estimate or improved energy exponent. [Round 60 assessment](v22-arithmetic-energy-absorption.md) · [Candidate manuscript section on obstructions](v22-chebyshev-energy-obstructions.md)
+
+
+Round 61 closes the direct Chebyshev route at a fixed-power target. A zero-free half-plane gives the corresponding energy exponent with arbitrarily small loss by shifted Perron. The converse follows from weighted square-integrability and Mellin poles, with the fixed-weight implication checked in Lean. This identifies the low-frequency objective as quasi-RH in strength. The new E8 route gives exact shell moments and an analytic zero detector, but there is no link from a hypothetical right-hand zero to a nonzero minor with a strict height surplus. The external certificates and the conditional scale hypotheses in Rubinstein's working guide are recorded in the assessment and are separate from this graph's Lean proofs. [Round 61 assessment](v22-e8-arithmetic-height-engine.md) · [Chebyshev exponent comparison](v22-chebyshev-energy-obstructions.md#a-fixed-power-saving-is-a-zero-free-half-plane)

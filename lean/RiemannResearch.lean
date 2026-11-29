@@ -6673,3 +6673,182 @@ theorem riemannHypothesis_of_subexponential_fresh_energy
 #print axioms chebyshevFreshEnergy_cumulative
 #print axioms riemannHypothesis_of_subexponential_fresh_energy
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- The log-height of a nonzero integer bounds every collection of local divisibility gains. -/
+theorem arithmeticHeight_divisibility_le (a : ℤ) (ha : a ≠ 0)
+    (P : Finset ℕ) (e : ℕ → ℕ)
+    (hprime : ∀ p ∈ P, p.Prime) (hdvd : ∀ p ∈ P, p ^ e p ∣ a.natAbs) :
+    (∑ p ∈ P, (e p : ℝ) * Real.log p) ≤ Real.log a.natAbs := by
+  classical
+  have hn : a.natAbs ≠ 0 := by simpa using ha
+  let f := a.natAbs.factorization
+  have hlog (p : ℕ) : 0 ≤ Real.log (p : ℝ) := by
+    rcases p.eq_zero_or_pos with rfl | hp
+    · simp
+    · exact Real.log_nonneg (by exact_mod_cast hp)
+  rw [Real.log_nat_eq_sum_factorization, Finsupp.sum]
+  change _ ≤ ∑ p ∈ f.support, (f p : ℝ) * Real.log p
+  calc
+    _ ≤ ∑ p ∈ P, (f p : ℝ) * Real.log p := by
+      apply Finset.sum_le_sum
+      intro p hp
+      exact mul_le_mul_of_nonneg_right
+        (by exact_mod_cast ((hprime p hp).pow_dvd_iff_le_factorization hn).mp (hdvd p hp))
+        (hlog p)
+    _ ≤ ∑ p ∈ f.support, (f p : ℝ) * Real.log p := by
+      rw [← Finset.sum_filter_ne_zero]
+      apply Finset.sum_le_sum_of_subset_of_nonneg
+      · intro p hp
+        exact Finsupp.mem_support_iff.mpr (fun h => (Finset.mem_filter.mp hp).2 (by simp [h]))
+      · intro p _ _
+        exact mul_nonneg (Nat.cast_nonneg _) (hlog p)
+
+/-- Strictly exceeding the Archimedean budget forces an integer to vanish. -/
+theorem arithmeticHeight_eq_zero_of_cost_lt (a : ℤ)
+    (P : Finset ℕ) (e : ℕ → ℕ)
+    (hprime : ∀ p ∈ P, p.Prime) (hdvd : ∀ p ∈ P, p ^ e p ∣ a.natAbs)
+    (hcost : Real.log a.natAbs < ∑ p ∈ P, (e p : ℝ) * Real.log p) : a = 0 := by
+  by_contra ha
+  exact (not_le_of_gt hcost) (arithmeticHeight_divisibility_le a ha P e hprime hdvd)
+
+/-- Leading order only: the four costs and the word-count constraint have optimum 1/2. -/
+theorem thetaLift_exponent_feasible_iff (t : ℝ) :
+    (∃ α β γ : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ 0 ≤ γ ∧
+      5 * α + γ ≤ β ∧ 1 - α ≤ t ∧ 1 + α - β ≤ t ∧ α ≤ t ∧ β - 2 * γ ≤ t)
+      ↔ 1 / 2 ≤ t := by
+  constructor
+  · rintro ⟨α, β, γ, _, _, _, _, h₁, _, h₃, _⟩
+    linarith
+  · intro ht
+    refine ⟨1 / 2, 9 / 2, 2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+/-- A uniform strict improvement contracts any verified initial zero-location bound to 1/2. -/
+theorem criticalLine_le_of_iterated_improvement (s θ r : ℝ)
+    (hr0 : 0 ≤ r) (hr : r < 1) (hθ : s ≤ θ)
+    (hstep : ∀ t : ℝ, s ≤ t → s ≤ 1 / 2 + r * (t - 1 / 2)) : s ≤ 1 / 2 := by
+  have hb (n : ℕ) : s ≤ 1 / 2 + r ^ n * (θ - 1 / 2) := by
+    induction n with
+    | zero => simpa using hθ
+    | succ n ih =>
+      convert hstep _ ih using 1
+      rw [pow_succ]
+      ring
+  have ht := tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr
+  have hlim : Filter.Tendsto (fun n : ℕ => 1 / 2 + r ^ n * (θ - 1 / 2))
+      Filter.atTop (nhds (1 / 2 : ℝ)) := by
+    simpa using ((ht.mul_const (θ - 1 / 2)).const_add (1 / 2 : ℝ))
+  exact le_of_tendsto_of_tendsto' tendsto_const_nhds hlim hb
+
+#print axioms arithmeticHeight_divisibility_le
+#print axioms arithmeticHeight_eq_zero_of_cost_lt
+#print axioms thetaLift_exponent_feasible_iff
+#print axioms criticalLine_le_of_iterated_improvement
+
+end RiemannResearch
+
+namespace RiemannResearch
+
+/-- Pairings in (D_8) and its half-integral coset have an integral numerator after division
+by four in doubled coordinates. Integer translates are written using their even sums. -/
+theorem e8_doubled_pairing_dvd (a b : Fin 8 → ℤ) (e f : ℤ)
+    (ha : Even (∑ i, a i)) (hb : Even (∑ i, b i)) :
+    (4 : ℤ) ∣ ∑ i, (2 * a i + e) * (2 * b i + f) := by
+  obtain ⟨A, hA⟩ := ha
+  obtain ⟨B, hB⟩ := hb
+  refine ⟨(∑ i, a i * b i) + f * A + e * B + 2 * e * f, ?_⟩
+  calc
+    _ = ∑ i : Fin 8, (4 * (a i * b i) + 2 * f * a i + 2 * e * b i + e * f) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hA, hB]
+      ring
+
+/-- Termwise integral pairings provide an integral finite-shell moment in doubled coordinates. -/
+theorem e8_shellMoment_integral (shell : Finset (Fin 8 → ℤ)) (b : Fin 8 → ℤ) (f : ℤ)
+    (hB : Even (∑ i, b i))
+    (hS : ∀ d ∈ shell, ∃ a : Fin 8 → ℤ, ∃ e : ℤ,
+      Even (∑ i, a i) ∧ ∀ i, d i = 2 * a i + e)
+    (n : ℕ) :
+    ∃ c : ℤ, (∑ d ∈ shell, (∑ i, d i * (2 * b i + f)) ^ n) = 4 ^ n * c := by
+  classical
+  have h (d) (hd : d ∈ shell) : (4 : ℤ) ^ n ∣ (∑ i, d i * (2 * b i + f)) ^ n := by
+    obtain ⟨a, e, ha, hcoord⟩ := hS d hd
+    simp only [hcoord]
+    exact pow_dvd_pow_of_dvd (e8_doubled_pairing_dvd a b e f ha hB) n
+  exact Finset.dvd_sum h
+
+#print axioms e8_doubled_pairing_dvd
+#print axioms e8_shellMoment_integral
+
+end RiemannResearch
+
+namespace RiemannResearch
+
+open MeasureTheory Set
+
+/-- A finite weighted square excludes zeta zeros to the right of its half-exponent. -/
+theorem riemannZeta_ne_zero_of_chebyshevWave_damped_energy (δ : ℝ)
+    (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1)
+    (h : IntegrableOn (fun u => chebyshevWave u ^ 2 * Real.exp (-δ * u)) (Ici 0))
+    (z : ℂ) (hz : 1 / 2 + δ / 2 < z.re) : riemannZeta z ≠ 0 := by
+  let θ : ℝ := 1 / 2 + δ / 2
+  have hθ : 0 < θ := by dsimp [θ]; linarith
+  have hθ₁ : θ ≤ 1 := by dsimp [θ]; linarith
+  let F := complexMellinOn primeError (Ici 0)
+  have hF (v : ℂ) (hv : θ < v.re) : AnalyticAt ℂ F v := by
+    let ε := (v.re - θ) / 2
+    have hε : 0 < ε := div_pos (sub_pos.mpr hv) (by norm_num)
+    have hs : IntegrableOn (fun u : ℝ => Real.exp (-(2 * ε) * u)) (Ici 0) :=
+      integrableOn_Ici_iff_integrableOn_Ioi.mpr
+        (integrableOn_exp_mul_Ioi (by linarith) 0)
+    have hw (u : ℝ) :
+        primeError (Real.exp u) * Real.exp (-(θ + ε) * u) =
+          -((chebyshevWave u * Real.exp (-(δ / 2) * u)) * Real.exp (-ε * u)) := by
+      rw [show -(θ + ε) * u = -u / 2 + (-(δ / 2) * u + -ε * u) by dsimp [θ]; ring,
+        Real.exp_add, Real.exp_add]
+      simp only [chebyshevWave, primeError]
+      ring
+    have hM : IntegrableOn (fun u => primeError (Real.exp u) * Real.exp (-(θ + ε) * u))
+        (Ici 0) := by
+      simp_rw [hw]
+      apply Integrable.neg
+      apply Integrable.mono' ((h.add hs).const_mul (1 / 2 : ℝ))
+        ((measurable_chebyshevWave.mul (by fun_prop)).mul (by fun_prop)).aestronglyMeasurable
+      apply Filter.Eventually.of_forall
+      intro u
+      let a := chebyshevWave u * Real.exp (-(δ / 2) * u)
+      let b := Real.exp (-ε * u)
+      change ‖a * b‖ ≤ (1 / 2 : ℝ) *
+        (chebyshevWave u ^ 2 * Real.exp (-δ * u) + Real.exp (-(2 * ε) * u))
+      have ha : a ^ 2 = chebyshevWave u ^ 2 * Real.exp (-δ * u) := by
+        dsimp [a]
+        rw [mul_pow, ← Real.exp_nat_mul]
+        congr 2
+        ring
+      have hb : b ^ 2 = Real.exp (-(2 * ε) * u) := by
+        dsimp [b]
+        rw [← Real.exp_nat_mul]
+        congr 1
+        ring
+      rw [← ha, ← hb, Real.norm_eq_abs, abs_mul]
+      nlinarith only [sq_nonneg (|a| - |b|), sq_abs a, sq_abs b]
+    exact complexMellinOn_tail_analyticOnNhd primeError 0 (θ + ε)
+      le_rfl measurable_primeError hM v (by
+        have he : ε < v.re - θ := half_lt_self (sub_pos.mpr hv)
+        simpa only [add_comm] using (lt_sub_iff_add_lt.mp he))
+  apply riemannZeta_ne_zero_of_analytic_mellin_formula 0 θ hθ.le hθ₁
+    (fun w => -F w) (fun w hw => (hF w hw).neg) _ z hz
+  intro w hw
+  change -complexMellinOn primeError (Ici 0) w = _
+  rw [primeError_mellin_eq_zeta w hw]
+  simp only [Complex.ofReal_zero, zero_div]
+  ring
+
+#print axioms riemannZeta_ne_zero_of_chebyshevWave_damped_energy
+
+end RiemannResearch

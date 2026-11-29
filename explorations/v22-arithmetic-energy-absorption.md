@@ -15,7 +15,7 @@ Q_Y&=\iint_{I^2}K(s,t)d\omega(s)d\omega(t),\\
 G_j&=2R(Y)D_Y+Q_Y-J_Y.
 \end{aligned}
 $$
-Indeed $G_j/2=\int_I R(x^-),d\omega(x)/x$, and $R(x^-)=R(Y)+\omega((Y,x))$. The strict ordered pairs of the last integral account for half the symmetric kernel off its diagonal. The diagonal has only atomic mass $J_Y$. The classical pointwise benchmark gives $D_Y=O(e^{-D F(\log Y)})$ by partial summation on the block, so $R(Y)D_Y$ is still allowed to have order $Y e^{-2D F(\log Y)}$. This gives an exact separation of the earlier blocks' influence from the current two-variable correlation. It does not use the energy endpoint identity to estimate either term.
+Indeed $G_j/2=\int_I \frac{R(x^-)}{x}\,d\omega(x)$, and $R(x^-)=R(Y)+\omega((Y,x))$. The strict ordered pairs of the last integral account for half the symmetric kernel off its diagonal. The diagonal has only atomic mass $J_Y$. The classical pointwise benchmark gives $D_Y=O(e^{-D F(\log Y)})$ by partial summation on the block, so $R(Y)D_Y$ is still allowed to have order $Y e^{-2D F(\log Y)}$. This gives an exact separation of the earlier blocks' influence from the current two-variable correlation. It does not use the energy endpoint identity to estimate either term.
 
 The current-block components of $Q_Y$ are
 $$
@@ -71,8 +71,10 @@ b_d=\sum_{lk=d,\ l\le U,\ k\le H}\mu(l)\Lambda(k),\qquad |b_d|\le\log d,\qquad d
 $$
 Counting multiples costs at most a constant for each $d$, so over every prefix in this block the two Type I terms are replaced by their continuous integral with error $O(U\log W+UH\log(2UH))$. The density of that integral and the complementary density are
 $$
-\ell_I(t)=A_U\log t-B_U-\sum_{d\le UH} b_d/d,qquad
-\beta(t)=1-\ell_I(t).
+\begin{aligned}
+\ell_I(t)&=A_U\log t-B_U-\sum_{d\le UH} b_d/d,\\
+\beta(t)&=1-\ell_I(t).
+\end{aligned}
 $$
 The last sum in $\ell_I$ equals $A_U\sum_{k\le H}\Lambda(k)/k$. In particular the known signed Möbius moments $A_U=O(e^{-c\Phi(U)})$ and $B_U=-1+O(e^{-c\Phi(U)})$, with $\Phi(t)=(\log t)^{3/5}(\log\log t)^{-1/5}$ for large $t$, give $\beta=O(e^{-c'\Phi(Y)})$ for $U$ a fixed power of $Y$. The logarithms of $t$ and $H$ in the coefficient are absorbed by decreasing $c'>0$. It enters the centered subtraction even though its coefficient is small. The logarithmic prefactor of the unconditional Korobov–Vinogradov Mertens bound is absorbed by decreasing the positive exponent constant before partial summation. [Lee and Leong, Mertens function bound](https://arxiv.org/html/2208.06141) · [Round 44 signed moments](v22-chebyshev-low-frequency.md#what-the-möbius-and-prime-power-identities-cancel)
 

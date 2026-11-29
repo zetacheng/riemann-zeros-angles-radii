@@ -52,7 +52,7 @@ Rules for citing:
 | 81. Joint feasibility and radial confinement | B. Quantitative coupled lower constraint for the fixed certified output; C. Confinement reformulation. | No necessary named local cost or impossibility of generalized data established. [Round 81](round81-coupled-arithmetic-hard-wall.md) |
 | Global lattice projection and arithmetic capacity | Superseded by modules 2–3 | Read from the primary source rather than reconstructed independently. |
 
-Working principle (Zeta, 29 Nov 2026): first understand the verified proof completely, then ask whether the zero-circle picture and the closed arithmetic system give a more natural, simpler or more general framework. The manuscript is not to be modified for now.
+Working principle (Zeta, 29 Nov 2026): first understand the verified proof completely, then ask whether the zero-circle picture and the closed arithmetic system give a more natural, simpler or more general framework. Claude interprets each round and updates the manuscript (v26–v29).
 
 [Round 69 proof and verification boundary](v25-smoothed-prime-sum-window-criterion.md) · [Round 70 weighted detector](round70-galois-weights-pole-preservation.md) · [Proof dependencies](v22-proof-audit.md)
 

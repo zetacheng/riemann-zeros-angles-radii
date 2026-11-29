@@ -34,6 +34,14 @@ theorem denominatorLoss_shift {ι : Type*} [Fintype ι] (value : ι → ℤ) (lo
   have h : loss - q - (value i - q) = loss - value i := by omega
   rw [h]
 
+/-- Clearing each direction requires at most the total denominator charge. -/
+theorem directionLoss_le_denominatorLoss {ι : Type*} [Fintype ι]
+    (value : ι → ℤ) (loss : ℤ) (i : ι) :
+    max (loss - value i) 0 ≤ denominatorLoss value loss := by
+  classical
+  exact Finset.single_le_sum (f := fun j => max (loss - value j) 0)
+    (fun j _ => le_max_right _ _) (Finset.mem_univ i)
+
 /-- Positive gains enter the signed determinant, while denominator clearing clips them. -/
 theorem denominatorLoss_eq_determinantLoss_add {ι : Type*} [Fintype ι]
     (value : ι → ℤ) (loss : ℤ) :
@@ -129,3 +137,4 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.lowCount_mul_le_denominatorLoss
 #print axioms RiemannResearch.LocalCost.denominatorLoss_le_add_of_nonneg_shift
 #print axioms RiemannResearch.LocalCost.lowCount_le_retained_add_complement
+#print axioms RiemannResearch.LocalCost.directionLoss_le_denominatorLoss

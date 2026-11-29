@@ -33,7 +33,7 @@ The new identities are (O). The pinned declarations remain (L). The links to Rub
 | Input | Checked readable edge | Independent result or current boundary |
 |---|---|---|
 | H0 | §[data existence](round74-local-elementary-divisors.md#3-exact-scalar-and-a-sharper-allowance-on-supplied-data-o) | Trim the sparse set before level selection. The cardinality, class and sparsity hypotheses persist. Written proof. |
-| H1 | `log_invGainFactor_le`, `mem_shortIntegral` | \(a_N\log N=O_P(fm^2b)\) on the revised data. The other size terms remain in the budget. Written proof. |
+| H1 | `log_invGainFactor_le`, `normSqAt_normalizedPoincare` | \(a_N\log N=O_P(fm^2b)\) on the revised data. The other size terms remain in the budget. Written proof. |
 | H2 | `log_N_mem_Icc` and primeness of \(N\) | The original scale and order of the level persist. |
 | H3 | `heightLe_liftDeterminant_ratio` | Product of operator norms still upper bounds the compressed determinant. An estimate for the actual determinant would need its compatible lattices and singular values. |
 | H4 | `enough_forms` | A common rescaling preserves spans and independence. |

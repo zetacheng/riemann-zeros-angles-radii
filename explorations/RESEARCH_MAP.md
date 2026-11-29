@@ -93,3 +93,7 @@ Six scales in the pinned unit calculation come from a normalized square-zero tup
 ## Round 90. Six rows and the paired arithmetic height
 
 The written construction realizes the six-copy local witness by width-generic Fourier extraction and keeps the common multiplier uniform over finite places. The rank-one test pairing retains its ambient space by enlarging the final flat block. The two finite pairings then yield an additive height-budget saving while preserving the original Hecke ratios and asymptotic error scale. Lean checks the finite assembly and budget algebra. The written comparison awaits independent review. [Round 90 report](round90-six-row-global-sharpness.md) · [Tutorial §4.4](tutorial-abc-divisibility.md#44-from-six-local-copies-to-a-global-height-certificate)
+
+## Round 91. Exterior compression and the projected integral image
+
+An exterior expansion of the actual gluing frame reduces the all-conjugate compression bound. Retaining the unbundled clearing witnesses for the same selected twists reduces the large projection allowance. Both changes pass through the original reciprocal height alongside the six-row saving. Locally the denominator is the positive difference of two indices into a common lattice. Further credit from the actual compressed image remains unquantified. [Round 91 report](round91-exterior-arithmetic-compression.md) · [Tutorial §4.5](tutorial-abc-divisibility.md#45-exterior-powers-and-the-projected-integral-image)

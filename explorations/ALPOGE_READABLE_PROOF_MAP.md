@@ -164,3 +164,7 @@ The source's odd Frobenius-iteration filter, unit lowest coefficient, partner co
 | Sharpness, OneCurve and Couplings | The valuation at the formal-parameter degrees \(p^{2j}\) equals the odd floor sum there. The first odd coupling has the actual negative scale \(1/(p-1)-1\). | The residue model does not preserve the coefficient algebra or the fractional scale. It gives no substitute for BoundAttained or the comparison determinants. |
 
 [Valuation proof, quotient obstruction and source declarations](round84-cm-fock-correspondence.md)
+
+## Round 87. Limits of complexification
+
+Exponent's ordinary product belongs to a two-index sector, while the associative skew rule concerns composition. On the actual quotient modulo \(p\), absolute Frobenius multiplies a surviving valuation by \(p\). This quotient cannot be transported additively into the complex octonions. No new A gain bound, B surviving-rank result, or C comparison with the simultaneous witness follows from the Hermitian geometry. [Source comparisons](round87-complexified-octonions.md#c-arithmetic-bidegrees-and-coefficient-loss)

@@ -45,3 +45,23 @@ The new identities are (O). The pinned declarations remain (L). The links to Rub
 | H10 | `restrictToY`, scaled good projector | The pushed-forward finite integral translate sum preserves the target tests. The split projection lemma is proved in writing. The actual map's split and saturation data are open. |
 | H11 | `enough_forms` | The assured complex rank does not bound how many low-depth directions a non-saturated map can remove. The selected input index is bounded separately. |
 | H12 | `Parameters.IsLargeScale.exists_isAdmissibleData` | The original scale supply allows the trimming before \(N\) and the weights are chosen. It still uses the source range of \(m\). |
+
+## Round 75 all-twist and selection audit
+
+(L) identifies pinned inputs. (O) identifies independent deductions. The guide roles remain historical comparisons. [Round 75](round75-all-twist-determinantal-ideals.md) · [Round 71 H0–H12](round71-star-inequality.md#11-h0h12-rubinstein-v2-iii11-retained-with-the-readable-edition-counterparts)
+
+| Input | Pinned input and Round 75 interface |
+|---|---|
+| H0 | (L) The admissible data and source dimensions remain as in Round 74. (O) The same surviving family is used when scaling. |
+| H1 | (L) Short forms and the trivial-twist Gram norm. (O, written) The affine direct Fourier datum loses at most \(f n_{j+1}\) at step \(j\), with the source preimage unchanged. This is a subleading height improvement. |
+| H2–H4 | (L) Level size, comparison height and translate supply. Latent residual coset and direct-chain cancellation remain open. |
+| H5 | (L) The carrying matrices in Theorem A are allowed to depend on the embedding. (O, written) The actual carrying threshold is the supremum over embeddings of the raw-minor charge, with slack for nonattainment. The parent selection index remains separate. |
+| H6 | (L) The all-twist \(\Theta_\vartheta\) lattice and injectivity. (O, written) Quotient the actual tests by duality with the row module and compare finite fields by approximate raw row bases. Fixed-base exact finite selection follows from Nakayama. |
+| H7 | (L) The glued-chain identity and \(N\)-units away from the level. (O) The truncation formula isolates genuine absorption on the fixed family and is proved in Lean on finite valuation profiles. The central \(Up\) factor has a written Gauss valuation. |
+| H8 | (L) The main covolume inequality uses the same family in both terms. (O, written) A local comparison for the Gram height plus exact denominator charge isolates the truncated absorption. A uniform improvement across embeddings is open. |
+| H9 | (O, written) Raw-minor infima define an intrinsic coefficient-field limit. Their values on the actual surviving chain are unknown. |
+| H10 | (L) The scaled good action commutes with the lift on principal forms. (O, written) On its ambient lattice the saturated image differs from the scaled image by at most \(e_K\nu_N(|\mathcal G|)\) per direction. The actual preceding image still needs a comparison. |
+| H11 | (L) Theorem B guarantees complex rank. (O, written) The filtration and denominator correction for selection needs a same-rank lattice index. A finite pool admits a generating basis, but the fixed selected basis has no known bound against the full parent. |
+| H12 | (L) The original supply persists. (O) No new scale restriction, effective conductor bound for finite tests, or \(m\)-exponent improvement. |
+
+Lean verifies scalar preimages and intersections of tests, and diagonal cost arithmetic. The actual all-twist row module, Fourier refinement and selection interface are written proofs.

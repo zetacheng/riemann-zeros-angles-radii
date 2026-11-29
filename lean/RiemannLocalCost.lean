@@ -128,6 +128,55 @@ theorem lowCount_le_retained_add_complement {ι : Type*} [Fintype ι] [Decidable
     · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hm⟩)
   exact (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
 
+/-- Absorption of a common clearing exponent by the positive part of an existing profile. -/
+theorem denominatorLoss_eq_sub_truncated_positive {ι : Type*} [Fintype ι]
+    (value : ι → ℤ) (clearing : ℤ) (hclearing : 0 ≤ clearing) :
+    denominatorLoss value clearing =
+      (Fintype.card ι : ℤ) * clearing + denominatorLoss value 0 -
+        ∑ i, min clearing (max (value i) 0) := by
+  unfold denominatorLoss
+  rw [← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [zero_sub]
+  omega
+
+/-- A bound on a sum of exponents on any chosen directions witnesses denominator loss. -/
+theorem sum_sub_le_denominatorLoss {ι : Type*} [Fintype ι] (value : ι → ℤ)
+    (loss : ℤ) (directions : Finset ι) :
+    ∑ i ∈ directions, (loss - value i) ≤ denominatorLoss value loss := by
+  classical
+  unfold denominatorLoss
+  exact (Finset.sum_le_sum fun i _ => le_max_left (loss - value i) 0).trans
+    (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ directions)
+      fun i _ _ => le_max_right (loss - value i) 0)
+
+/-- Common integrality can be tested against every row in any indexed presentation. -/
+def passesTests {ι V W : Type*} (test : ι → V → W) (admitted : Set W) (rows : Set ι) : Set V :=
+  {v | ∀ i ∈ rows, test i v ∈ admitted}
+
+theorem passesTests_antitone {ι V W : Type*} (test : ι → V → W) (admitted : Set W) :
+    Antitone (passesTests test admitted) :=
+  fun _ _ subset _ hv i hi => hv i (subset hi)
+
+theorem passesTests_union {ι V W : Type*} (test : ι → V → W) (admitted : Set W)
+    (left right : Set ι) :
+    passesTests test admitted (left ∪ right) =
+      passesTests test admitted left ∩ passesTests test admitted right := by
+  ext v
+  simp only [passesTests, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_union]
+  exact ⟨fun h => ⟨fun i hi => h i (Or.inl hi), fun i hi => h i (Or.inr hi)⟩,
+    fun h i hi => hi.elim (h.1 i) (h.2 i)⟩
+
+/-- Tests on a family multiplied by a common scalar are tested on the scaled input. -/
+theorem passesTests_smul {ι K V W : Type*} [Semiring K] [AddCommMonoid V] [AddCommMonoid W]
+    [Module K V] [Module K W] (test : ι → V →ₗ[K] W) (admitted : Set W) (rows : Set ι)
+    (c : K) :
+    passesTests (fun i v => c • test i v) admitted rows =
+      (fun v => c • v) ⁻¹' passesTests (fun i v => test i v) admitted rows := by
+  ext v
+  simp [passesTests]
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -138,3 +187,8 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.denominatorLoss_le_add_of_nonneg_shift
 #print axioms RiemannResearch.LocalCost.lowCount_le_retained_add_complement
 #print axioms RiemannResearch.LocalCost.directionLoss_le_denominatorLoss
+#print axioms RiemannResearch.LocalCost.denominatorLoss_eq_sub_truncated_positive
+#print axioms RiemannResearch.LocalCost.sum_sub_le_denominatorLoss
+#print axioms RiemannResearch.LocalCost.passesTests_antitone
+#print axioms RiemannResearch.LocalCost.passesTests_union
+#print axioms RiemannResearch.LocalCost.passesTests_smul

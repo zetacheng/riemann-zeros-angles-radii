@@ -85,3 +85,7 @@ A geometric supersingular square produces a natural positive rank-two quaternion
 ## Round 88. Siegel–Weil, Rallis and the arithmetic volume bound
 
 The convergent-range Siegel–Weil mean enters the Rallis formula through clean doubled data and graph unfolding. The general-rank norm retains a good-space Hecke operator. The rank-one lift separately computes incomplete Hecke values. Period gluing, compressed determinants, paired coefficient tests and reciprocal height certificates at the same twists recover the Theorem C volume bound. The marked Round 86 lattice has no identified common dual-pair module with the required section and gauges. [Round 88 dependency audit](round88-siegel-weil-rallis-norm.md) · [Tutorial §4.2](tutorial-abc-divisibility.md#42-from-the-theta-kernel-to-the-volume-inequality)
+
+## Round 89. Theta units and local sharpness width
+
+Six scales in the pinned unit calculation come from a normalized square-zero tuple with one padding slot. Twelve counts the two independent blocks in the local valuation proof. A written variant uses three scales at odd primes and five at two, and gives the same local bound with six total copies. The global indicator realization still uses the pinned twelve rows. The sharp coefficient enters the finite Hecke test pairing in Theorem C. [Round 89 report](round89-theta-unit-sharpness.md)

@@ -1,6 +1,6 @@
 name = "RiemannResearch"
 version = "0.1.0"
-defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison"]
+defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness"]
 
 [[require]]
 name = "mathlib"
@@ -33,3 +33,6 @@ name = "RiemannDoubleCME8"
 
 [[lean_lib]]
 name = "RiemannRallisNormComparison"
+
+[[lean_lib]]
+name = "RiemannThetaUnitSharpness"

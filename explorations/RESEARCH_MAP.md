@@ -57,3 +57,7 @@ Working principle (Zeta, 29 Nov 2026): first understand the verified proof compl
 [Round 69 proof and verification boundary](v25-smoothed-prime-sum-window-criterion.md) · [Round 70 weighted detector](round70-galois-weights-pole-preservation.md) · [Proof dependencies](v22-proof-audit.md)
 
 [Readable proof map and extended H0–H12 audit](ALPOGE_READABLE_PROOF_MAP.md)
+
+## Round 82. Divisibility and double covers
+
+Round 82 uses v29 at aff5a42cb1edddb9c74c5c650b9770dc542d4a47. Divisibility measure and the modulus of centered local Euler coefficients agree after taking a square root. Real Fourier inversion of the associated unitary dilation explains the scalar functional-equation center. The prime-coordinate Spin cover, metaplectic rotation cover and centered spectral cover have distinct actions. The exact finite-lattice half-density interprets the actual Round 76 source index. It yields no new bound on the prime remainder or projected carrying cost. The radial excess has an inverse-logarithmic profile, and the missing step is an independently controlled bound for it at actual zeros. The order-four symmetric quartet rules out a symmetry-only route. [Round 82 report](round82-arithmetic-spinors-and-divisibility.md) · [Independent review material](round82-arithmetic-spinors-claude-review.md)

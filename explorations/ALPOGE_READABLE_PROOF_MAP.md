@@ -141,3 +141,12 @@ Lean verifies scalar preimages and intersections of tests, and diagonal cost ari
 | H10–H11 | Completion and selection remain in the same comparison. Lean checks the finite cancellation algebra and the radial annulus interface. |
 
 [Round 81](round81-coupled-arithmetic-hard-wall.md)
+
+## Round 82. Half-density interpretation of the finite comparison
+
+| Input | Pinned edge or established interface | Round 82 addition |
+|---|---|---|
+| H1 | ShortAndEnough.lean, span_short_integralRamified_eq_top and log_invGainFactor_le | The rational scalar contributes twice its log to each squared norm and \(2r\) times its log to a rank-\(r\) Gram determinant. |
+| H5–H7 | IntegralTargetForms.lean, targetLattice; ShortAndEnough.lean, indexLe_normalizedPoincare; Round 76 actual finite source inclusion | In a fixed local model, the ratio of the indicator norms for \(Up^h U\subseteq L^L\) is its index to the power \(-1/2\). The place normalization and lattice gauges are explicit. The same Haar identity holds for a full-lattice comparison of the all-twist target, with its own index. These are exact volume identities and do not change the known index budget. |
+
+The Spin and Fourier constructions introduce no new input to the pinned proof graph. [Source paths, declarations and derivation](round82-arithmetic-spinors-and-divisibility.md#8-the-precise-alpöge-comparison)

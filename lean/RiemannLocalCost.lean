@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic
 
 open scoped BigOperators
@@ -274,6 +275,87 @@ theorem bound_from_radial_log (base beta tolerance : ℝ) (hbase : 1 < base)
   exact ⟨Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hlo hn),
     Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hhi hn)⟩
 
+/-- Valuation parity is multiplicative in the additive parity coordinates. -/
+theorem valuation_parity_mul {p a b : ℕ} [Fact p.Prime]
+    (ha : a ≠ 0) (hb : b ≠ 0) :
+    padicValNat p (a * b) % 2 =
+      (padicValNat p a % 2 + padicValNat p b % 2) % 2 := by
+  rw [padicValNat.mul ha hb, Nat.add_mod]
+
+/-- The GCD identity in the normalization of the divisibility Gram kernel. -/
+theorem gcd_gram_cross_mul (m n : ℕ) :
+    (Nat.gcd m n : ℝ) * (Nat.lcm m n : ℝ) = (m : ℝ) * (n : ℝ) := by
+  exact_mod_cast Nat.gcd_mul_lcm m n
+
+/-- The two reciprocal exponential terms give a positive radial excess. -/
+theorem paired_exponential_excess (t : ℝ) :
+    Real.exp (2 * t) + Real.exp (-(2 * t)) - 2 =
+      (Real.exp t - Real.exp (-t)) ^ 2 := by
+  have hpos : Real.exp (2 * t) = Real.exp t * Real.exp t := by
+    rw [show 2 * t = t + t by ring, Real.exp_add]
+  have hneg : Real.exp (-(2 * t)) = Real.exp (-t) * Real.exp (-t) := by
+    rw [show -(2 * t) = -t + -t by ring, Real.exp_add]
+  have hcross : Real.exp t * Real.exp (-t) = 1 := by
+    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  rw [hpos, hneg]
+  nlinarith only [hcross]
+
+/-- A finite sum of the paired excesses controls the squared displacement. -/
+theorem radial_excess_lower {ι : Type*} (s : Finset ι) (w l : ι → ℝ) (d : ℝ)
+    (hw : ∀ i ∈ s, 0 ≤ w i) :
+    4 * d ^ 2 * (∑ i ∈ s, w i * l i ^ 2) ≤
+      ∑ i ∈ s, 4 * w i * (Real.sinh (d * l i)) ^ 2 := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  have hAbs : |d * l i| ≤ |Real.sinh (d * l i)| := by
+    rw [Real.abs_sinh, Real.self_le_sinh_iff]
+    exact abs_nonneg _
+  have hs : (d * l i) ^ 2 ≤ Real.sinh (d * l i) ^ 2 := by
+    rw [← sq_abs (d * l i), ← sq_abs (Real.sinh (d * l i))]
+    exact pow_le_pow_left₀ (abs_nonneg _) hAbs 2
+  have hw4 : 0 ≤ 4 * w i := mul_nonneg (by norm_num) (hw i hi)
+  have h := mul_le_mul_of_nonneg_left hs hw4
+  calc
+    4 * d ^ 2 * (w i * l i ^ 2) = 4 * w i * (d * l i) ^ 2 := by ring
+    _ ≤ _ := h
+
+/-- A positive finite quadratic lower bound turns an independent upper allowance
+into a quantitative radial bound. -/
+theorem radial_budget_confinement {d A E B : ℝ}
+    (hA : 0 < A) (hE : 4 * d ^ 2 * A ≤ E) (hB : E ≤ B) :
+    |d| ≤ Real.sqrt (B / (4 * A)) := by
+  have hA4 : 0 < 4 * A := by positivity
+  have hd : d ^ 2 ≤ B / (4 * A) := by
+    apply (le_div_iff₀ hA4).2
+    calc
+      d ^ 2 * (4 * A) = 4 * d ^ 2 * A := by ring
+      _ ≤ B := hE.trans hB
+  have h := Real.sqrt_le_sqrt hd
+  rwa [Real.sqrt_sq_eq_abs] at h
+
+/-- The polynomial z^4 + 4 has a zero strictly off the imaginary axis. -/
+theorem off_axis_quartic_witness :
+    ∃ z : ℂ, z ^ 4 + 4 = 0 ∧ z.re ≠ 0 ∧ z.im ≠ 0 := by
+  refine ⟨1 + Complex.I, ?_, by norm_num, by norm_num⟩
+  calc
+    (1 + Complex.I) ^ 4 + 4 =
+        (1 + 4 * Complex.I + 6 * Complex.I ^ 2 +
+          4 * Complex.I ^ 2 * Complex.I + (Complex.I ^ 2) ^ 2) + 4 := by ring
+    _ = 0 := by rw [Complex.I_sq]; ring
+
+/-- The excess in one reciprocal exponential pair vanishes exactly at the center. -/
+theorem paired_exponential_excess_zero_iff (t : ℝ) :
+    Real.exp (2 * t) + Real.exp (-(2 * t)) - 2 = 0 ↔ t = 0 := by
+  rw [paired_exponential_excess]
+  constructor
+  · intro h
+    have hh : Real.exp t - Real.exp (-t) = 0 := pow_eq_zero h
+    have ht := Real.exp_injective (sub_eq_zero.mp hh)
+    linarith
+  · rintro rfl
+    simp
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -299,3 +381,10 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.completion_cost_from_deficit
 #print axioms RiemannResearch.LocalCost.coupled_budget
 #print axioms RiemannResearch.LocalCost.bound_from_radial_log
+#print axioms RiemannResearch.LocalCost.valuation_parity_mul
+#print axioms RiemannResearch.LocalCost.gcd_gram_cross_mul
+#print axioms RiemannResearch.LocalCost.paired_exponential_excess
+#print axioms RiemannResearch.LocalCost.radial_excess_lower
+#print axioms RiemannResearch.LocalCost.radial_budget_confinement
+#print axioms RiemannResearch.LocalCost.off_axis_quartic_witness
+#print axioms RiemannResearch.LocalCost.paired_exponential_excess_zero_iff

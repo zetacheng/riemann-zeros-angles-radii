@@ -1,6 +1,6 @@
 # Angles and Radii of the Riemann Zeros
 
-**The circle as the answer, and the routes to it** · Zeta Hoi-Ho Cheng · Version 40, 29 November 2026 · explorations that did not work are kept in [`paper/Exploration_Archive.pdf`](paper/Exploration_Archive.pdf)
+**The circle as the answer, and the routes to it** · Zeta Hoi-Ho Cheng · Version 41, 29 November 2026 · explorations that did not work are kept in [`paper/Exploration_Archive.pdf`](paper/Exploration_Archive.pdf)
 
 [Paper (PDF)](paper/Angles_and_Radii_of_the_Riemann_Zeros.pdf) · [LaTeX source](paper/Angles_and_Radii_of_the_Riemann_Zeros.tex)
 

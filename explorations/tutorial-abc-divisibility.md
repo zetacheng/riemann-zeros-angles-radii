@@ -14,7 +14,7 @@ The three questions (from ChatGPT's note of 29 November) are:
 2. Summed over primes, these exponents form a prime sum. The weights placed on the infinite places of the field turn it into exactly the detection weight of the proof: n ≡ 1 (mod q₀), times (1 − (n/d)), times the ramp (x/n − 1). **(L)**
 3. Dividing by the guaranteed divisibility leaves a vector that is still integral and shorter by the prime sum. In the long rows, the size and the expected divisibility share their Stirling term a log a and their constant c₁ exactly; the latter enters once through the Chowla–Selberg period and once through the twisted Mertens constant. The leftover a·log(κ̄·M·rd_E/2π) per lift is paid for by the divisibility at the level prime N, whose size is chosen to match. Only the excess of primes over expectation survives, with a minus sign. **(L)**
 4. Dividing a whole map by one scalar does not change its rank. So divisibility costs nothing in Theorem B, which is a separate equidistribution statement about translates of Poincaré series. **(L)**
-5. Theorem C computes, independently through Hecke L-values and the product formula, that the lattice of integral target forms is as coarse as the main amount says. It does so by bounding the same theta jets from the *other* side: Theorem A uses "size at most s_∞, divisibility at least s_fin", while Theorem C uses "size exactly s_∞" (a period formula) and "divisibility at most s_fin" (a sharpness theorem). If there were more primes than expected, Theorem A's vectors would be shorter than that lattice allows. **(L)**
+5. Theorem C computes, independently through Hecke L-values and the product formula, that the lattice of integral target forms is as coarse as the main amount says. It does so by bounding the same theta jets from the *other* side: Theorem A uses "size at most s_∞, divisibility at least s_fin", while Theorem C uses "size at least s_∞ − O(f)" (a period identity) and "divisibility at most s_fin" (a sharpness theorem). If there were more primes than expected, Theorem A's vectors would be shorter than that lattice allows. **(L)**
 
 ## 1. The single picture: Hadamard against the covolume
 
@@ -244,7 +244,7 @@ For a *main pair* (point z, character of weight near the lift weight κ_j), `hei
 
 The two factors that carry the main amount are the first and the last.
 
-- **First factor: size, computed exactly.** `exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` (`AlgebraicPartSize.lean`) proves that every conjugate of the untwisted L-value satisfies log‖σ‖φ₁‖²‖ = c + r + Σ_τ s_∞(negWeight_τ − z), with r ≥ −4f and c independent of the pair. The upper bound r ≤ 4f is obtained in the empty-row case. This is an **equality up to O(f)**, not an upper bound. Comparing with a flat pair, whose jet sizes vanish and whose algebraic part is integral, isolates Σ_τ s_∞.
+- **First factor: size, bounded from below.** `exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` (`AlgebraicPartSize.lean`) proves that every conjugate of the untwisted L-value satisfies log‖σ‖φ₁‖²‖ = c + r + Σ_τ s_∞(negWeight_τ − z), with r ≥ −4f and c independent of the pair. The upper bound r ≤ 4f is obtained in the empty-row case. For a main pair only r ≥ −4f is available, so what is used is the **lower bound** log‖σ‖φ₁‖²‖ ≥ c − 4f + Σ_τ s_∞, the inequality opposite to Theorem A's. Comparing with a flat pair, whose jet sizes vanish, whose r is at most 4f and whose algebraic part is integral, isolates Σ_τ s_∞. *(Correction, second version: the first version called this an equality up to O(f); the upper error bound holds only in the empty-row case, as Round 88 pointed out.)*
 - **Last factor: divisibility, bounded from above.** For each prime ℓ there is an integral test form Ξ whose pairing with the twisted lift has valuation **at most** v(c₀·ρ) + S_ℓ, where S_ℓ = Σ_τ localPrimeSum is exactly the divisibility forced on derivatives of order κ. The constant c₀ contains the number t of `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`, the **sharpness theorem** of `Derivatives/Sharpness/BoundAttained.lean`. This is the statement that the forced divisibility is attained, not exceeded.
 
 **So A and C bound the same theta jets from opposite sides (L, assembled from the statements above).**
@@ -252,7 +252,7 @@ The two factors that carry the main amount are the first and the last.
 | | Size | Divisibility | Result |
 |---|---|---|---|
 | Theorem A | ≤ s_∞ (archimedean bound of the chain) | ≥ s_fin (Legendre and formal group) | vectors of length² ≤ exp(𝒜 − m·rem + S) |
-| Theorem C | = s_∞ + O(f) (period of the untwisted L-value) | ≤ s_fin (sharpness, via a test form) | covolume + 2δ ≥ d_T(𝒜 − 3S) |
+| Theorem C | ≥ s_∞ − O(f) (period identity for the untwisted L-value) | ≤ s_fin (sharpness, via a test form) | covolume + 2δ ≥ d_T(𝒜 − 3S) |
 
 The main amount s_∞ − s_fin is thus the *exact* net size of a theta jet, measured once from above and once from below. That is why it cancels, and why the only thing left is the long-row comparison of 2.4, which appears in A but not in C.
 
@@ -278,7 +278,7 @@ Theorem C needs: *for every prime ℓ, some jet of the right degree is divisible
 - **The functional equation is not where the saturation comes from.** The identity Y₊^{p²} − Y₊ + z = 0 (the Artin–Schreier form) is used only as the functional equation that produces the normal form. The saturation comes from the nonvanishing of these coefficients and from the negative valuation of c_ϖ.
 - **For a height-1 (split) prime** γ_p = 0: there is no gain and nothing to saturate.
 
-**The exact size, for comparison (L, `AlgebraicPartSize.lean`).** The conjugate of the squared norm of the untwisted lift is an explicit multiple: a vacuum factor times M^{Σℓ_τ} times Ω^{−Σℓ_τ} times a number N with log N = c + r + Σ_τ log(ℓ_τ!), where ℓ_τ are the row lengths. The factorials are exactly the Taylor-to-derivative conversion, and the powers of Ω are the CM period. So the archimedean size is computed, not estimated, from the same jets.
+**The exact size, for comparison (L, `AlgebraicPartSize.lean`).** The conjugate of the squared norm of the untwisted lift is an explicit multiple: a vacuum factor times M^{Σℓ_τ} times Ω^{−Σℓ_τ} times a number N with log N = c + r + Σ_τ log(ℓ_τ!), where ℓ_τ are the row lengths. The factorials are exactly the Taylor-to-derivative conversion, and the powers of Ω are the CM period. So the archimedean size is given by an identity in the same jets, with an error term bounded below by −4f; the lower bound is what Theorem C uses.
 
 **(I)** In this sense there is a genuine two-sidedness. It is not a duality in any technical sense: it is the same quantity estimated by complementary inequalities.
 
@@ -310,7 +310,7 @@ The rank estimate from B absorbs completion and yields \(d_T(M-3S)\le c+2\delta\
 
 1. **A source of guaranteed divisibility whose total is a prime sum** with the right weights. Here this is the CM theta derivatives at supersingular primes: Legendre filtered by χ_K, with partner weights producing the residue class and the ramp.
 2. **Multiplicity:** a chain of maps between spaces of growing rank along which the divisibility accumulates linearly, here m theta lifts. Without it the remainder is not amplified, and the bound is no better than Chebyshev's.
-3. **An independent second evaluation of the same main amount from the other side,** giving a lower bound. It needs the size *exactly* (here a period formula for untwisted L-values) and the divisibility *at most* (here a sharpness theorem for the same jets). Here this is L-values as norms of the same theta lifts, glued by the product formula.
+3. **An independent second evaluation of the same main amount from the other side,** giving a lower bound. It needs the size *bounded below* (here a period identity for untwisted L-values) and the divisibility *at most* (here a sharpness theorem for the same jets). Here this is L-values as norms of the same theta lifts, glued by the product formula.
 
 The theta correspondence supplies all three *from the same functions*. That is why the main terms match and only the prime excess survives.
 

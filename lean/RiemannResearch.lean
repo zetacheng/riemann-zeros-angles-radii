@@ -7625,3 +7625,62 @@ theorem dirichletHeatWeight_mul_ne {t x y : ℝ} (ht : t ≠ 0) (hx : 1 < x) (hy
 #print axioms dirichletHeatWeight_mul_ne
 
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- A divisor can be removed precisely when its valuation fits in the local surplus. -/
+theorem capacity_quotient_preserves_prime_iff {a b p h : ℕ}
+    (ha : a ≠ 0) (hp : p.Prime) (hb : b ∣ a) :
+    p ^ h ∣ a / b ↔ h + b.factorization p ≤ a.factorization p := by
+  have hb0 : b ≠ 0 := by rintro rfl; exact ha (zero_dvd_iff.mp hb)
+  have hq : a / b ≠ 0 := (Nat.div_pos (Nat.le_of_dvd ha.bot_lt hb) hb0.bot_lt).ne'
+  have hl : b.factorization p ≤ a.factorization p :=
+    (Nat.factorization_le_iff_dvd hb0 ha).mpr hb p
+  rw [hp.pow_dvd_iff_le_factorization hq, Nat.factorization_div hb, Finsupp.tsub_apply]
+  omega
+
+/-- Removing common content supported on small primes leaves all large-prime exponents. -/
+theorem capacity_remove_factorial_content {a n k p : ℕ} (hp : p.Prime) (hpn : n < p) :
+    (a / Nat.gcd a (n.factorial ^ k)).factorization p = a.factorization p := by
+  have hfac : n.factorial.factorization p = 0 := by
+    apply Nat.factorization_eq_zero_of_not_dvd
+    exact fun h => Nat.not_le_of_lt hpn (hp.dvd_factorial.mp h)
+  have hg : (Nat.gcd a (n.factorial ^ k)).factorization p = 0 := by
+    have hk : n.factorial ^ k ≠ 0 := pow_ne_zero k (Nat.factorial_ne_zero n)
+    have hl := (Nat.factorization_le_iff_dvd (Nat.gcd_ne_zero_right hk) hk).mpr
+      (Nat.gcd_dvd_right a (n.factorial ^ k)) p
+    simpa [Nat.factorization_pow, hfac] using hl
+  simp [Nat.factorization_div (Nat.gcd_dvd_left a _), Finsupp.tsub_apply, hg]
+
+/-- The jump in the Gauss-valuation model is linear in the unramified range. -/
+theorem heightTwo_min_eq_succ {q x : ℝ} (hq : 2 ≤ q) (hx : 1 ≤ x) :
+    min (1 + x) (q*x) = 1 + x := by
+  apply min_eq_left
+  nlinarith [mul_nonneg (sub_nonneg.mpr hq) (sub_nonneg.mpr hx)]
+
+/-- Exact reduction of every truncated polynomial iterate when its reduction is a monomial. -/
+theorem heightTwo_truncated_iterate_reduce
+    {R S : Type*} [CommSemiring R] [CommSemiring S] (f : R →+* S)
+    (P : Polynomial R) (q : ℕ) (hP : P.map f = Polynomial.X ^ q) (a : ℕ) :
+    (((fun Q : Polynomial R => P.comp Q)^[a]) Polynomial.X).map f =
+      Polynomial.X ^ (q ^ a) := by
+  induction a with
+  | zero => simp
+  | succ a ih =>
+    rw [Function.iterate_succ_apply', Polynomial.map_comp, hP, ih,
+      Polynomial.X_pow_comp, ← pow_mul, Nat.pow_succ]
+
+/-- A normalized three-variable kernel gains the sum of the three input depths. -/
+theorem cmMixedKernel_specialization_dvd {R : Type*} [CommRing R] (p x y z k : R)
+    (a b c : ℕ) (hx : p^a ∣ x) (hy : p^b ∣ y) (hz : p^c ∣ z) :
+    p^(a+b+c) ∣ x*y*z*k := by
+  rw [pow_add, pow_add]
+  exact dvd_mul_of_dvd_left (mul_dvd_mul (mul_dvd_mul hx hy) hz) k
+
+#print axioms capacity_quotient_preserves_prime_iff
+#print axioms capacity_remove_factorial_content
+#print axioms heightTwo_min_eq_succ
+#print axioms heightTwo_truncated_iterate_reduce
+#print axioms cmMixedKernel_specialization_dvd
+
+end RiemannResearch

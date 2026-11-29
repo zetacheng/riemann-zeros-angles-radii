@@ -1,6 +1,6 @@
 # Proof audit and dependency graph
 
-Round 66 adopts v23 at commit `6b5e1f2` as the formal baseline. The historical section audit below uses version 22, dated 26 November 2026, introduced in commit `0191102`. Round 41 audited the manuscript on `9f0e4e9`, and round 42 verified the §25 implication in Lean. The section numbers below refer to this text. The target is Mathlib's `RiemannHypothesis` for the actual zeta function. The work in the repository supplies the $q=1$ endpoint and finite Perron identities. The paper's reports of external proofs and its numerical tables supply context for this audit. [Current manuscript](../paper/Angles_and_Radii_of_the_Riemann_Zeros.tex)
+Round 66 adopts v23 at commit `6b5e1f2` as the formal baseline. The historical section audit below uses version 22, dated 26 November 2026, introduced in commit `0191102`. Round 41 audited the manuscript on `9f0e4e9`, and round 42 verified the §25 implication in Lean. The section numbers below refer to this text. The target is Mathlib's `RiemannHypothesis` for the actual zeta function. The work in the repository supplies the $q=1$ endpoint and finite Perron identities. The paper's reports of external proofs and its numerical tables supply context for this audit. [Current manuscript](../paper/Angles_and_Radii_of_the_Riemann_Zeros.tex) Round 68 uses only v24 at `f638457` for current manuscript claims.
 
 ## Dependency graph
 
@@ -84,6 +84,11 @@ flowchart TD
   HKF["Finite unweighted radial square decreases, weighted sign can fail"]
   HS["Ordinary heat cannot fix the complete xi divisor · written"]
   IF["Intrinsic arithmetic fixed point with independently strict radial law · open"]
+  CS68["Exact target Smith profile of mixed Hankel family · written"]
+  CQ68["Selective integer quotient retains target multiplicity · round 68"]
+  CN68["Height-two exact Gauss profile and B4 jet transfer · round 68"]
+  CG68["Fixed CM coverage limit and compatible finite lattice gluing · written"]
+  CH68["Full-rank prime-sensitive image with independently controlled height · open"]
   HX["Compact and adelic Haar Fourier isometries · round 64"]
   VT["Exact prime trace in a weighted translation space · round 64"]
   A --> P
@@ -201,6 +206,13 @@ flowchart TD
   HS -.->|"an intrinsic evolution needs a different fixed-point mechanism"| IF
   PL -.->|"signed place balance does not determine the radial law"| IF
   IF -->|"conditional strict radial law at a faithful fixed point"| ZF
+  MH -->|"entry divisibility and determinant force local Smith exponents"| CS68
+  CS68 -->|"edge restoration and factorial gcd preserve target exponents"| CQ68
+  CQ68 -.->|"complete budget tracks the original dyadic prime error"| CH68
+  BH -->|"iterate multiplication and pull back integral mixed jets"| CN68
+  CN68 -.->|"global comparison must respect local coordinates and coverage"| CG68
+  CG68 -.->|"index alone does not bound surviving image rank and size"| CH68
+  CH68 -->|"conditional certificate meets the required budget"| CAP
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -340,3 +352,6 @@ Round 66 adopts v23 and distinguishes the logarithmic scale velocity of the zero
 
 
 Round 67 tests Zeta's proposed inner–outer radial annihilation against the de Bruijn–Newman deformation. A real collision preserves multiplicity and can convert radial offset to angular separation. The exact conjugate-neighbour sign and quartic example show that inner pairs can initially move away from the line, although a topmost pair moves inward and the finite unweighted radial square decreases. The full heat divisor cannot be fixed at nonzero time by even Hadamard factorization and Fourier injectivity. The coefficient heat weights also fail the Euler-product test. Lean checks the finite kernel and conditional equilibrium steps. The independent arithmetic evolution fixing the complete original divisor with a strictly inward law remains open. [Round 67 assessment](v23-radial-annihilation-fixed-point.md)
+
+
+Round 68 adopts v24 and suspends the dynamical branch. Exact local Smith exponents identify which dyadic multiplicities survive smaller Hankel minors. The positive restored factorial-content quotient has every target exponent, with full height equal to the dyadic prime mass times the multiplicity up to edge costs. A leading coefficient of one follows from the existing prime number theorem; a new desired remainder for this quotient would require the corresponding prime-sum bound. The CM iteration gives an exact weighted Gauss lower polygon, a linear integral specialization law and a quantified B4 jet transfer. A fixed twist works on a positive-density prime class, and finite CRT gluing gives an exact index with no general bound on short nonzero projected rank. The missing comparison is a prime-sensitive nonzero image with a separate archimedean capacity estimate. [Round 68 assessment](v24-arithmetic-capacity-cm-multiplicity.md)

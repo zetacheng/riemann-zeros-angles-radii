@@ -1,0 +1,131 @@
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic
+
+open scoped BigOperators
+
+namespace RiemannResearch.LocalCost
+
+/-- The valuation profile uses one integer exponent per surviving direction
+in a chosen discrete valuation normalization. -/
+def denominatorLoss {ι : Type*} [Fintype ι] (value : ι → ℤ) (loss : ℤ) : ℤ :=
+  ∑ i, max (loss - value i) 0
+
+def determinantLoss {ι : Type*} [Fintype ι] (value : ι → ℤ) (loss : ℤ) : ℤ :=
+  ∑ i, (loss - value i)
+
+def lowCount {ι : Type*} [Fintype ι] (value : ι → ℤ) (depth : ℤ) : ℕ :=
+  (Finset.univ.filter fun i => value i < depth).card
+
+/-- In a fixed finite presentation a common scalar multiplies each square minor of this size
+by the corresponding power. The same identity applies to fractional matrices over a field. -/
+theorem det_submatrix_smul {ι κ J R : Type*} [Fintype J] [DecidableEq J] [CommRing R]
+    (A : Matrix ι κ R) (rows : J → ι) (cols : J → κ) (c : R) :
+    ((c • A).submatrix rows cols).det =
+      c ^ Fintype.card J * (A.submatrix rows cols).det := by
+  change (c • A.submatrix rows cols).det = _
+  exact Matrix.det_smul _ _
+
+theorem denominatorLoss_shift {ι : Type*} [Fintype ι] (value : ι → ℤ) (loss q : ℤ) :
+    denominatorLoss (fun i => value i - q) (loss - q) = denominatorLoss value loss := by
+  unfold denominatorLoss
+  congr 1
+  ext i
+  have h : loss - q - (value i - q) = loss - value i := by omega
+  rw [h]
+
+/-- Positive gains enter the signed determinant, while denominator clearing clips them. -/
+theorem denominatorLoss_eq_determinantLoss_add {ι : Type*} [Fintype ι]
+    (value : ι → ℤ) (loss : ℤ) :
+    denominatorLoss value loss =
+      determinantLoss value loss + ∑ i, max (value i - loss) 0 := by
+  unfold denominatorLoss determinantLoss
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : loss ≤ value i
+  · rw [max_eq_right (sub_nonpos.mpr h), max_eq_left (sub_nonneg.mpr h)]
+    omega
+  · exact (max_eq_left (by omega)).trans (by rw [max_eq_right (by omega), add_zero])
+
+/-- The increase in image length when the truncation depth grows by one. -/
+theorem denominatorLoss_succ {ι : Type*} [Fintype ι]
+    (value : ι → ℤ) (depth : ℤ) :
+    denominatorLoss value (depth + 1) - denominatorLoss value depth =
+      (lowCount value (depth + 1) : ℤ) := by
+  classical
+  unfold denominatorLoss lowCount
+  rw [← Finset.sum_sub_distrib]
+  have hsum : (↑(Finset.univ.filter fun i => value i < depth + 1).card : ℤ) =
+      ∑ i : ι, if value i < depth + 1 then (1 : ℤ) else 0 := by
+    simp [Finset.sum_filter]
+  rw [hsum]
+  apply Finset.sum_congr rfl
+  intro i _
+  split_ifs with h
+  · rw [max_eq_left (by omega : 0 ≤ depth + 1 - value i),
+        max_eq_left (by omega : 0 ≤ depth - value i)]
+    omega
+  · rw [max_eq_right (by omega : depth + 1 - value i ≤ 0),
+        max_eq_right (by omega : depth - value i ≤ 0), sub_self]
+
+/-- Each direction below the chosen depth forces at least the remaining shift
+into the total denominator budget. -/
+theorem lowCount_mul_le_denominatorLoss {ι : Type*} [Fintype ι]
+    (value : ι → ℤ) (depth loss : ℤ) :
+    (lowCount value depth : ℤ) * (loss - depth) ≤ denominatorLoss value loss := by
+  classical
+  unfold lowCount denominatorLoss
+  calc
+    _ = ∑ i : ι, if value i < depth then loss - depth else 0 := by
+      rw [← Finset.sum_filter]
+      simp [nsmul_eq_mul, mul_sub]
+    _ ≤ _ := by
+      apply Finset.sum_le_sum
+      intro i _
+      split_ifs with hi
+      · exact (sub_le_sub_left (le_of_lt hi) loss).trans (le_max_left _ _)
+      · exact le_max_right _ _
+
+/-- An index charge on compatible diagonal directions bounds the change in the
+truncated image length. The compatibility hypothesis here is the labeling of
+the old and new directions by the same finite type. -/
+theorem denominatorLoss_le_add_of_nonneg_shift {ι : Type*} [Fintype ι]
+    (value shift : ι → ℤ) (loss : ℤ) (hnonneg : ∀ i, 0 ≤ shift i) :
+    denominatorLoss value loss ≤
+      denominatorLoss (fun i => value i + shift i) loss + ∑ i, shift i := by
+  unfold denominatorLoss
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro i _
+  apply max_le
+  · have h := le_max_left (loss - (value i + shift i)) (0 : ℤ)
+    dsimp only
+    omega
+  · exact add_nonneg (le_max_right _ _) (hnonneg i)
+
+/-- Deleting at most the complement of a retained set loses at most that many
+low valuation directions in a fixed diagonal presentation. -/
+theorem lowCount_le_retained_add_complement {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (value : ι → ℤ) (depth : ℤ) (retained : Finset ι) :
+    lowCount value depth ≤ (retained.filter fun i => value i < depth).card +
+      (Finset.univ \ retained).card := by
+  classical
+  let low := Finset.univ.filter fun i : ι => value i < depth
+  have hsub : low ⊆ (retained.filter fun i => value i < depth) ∪ (Finset.univ \ retained) := by
+    intro i hi
+    have hlow := (Finset.mem_filter.mp hi).2
+    by_cases hm : i ∈ retained
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hm, hlow⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hm⟩)
+  exact (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+
+end RiemannResearch.LocalCost
+
+#print axioms RiemannResearch.LocalCost.det_submatrix_smul
+#print axioms RiemannResearch.LocalCost.denominatorLoss_shift
+#print axioms RiemannResearch.LocalCost.denominatorLoss_eq_determinantLoss_add
+#print axioms RiemannResearch.LocalCost.denominatorLoss_succ
+#print axioms RiemannResearch.LocalCost.lowCount_mul_le_denominatorLoss
+#print axioms RiemannResearch.LocalCost.denominatorLoss_le_add_of_nonneg_shift
+#print axioms RiemannResearch.LocalCost.lowCount_le_retained_add_complement

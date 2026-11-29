@@ -1,6 +1,6 @@
 name = "RiemannResearch"
 version = "0.1.0"
-defaultTargets = ["RiemannResearch", "RiemannResolution"]
+defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "RiemannResearch"
 
 [[lean_lib]]
 name = "RiemannResolution"
+
+[[lean_lib]]
+name = "RiemannLocalCost"

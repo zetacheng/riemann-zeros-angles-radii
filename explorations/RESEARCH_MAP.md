@@ -1,13 +1,48 @@
 # Arithmetic ledger research map
 
-The formal baseline for Rounds 69–70 is v25 at `9642a41`. The target remains the original Riemann zeta function, including when auxiliary Dirichlet characters are used for detection.
+*Updated by Claude (Anthropic, Claude Opus 5.5) on 29 November 2026, at Zeta's request.*
+
+The formal baseline of our own work remains v25 at `9642a41`. The target remains the original Riemann zeta function, including when auxiliary Dirichlet characters are used for detection.
+
+## Primary source (pinned)
+
+From Round 71 on, the **readable edition** of the Lean proof is the primary source for the mathematics of the verified proof. Where it disagrees with an exposition, the Lean source is preferred, including Rubinstein's guide, Zhang's note and the earlier guides.
+
+| Role | Repository and branch | Commit | Notes |
+|---|---|---|---|
+| **Primary source** | `leanprover-community/riemann-hypothesis`, `main` (readable edition) | **`5b395ffb49b628e2f373f664a8160f4fbfb7e88c`** (2026-11-29 12:02 UTC) | 806 Lean files, about 30 MB. Based on the readable edition `grh/` of `lsernau/grh-lean` at `72fead102f663d5c7a407964a13dc0cf9d977207`. Reading guide: `GUIDE.md`; file list: `CONTENTS.md`; statements: `src/Statements.lean`, `src/Main.lean`. Comparator checks Mathlib's `RiemannHypothesis` with the axioms `propext`, `Quot.sound`, `Classical.choice`. |
+| Earlier pin (Round 70) | same, `main` | `c28e1519f5c6f9aba9e95be5a0aed9ca0b2fb02c` | The Round 70 citations refer to this commit. Between it and the primary pin, 125 files changed in clean-up batches; under `src/New/Reduction` only `Data/FieldsAndPlaces`, `Data/Sizes` and `PrimeSums` changed. |
+| **Historical and structural comparison** | same, `original` | `40e56bab026552e089d7afcfeff08d2defb9c005` | The first public release (retrieved 2026-11-20 from `alpo.ge/remark.pdf`): about 175,000 Lean files, about 1 GB. Used to compare mathematical structure, for example pole protection by positive retained coefficients (`poleData`). Not used as the reference for statements. |
+| Historical | same, `alpoge` | `0ca81d6329f57a9987329221c974350bdc370e4d` | Community clean-up of the original before the readable edition existed. |
+
+Rules for citing:
+
+1. Cite the pinned commit and the file path. Quote theorem statements and definitions from the source, not from docstrings alone.
+2. Check the direction of every inequality and every hypothesis in the actual `theorem` or `lemma`.
+3. Keep three kinds of content apart: **(L)** results established in the Lean proof; **(O)** results we established independently (in this repository's Lean or in writing); **(I)** our physical and geometric interpretations.
+4. Re-pin only deliberately, and record the diff of the files that are relied on.
+
+## Architecture of the primary source (from `GUIDE.md` and `MainInequality.lean`)
+
+- **Reduction** (`New/Reduction`): from a one-sided bound for a weighted smoothed prime sum to the zeros (`Zeros`, `OneSidedBound`), together with lattices, heights, data and sizes.
+- **Theorem A**, short forms (size and index), with `span_short_integralRamified_eq_top` and `indexLe_normalizedPoincare`.
+- **Theorem B**, enough forms, with `enough_forms`.
+- **Theorem C**, integral forms are long (the covolume lower bound), with `integral_forms_long`.
+- **Main inequality** `star_inequality`: one covolume, corrected by an index, is bounded from both sides; the main amount cancels, leaving the prime remainder multiplied by the number of lifts.
+- Supporting folders: `Derivatives` (theta derivatives, formal group), `UpperBound` (composite lift: kernels, seesaw, divisibility, size), `Spanning` (second moment), `Determinant`, `OneLift`, `Congruences` (lower bound), `Appendix`.
+
+## Module status
 
 | Module | Status | Required input or remaining work |
 |---|---|---|
-| 1a. Global smoothed prime-sum detection | Both orientations proved in Lean for $1/2\le\theta<1$ | The stronger endpoint $O(x^\theta)$ contour bound remains a written result. |
-| 1b. Localized smoothed prime-sum detection | Both full-window orientations proved in writing | Complete the Lean formalization of the Kaczorowski–Pintz argument. The arithmetic premise uses a common constant for arbitrarily late complete windows. |
-| Finite-window Chebyshev input | Tail estimate open | A finite-window bound for $R$ controls the truncated part only. The contribution beyond the window needs separate control if the ledger works directly with $R$. |
-| Positive Galois weights and pole preservation | Partial | Exact finite obstruction, full-tower preservation for all nonidentity indicators and a source-audited good-twist criterion. The ledger still needs a capacity bound for an effective family and a full Lean weighted detector. |
-| Global lattice projection and arithmetic capacity | Deferred | The ledger would need to produce one of the global or full-window inequalities in module 1. Resume after the zero-detection formalization reaches the required level and Zeta sets the direction. |
+| 1a. Global smoothed prime-sum detection | (O) Both orientations proved in Lean for $1/2\le\theta<1$ | The stronger endpoint $O(x^\theta)$ contour bound remains a written result. |
+| 1b. Localized smoothed prime-sum detection | (O) Both full-window orientations proved in writing | Lean formalization of the Kaczorowski–Pintz argument. Deprioritized: the goal is understanding the proof, not re-formalizing classical inputs. |
+| Finite-window Chebyshev input | (O) Tail estimate open | A finite-window bound for $R$ controls the truncated part only. |
+| Positive Galois weights and pole preservation | (O) Partial; (L) mechanism identified | Round 70 found an exact finite obstruction and full-tower preservation. In the primary source a good quadratic twist is chosen by zero density, after which the orders are compared. |
+| **2. Main inequality** (`star_inequality`) | **Round 71: translate from the actual statements** | Statement, definitions (covolume, index, main amount, total remainder), inputs A, B and C, cancellations, amplification by multiplicity, error table and directions; comparison with the ledger of Part VI of v25; whether the index-corrected covolume is the global capacity sought, and how it replaces the single-integer model $A$ of Round 68. |
+| 3. Theorems A, B, C | Next, one at a time | Read each against its sources and dependency graph, then translate it. |
+| Global lattice projection and arithmetic capacity | Superseded by modules 2–3 | Read from the primary source rather than reconstructed independently. |
+
+Working principle (Zeta, 29 Nov 2026): first understand the verified proof completely, then ask whether the zero-circle picture and the closed arithmetic system give a more natural, simpler or more general framework. The manuscript is not to be modified for now.
 
 [Round 69 proof and verification boundary](v25-smoothed-prime-sum-window-criterion.md) · [Round 70 weighted detector](round70-galois-weights-pole-preservation.md) · [Proof dependencies](v22-proof-audit.md)

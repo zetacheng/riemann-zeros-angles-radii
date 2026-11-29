@@ -66,6 +66,12 @@ flowchart TD
   LC["Unitary critical L2 quotient is zero · round 64 obstruction"]
   JB["Analytic-band Hilbert quotient retains every finite jet prescription"]
   EV["Nonzero exact and approximate spectral readout inequalities · Lean"]
+  CB["Strict dyadic prime factors and circle constant term · round 65"]
+  FC["Higher Frobenius constant-term congruence · round 65"]
+  HK["Shifted Hankel family recovers primes with log 4 cost · obstruction"]
+  LL["Height-two normalized inverse log and conditional B4 weight · round 65"]
+  GH["Uniform dyadic height certificate with increasing shared multiplicity · open"]
+  LG["Signed Landau test for smoothed or unsmoothed Mangoldt error"]
   HX["Compact and adelic Haar Fourier isometries · round 64"]
   VT["Exact prime trace in a weighted translation space · round 64"]
   A --> P
@@ -158,6 +164,13 @@ flowchart TD
   TR -->|"prime formula defines a fixed Sobolev vector"| VT
   VT -.->|"tested vector grows at the original rightmost rate"| NB
   EV -->|"sufficient once the total cost has sublinear log"| NB
+  A -->|"central binomial primes and exact circle integral"| CB
+  CB -->|"constant-term reindexing and coefficient lift"| FC
+  CB -->|"moment determinant with restored dyadic prime factors"| HK
+  FC -.->|"separate prime congruences lack a shared height bound"| GH
+  LL -.->|"require a common nonzero arithmetic lift retaining the local gain"| GH
+  GH -->|"conditional strict-interval bound and prime-power accounting"| LG
+  LG -->|"nonzero Mellin residues force the conditional cutoff"| ZF
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -288,3 +301,6 @@ Round 63 returns to Zeta's normalized zero circle and Turning the Circle. Two di
 
 
 Round 64 regularizes the theta function by Euler differentiation, preserving its zeta zero divisor in the critical strip. The resulting critical $L^2$ unitary translation orbit is dense, so its closed cyclic quotient has no nonzero zero readout. The analytic-band Hilbert quotient intertwines the flow and retains all finite jet data but is controlled only by the exponential ambient width. The independent prime-formula trace has an exact weighted Sobolev realization at the original vector growth exponent. The local isometries survive Haar completion without giving a bounded comparison on the same spectral modes. Lean verifies the exact and approximate readout costs, contraction residual and the integrating-factor bound. [Round 64 assessment](v22-e8-spectral-norm-transfer.md)
+
+
+Round 65 connects the Chebyshev auxiliary integer with Haar constant terms and proves the prime-wise congruence lift. The unshifted Hankel determinant has height $(h-1)\log2$ and only the prime $2$, while a shifted matrix restoring the interval prime factors has leading height $nh\log4$ at the required multiplicity. Rubinstein v2's height-two inverse-logarithm integrality is rederived, and the Gauss-weight improvement is derived from the stated B4 premise. The new work supplies no common auxiliary integer at the ideal dyadic budget. If a uniform budget were proved, the strict prime interval and the prime powers would give a one-sided Chebyshev estimate with the correct Landau test and a conditional annulus bound. The formal v22 Li orientation remains queued for the next manuscript revision. [Round 65 assessment](v22-chebyshev-circle-height-engine.md)

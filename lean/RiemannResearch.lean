@@ -7286,3 +7286,140 @@ theorem energy_le_exp_of_deriv_le (energy energy' budget rate : ℝ → ℝ)
 #print axioms energy_le_exp_of_deriv_le
 
 end RiemannResearch
+
+namespace RiemannResearch
+
+open Finset
+
+/-- The strict upper dyadic prime product divides the central binomial coefficient. -/
+theorem dyadicPrimeProduct_dvd_centralBinom (n : ℕ) :
+    (∏ p ∈ Ico (n + 1) (2 * n + 1) with p.Prime, p) ∣ n.centralBinom := by
+  apply Finset.prod_primes_dvd
+  · intro p hp
+    exact (mem_filter.mp hp).2.prime
+  · intro p hp
+    obtain ⟨hpI, hpPrime⟩ := mem_filter.mp hp
+    have hlo : n < p := by have := (mem_Ico.mp hpI).1; omega
+    have hhi : p ≤ n + n := by have := (mem_Ico.mp hpI).2; omega
+    simpa only [Nat.centralBinom_eq_two_mul_choose, two_mul] using
+      hpPrime.dvd_choose_add hlo hlo hhi
+
+/-- The elementary Chebyshev budget and both endpoints of the dyadic interval. -/
+theorem dyadicPrimeProduct_le_four_pow (n : ℕ) :
+    (∏ p ∈ Ico (n + 1) (2 * n + 1) with p.Prime, p) ≤ n.centralBinom ∧
+      n.centralBinom ≤ 4 ^ n := by
+  refine ⟨Nat.le_of_dvd (Nat.centralBinom_pos n) (dyadicPrimeProduct_dvd_centralBinom n), ?_⟩
+  rcases n.eq_zero_or_pos with rfl | hn
+  · simp
+  · have he : (2 : ℕ) ^ (2*n) = 4 ^ n := by rw [pow_mul]; rfl
+    simpa only [Nat.centralBinom_eq_two_mul_choose, he] using
+      (Nat.choose_le_two_pow (2 * n) n (by omega)).le
+
+/-- Each prime in the strict upper dyadic interval contributes exactly one. -/
+theorem factorization_centralBinom_of_dyadic {n p : ℕ} (hp : p.Prime)
+    (hlo : n < p) (hhi : p ≤ 2 * n) : n.centralBinom.factorization p = 1 := by
+  have hd : p ∣ n.centralBinom := by
+    simpa only [Nat.centralBinom_eq_two_mul_choose, two_mul] using
+      hp.dvd_choose_add hlo hlo (by omega : p ≤ n+n)
+  have hlo' := (hp.dvd_iff_one_le_factorization (Nat.centralBinom_ne_zero n)).mp hd
+  have hp2 := hp.two_le
+  have hlarge : 2 * n < p ^ 2 := by nlinarith
+  exact le_antisymm (Nat.factorization_choose_le_one hlarge) hlo'
+
+/-- The archimedean cost and all local natural-number multiplicities scale together. -/
+theorem centralBinom_power_height (n m p : ℕ) :
+    Real.log ((n.centralBinom ^ m : ℕ) : ℝ) = (m : ℝ) * Real.log n.centralBinom ∧
+      (n.centralBinom ^ m).factorization p = m * n.centralBinom.factorization p := by
+  simp [Nat.factorization_pow, Real.log_pow]
+
+/-- A circle power relabels integral Laurent exponents. -/
+noncomputable def laurentCirclePower (R : Type*) [CommRing R] (m : ℕ) :
+    AddMonoidAlgebra R ℤ →+* AddMonoidAlgebra R ℤ :=
+  AddMonoidAlgebra.mapDomainRingHom R
+    ({ toFun := fun i : ℤ => m • i
+       map_zero' := by simp
+       map_add' := fun a b => nsmul_add _ _ _ } : ℤ →+ ℤ)
+
+theorem laurentCirclePower_constantCoeff (R : Type*) [CommRing R] (m : ℕ)
+    (hm : 0 < m) (P : AddMonoidAlgebra R ℤ) :
+    laurentCirclePower R m P 0 = P 0 := by
+  have hinj : Function.Injective (fun i : ℤ => m • i) := by
+    intro a b h
+    simp only [nsmul_eq_mul] at h
+    exact mul_left_cancel₀ (Nat.cast_ne_zero.mpr hm.ne') h
+  change Finsupp.mapDomain (fun i : ℤ => m • i) P 0 = P 0
+  simpa only [smul_zero] using Finsupp.mapDomain_apply hinj P 0
+
+/-- In residue characteristic p the Laurent exponent map agrees with Frobenius. -/
+theorem laurentCirclePower_eq_frobenius (p : ℕ) [Fact p.Prime]
+    (P : AddMonoidAlgebra (ZMod p) ℤ) :
+    laurentCirclePower (ZMod p) p P = P ^ p := by
+  let f : ZMod p →+* AddMonoidAlgebra (ZMod p) ℤ := AddMonoidAlgebra.singleZeroRingHom
+  have hf : Function.Injective f := by
+    intro a b h
+    simpa [f, AddMonoidAlgebra.singleZeroRingHom] using congrArg (fun Q : AddMonoidAlgebra _ ℤ => Q 0) h
+  letI : CharP (AddMonoidAlgebra (ZMod p) ℤ) p := charP_of_injective_ringHom hf p
+  induction P using Finsupp.induction_linear with
+  | zero => simp [Fact.out (p := p.Prime).ne_zero]
+  | add P Q hP hQ =>
+    rw [map_add, hP, hQ, add_pow_char]
+  | single j a =>
+    change laurentCirclePower (ZMod p) p (AddMonoidAlgebra.single j a) =
+      (AddMonoidAlgebra.single j a) ^ p
+    rw [AddMonoidAlgebra.single_pow, ZMod.pow_card]
+    exact Finsupp.mapDomain_single
+
+/-- One p-power increases an existing p-adic congruence at positive depth. -/
+theorem primePower_dvd_pow_sub_pow_succ {R : Type*} [CommRing R] {p k : ℕ}
+    (hp : p.Prime) (hk : 0 < k) {x y : R} (h : (p : R)^k ∣ x-y) :
+    (p : R)^(k+1) ∣ x^p-y^p := by
+  have hle : k + 1 ≤ k * p := by
+    have := Nat.mul_le_mul_left k hp.two_le
+    omega
+  have h₁ : (p : R)^(k+1) ∣ (x-y)^p := by
+    apply (pow_dvd_pow _ hle).trans
+    simpa only [pow_mul] using pow_dvd_pow_of_dvd h p
+  have h₂ : (p : R)^(k+1) ∣ (p : R) * (x-y) := by
+    rw [pow_succ, mul_comm ((p : R)^k)]
+    exact mul_dvd_mul_left _ h
+  simpa only [sub_add_cancel] using Nat.Prime.dvd_add_pow_sub_pow_of_dvd (x-y) y hp h₁ h₂
+
+/-- Iteration lifts a first Frobenius congruence before applying any coefficient readout. -/
+theorem frobeniusDifference_primePower_dvd {R : Type*} [CommRing R] {p : ℕ}
+    (hp : p.Prime) (a b : R) (h : (p : R) ∣ a^p-b) (k : ℕ) :
+    (p : R)^(k+1) ∣ a^(p^(k+1))-b^(p^k) := by
+  induction k with
+  | zero => simpa using h
+  | succ k ih =>
+    change (p : R) ^ (k+1+1) ∣ a^(p^(k+1+1))-b^(p^(k+1))
+    rw [pow_succ p (k+1), pow_mul a, pow_succ p k, pow_mul b]
+    exact primePower_dvd_pow_sub_pow_succ hp (Nat.succ_pos k) ih
+
+/-- A finite height certificate gives its proposed dyadic budget after dividing by the multiplicity. -/
+theorem dyadic_logBudget_of_height_certificate (n m : ℕ) (hm : 0 < m)
+    (A : ℤ) (hA : A ≠ 0) (C : ℝ)
+    (hdvd : ∀ p ∈ ((Ico (n + 1) (2 * n + 1)).filter Nat.Prime), p ^ m ∣ A.natAbs)
+    (hHeight : Real.log A.natAbs ≤ (m : ℝ) * n + C * ((n : ℝ) + (m : ℝ)^2)) :
+    (∑ p ∈ Ico (n + 1) (2 * n + 1) with p.Prime, Real.log p) ≤
+      (n : ℝ) + C * ((n : ℝ) / (m : ℝ) + (m : ℝ)) := by
+  have h := (arithmeticHeight_divisibility_le A hA
+    ((Ico (n + 1) (2 * n + 1)).filter Nat.Prime) (fun _ => m)
+    (fun _ hp => (mem_filter.mp hp).2) hdvd).trans hHeight
+  rw [← Finset.mul_sum] at h
+  have hmR : 0 < (m : ℝ) := Nat.cast_pos.mpr hm
+  apply (mul_le_mul_left hmR).mp
+  convert h using 1
+  field_simp [hmR.ne']
+  <;> ring
+
+#print axioms dyadicPrimeProduct_dvd_centralBinom
+#print axioms dyadicPrimeProduct_le_four_pow
+#print axioms factorization_centralBinom_of_dyadic
+#print axioms centralBinom_power_height
+#print axioms laurentCirclePower_constantCoeff
+#print axioms laurentCirclePower_eq_frobenius
+#print axioms primePower_dvd_pow_sub_pow_succ
+#print axioms frobeniusDifference_primePower_dvd
+#print axioms dyadic_logBudget_of_height_certificate
+
+end RiemannResearch

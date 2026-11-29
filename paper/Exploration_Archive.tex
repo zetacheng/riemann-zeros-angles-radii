@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[P-]{Angles_and_Radii_of_the_Riemann_Zeros}
+
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{Angles and Radii of the Riemann Zeros}\fancyhead[R]{Exploration archive}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+
+\title{Angles and Radii of the Riemann Zeros:\\ Exploration Archive}
+\author{Zeta Hoi-Ho Cheng}
+\date{Companion to version 25 --- 29 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This archive keeps, unchanged, the explorations that were removed from the main text of \emph{Angles and Radii of the Riemann Zeros} in version~25 because they did not lead toward a proof: Section~1 below was Section~17 of versions~13--24 (counting, the de Bruijn--Newman heat flow, the phase-transition and buffer tests, and the Lee--Yang analogy); Parts~I--V below were Parts~VI--X of versions~17--24; and the last section was Section~45 of version~24 (radial annihilation). Section, table and figure numbers marked ``of the paper'' refer to version~25. Appendix~A of the paper summarises each item and why it was set aside. Authorship is as recorded there and in \texttt{CONTRIBUTIONS\_LOG.md}: Section~1 was written by Claude; Parts~I--V and the last section were developed by ChatGPT and Codex from directions proposed by the author, and the last section was edited into the paper by Claude.
+
+\section{Counting, spacing and a critical point}\label{sec:critical}
+Section~\ref{P-sec:angle-radius} of the paper separated the information carried by the angles from that carried by the radii. There are, however, known mechanisms by which statements about the angles constrain the radius. They are all arguments of a ``budget'' or ``rigidity'' type, and this section examines them, at the author's suggestion, in the language of a phase transition.
+
+\paragraph{Counting.} The total number $N(T)$ of zeros with $0<\gamma\le T$ in the whole strip can be computed by the argument principle, $N(T)=\theta(T)/\pi+1+\pi^{-1}\arg\zeta(\tfrac12+iT)$, without locating any zero. The zeros on the line can be counted one by one as sign changes of the real function $Z(t)$. Off-line zeros occur in pairs reflected across the line and produce no sign changes. If the two counts agree, no zero up to height $T$ lies off the line: the angles on the circle exhaust the budget. This is Turing's method \cite{Turing1953}, behind every numerical verification. Table~\ref{tab:count} shows our counts, which agree at every height tested (grid step $0.02$, with a scan for unresolved close pairs; not interval-certified). Within its range the conclusion is the best possible; beyond $T$ it says nothing, so it is complementary to, not comparable with, a uniform bound such as the announced $0.874957$. Levinson and Conrey made the counting analytic, proving that more than a third and then more than two fifths of the zeros lie on the line \cite{Levinson1974,Conrey1989}; even a proportion of $100\%$ would leave room for a set of exceptions of density zero.
+
+\begin{table}[ht]\centering\small
+\caption{Number of zeros up to height $T$ from the argument principle, against sign changes of $Z(t)$ on the critical line.}\label{tab:count}
+\begin{tabular}{lrrrrr}
+\toprule
+$T$ & 100 & 250 & 500 & 1000 & 1500\\
+\midrule
+$N(T)$, argument principle & 29 & 108 & 269 & 649 & 1069\\
+sign changes of $Z$ on the line & 29 & 108 & 269 & 649 & 1069\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Spacing and the heat flow.} Counting must be repeated at every height. Spacing can work at all heights, but only after a deformation. The de Bruijn--Newman family $H_t$, with $H_0(z)=\frac18\xi(\frac12+\frac{iz}2)$, has real zeros $z=2\gamma$ at $t=0$, and while they remain simple and real they move by $dz_k/dt=2\sum_{j\ne k}(z_k-z_j)^{-1}$. This is the gradient flow of a logarithmic gas: forward in $t$ the zeros repel, while backward a pair at distance $d$ obeys $d(d^2)/dt=8$ and collides at $t=-d^2/8=-\Delta\gamma^2/2$, after which the two zeros are complex. We run this flow as a \emph{finite-cluster approximation}: only the first $1200$ zeros are used, the zeros above them are ignored, and clusters are integrated with a free boundary. In this approximation the closest pair ($\gamma=1329.04$, $\Delta\gamma=0.1615$) collides at $t\approx-0.0132$. The isolated-pair value is $-0.013041$, and clusters of $12$, $42$, $162$, $322$ and all $1200$ zeros centred on the pair give $-0.013172$, $-0.013187$, $-0.013191$, $-0.013192$ and $-0.013193$. A density estimate puts the effect of the omitted zeros above the $1200$th on the initial rate of change of the gap at a relative $4\times10^{-5}$. These are statements about a truncated zero dynamics. They are not statements about the full infinite-zero deformation, whose collision times we have not bounded. The earliest collision in successive windows of $100$ zeros moves from $t\approx-0.31$ near $\gamma\approx150$ to $-0.013$ near $\gamma\approx1360$. Forward to $t=0.05$ and $0.2$, the smallest normalised gap rises from $0.138$ to $0.295$ and $0.486$. For $t>0$ the spacing becomes regular enough for an asymptotic argument at large heights, and Polymath~15 used this to prove $\Lambda\le0.22$ \cite{Polymath2019}. At $t=0$, if the zeros follow the GUE model, normalised gaps smaller than any fixed constant occur with positive density, so collisions are expected arbitrarily close to $t=0$; this is a heuristic, not inferred from our finite sample. What is proved, without that model, is the theorem $\Lambda\ge0$ of Rodgers and Tao \cite{RodgersTao2020}. The Riemann Hypothesis is equivalent to $\Lambda=0$.
+
+\paragraph{A critical point.} In the language of phase transitions, $t$ is a control parameter: for $t\ge\Lambda$ all zeros are real, and for $t<\Lambda$ some are complex. With the number $N$ of zeros as system size, the order parameter $m(t)=\max\mathrm{Im}\,z(t)$ switches on with a square-root onset $m\approx\sqrt{2(t^*-t)}$, the generic fold of two real roots into a complex pair. The apparent critical point $t_c(N)$, the backward collision closest to $0$, rises from $-1.05$ for $N=30$ to $-0.013$ for $N=1199$ (Figure~\ref{fig:phase}). The smallest normalised gap falls roughly like a power of $N$, as for the extreme gaps of GUE \cite{BenArousBourgade2013}; with one sequence of $1200$ zeros the exponents are only loosely determined ($N^{-0.41}$ for $\zeta$ and $N^{-0.27}$ for $40$ GUE samples, against $N^{-1/3}$ in theory). Two cautions apply. First, $t_c(N)<0$ is built into the data, since the zeros used are known to lie on the line; the informative part is the rate, which is the statistics of the smallest gaps. Second, the experiment illustrates the mechanism behind $\Lambda\ge0$, which is proved, not the Riemann Hypothesis, which is $\Lambda\le0$. An off-line zero beyond the computed range would appear as a sudden jump of $t_c(N)$ above $0$, not as a continuous approach, and finite-size scaling cannot foresee it.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{figures/fig11_phase.pdf}
+\caption{The heat flow as a phase transition, from the first $1200$ zeros. (a) Order parameter $\max\mathrm{Im}\,z$ against $t$ for $N=100$, $300$, $1199$. (b) Apparent critical point $|t_c(N)|$. (c) Smallest normalised gap for $\zeta$ and for $40$ GUE samples.}\label{fig:phase}
+\end{figure}
+
+\paragraph{No latent heat.} The author asked whether, as in a first-order transition, a critical regime might be entered before the phase changes, absorbing the approach and so preventing a crossing. Following the closest pair backward, in the same finite-cluster approximation, the squared gap decreases linearly to the collision, with slope $7.89$ against $8$ for an isolated pair and a deviation from linearity of at most $0.3\%$. The barrier $-2\log d$ of the logarithmic gas diverges too weakly to slow the flow. The transition behaves as a continuous one, without latent heat. More decisively, a buffer of positive width, one that kept the zeros real under small backward deformations, would mean $\Lambda<0$, which the Rodgers--Tao theorem excludes. If the Riemann Hypothesis holds, which is now the content of a formally verified proof (Section~\ref{P-sec:verified} of the paper), the protection at $t=0$ must therefore have zero width: an exact structural constraint, a ``hard wall'', not a margin.
+
+\paragraph{A hard wall that exists: Lee--Yang.} Statistical mechanics has a theorem of exactly this kind. For the Ising model with ferromagnetic couplings, every zero of the partition function in the fugacity $z=e^{-2\beta h}$ lies on the unit circle \cite{LeeYang1952}. We computed the partition polynomial of the $4\times4$ periodic Ising model exactly and found its roots to $60$ digits (Table~\ref{tab:leeyang}, Figure~\ref{fig:leeyang}). All four polynomials are palindromic, the symmetry $z\leftrightarrow1/z$ being the analogue of the functional equation, but only the ferromagnetic ones have their zeros on the circle. With antiferromagnetic or mixed couplings the zeros leave in pairs reflected across the circle, the shape of the impurities of Section~\ref{P-sec:impurities} of the paper; this is the statistical-mechanics counterpart of the Davenport--Heilbronn example. The proof of Lee and Yang gives each spin its own fugacity, which parallels one circle per prime (Section~\ref{P-sec:torus} of the paper). It establishes a zero-free property for each local factor and joins the factors by an algebraic contraction, which parallels the Euler product. For $\zeta$ two things block such an argument: there are infinitely many factors, and on the critical line their product does not converge (Section~\ref{P-sec:arms} of the paper). In the function-field case neither obstacle arises, because the zeta function is a rational function. Bost and Connes constructed a quantum statistical system with partition function $\zeta(\beta)$ and a phase transition with spontaneous symmetry breaking at $\beta=1$ \cite{BostConnes1995}, and Knauf studied a ferromagnetic number-theoretic spin chain whose conjectured approximation of $\zeta$ in the critical strip would imply the Riemann Hypothesis \cite{Knauf1998}. A Lee--Yang mechanism for $\zeta$ thus remains an open programme. The Ising computation is a structural analogy only. It constructs no stability-preserving contraction, polynomial approximation or Lee--Yang-type operator for $\zeta$, and it is no evidence that such a mechanism exists for the zeta zeros.
+
+\begin{table}[ht]\centering\small
+\caption{Zeros of the partition polynomial of the $4\times4$ periodic Ising model (16 spins, 32 bonds), computed at $60$ digits.}\label{tab:leeyang}
+\begin{tabular}{lr}
+\toprule
+couplings & $\max\bigl||z|-1\bigr|$\\
+\midrule
+ferromagnetic, $K=0.3$ & $8\times10^{-62}$\\
+ferromagnetic, random $K\in(0,1)$ & $8\times10^{-62}$\\
+antiferromagnetic, $K=-0.3$ & $64$\\
+mixed signs, $K=\pm0.5$ & $7.6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{figures/fig12_leeyang.pdf}
+\caption{Zeros of the Ising partition polynomial in the fugacity: on the unit circle for ferromagnetic couplings (blue), off it for antiferromagnetic and mixed couplings (red), with the same palindromic symmetry in all four cases.}\label{fig:leeyang}
+\end{figure}
+
+
+\part{Phase encoding and relative regularized determinants}
+
+\section{Integer multiplicity at low height cost}
+For a fixed prime $p$, Legendre's formula gives
+\[
+v_p(m!)=\sum_{k\ge1}\lfloor m/p^k\rfloor
+=\frac{m}{p-1}+O_p(\log m),
+\qquad \log(m!)=m\log m-m+O(\log m).
+\]
+Thus linear multiplicity at a fixed prime need not entail exponential logarithmic height. The central binomial coefficient $B_m=\binom{2m}{m}$ has $\log B_m=m\log4+O(\log m)$ and
+\[
+v_p(B_m)=\sum_{k\ge1}
+(\lfloor2m/p^k\rfloor-2\lfloor m/p^k\rfloor).
+\]
+Each summand is zero or one, so its multiplicity is only $O(\log m/\log p)$. These elementary constructions do not establish a prime-distribution estimate. If an independent argument gave an error $O(x/M+M\log x)$, choosing $M\asymp\sqrt{x/\log x}$ would suffice for the one-sided criterion. No such argument is supplied here.
+
+Writing $F_j(x)=\log(\lfloor x/j\rfloor!)$, the identity $\log(n!)=\sum_{j\le n}\psi(n/j)$ gives by M\"obius inversion
+\[
+\psi(x)=\sum_{j\le x}\mu(j)F_j(x).
+\]
+The signed coefficients obstruct a direct positive estimate.
+
+\section{Phase encoding and the positive background}
+For $\omega(n)$ the number of distinct prime factors,
+$\mu(n)=\mu(n)^2 e^{i\pi\omega(n)}$. The nonnegative weights
+$P_\pm(n)=(\mu(n)^2\pm\mu(n))/2$ separate the two parities exactly.
+The Fej\'er kernel $K_M(\phi)=M^{-1}|\sum_{k=0}^{M-1}e^{ik\phi}|^2$ implements the same separation for even $M$:
+$P_\pm(n)=\mu(n)^2 K_M(\pi\omega(n)+\delta_\pm)/M$, with $\delta_+=0$, $\delta_-=\pi$.
+Increasing $M$ adds no information about these two phases.
+
+For $\mathrm{Re}\,s>1$ and real $\phi$, define
+\[
+G(s,\phi)=\prod_p(1+e^{i\phi}p^{-s})
+=\sum_{n\ge1}\mu(n)^2e^{i\omega(n)\phi}n^{-s}.
+\]
+The endpoints are $G(s,0)=\zeta(s)/\zeta(2s)$ and
+$G(s,\pi)=1/\zeta(s)$. Their sum has nonnegative coefficients
+$\mu(n)^2+\mu(n)$, but its pole at $1$ prevents a direct application of Landau's theorem to the desired half-plane. The intermediate phases need not have nonnegative coefficients.
+Writing $A(x)=\sum_{n\le x}\mu(n)^2$ and $M(x)=\sum_{n\le x}\mu(n)$, the elementary square-free counting estimate
+$A(x)=x/\zeta(2)+O(\sqrt{x})$ follows from
+$\mu(n)^2=\sum_{d^2\mid n}\mu(d)$.
+Thus estimating the positive sum $A(x)+M(x)$ to within
+$O_\varepsilon(x^{1/2+\varepsilon})$ of $x/\zeta(2)$ is equivalent to the classical Mertens formulation of RH, not a proof of it. The parity cancellation remains.
+
+\section{Relative determinants and Hilbert--Schmidt regularization}
+On $\ell^2$ indexed by primes let $T(s)e_p=p^{-s}e_p$ and let $T_N$ be its restriction to the first $N$ primes. For $\mathrm{Re}\,s>0$ the finite relative determinant is
+\[
+R_N(s)=\det((I-T_N)(I+T_N)^{-1})
+=\prod_{j\le N}\frac{1-p_j^{-s}}{1+p_j^{-s}}.
+\]
+In $\mathrm{Re}\,s>1$ the trace-class limit is
+\[
+R(s)=\frac{\zeta(2s)}{\zeta(s)^2}.
+\]
+Its meromorphic continuation to $\mathrm{Re}\,s>1/2$ has poles precisely at zeros of $\zeta$ there, of twice their multiplicity, and a zero of order two at $s=1$. For finite $N$, with $U_N=(I-T_N)(I+T_N)^{-1}$,
+$\det(U_N^*U_N)=|R_N|^2>0$. This real positivity neither bounds the limit nor preserves holomorphy.
+
+\begin{proposition}
+$T(s)$ is Hilbert--Schmidt exactly for $\mathrm{Re}\,s>1/2$. In this half-plane both $\det_2(I\pm T(s))$ are holomorphic and nonvanishing, and their quotient $D(s)$ satisfies
+\[
+D(s)=\exp\left(-2\sum_{\substack{k\ge3\\ k\ {\rm odd}}}
+\frac{P(ks)}{k}\right),\qquad P(z)=\sum_p p^{-z}.
+\]
+In $\mathrm{Re}\,s>1$, $R(s)=e^{-2P(s)}D(s)$.
+\end{proposition}
+\begin{proof}
+The squared Hilbert--Schmidt norm is $\sum_p p^{-2\mathrm{Re}\,s}$, finite precisely when $2\mathrm{Re}\,s>1$ (using divergence of the sum of reciprocal primes). The diagonal entries have modulus less than one. The regularized determinants are the locally uniformly convergent products
+$\prod_p(1\pm p^{-s})e^{\mp p^{-s}}$; their logarithms converge normally by the quadratic remainder estimate on compact subsets. Subtracting the logarithms cancels even powers and the linear term, giving the stated odd-power series. Restoring the linear term in the absolutely convergent region proves the last identity.
+\end{proof}
+
+In fact the odd-power series extends holomorphically to $\mathrm{Re}\,s>1/3$, where it converges normally. The regularized quotient therefore has a larger natural continuation domain than the individual Hilbert--Schmidt determinants. Its nonvanishing does not constrain the zeros of $\zeta$: the entire obstruction in the right half of the critical strip is carried by the removed first-order term. More explicitly, on $\mathrm{Re}\,s>1$,
+\[
+P(s)=\log\zeta(s)-\sum_{k\ge2}\frac{P(ks)}{k}.
+\]
+The sum on the right extends holomorphically to $\mathrm{Re}\,s>1/2$. Hence controlling the singularities of the removed term is equivalent to controlling those of $\log\zeta(s)$, including its known singularity at $1$. Merely subtracting it is circular as a route to RH.
+
+\paragraph{Next proof obligation.}
+A reference operator or arithmetic construction must independently control the first-order term after removal of the known pole contribution, or yield the one-sided estimate of the preceding part. The elementary phase identities and determinant regularization locate this obligation but do not discharge it. They are classical tools combined here as an exploratory route; novelty relative to the literature has not been established.
+
+\part{Momentum conservation, spectral energy and near-resonance analysis}
+
+\section{Prime epicycles and mean-square orthogonality}
+For a finite prime cutoff $N$, write
+\[
+\Phi_N(\sigma,t)=\sum_{p\le N}p^{-\sigma}e^{-it\log p}.
+\]
+This is a generalized Fourier polynomial with epicycle radii $p^{-\sigma}$ and angular frequencies $\log p$. Unique factorization makes the frequencies rationally independent. Write $\mathcal M f=\lim_{T\to\infty}(2T)^{-1}\int_{-T}^T f(t)\,dt$ when the limit exists. Orthogonality gives
+$\mathcal M|\Phi_N|^2=\sum_{p\le N}p^{-2\sigma}$.
+The polynomials converge in the Besicovitch mean-square completion for $\sigma>1/2$, as do their formal derivatives of every fixed order, since
+$\sum_p(\log p)^{2k}p^{-2\sigma}<\infty$.
+This is convergence in a mean seminorm completion, not local convergence of the prime series or a holomorphic continuation of it.
+
+\section{Density waves and a positive energy criterion}
+Put $u=\log x$ and $X(u)=e^{-u/2}(\psi(e^u)-e^u)$.
+The explicit formula, with its usual midpoint convention at jumps, expresses $X$ as a sum of modes $-e^{(\rho-1/2)u}/\rho$ and known correction terms. A real conjugate-pair mode $y$ with $a=\beta-1/2$ satisfies
+\[
+y''-2ay'+(a^2+\gamma^2)y=0,\qquad
+\frac{d}{du}\frac{y'^2+(a^2+\gamma^2)y^2}{2}=2ay'^2.
+\]
+This is a mode identity, not an independently derived equation of motion for the prime density. Reflection symmetry pairs growth and decay, but does not imply positive energy conservation: $e^{2au}+e^{-2au}=2\cosh(2au)$ is nonconstant for $a\ne0$.
+
+Translations on $L^2(\mathbb R)$ are unitary and have self-adjoint generator $-i\,d/du$ with domain $H^1(\mathbb R)$. They preserve a positive norm but have no nonzero square-integrable eigenfunctions. No identification of their spectrum with zeta zeros has been established.
+
+\begin{proposition}
+If $\int_2^Y|\psi(x)-x|^2x^{-2}\,dx=O(\log Y)$, then RH holds.
+\end{proposition}
+\begin{proof}
+The hypothesis says $\int_{\log2}^L|X(u)|^2du=O(L)$. For every $\delta>0$, Cauchy--Schwarz on successive unit intervals shows that $\int_{\log2}^\infty |X(u)|e^{-\delta u}du<\infty$ (the interval norms are $O(\sqrt{j+1})$). Hence
+\[
+F(s)=\int_2^\infty(\psi(x)-x)x^{-s-1}dx
+\]
+is holomorphic for $\mathrm{Re}\,s>1/2$ by locally uniform domination. For $\mathrm{Re}\,s>1$,
+$F(s)=-\zeta'(s)/(s\zeta(s))-1/(s-1)+A(s)$,
+where $A$ is entire from the finite interval $[1,2]$. The pole at $1$ cancels, while any zero in the open right half of the critical strip would give a nonzero residue. Reflection symmetry then proves RH.
+\end{proof}
+The energy estimate is not established here; the elementary translation symmetry does not imply it. In fact the same proof works with any fixed polynomial bound in $L$ for the integrated energy.
+
+\section{Momentum selection and higher moments}
+\begin{proposition}
+For every positive integer $m$ and finite $N$,
+\[
+\mathcal M|\Phi_N|^{2m}
+=\sum_{\substack{(r_p):\,r_p\ge0\\\sum r_p=m}}
+\left(\frac{m!}{\prod r_p!}\right)^2
+\prod_{p\le N}p^{-2\sigma r_p}
+\le m!\left(\sum_{p\le N}p^{-2\sigma}\right)^m.
+\]
+In particular $\mathcal M|\Phi_N|^4=2(\sum_{p\le N}p^{-2\sigma})^2-\sum_{p\le N}p^{-4\sigma}$.
+\end{proposition}
+\begin{proof}
+Expansion and time averaging retain precisely the terms with
+$\sum_{j=1}^m\log p_j=\sum_{j=1}^m\log q_j$. Unique factorization makes the two multisets equal. Counting their orderings gives the formula; bounding one multinomial factor by $m!$ and applying the multinomial theorem gives the inequality.
+\end{proof}
+This exact resonance selection rule is analogous to momentum conservation. It is not a dynamical conservation law. Applying the bound to prime tails also gives convergence in each fixed Besicovitch $2m$-seminorm for $\sigma>1/2$.
+
+\section{Finite-window near-resonance: the remaining bridge}
+At finite $T$ the averaging kernel is $\sin(T\Delta)/(T\Delta)$ with $\Delta=\log(n/r)$, where $n,r$ are products of $m$ primes. For distinct products bounded by $N^m$, $|\Delta|\ge N^{-m}$ by integration of $1/x$ between the two integers. This elementary separation is not uniform as $N$ grows. The exact selection rule therefore does not control the near-resonances in the infinite spectrum on a fixed window.
+
+A continuous reference density $e^u/u$ for $u\ge\log2$ removes the known logarithmic singularity of the prime zeta function at $1$ in the Laplace transform, initially for $\mathrm{Re}\,s>1$. The resulting signed measure is the difference between the prime counting measure in log coordinates and that reference density. Its local transform estimates remain unproved. Neither finite mean moments nor subtraction of the reference alone provides the positive energy estimate above.
+
+\section{Two invariant metrics and the common spectral-space obstruction}
+For a hypothetical reflected pair $\rho_\pm=1/2\pm a+i\gamma$, consider the normalized modes $\phi_\pm(u)=e^{(\pm a+i\gamma)u}$. Set $E=|\phi_+|^2+|\phi_-|^2$ and $Q=|\phi_+|^2-|\phi_-|^2$. Then
+\[
+E'=2aQ,\qquad Q'=2aE,\qquad E^2-Q^2=4.
+\]
+The last identity is a hyperbolic invariant, not positive energy conservation. Reflection symmetry alone allows growth and decay.
+
+\begin{proposition}
+Let $A=\operatorname{diag}(a+i\gamma,-a+i\gamma)$ for real $a,\gamma$, and let $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Then $A^*J+JA=0$. A positive definite Hermitian matrix $G$ satisfying $A^*G+GA=0$ exists if and only if $a=0$.
+\end{proposition}
+\begin{proof}
+The first identity follows by multiplication. For Hermitian $G=(g_{ij})$, the diagonal entries of $A^*G+GA$ are $2ag_{11}$ and $-2ag_{22}$, and its off-diagonal entries vanish. Positive definiteness implies $g_{11},g_{22}>0$, forcing $a=0$. Conversely $G=I$ works when $a=0$.
+\end{proof}
+The positive metric alone suffices to exclude growth; the indefinite metric records the already known reflection symmetry. The two-mode construction uses the zeros as input and is not an independent arithmetic derivation of a positive metric. It is a finite-dimensional illustration of the general fact that an eigenvector of a skew-adjoint generator in a positive Hilbert space has purely imaginary eigenvalue.
+
+\section{A candidate stationary correlation kernel}
+The proposed bridge is an arithmetic construction of a kernel $K(u,v)$ satisfying
+\[
+K(u+c,v+c)=K(u,v),\qquad
+\sum_{i,j}\overline{c_i}c_j K(u_i,u_j)\ge0.
+\]
+If the kernel is continuous, its reproducing-kernel Hilbert space carries a strongly continuous unitary translation group; equivalently Bochner's theorem represents its stationary correlation function by a finite positive measure on real frequencies. To imply RH one must additionally prove that every nontrivial zero gives a nonzero mode of this same group with exponent $\rho-1/2$, or establish an equivalent pole correspondence through an independently derived transform identity. Neither positivity nor stationarity alone establishes that correspondence.
+
+For comparison, the prime Fourier mean correlation at $\sigma>1/2$ is
+\[
+K_\sigma(u,v)=\sum_p p^{-2\sigma}e^{i(u-v)\log p}.
+\]
+It is continuous, stationary and positive definite by absolute convergence and the sum-of-squares identity. Its spectral measure is supported on the prime logarithms, not identified with the zeta zeros. Subtracting a continuous reference correlation from a positive kernel need not preserve positivity; forming a Gram kernel of a residual field preserves positivity when well-defined but does not establish stationarity, finite energy, or the required zero correspondence.
+
+The unresolved task is therefore a common spectral realization, not another formal conservation law. The relative determinant of Part VI is a possible starting point, but no such realization has been proved here.
+
+\part{Multiplicative symmetry and spectral passivity}
+
+\section{The completed logarithmic derivative and its positive-real criterion}
+Write $z=s-1/2$, $\Xi_0(z)=\xi(1/2+z)$ and $H(z)=\Xi_0'(z)/\Xi_0(z)$. The functional equation implies that $\Xi_0$ is even and $H$ is odd. Pairing the zeros $\lambda=\rho-1/2$ with $-\lambda$ in the Hadamard product gives
+\[
+H(z)=\sum_{\lambda/\pm}\frac{2z}{z^2-\lambda^2},
+\]
+with multiplicities and locally normal convergence away from poles. The pairing removes the genus-one exponential factors; evenness removes the remaining linear exponential. The convergence follows from $\sum_\rho|\rho|^{-2}<\infty$.
+
+\begin{proposition}
+RH is equivalent to $H$ being holomorphic with nonnegative real part on $\mathrm{Re}\,z>0$.
+\end{proposition}
+\begin{proof}
+Under RH each paired term is $(z-i\gamma)^{-1}+(z+i\gamma)^{-1}$, whose real part is positive for $\mathrm{Re}\,z>0$. Conversely, a zero off the critical line gives, by reflection, a pole of $H$ in the right half-plane, with residue equal to its positive multiplicity. This contradicts holomorphy; even without assuming holomorphy, approaching the pole from its left gives negative real part.
+\end{proof}
+
+Define the candidate positive-real kernel
+\[
+K(z,w)=\frac{H(z)+\overline{H(w)}}{z+\overline w}.
+\]
+Under RH, pairing as above gives the absolutely convergent Gram representation
+\[
+K(z,w)=\sum_\gamma
+\frac{1}{(z-i\gamma)(\overline w+i\gamma)},
+\]
+where signed ordinates are counted with multiplicity. Conversely positivity on the diagonal wherever defined forces $\mathrm{Re}\,H(z)\ge0$ and excludes interior poles by the preceding argument. This is an equivalent positivity criterion, not an unconditional construction of a positive kernel.
+
+For $\mathrm{Re}\,s>1$ the same response has the arithmetic representation
+\[
+H(z)=\frac1s+\frac1{s-1}-\frac12\log\pi+
+\frac12\frac{\Gamma'(s/2)}{\Gamma(s/2)}
+-\sum_{n\ge2}\Lambda(n)n^{-s}.
+\]
+The pole at $s=1$ cancels in the completed response. The relative determinant of Part VI gives
+$\tfrac12 R'/R=\zeta'(2s)/\zeta(2s)-\zeta'(s)/\zeta(s)$;
+in $\mathrm{Re}\,s>1/2$ the first term is holomorphic, while the second has the known pole at $1$ and any hypothetical off-line zero poles. Thus the relative determinant isolates the relevant zero singularities but does not prove positivity.
+
+\section{The full multiplicative phase symmetry}
+Unique factorization identifies the multiplicative group of positive rationals with the direct sum $\bigoplus_p\mathbb Z$ via the valuation vector $(v_p(n))_p$. Positive integers correspond to its nonnegative cone. The logarithm is the injective additive projection $\log n=\sum_p v_p(n)\log p$ on this group. Its compact character group is
+\[
+\mathcal G=\prod_p U(1),\qquad
+\chi_{\boldsymbol\theta}(n)=\exp(i\sum_p v_p(n)\theta_p).
+\]
+The one-parameter path $\theta_p=-t\log p$ is dense by rational independence on every finite coordinate projection. Haar orthogonality of the characters reproduces the exact momentum selection rules of Part VII. This is a kinematic symmetry of the multiplicative group, not a derived physical conservation law.
+
+\section{Local Cayley passivity and the critical energy threshold}
+For each prime put $r_p(s)=p^{-s}$ and
+\[
+C_p(s)=\frac{1+r_p(s)}{1-r_p(s)},\qquad
+\mathrm{Re}\,C_p(s)=\frac{1-p^{-2\sigma}}{|1-p^{-s}|^2}>0
+\quad(\sigma=\mathrm{Re}\,s>0).
+\]
+Thus each Euler factor admits a positive-real Cayley response, without RH. Equivalently its reflection amplitude is contractive in this half-plane. The sum of squared reflection amplitudes is finite exactly for $\sigma>1/2$ (using divergence of the reciprocal-prime sum at the boundary). This threshold agrees with the reflection centre of the functional equation, but the agreement alone imposes no restriction on zero locations.
+
+\section{The composition and renormalization obstruction}
+The finite sum of local positive-real responses with positive weights is positive-real, but the unweighted infinite sum diverges because $C_p(s)\to1$. Subtracting the constant background yields
+$C_p-1=2p^{-s}/(1-p^{-s})$, which need not have nonnegative real part. Removing also the linear term yields
+\[
+C_p-1-2p^{-s}=\frac{2p^{-2s}}{1-p^{-s}},
+\]
+whose sum converges locally normally for $\sigma>1/2$, but whose real part likewise need not be nonnegative. For example a purely imaginary nonzero $r_p$ makes the real part of the latter expression negative. The first-order term is precisely the obstruction already identified in Part VI.
+
+A possible next step is a scattering composition of the local contractive amplitudes, with an independently justified normalization and a completed response equal to $H$ (or a transform with the same zero poles). Such a composition must preserve passivity, have a well-defined infinite limit, and establish the exact arithmetic-to-spectral identity. None of these joint requirements has been established here. In particular local Cayley passivity does not imply passivity of the completed zeta response. The remaining question is whether the full multiplicative phase symmetry can supply this missing positive realization.
+
+\part{Positive multiplicative measures and relative radial energy}
+
+\section{Scattering dilation and positive multiplicative measures}
+For $r=p^{-s}$ with $\mathrm{Re}\,s>0$, the matrix
+\[
+S_p=\begin{pmatrix}r&\sqrt{1-|r|^2}\\
+\sqrt{1-|r|^2}&-\bar r\end{pmatrix}
+\]
+is unitary pointwise. It is not holomorphic in $s$. For two scalar two-port systems the Redheffer composition has transmission $t_{12}=t_2t_1/(1-r'_1r_2)$ when the denominator is nonzero. This is not an identification of the Euler product with a coherent cascade. In an independent-channel model the product of transmission probabilities is $\prod_p(1-p^{-2\sigma})=1/\zeta(2\sigma)$ for $\sigma>1/2$, and is zero for $0<\sigma\le1/2$.
+
+On the product Haar probability space of Part VIII put $r_p=p^{-\sigma}$ and
+\[
+W_p(\theta)=\frac{1-r_p^2}{|1-r_pe^{i\theta}|^2},\qquad
+W_N=\prod_{p\le N}W_p(\theta_p).
+\]
+The Poisson kernel has mean one and second moment $(1+r_p^2)/(1-r_p^2)$ by Fourier orthogonality. Independence therefore makes $W_N$ a positive mean-one martingale, with
+\[
+\mathbb E W_N^2=\prod_{p\le N}\frac{1+p^{-2\sigma}}{1-p^{-2\sigma}}.
+\]
+For $\sigma>1/2$ it converges in $L^2$ and almost surely to a nonnegative mean-one limit with second moment $\zeta(2\sigma)^2/\zeta(4\sigma)$. For $0<\sigma\le1/2$ the second moments diverge. This is a statement on the product probability space, not on the distinguished dense one-parameter orbit.
+
+For fixed positive integer $m$, the normalized factors $W_p^m/\mathbb E W_p^m$ also define a mean-one martingale. Their second moments are $1+2m^2r_p^2+O_m(r_p^4)$, by expanding the Poisson kernel and integrating. Thus the same $L^2$ threshold holds. The expansion $(1-r)^{-m}=\sum_{k\ge0}\binom{m+k-1}{k}r^k$ counts distributions of $k$ excitations among $m$ labelled channels; no canonical arithmetic channel multiplicity is asserted.
+
+\section{Cyclic weights and arithmetic fluctuation energy}
+With $L_p=\log p$, the identity
+\[
+-\frac{d}{ds}\log(1-e^{-sL_p})^{-1}
+=\sum_{k\ge1}\frac{kL_p}{k}e^{-skL_p}
+\]
+explains the cancellation of the logarithmic repetition weight $1/k$ against the repeated length $kL_p$. Summing for $\mathrm{Re}\,s>1$ gives $-\zeta'/\zeta$. The closed-orbit interpretation is an analogy.
+Haar orthogonality of the distinct characters $e^{ik\theta_p}$ yields the squared norm
+\[
+\mathcal E(\sigma)=\sum_p\frac{(\log p)^2}{p^{2\sigma}-1}
+=\sum_{n\ge2}\Lambda(n)^2n^{-2\sigma}.
+\]
+It is finite exactly for $\sigma>1/2$. Writing $u=2\sigma$, one has
+\[
+\mathcal E(u/2)=(\log\zeta)''(u)
+-\sum_p\sum_{k\ge2}(k-1)(\log p)^2p^{-ku}.
+\]
+The correction is holomorphic for $\mathrm{Re}\,u>1/2$. The Laurent expansion at $u=1$ gives $\mathcal E(u/2)=(u-1)^{-2}+O(1)$ as $u\downarrow1$, and subtraction of this pole gives a local holomorphic extension. The subtracted quantity has no established positivity.
+
+\section{Oscillator analogy and reflection-paired relative energy}
+An auxiliary oscillator with levels $(k+1/2)L_p$ has partition function $[2\sinh(sL_p/2)]^{-1}$ for $\mathrm{Re}\,s>0$. Its negative logarithmic derivative is $(L_p/2)\coth(sL_p/2)$, odd and positive-real in the right half-plane. Its reflection centre is zero, not $1/2$. The vacuum sum $\tfrac12\sum_p L_p$ diverges; its regulator $\tfrac12\sum_p L_pp^{-\varepsilon}=-P'(\varepsilon)/2$ is defined for $\varepsilon>1$. This auxiliary model does not derive a physical vacuum from arithmetic.
+
+Independently, set $s=1/2+z$, $a=\mathrm{Re}\,z$ and define $r_{p,\pm}=p^{-1/2\mp z}$. Their product is $1/p$. The sum of squared moduli is $2p^{-1}\cosh(2aL_p)$, minimized uniquely at $a=0$. Subtracting this minimum gives
+\[
+V_N(a)=4\sum_{p\le N}p^{-1}\sinh^2(aL_p)\ge0.
+\]
+For fixed $a\ne0$ the summands are asymptotic to $p^{-1+2|a|}$, so the limit is infinite; for $a=0$ it is zero. The curvature is
+\[
+V_N''(0)=8\sum_{p\le N}\frac{(\log p)^2}{p}
+\sim4(\log N)^2
+\]
+by partial summation and the prime number theorem. This is a rigorous stiffness statement for the chosen auxiliary energy, not a statement about the energy of zeta zeros.
+
+\section{The constraint projection and its limitation}
+For any self-adjoint operator $A$ on a Hilbert space, bounded spectral calculus defines $e^{-\tau V_N(A)}$ for $\tau>0$. Pointwise convergence of the multipliers and dominated convergence against each vector's spectral measure give
+\[
+\mathrm{s}\!-\!\lim_{N\to\infty}e^{-\tau V_N(A)}
+=\mathbf 1_{\{0\}}(A).
+\]
+This is the orthogonal projection onto $\ker A$. It is zero if zero is not an eigenvalue, including multiplication by the radial coordinate on ordinary Lebesgue $L^2$. A nontrivial constrained space and its exact correspondence with all completed zeta zeros must be independently constructed. Requiring every zero to have finite $V_\infty$ is already equivalent to RH and cannot serve as an independent premise. Quantum uncertainty, measurement collapse, and gauge constraints are possible analogies only; computation does not alter the locations of zeros.
+
+\part{Arithmetic uncertainty and paired-channel constraints}
+
+\section{Prime shifts and arithmetic uncertainty}
+On $\ell^2(\mathbb N)$ let $D|n\rangle=(\log n)|n\rangle$ and $S_p|n\rangle=|pn\rangle$. On the finite-support core, and by extension on the domain of $D$,
+\[
+[D,S_p]=(\log p)S_p,\qquad
+[D,S_p^\dagger]=-(\log p)S_p^\dagger.
+\]
+The bounded self-adjoint quadratures $X_p=(S_p+S_p^\dagger)/2$ and $Y_p=(S_p-S_p^\dagger)/(2i)$ satisfy
+\[
+[D,X_p]=i(\log p)Y_p,\qquad [D,Y_p]=-i(\log p)X_p.
+\]
+Robertson's inequality for normalized vectors in the domain of $D$ therefore implies
+\[
+(\Delta D)^2((\Delta X_p)^2+(\Delta Y_p)^2)
+\ge\frac{(\log p)^2}{4}|\langle S_p\rangle|^2.
+\]
+Since $S_p^\dagger S_p=I$ and $S_p S_p^\dagger=I-Q_p$, where $Q_p$ projects onto integers not divisible by $p$, one also has $[X_p,Y_p]=-iQ_p/2$. In the arithmetic vacuum $\Omega=|1\rangle$, both quadratures have zero mean and variance $1/4$, saturating their Robertson bound.
+
+For $X_N(\sigma)=\sum_{p\le N}p^{-\sigma}X_p$ and the analogous $Y_N$, orthogonality of the vectors $|p\rangle$ gives
+\[
+\operatorname{Var}_\Omega X_N(\sigma)=\operatorname{Var}_\Omega Y_N(\sigma)
+=\tfrac14\sum_{p\le N}p^{-2\sigma}.
+\]
+The vacuum variance is bounded in the cutoff exactly for $\sigma>1/2$. This does not assert convergence of the operators on the entire Hilbert space. The relative energy of Part IX satisfies the exact identity
+\[
+V_N(a)=4\bigl(\operatorname{Var}_\Omega X_N(1/2+a)
++\operatorname{Var}_\Omega X_N(1/2-a)
+-2\operatorname{Var}_\Omega X_N(1/2)\bigr).
+\]
+Thus the auxiliary radial energy is a difference of vacuum variances, not the variance of a zero's real part. Distinct prime shifts and their adjoints commute; these relations alone do not establish chaotic dynamics.
+
+\section{A single-channel conservation obstruction}
+Let $N_p|n\rangle=v_p(n)|n\rangle$. Then $D=\sum_p(\log p)N_p$ on its natural domain. Unique factorization implies that equality of total logarithmic scales implies equality of every prime occupation. In particular $D$ has simple point spectrum, and every bounded operator commuting with its spectral projections is diagonal in the integer basis. A coupling conserving $D$ exactly cannot transfer occupation between distinct integer states in this representation.
+
+\section{Paired channels and exact cancellation of fluctuations}
+On $\ell^2(\mathbb N)\otimes\ell^2(\mathbb N)$ define the diagonal self-adjoint operators $D_+=D\otimes I$, $D_-=I\otimes D$, $Q=D_+-D_-$ and $E=D_++D_-$ by their joint spectral calculus. Then
+\[
+Q|m,n\rangle=\log(m/n)|m,n\rangle,\qquad
+\ker Q=\overline{\operatorname{span}}\{|n,n\rangle:n\ge1\}.
+\]
+The paired shifts $B_p=S_p\otimes S_p$ preserve every spectral subspace of $Q$ and satisfy $[E,B_p]=2(\log p)B_p$ on the finite-support core. Consequently the bounded self-adjoint finite sum $H_N=\sum_{p\le N}g_p(B_p+B_p^\dagger)$ for real $g_p$ generates a unitary group preserving $\ker Q$.
+
+For real $\sigma>1/2$, the normalized vector
+\[
+\Psi_\sigma=\zeta(2\sigma)^{-1/2}\sum_{n\ge1}n^{-\sigma}|n,n\rangle
+\]
+belongs to the domains of both logarithmic operators and satisfies $Q\Psi_\sigma=0$. Differentiating the absolutely convergent Dirichlet series shows
+\[
+\operatorname{Var}_{\Psi_\sigma}(D_+)
+=\operatorname{Var}_{\Psi_\sigma}(D_-)
+=\operatorname{Cov}_{\Psi_\sigma}(D_+,D_-)
+=(\log\zeta)''(2\sigma).
+\]
+Hence $\operatorname{Var}_{\Psi_\sigma}(Q)=0$ identically, while the individual variances diverge as $(2\sigma-1)^{-2}$ when $\sigma\downarrow1/2$. The cancellation uses positive covariance in a difference observable. It is exact at every admissible parameter, not a subtraction of undefined infinite quantities. The formal critical vector is not normalizable; indeed $\Psi_\sigma$ converges weakly to zero by coordinatewise convergence and bounded norms, so no normalized strong limit exists.
+
+\section{Constraint-preserving interactions and the missing spectral identity}
+For a finite prime set and real coefficients $J_{pq}$, the bounded self-adjoint interaction
+\[
+H_{\rm int}=\sum_{p<q}J_{pq}(B_p^\dagger B_q+B_q^\dagger B_p)
+\]
+commutes with all spectral projections of $Q$. It allows transfers between paired occupations while preserving the difference constraint, but does not in general conserve $E$. Neither chaos nor GUE statistics follow from this construction. The coefficients and doubled representation are auxiliary choices, not derived from the functional equation.
+
+The nontrivial kernel of $Q$ supplies an example of a constrained Hilbert space with nonzero local fluctuations and exact global balance. It does not identify $Q$ with the radial displacement of a zeta zero. In particular the diagonal pairing is imposed by construction, not forced on all spectral modes of $\xi$. An independent arithmetic spectral realization, with completeness and multiplicities and an exact correspondence between the constraint and the real parts of all zeros, remains necessary. No measurement-induced change of zero locations or proof of RH is claimed.
+
+
+
+\section{Radial annihilation and auxiliary dynamics}\label{sec:annihilation}
+The author proposed that a reflected pair of zeros $\tfrac12\pm\delta+i\gamma$ might interact so that their opposite radial offsets annihilate, leaving the circle as the only stable arithmetic configuration (repository round~67, developed by ChatGPT and Codex). Reflection fixes the sum of the offsets and leaves their difference free, so a separate time is needed in which the zeros move. The de Bruijn--Newman family $H_\tau$ of Section~\ref{sec:critical} provides one \cite{deBruijn1950,Newman1976}. There a conjugate pair moves toward the real axis under its own attraction, collides with its multiplicity preserved, and separates along the axis: in the coordinates of this note, radial offset is lost and angular separation appears. For $(z-a)^2+b_0^2$ the flow is exactly $(z-a)^2+b_0^2-2\tau$. Neighbours can oppose the motion. For $(z^2+1)(z^2+4)$ the inner root $i$ initially moves away from the axis with velocity $+\tfrac13$, and its first collision happens off the axis; a pair $c\pm id$ helps the contraction of $a\pm ib$ exactly when $d^2<(a-c)^2+b^2$.
+
+None of this concerns the zeros of $\xi$ themselves. The flow changes the divisor: if $H_\tau$ and $H_0$ had the same zeros for some $\tau\ne0$, then $H_\tau=cH_0$, and Fourier injectivity would give $(e^{\tau u^2}-c)\Phi(u)=0$, impossible since $\Phi>0$. The formal heat operator on the Dirichlet series either diverges or destroys multiplicativity, since its weights satisfy $w(mn)/(w(m)w(n))=e^{(\tau/2)\log m\log n}$. A fixed-point argument would need an arithmetic evolution that leaves the zeros of $\xi$ fixed and satisfies a strict inequality $D\,K(D)>0$ for the difference $D$ of the offsets on that same object; both are missing. This is the fourth dynamical picture in this note that fails in the same way, after the buffer and latent heat of Section~\ref{sec:critical} and the damping of Section~\ref{P-sec:energyobs} of the paper. The zeros of $\xi$ do not move, and a motion in an auxiliary time proves nothing about them without a fixed point and a strict sign on the original object.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{BFHR2001} C. Bays, K. Ford, R. H. Hudson and M. Rubinstein, Zeros of Dirichlet $L$-functions near the real axis and Chebyshev's bias, \emph{J. Number Theory} \textbf{87} (2001), 54--76; doi:10.1006/jnth.2000.2601.
+\bibitem{Alpoge2026} L. Alp\"oge, announcement note and Lean archive of a proof of the Riemann Hypothesis, 20 November 2026.
+\bibitem{Bagchi1987} B. Bagchi, Recurrence in topological dynamics and the Riemann hypothesis, \emph{Acta Math. Hungar.} \textbf{50} (1987), 227--240.
+\bibitem{BenArousBourgade2013} G. Ben Arous and P. Bourgade, Extreme gaps between eigenvalues of random matrices, \emph{Ann. Probab.} \textbf{41} (2013), 2648--2681.
+\bibitem{Bombieri1974} E. Bombieri, Counting points on curves over finite fields (d'apr\`es S. A. Stepanov), S\'eminaire Bourbaki 1972/73, Exp.~430, Lecture Notes in Math. \textbf{383}, Springer, 1974, 234--241.
+\bibitem{Bombieri2000} E. Bombieri, Remarks on Weil's quadratic functional in the theory of prime numbers, I, \emph{Rend. Mat. Acc. Lincei} (9) \textbf{11} (2000), 183--233.
+\bibitem{BombieriLagarias1999} E. Bombieri and J. C. Lagarias, Complements to Li's criterion for the Riemann hypothesis, \emph{J. Number Theory} \textbf{77} (1999), 274--287.
+\bibitem{Bost1996} J.-B. Bost, P\'eriodes et isog\'enies des vari\'et\'es ab\'eliennes sur les corps de nombres (d'apr\`es D. Masser et G. W\"ustholz), S\'eminaire Bourbaki, Exp.~795, \emph{Ast\'erisque} \textbf{237} (1996), 115--161.
+\bibitem{BostConnes1995} J.-B. Bost and A. Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, \emph{Selecta Math. (N.S.)} \textbf{1} (1995), 411--457.
+\bibitem{Chebyshev1852} P. L. Chebyshev, M\'emoire sur les nombres premiers, \emph{J. Math. Pures Appl.} \textbf{17} (1852), 366--390.
+\bibitem{Conrad2005} K. Conrad, Partial Euler products on the critical line, \emph{Canad. J. Math.} \textbf{57} (2005), 267--297; doi:10.4153/CJM-2005-012-6.
+\bibitem{Conrey1989} J. B. Conrey, More than two fifths of the zeros of the Riemann zeta function are on the critical line, \emph{J. Reine Angew. Math.} \textbf{399} (1989), 1--26.
+\bibitem{Connes1999} A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, \emph{Selecta Math.} \textbf{5} (1999), 29--106.
+\bibitem{ConnesConsani2021} A. Connes and C. Consani, Weil positivity and trace formula, the archimedean place, \emph{Selecta Math. (N.S.)} \textbf{27} (2021), no.~4; arXiv:2006.13771.
+\bibitem{CCM2023} A. Connes, C. Consani and H. Moscovici, Zeta zeros and prolate wave operators, arXiv:2310.18423.
+\bibitem{CCM2025} A. Connes, C. Consani and H. Moscovici, Zeta spectral triples, arXiv:2511.22755.
+\bibitem{Davenport2000} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics \textbf{74}, Springer, 2000.
+\bibitem{deBruijn1950} N. G. de Bruijn, The roots of trigonometric integrals, \emph{Duke Math. J.} \textbf{17} (1950), 197--226.
+\bibitem{DavenportHeilbronn1936} H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet series, \emph{J. London Math. Soc.} \textbf{11} (1936), 181--185 and 307--312.
+\bibitem{DMV2006} H. G. Diamond, H. L. Montgomery and U. M. A. Vorhauer, Beurling primes with large oscillation, \emph{Math. Ann.} \textbf{334} (2006), 1--36.
+\bibitem{FordMengZaharescu} K. Ford, X. Meng and A. Zaharescu, Simultaneous distribution of the fractional parts of Riemann zeta zeros, arXiv:1511.06814.
+\bibitem{FordSoundararajanZaharescu} K. Ford, K. Soundararajan and A. Zaharescu, On the distribution of imaginary parts of zeros of the Riemann zeta function, II, arXiv:0805.2745.
+\bibitem{FordZaharescu2005} K. Ford and A. Zaharescu, On the distribution of imaginary parts of zeros of the Riemann zeta function, \emph{J. reine angew. Math.} \textbf{579} (2005), 145--158.
+\bibitem{Fujii1976} A. Fujii, On the zeros of Dirichlet $L$-functions, III, \emph{Trans. Amer. Math. Soc.} \textbf{219} (1976), 347--349.
+\bibitem{Groskin2026} A. Groskin, A finite Guinand--Weil dictionary and archimedean tail order for the truncated Weil quadratic form, arXiv:2607.02828.
+\bibitem{Guide2026} Anonymous, The proof of the Riemann hypothesis announced by L. Alp\"oge: a guide to its architecture, \url{https://nasqret.github.io/riemann-rev/guide/proof-guide.pdf}, accessed 21 November 2026.
+\bibitem{Hlawka1975} E. Hlawka, \"Uber die Gleichverteilung gewisser Folgen, welche mit den Nullstellen der Zetafunktionen zusammenh\"angen, \emph{Sitzungsber. \"Osterr. Akad. Wiss. Math.-Naturwiss. Kl. Abt. II} \textbf{184} (1975), 459--471.
+\bibitem{Honda1968} T. Honda, Isogeny classes of abelian varieties over finite fields, \emph{J. Math. Soc. Japan} \textbf{20} (1968), 83--95.
+\bibitem{Ingham1932} A. E. Ingham, \emph{The Distribution of Prime Numbers}, Cambridge Tracts in Mathematics \textbf{30}, Cambridge University Press, 1932.
+\bibitem{KaczorowskiPintz1986} J. Kaczorowski and J. Pintz, Oscillatory properties of arithmetical functions.~I, \emph{Acta Math. Hungar.} \textbf{48} (1986), 173--185.
+\bibitem{KatzSarnak1999} N. M. Katz and P. Sarnak, Zeroes of zeta functions and symmetry, \emph{Bull. Amer. Math. Soc.} \textbf{36} (1999), 1--26.
+\bibitem{Knauf1998} A. Knauf, The number-theoretical spin chain and the Riemann zeroes, \emph{Comm. Math. Phys.} \textbf{196} (1998), 703--731.
+\bibitem{Landau1912} E. Landau, \"Uber die Nullstellen der Zetafunktion, \emph{Math. Ann.} \textbf{71} (1912), 548--564.
+\bibitem{LeanStatement2026} Lean FRO and Mathlib Initiative, joint statement on L. Alp\"oge's proof of the Riemann Hypothesis, 21 November 2026.
+\bibitem{LeeYang1952} T. D. Lee and C. N. Yang, Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model, \emph{Phys. Rev.} \textbf{87} (1952), 410--419.
+\bibitem{Levinson1974} N. Levinson, More than one third of zeros of Riemann's zeta-function are on $\sigma=1/2$, \emph{Adv. Math.} \textbf{13} (1974), 383--436.
+\bibitem{Li1997} X.-J. Li, The positivity of a sequence of numbers and the Riemann hypothesis, \emph{J. Number Theory} \textbf{65} (1997), 325--333.
+\bibitem{Littlewood1914} J. E. Littlewood, Sur la distribution des nombres premiers, \emph{C. R. Acad. Sci. Paris} \textbf{158} (1914), 1869--1872.
+\bibitem{Liu2026} B. Liu, Improved zero-free half-planes for the quasi-Riemann hypothesis, arXiv:2610.12234.
+\bibitem{Meyer2005} R. Meyer, On a representation of the idele class group related to primes and zeros of $L$-functions, \emph{Duke Math. J.} \textbf{127} (2005), 519--595; doi:10.1215/S0012-7094-04-12734-4.
+\bibitem{Montgomery1973} H. L. Montgomery, The pair correlation of zeros of the zeta function, in \emph{Analytic Number Theory}, Proc. Sympos. Pure Math. \textbf{24}, Amer. Math. Soc., 1973, 181--193.
+\bibitem{Newman1976} C. M. Newman, Fourier transforms with only real zeros, \emph{Proc. Amer. Math. Soc.} \textbf{61} (1976), 245--251.
+\bibitem{Odlyzko1987} A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, \emph{Math. Comp.} \textbf{48} (1987), 273--308.
+\bibitem{PlattTrudgian2021} D. Platt and T. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull. London Math. Soc.} \textbf{53} (2021), 792--797; arXiv:2004.09765.
+\bibitem{Polymath2019} D. H. J. Polymath, Effective approximation of heat flow evolution of the Riemann $\xi$ function, and a new upper bound for the de Bruijn--Newman constant, \emph{Res. Math. Sci.} \textbf{6} (2019), 31.
+\bibitem{RodgersTao2020} B. Rodgers and T. Tao, The de Bruijn--Newman constant is non-negative, \emph{Forum Math. Pi} \textbf{8} (2020), e6.
+\bibitem{Roth1955} K. F. Roth, Rational approximations to algebraic numbers, \emph{Mathematika} \textbf{2} (1955), 1--20.
+\bibitem{Rubinstein2026} Claude Fable 5.2, Codex Astra 6.2 and Gemini Carbon, at the request of M. O. Rubinstein, The Alp\"oge--Claude proof of the Riemann hypothesis, explained for the Riemann zeta function, working draft, version~2, 22 November 2026, \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.
+\bibitem{SakhrBhaduriVanZyl2003} J. Sakhr, R. K. Bhaduri and B. P. van Zyl, Zeta function zeros, powers of primes, and quantum chaos, \emph{Phys. Rev. E} \textbf{68} (2003), 026206; arXiv:nlin/0212042.
+\bibitem{Stepanov1969} S. A. Stepanov, On the number of points of a hyperelliptic curve over a finite prime field, \emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{33} (1969), 1171--1181.
+\bibitem{Tate1966} J. Tate, Endomorphisms of abelian varieties over finite fields, \emph{Invent. Math.} \textbf{2} (1966), 134--144.
+\bibitem{Zhang2026} R. Zhang, A preliminary note on Alp\"oge's proposed proof of the GRH, IH\'ES, 20 November 2026, \url{https://www.ihes.fr/~rzhang/files/GRH%20note.pdf}.
+\bibitem{Thue1909} A. Thue, \"Uber Ann\"aherungswerte algebraischer Zahlen, \emph{J. Reine Angew. Math.} \textbf{135} (1909), 284--305.
+\bibitem{Titchmarsh1986} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.
+\bibitem{Turing1953} A. M. Turing, Some calculations of the Riemann zeta-function, \emph{Proc. London Math. Soc. (3)} \textbf{3} (1953), 99--117.
+\bibitem{vonKoch1901} H. von Koch, Sur la distribution des nombres premiers, \emph{Acta Math.} \textbf{24} (1901), 159--182.
+\bibitem{Weil1948} A. Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en d\'eduisent}, Hermann, Paris, 1948.
+\bibitem{Weil1952} A. Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, \emph{Comm. S\'em. Math. Univ. Lund} (1952), tome suppl\'ementaire, 252--265.
+\bibitem{Widder1941} D. V. Widder, \emph{The Laplace Transform}, Princeton University Press, 1941.
+\end{thebibliography}
+\endgroup
+\end{document}

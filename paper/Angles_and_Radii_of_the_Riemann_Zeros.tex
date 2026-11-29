@@ -6,7 +6,7 @@
 
 \usepackage{enumitem}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{Angles and Radii of the Riemann Zeros}\fancyhead[R]{Version 24}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{Angles and Radii of the Riemann Zeros}\fancyhead[R]{Version 25}\fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}
 \newtheorem{proposition}{Proposition}[section]
 \theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}
@@ -15,7 +15,7 @@
 
 \title{Angles and Radii of the Riemann Zeros:\\ the Circle as the Answer, and the Routes to It}
 \author{Zeta Hoi-Ho Cheng}
-\date{Version 24 --- 29 November 2026}
+\date{Version 25 --- 29 November 2026}
 
 \begin{document}
 \maketitle
@@ -29,14 +29,8 @@ Part~II computes the two known routes from primes to the circle. On the positivi
 
 Part~III states what an operation equivalent to $\alpha=b^\rho$ would have to provide: input from the primes alone; a spectrum which, since $\Z$ has no common base, the Frobenius analogy suggests should come from a one-parameter flow rather than a single map; and a structure that forces this spectrum onto the circle.
 
-Part~IV explores a route of our own along these lines. Giving each prime its own circle turns the helix into a line on an infinite torus, which closes in every coordinate but never in all at once: in experiments, the time for the first $k$ primes to close approximately grows by a factor of about $1/(2\varepsilon)$ per prime, so that, by a heuristic extrapolation from a finite search, only about $17$ primes close together by height $3\times10^{12}$, against about $56{,}000$ that enter there. Drawing one spiral arm per prime shows that for $\zeta$ all arms lie on a single spiral, and that they separate only when twisted by characters. Rotating the arms by Dirichlet characters, the family mean square stays at its diagonal far beyond the range in which congruence off-diagonal terms are absent. When the full family moments are computed numerically and fed back into the amplifier inequality, an amplifier isolates a single member to within a factor of $1.1$; this is empirical concentration, not an analytic bound. A proof would have to control the off-diagonal terms without computing every member, and in this respect the route arrives, by analogy, at the structure of the quasi-Riemann method. Finally, we test whether apparent ``impurities'' in these experiments are genuine. In a finite-sample comparison, the worst member of a family grows roughly like the logarithm of the family size, consistent with an extreme-value heuristic. The smallest $L(1,\chi)$ among the quadratic characters of prime modulus up to $20000$ belongs to $q=163$, a class-number-one case. There an anomalously low zero on the critical line, at height $0.2029$, produces a slow wave that looks like a trend over the computed range, a phenomenon already described by Bays, Ford, Hudson and Rubinstein. A last group of experiments looks at the problem as a critical point. Counting sign changes on the line forces every zero up to height $1500$ onto the circle, but only up to that height. Under the de Bruijn--Newman heat flow the closest pairs collide ever nearer to $t=0$ and approach without any slowing, so no protective buffer exists, as the theorem $\Lambda\ge0$ of Rodgers and Tao requires. The Lee--Yang theorem, reproduced for a $4\times4$ Ising model, shows the kind of exact structural ``hard wall'' that would be needed instead. A postscript compares these conclusions with the architecture of L.~Alp\"oge's Lean-formalised proof of the Riemann Hypothesis, certified by the Lean and Mathlib community on 21 November 2026. As described in an architecture guide, that proof passes our sticking points by positive-weight families with one-sided bounds, Stepanov-type multiplicity from divisibility of iterated theta lifts, Bost's slope inequality and a cyclotomic tower. It does not use Weil positivity or construct a spectral operator. A final section begins a human-readable path along that architecture. It proves a one-sided criterion for the family of characters modulo a prime by Landau's theorem, measures what the one-sided bound must achieve on real data, and computes toy versions of the engine over $\Z$. Multiplicity at linear cost emerges as the step that only the theta lifts of the verified proof supply. All theoretical statements are classical or taken from the cited works; the paper claims no new theorem and no progress toward the Riemann Hypothesis, which it does not prove.
-Part~VI explores phase encoding of M\"obius weights and relative regularized determinants. The Hilbert--Schmidt construction isolates the first-order prime-zeta term as the unresolved obstruction; it gives no new zero-free region.
-Part~VII develops prime Fourier epicycles, a conditional positive energy criterion for RH, and exact higher-moment bounds from unique factorization. Finite-window near-resonance control remains open.
-The dual-metric formulation and stationary-kernel proposal isolate the missing common spectral realization; they do not prove RH.
-Part~VIII develops the completed positive-real response criterion, its conditional Gram kernel, the full multiplicative phase symmetry, and local Cayley passivity. The infinite composition and normalization preserving global passivity remain open.
-Part~IX establishes positive multiplicative martingales, cyclic arithmetic fluctuation weights, a reflection-paired relative energy, and a conditional spectral projection construction. No identification of the auxiliary finite-energy space with the zeta zero spectrum is established.
-Part~X derives arithmetic uncertainty relations, a single-channel conservation obstruction, and paired-channel states with exact cancellation of logarithmic fluctuations. Their correspondence with the completed zeta zero spectrum remains unproved.
-Part~XI collects the obstructions met by a long series of attempts to bound the energy of $\psi(x)-x$ directly. Formally verified in Lean against Mathlib's statement of the Riemann Hypothesis, zero exponential growth of this energy is equivalent to RH, and every fixed power saving in it is equivalent to a zero-free half-plane; none of the rearrangements, groupings or damping mechanisms tried changes the unconditional exponent. It then reads the verified proof through Chebyshev's principle as a ledger over all places of $\mathbb Q$: divisibility at the primes against size at infinity, balanced by the product formula. The ledger is first order and needs, beyond the balance itself, one-sided integrality and an independent bound on size; we read it, heuristically, as measuring the radius of the zeros rather than their angles, which is consistent with the energy attempts, second order, stopping at a cross term that carries the angles. A local integrality condition of the verified proof at inert primes is reconstructed for a lemniscatic kernel, where a height-two formal group supplies the Frobenius-like structure that the ordinary circle lacks. Finally, a proposed annihilation of reflected zero pairs is realised under the de Bruijn--Newman flow only in an auxiliary time, which cannot leave the zeros of $\xi$ fixed. The paper still proves no new theorem about the zeros.
+Part~IV explores a route of our own along these lines. Giving each prime its own circle turns the helix into a line on an infinite torus, which closes in every coordinate but never in all at once: in experiments, the time for the first $k$ primes to close approximately grows by a factor of about $1/(2\varepsilon)$ per prime, so that, by a heuristic extrapolation from a finite search, only about $17$ primes close together by height $3\times10^{12}$, against about $56{,}000$ that enter there. Drawing one spiral arm per prime shows that for $\zeta$ all arms lie on a single spiral, and that they separate only when twisted by characters. Rotating the arms by Dirichlet characters, the family mean square stays at its diagonal far beyond the range in which congruence off-diagonal terms are absent. When the full family moments are computed numerically and fed back into the amplifier inequality, an amplifier isolates a single member to within a factor of $1.1$; this is empirical concentration, not an analytic bound. A proof would have to control the off-diagonal terms without computing every member, and in this respect the route arrives, by analogy, at the structure of the quasi-Riemann method. Finally, we test whether apparent ``impurities'' in these experiments are genuine. In a finite-sample comparison, the worst member of a family grows roughly like the logarithm of the family size, consistent with an extreme-value heuristic. The smallest $L(1,\chi)$ among the quadratic characters of prime modulus up to $20000$ belongs to $q=163$, a class-number-one case. There an anomalously low zero on the critical line, at height $0.2029$, produces a slow wave that looks like a trend over the computed range, a phenomenon already described by Bays, Ford, Hudson and Rubinstein. Experiments with the de Bruijn--Newman heat flow, summarised in an appendix, find no protective buffer near the critical line, as the theorem $\Lambda\ge0$ of Rodgers and Tao requires, so that the protection, if the hypothesis holds, must be an exact structural ``hard wall''. A postscript compares these conclusions with the architecture of L.~Alp\"oge's Lean-formalised proof of the Riemann Hypothesis, certified by the Lean and Mathlib community on 21 November 2026. As described in an architecture guide, that proof passes our sticking points by positive-weight families with one-sided bounds, Stepanov-type multiplicity from divisibility of iterated theta lifts, Bost's slope inequality and a cyclotomic tower. It does not use Weil positivity or construct a spectral operator. A final section begins a human-readable path along that architecture. It proves a one-sided criterion for the family of characters modulo a prime by Landau's theorem, measures what the one-sided bound must achieve on real data, and computes toy versions of the engine over $\Z$. Multiplicity at linear cost emerges as the step that only the theta lifts of the verified proof supply. All theoretical statements are classical or taken from the cited works; the paper claims no new theorem and no progress toward the Riemann Hypothesis, which it does not prove.
+Part~VI collects the obstructions met by a long series of attempts to bound the energy of $\psi(x)-x$ directly. Formally verified in Lean against Mathlib's statement of the Riemann Hypothesis, zero exponential growth of this energy is equivalent to RH, and every fixed power saving in it is equivalent to a zero-free half-plane; none of the rearrangements, groupings or damping mechanisms tried changes the unconditional exponent. It then reads the verified proof through Chebyshev's principle as a ledger over all places of $\mathbb Q$: divisibility at the primes against size at infinity, balanced by the product formula. The ledger is first order and needs, beyond the balance itself, one-sided integrality and an independent bound on size; we read it, heuristically, as measuring the radius of the zeros rather than their angles, which is consistent with the energy attempts, second order, stopping at a cross term that carries the angles. A local integrality condition of the verified proof at inert primes is reconstructed for a lemniscatic kernel, where a height-two formal group supplies the Frobenius-like structure that the ordinary circle lacks. An appendix lists the routes that did not work, among them five reformulations of versions~17--24 that fail a counterfactual test and a proposed annihilation of reflected zero pairs that exists only in an auxiliary time; their full text is kept in a separate exploration archive. The paper still proves no new theorem about the zeros.
 \end{abstract}
 
 \section{Introduction}
@@ -46,7 +40,7 @@ This paper takes the function-field picture as the form of the answer for $\Z$. 
 
 \paragraph{Related work.} The reconstruction of prime-power lines from sums of $\cos(\gamma\log x)$ over zeros, with Gaussian smoothing, was carried out by Sakhr, Bhaduri and van Zyl \cite{SakhrBhaduriVanZyl2003}. They also moved zeros off the critical line and observed that the lines at prime powers persist with incorrect intensities, concluding that the locations depend only on the imaginary parts. Sections~\ref{sec:reverse} and~\ref{sec:angle-radius} reproduce this observation and extend it in four respects: the comparison with perturbations along the line and with a random null set, the quantitative agreement of peak heights with the explicit formula (Table~\ref{tab:heights}), the analytic form $\cosh(\delta t)$ of the off-line envelope together with the resulting finite-scale detectability of the radius, and the decomposition of the background (Table~\ref{tab:background}). The deviation of $\{\alpha\gamma\}$ from uniformity, governed by a Landau-type term that is nonzero exactly when $\alpha$ is a rational multiple of $\log p/2\pi$, was analysed by Ford and Zaharescu \cite{FordZaharescu2005} and extended in \cite{FordSoundararajanZaharescu,FordMengZaharescu}; the angle bias of Section~\ref{sec:stats} is a special case. We did not find in the literature the nearest-neighbour statistics of the wrapped angles (Table~\ref{tab:wrap}) or the reading of the poles of $\Lambda(s)$ as a maximally off-line pair in the $\alpha$-plane; both are elementary, and we make no priority claim for them.
 
-Section~\ref{sec:pictures} describes three ways of placing the zeros on a circle. Section~\ref{sec:reverse} defines the reverse trace and checks it against the explicit formula, Section~\ref{sec:angle-radius} contains the angle--radius experiment, Section~\ref{sec:stats} records statistical properties of the angles, Section~\ref{sec:impurities} identifies the known points off the circle and relates them to Weil positivity, and Section~\ref{sec:filling} studies how the projected angles fill the circle. Section~\ref{sec:weilform} computes the positivity route, Section~\ref{sec:amplitude} sets out the amplitude route, Section~\ref{sec:stepanov} carries out Stepanov's method where Frobenius exists, and Section~\ref{sec:quasirh} analyses the quasi-Riemann recursion where it does not. Section~\ref{sec:operation} discusses the missing operation. Section~\ref{sec:torus} gives each prime its own circle, Section~\ref{sec:arms} draws one spiral arm per prime, Section~\ref{sec:families} rotates the arms by characters and applies an amplifier, Section~\ref{sec:impure} tests apparent impurities, Section~\ref{sec:critical} treats the problem as a critical point, Section~\ref{sec:stands} assesses where the route stands, Section~\ref{sec:verified} compares it with the verified proof, and Section~\ref{sec:human} begins a human-readable path along the architecture of that proof. Section~\ref{sec:conclusion} concludes, and Section~\ref{sec:limits} lists limitations.
+Section~\ref{sec:pictures} describes three ways of placing the zeros on a circle. Section~\ref{sec:reverse} defines the reverse trace and checks it against the explicit formula, Section~\ref{sec:angle-radius} contains the angle--radius experiment, Section~\ref{sec:stats} records statistical properties of the angles, Section~\ref{sec:impurities} identifies the known points off the circle and relates them to Weil positivity, and Section~\ref{sec:filling} studies how the projected angles fill the circle. Section~\ref{sec:weilform} computes the positivity route, Section~\ref{sec:amplitude} sets out the amplitude route, Section~\ref{sec:stepanov} carries out Stepanov's method where Frobenius exists, and Section~\ref{sec:quasirh} analyses the quasi-Riemann recursion where it does not. Section~\ref{sec:operation} discusses the missing operation. Section~\ref{sec:torus} gives each prime its own circle, Section~\ref{sec:arms} draws one spiral arm per prime, Section~\ref{sec:families} rotates the arms by characters and applies an amplifier, Section~\ref{sec:impure} tests apparent impurities, Section~\ref{sec:stands} assesses where the route stands, Section~\ref{sec:verified} compares it with the verified proof, and Section~\ref{sec:human} begins a human-readable path along the architecture of that proof. Part~VI (Sections~\ref{sec:energyobs}--\ref{sec:b4}) records the obstructions met by direct energy bounds and reads the verified proof as a ledger of divisibility against size. Section~\ref{sec:conclusion} concludes, Section~\ref{sec:limits} lists limitations, and Appendix~\ref{app:archive} lists the routes that did not work.
 
 \part{The answer: the zeros as points \texorpdfstring{$\alpha=b^\rho$}{alpha = b\textasciicircum rho}}
 
@@ -623,59 +617,10 @@ $q$ & members $N$ & largest & random model & $D(\log N+0.577)$ & largest$/\log N
 \caption{(a) Height of the lowest zero of $L(s,(\cdot/q))$ on the critical line for primes $q\equiv3\pmod4$ from $131$ to $223$. (b) $\psi(x,\chi)/\sqrt x$ for $\chi=(\cdot/163)$ (points, computed for $x\le3\times10^6$, shaded) against the contribution of the lowest zero pair (dashed), which completes one cycle near $x\approx3\times10^{13}$.}\label{fig:q163}
 \end{figure}
 
-\section{Counting, spacing and a critical point}\label{sec:critical}
-Section~\ref{sec:angle-radius} separated the information carried by the angles from that carried by the radii. There are, however, known mechanisms by which statements about the angles constrain the radius. They are all arguments of a ``budget'' or ``rigidity'' type, and this section examines them, at the author's suggestion, in the language of a phase transition.
-
-\paragraph{Counting.} The total number $N(T)$ of zeros with $0<\gamma\le T$ in the whole strip can be computed by the argument principle, $N(T)=\theta(T)/\pi+1+\pi^{-1}\arg\zeta(\tfrac12+iT)$, without locating any zero. The zeros on the line can be counted one by one as sign changes of the real function $Z(t)$. Off-line zeros occur in pairs reflected across the line and produce no sign changes. If the two counts agree, no zero up to height $T$ lies off the line: the angles on the circle exhaust the budget. This is Turing's method \cite{Turing1953}, behind every numerical verification. Table~\ref{tab:count} shows our counts, which agree at every height tested (grid step $0.02$, with a scan for unresolved close pairs; not interval-certified). Within its range the conclusion is the best possible; beyond $T$ it says nothing, so it is complementary to, not comparable with, a uniform bound such as the announced $0.874957$. Levinson and Conrey made the counting analytic, proving that more than a third and then more than two fifths of the zeros lie on the line \cite{Levinson1974,Conrey1989}; even a proportion of $100\%$ would leave room for a set of exceptions of density zero.
-
-\begin{table}[ht]\centering\small
-\caption{Number of zeros up to height $T$ from the argument principle, against sign changes of $Z(t)$ on the critical line.}\label{tab:count}
-\begin{tabular}{lrrrrr}
-\toprule
-$T$ & 100 & 250 & 500 & 1000 & 1500\\
-\midrule
-$N(T)$, argument principle & 29 & 108 & 269 & 649 & 1069\\
-sign changes of $Z$ on the line & 29 & 108 & 269 & 649 & 1069\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Spacing and the heat flow.} Counting must be repeated at every height. Spacing can work at all heights, but only after a deformation. The de Bruijn--Newman family $H_t$, with $H_0(z)=\frac18\xi(\frac12+\frac{iz}2)$, has real zeros $z=2\gamma$ at $t=0$, and while they remain simple and real they move by $dz_k/dt=2\sum_{j\ne k}(z_k-z_j)^{-1}$. This is the gradient flow of a logarithmic gas: forward in $t$ the zeros repel, while backward a pair at distance $d$ obeys $d(d^2)/dt=8$ and collides at $t=-d^2/8=-\Delta\gamma^2/2$, after which the two zeros are complex. We run this flow as a \emph{finite-cluster approximation}: only the first $1200$ zeros are used, the zeros above them are ignored, and clusters are integrated with a free boundary. In this approximation the closest pair ($\gamma=1329.04$, $\Delta\gamma=0.1615$) collides at $t\approx-0.0132$. The isolated-pair value is $-0.013041$, and clusters of $12$, $42$, $162$, $322$ and all $1200$ zeros centred on the pair give $-0.013172$, $-0.013187$, $-0.013191$, $-0.013192$ and $-0.013193$. A density estimate puts the effect of the omitted zeros above the $1200$th on the initial rate of change of the gap at a relative $4\times10^{-5}$. These are statements about a truncated zero dynamics. They are not statements about the full infinite-zero deformation, whose collision times we have not bounded. The earliest collision in successive windows of $100$ zeros moves from $t\approx-0.31$ near $\gamma\approx150$ to $-0.013$ near $\gamma\approx1360$. Forward to $t=0.05$ and $0.2$, the smallest normalised gap rises from $0.138$ to $0.295$ and $0.486$. For $t>0$ the spacing becomes regular enough for an asymptotic argument at large heights, and Polymath~15 used this to prove $\Lambda\le0.22$ \cite{Polymath2019}. At $t=0$, if the zeros follow the GUE model, normalised gaps smaller than any fixed constant occur with positive density, so collisions are expected arbitrarily close to $t=0$; this is a heuristic, not inferred from our finite sample. What is proved, without that model, is the theorem $\Lambda\ge0$ of Rodgers and Tao \cite{RodgersTao2020}. The Riemann Hypothesis is equivalent to $\Lambda=0$.
-
-\paragraph{A critical point.} In the language of phase transitions, $t$ is a control parameter: for $t\ge\Lambda$ all zeros are real, and for $t<\Lambda$ some are complex. With the number $N$ of zeros as system size, the order parameter $m(t)=\max\mathrm{Im}\,z(t)$ switches on with a square-root onset $m\approx\sqrt{2(t^*-t)}$, the generic fold of two real roots into a complex pair. The apparent critical point $t_c(N)$, the backward collision closest to $0$, rises from $-1.05$ for $N=30$ to $-0.013$ for $N=1199$ (Figure~\ref{fig:phase}). The smallest normalised gap falls roughly like a power of $N$, as for the extreme gaps of GUE \cite{BenArousBourgade2013}; with one sequence of $1200$ zeros the exponents are only loosely determined ($N^{-0.41}$ for $\zeta$ and $N^{-0.27}$ for $40$ GUE samples, against $N^{-1/3}$ in theory). Two cautions apply. First, $t_c(N)<0$ is built into the data, since the zeros used are known to lie on the line; the informative part is the rate, which is the statistics of the smallest gaps. Second, the experiment illustrates the mechanism behind $\Lambda\ge0$, which is proved, not the Riemann Hypothesis, which is $\Lambda\le0$. An off-line zero beyond the computed range would appear as a sudden jump of $t_c(N)$ above $0$, not as a continuous approach, and finite-size scaling cannot foresee it.
-
-\begin{figure}[ht]
-\centering\includegraphics[width=\textwidth]{figures/fig11_phase.pdf}
-\caption{The heat flow as a phase transition, from the first $1200$ zeros. (a) Order parameter $\max\mathrm{Im}\,z$ against $t$ for $N=100$, $300$, $1199$. (b) Apparent critical point $|t_c(N)|$. (c) Smallest normalised gap for $\zeta$ and for $40$ GUE samples.}\label{fig:phase}
-\end{figure}
-
-\paragraph{No latent heat.} The author asked whether, as in a first-order transition, a critical regime might be entered before the phase changes, absorbing the approach and so preventing a crossing. Following the closest pair backward, in the same finite-cluster approximation, the squared gap decreases linearly to the collision, with slope $7.89$ against $8$ for an isolated pair and a deviation from linearity of at most $0.3\%$. The barrier $-2\log d$ of the logarithmic gas diverges too weakly to slow the flow. The transition behaves as a continuous one, without latent heat. More decisively, a buffer of positive width, one that kept the zeros real under small backward deformations, would mean $\Lambda<0$, which the Rodgers--Tao theorem excludes. If the Riemann Hypothesis holds, which is now the content of a formally verified proof (Section~\ref{sec:verified}), the protection at $t=0$ must therefore have zero width: an exact structural constraint, a ``hard wall'', not a margin.
-
-\paragraph{A hard wall that exists: Lee--Yang.} Statistical mechanics has a theorem of exactly this kind. For the Ising model with ferromagnetic couplings, every zero of the partition function in the fugacity $z=e^{-2\beta h}$ lies on the unit circle \cite{LeeYang1952}. We computed the partition polynomial of the $4\times4$ periodic Ising model exactly and found its roots to $60$ digits (Table~\ref{tab:leeyang}, Figure~\ref{fig:leeyang}). All four polynomials are palindromic, the symmetry $z\leftrightarrow1/z$ being the analogue of the functional equation, but only the ferromagnetic ones have their zeros on the circle. With antiferromagnetic or mixed couplings the zeros leave in pairs reflected across the circle, the shape of the impurities of Section~\ref{sec:impurities}; this is the statistical-mechanics counterpart of the Davenport--Heilbronn example. The proof of Lee and Yang gives each spin its own fugacity, which parallels one circle per prime (Section~\ref{sec:torus}). It establishes a zero-free property for each local factor and joins the factors by an algebraic contraction, which parallels the Euler product. For $\zeta$ two things block such an argument: there are infinitely many factors, and on the critical line their product does not converge (Section~\ref{sec:arms}). In the function-field case neither obstacle arises, because the zeta function is a rational function. Bost and Connes constructed a quantum statistical system with partition function $\zeta(\beta)$ and a phase transition with spontaneous symmetry breaking at $\beta=1$ \cite{BostConnes1995}, and Knauf studied a ferromagnetic number-theoretic spin chain whose conjectured approximation of $\zeta$ in the critical strip would imply the Riemann Hypothesis \cite{Knauf1998}. A Lee--Yang mechanism for $\zeta$ thus remains an open programme. The Ising computation is a structural analogy only. It constructs no stability-preserving contraction, polynomial approximation or Lee--Yang-type operator for $\zeta$, and it is no evidence that such a mechanism exists for the zeta zeros.
-
-\begin{table}[ht]\centering\small
-\caption{Zeros of the partition polynomial of the $4\times4$ periodic Ising model (16 spins, 32 bonds), computed at $60$ digits.}\label{tab:leeyang}
-\begin{tabular}{lr}
-\toprule
-couplings & $\max\bigl||z|-1\bigr|$\\
-\midrule
-ferromagnetic, $K=0.3$ & $8\times10^{-62}$\\
-ferromagnetic, random $K\in(0,1)$ & $8\times10^{-62}$\\
-antiferromagnetic, $K=-0.3$ & $64$\\
-mixed signs, $K=\pm0.5$ & $7.6$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[ht]
-\centering\includegraphics[width=\textwidth]{figures/fig12_leeyang.pdf}
-\caption{Zeros of the Ising partition polynomial in the fugacity: on the unit circle for ferromagnetic couplings (blue), off it for antiferromagnetic and mixed couplings (red), with the same palindromic symmetry in all four cases.}\label{fig:leeyang}
-\end{figure}
-
 \section{Where this route stands}\label{sec:stands}
 Starting from the author's pictures, a circle pulled apart into one circle per prime and one spiral arm per prime, this route arrived step by step at the structure of the quasi-Riemann method of Section~\ref{sec:quasirh}: a family in which the arms rotate independently, mean values over the family, an amplifier to isolate one member, and the large sieve. The route satisfies requirements (R1) and (R4) of Section~\ref{sec:operation}: it starts from the primes and uses the Euler product. The experiments add one observation: numerically, the congruence off-diagonal terms between different members are far smaller than worst-case bounds, both for the family mean square and for the amplified moment.
 
-The difficulty is the gap between that numerical behaviour and what can be proved. A proof must bound the off-diagonal terms without computing every member. By analogy, the limit $0.874957$ of Section~\ref{sec:quasirh}, fixed by a counting exponent $2/3$ within its comparison system, may be read as a cost of controlling such terms within that method; we have derived no analytic connection between our experiments and that exponent. The precise next problem along this route is a uniform estimate for the off-diagonal terms of the amplified family moment $\sum_\chi A_\chi|W_\chi(P)|^2$, with explicit dependence on $q$, $P$, $t$ and $L$, in a stated range beyond $LP<q$. Going further requires proving cancellation in the off-diagonal terms, the domain of Kloosterman sums and spectral methods, which numerical experiments can observe but not establish. Section~\ref{sec:verified} describes how the verified proof avoids this gap altogether: it never estimates off-diagonal terms, because it replaces two-sided family moments by positive-weight families and one-sided bounds. In its present form the route is of the right kind, but it leads to the place where the quasi-Riemann method stops, not to the circle. Section~\ref{sec:impure} adds a caution for any experimental search along it: apparent impurities can be extreme values or slow waves of zeros on the line, and the two are distinguished only by whether the effect stays bounded relative to $\sqrt x$, which finite computations cannot settle for very slow waves. With Section~\ref{sec:critical}, the picture covers every direction taken in this note. The minimal eigenvalue of the truncated Weil form tends to $0$ (Section~\ref{sec:weilform}); the quasi-Riemann recursion stops at a fixed exponent (Section~\ref{sec:quasirh}); the off-diagonal terms cancel numerically beyond what can be proved (Section~\ref{sec:families}); and collisions under the heat flow approach $t=0$ with no buffer (Section~\ref{sec:critical}). If the Riemann Hypothesis holds, it holds at a critical point with zero margin. Its protection must then be an exact structure, collective as the Euler product is collective, integral, and independent of any gap, in the way that ferromagnetism protects the Lee--Yang circle.
+The difficulty is the gap between that numerical behaviour and what can be proved. A proof must bound the off-diagonal terms without computing every member. By analogy, the limit $0.874957$ of Section~\ref{sec:quasirh}, fixed by a counting exponent $2/3$ within its comparison system, may be read as a cost of controlling such terms within that method; we have derived no analytic connection between our experiments and that exponent. The precise next problem along this route is a uniform estimate for the off-diagonal terms of the amplified family moment $\sum_\chi A_\chi|W_\chi(P)|^2$, with explicit dependence on $q$, $P$, $t$ and $L$, in a stated range beyond $LP<q$. Going further requires proving cancellation in the off-diagonal terms, the domain of Kloosterman sums and spectral methods, which numerical experiments can observe but not establish. Section~\ref{sec:verified} describes how the verified proof avoids this gap altogether: it never estimates off-diagonal terms, because it replaces two-sided family moments by positive-weight families and one-sided bounds. In its present form the route is of the right kind, but it leads to the place where the quasi-Riemann method stops, not to the circle. Section~\ref{sec:impure} adds a caution for any experimental search along it: apparent impurities can be extreme values or slow waves of zeros on the line, and the two are distinguished only by whether the effect stays bounded relative to $\sqrt x$, which finite computations cannot settle for very slow waves. With the heat-flow experiments summarised in Appendix~\ref{sec:critical}, the picture covers every direction taken in this note. The minimal eigenvalue of the truncated Weil form tends to $0$ (Section~\ref{sec:weilform}); the quasi-Riemann recursion stops at a fixed exponent (Section~\ref{sec:quasirh}); the off-diagonal terms cancel numerically beyond what can be proved (Section~\ref{sec:families}); and collisions under the heat flow approach $t=0$ with no buffer (Appendix~\ref{sec:critical}). If the Riemann Hypothesis holds, it holds at a critical point with zero margin. Its protection must then be an exact structure, collective as the Euler product is collective, integral, and independent of any gap, in the way that ferromagnetism protects the Lee--Yang circle.
 
 \part{Postscript}
 
@@ -701,7 +646,7 @@ Stepanov: extensions $\mathbb F_{q^n}$, turning the circle (Section~\ref{sec:amp
 multiplicity as the parameter that grows (Section~\ref{sec:stepanov}) & $m\asymp\sqrt x$, giving the square-root bound\\
 loss only in the constant (Section~\ref{sec:amplitude}) & exponent $\tfrac12+9\varepsilon$ for every $\varepsilon$\\
 Weil positivity has no margin (Section~\ref{sec:weilform}) & not used; positivity enters only as one-sidedness\\
-a collective, integral, exact protection (Section~\ref{sec:critical}) & divisibility, Iwasawa input, Galois representations\\
+a collective, integral, exact protection (Appendix~\ref{sec:critical}) & divisibility, Iwasawa input, Galois representations\\
 an operation equivalent to $\alpha=b^\rho$, most naturally a flow (Section~\ref{sec:operation}) & no spectral operator; Frobenius elements of each prime enter through Galois groups\\
 \bottomrule
 \end{tabular}
@@ -770,371 +715,6 @@ exponent $\theta$ & $1/2$ & $1/2$ & $3/5$ & $2/3$ & $3/4$\\
 
 \paragraph{Where the human path stands.} Step 1 is complete and readable. Step 2 fixes the target: a one-sided bound with exponent $\tfrac12+\varepsilon$ and a constant that may depend on $q$. Step 3 shows that two of the three ingredients have controlled replacements over $\Z$, and it locates the third: multiplicity at a cost linear in the chain length, which naive iteration over $\Z$ cannot give. According to the guide, the verified proof obtains it from divisibility of $m$-fold iterated theta lifts at inert primes. Explaining why theta lifts achieve linear cost is the next step and the expert core; it cannot be reduced to the toy computations of this note, which illustrate the architecture but do not validate it.
 
-\part{Phase encoding and relative regularized determinants}
-
-\section{Integer multiplicity at low height cost}
-For a fixed prime $p$, Legendre's formula gives
-\[
-v_p(m!)=\sum_{k\ge1}\lfloor m/p^k\rfloor
-=\frac{m}{p-1}+O_p(\log m),
-\qquad \log(m!)=m\log m-m+O(\log m).
-\]
-Thus linear multiplicity at a fixed prime need not entail exponential logarithmic height. The central binomial coefficient $B_m=\binom{2m}{m}$ has $\log B_m=m\log4+O(\log m)$ and
-\[
-v_p(B_m)=\sum_{k\ge1}
-(\lfloor2m/p^k\rfloor-2\lfloor m/p^k\rfloor).
-\]
-Each summand is zero or one, so its multiplicity is only $O(\log m/\log p)$. These elementary constructions do not establish a prime-distribution estimate. If an independent argument gave an error $O(x/M+M\log x)$, choosing $M\asymp\sqrt{x/\log x}$ would suffice for the one-sided criterion. No such argument is supplied here.
-
-Writing $F_j(x)=\log(\lfloor x/j\rfloor!)$, the identity $\log(n!)=\sum_{j\le n}\psi(n/j)$ gives by M\"obius inversion
-\[
-\psi(x)=\sum_{j\le x}\mu(j)F_j(x).
-\]
-The signed coefficients obstruct a direct positive estimate.
-
-\section{Phase encoding and the positive background}
-For $\omega(n)$ the number of distinct prime factors,
-$\mu(n)=\mu(n)^2 e^{i\pi\omega(n)}$. The nonnegative weights
-$P_\pm(n)=(\mu(n)^2\pm\mu(n))/2$ separate the two parities exactly.
-The Fej\'er kernel $K_M(\phi)=M^{-1}|\sum_{k=0}^{M-1}e^{ik\phi}|^2$ implements the same separation for even $M$:
-$P_\pm(n)=\mu(n)^2 K_M(\pi\omega(n)+\delta_\pm)/M$, with $\delta_+=0$, $\delta_-=\pi$.
-Increasing $M$ adds no information about these two phases.
-
-For $\mathrm{Re}\,s>1$ and real $\phi$, define
-\[
-G(s,\phi)=\prod_p(1+e^{i\phi}p^{-s})
-=\sum_{n\ge1}\mu(n)^2e^{i\omega(n)\phi}n^{-s}.
-\]
-The endpoints are $G(s,0)=\zeta(s)/\zeta(2s)$ and
-$G(s,\pi)=1/\zeta(s)$. Their sum has nonnegative coefficients
-$\mu(n)^2+\mu(n)$, but its pole at $1$ prevents a direct application of Landau's theorem to the desired half-plane. The intermediate phases need not have nonnegative coefficients.
-Writing $A(x)=\sum_{n\le x}\mu(n)^2$ and $M(x)=\sum_{n\le x}\mu(n)$, the elementary square-free counting estimate
-$A(x)=x/\zeta(2)+O(\sqrt{x})$ follows from
-$\mu(n)^2=\sum_{d^2\mid n}\mu(d)$.
-Thus estimating the positive sum $A(x)+M(x)$ to within
-$O_\varepsilon(x^{1/2+\varepsilon})$ of $x/\zeta(2)$ is equivalent to the classical Mertens formulation of RH, not a proof of it. The parity cancellation remains.
-
-\section{Relative determinants and Hilbert--Schmidt regularization}
-On $\ell^2$ indexed by primes let $T(s)e_p=p^{-s}e_p$ and let $T_N$ be its restriction to the first $N$ primes. For $\mathrm{Re}\,s>0$ the finite relative determinant is
-\[
-R_N(s)=\det((I-T_N)(I+T_N)^{-1})
-=\prod_{j\le N}\frac{1-p_j^{-s}}{1+p_j^{-s}}.
-\]
-In $\mathrm{Re}\,s>1$ the trace-class limit is
-\[
-R(s)=\frac{\zeta(2s)}{\zeta(s)^2}.
-\]
-Its meromorphic continuation to $\mathrm{Re}\,s>1/2$ has poles precisely at zeros of $\zeta$ there, of twice their multiplicity, and a zero of order two at $s=1$. For finite $N$, with $U_N=(I-T_N)(I+T_N)^{-1}$,
-$\det(U_N^*U_N)=|R_N|^2>0$. This real positivity neither bounds the limit nor preserves holomorphy.
-
-\begin{proposition}
-$T(s)$ is Hilbert--Schmidt exactly for $\mathrm{Re}\,s>1/2$. In this half-plane both $\det_2(I\pm T(s))$ are holomorphic and nonvanishing, and their quotient $D(s)$ satisfies
-\[
-D(s)=\exp\left(-2\sum_{\substack{k\ge3\\ k\ {\rm odd}}}
-\frac{P(ks)}{k}\right),\qquad P(z)=\sum_p p^{-z}.
-\]
-In $\mathrm{Re}\,s>1$, $R(s)=e^{-2P(s)}D(s)$.
-\end{proposition}
-\begin{proof}
-The squared Hilbert--Schmidt norm is $\sum_p p^{-2\mathrm{Re}\,s}$, finite precisely when $2\mathrm{Re}\,s>1$ (using divergence of the sum of reciprocal primes). The diagonal entries have modulus less than one. The regularized determinants are the locally uniformly convergent products
-$\prod_p(1\pm p^{-s})e^{\mp p^{-s}}$; their logarithms converge normally by the quadratic remainder estimate on compact subsets. Subtracting the logarithms cancels even powers and the linear term, giving the stated odd-power series. Restoring the linear term in the absolutely convergent region proves the last identity.
-\end{proof}
-
-In fact the odd-power series extends holomorphically to $\mathrm{Re}\,s>1/3$, where it converges normally. The regularized quotient therefore has a larger natural continuation domain than the individual Hilbert--Schmidt determinants. Its nonvanishing does not constrain the zeros of $\zeta$: the entire obstruction in the right half of the critical strip is carried by the removed first-order term. More explicitly, on $\mathrm{Re}\,s>1$,
-\[
-P(s)=\log\zeta(s)-\sum_{k\ge2}\frac{P(ks)}{k}.
-\]
-The sum on the right extends holomorphically to $\mathrm{Re}\,s>1/2$. Hence controlling the singularities of the removed term is equivalent to controlling those of $\log\zeta(s)$, including its known singularity at $1$. Merely subtracting it is circular as a route to RH.
-
-\paragraph{Next proof obligation.}
-A reference operator or arithmetic construction must independently control the first-order term after removal of the known pole contribution, or yield the one-sided estimate of the preceding part. The elementary phase identities and determinant regularization locate this obligation but do not discharge it. They are classical tools combined here as an exploratory route; novelty relative to the literature has not been established.
-
-\part{Momentum conservation, spectral energy and near-resonance analysis}
-
-\section{Prime epicycles and mean-square orthogonality}
-For a finite prime cutoff $N$, write
-\[
-\Phi_N(\sigma,t)=\sum_{p\le N}p^{-\sigma}e^{-it\log p}.
-\]
-This is a generalized Fourier polynomial with epicycle radii $p^{-\sigma}$ and angular frequencies $\log p$. Unique factorization makes the frequencies rationally independent. Write $\mathcal M f=\lim_{T\to\infty}(2T)^{-1}\int_{-T}^T f(t)\,dt$ when the limit exists. Orthogonality gives
-$\mathcal M|\Phi_N|^2=\sum_{p\le N}p^{-2\sigma}$.
-The polynomials converge in the Besicovitch mean-square completion for $\sigma>1/2$, as do their formal derivatives of every fixed order, since
-$\sum_p(\log p)^{2k}p^{-2\sigma}<\infty$.
-This is convergence in a mean seminorm completion, not local convergence of the prime series or a holomorphic continuation of it.
-
-\section{Density waves and a positive energy criterion}
-Put $u=\log x$ and $X(u)=e^{-u/2}(\psi(e^u)-e^u)$.
-The explicit formula, with its usual midpoint convention at jumps, expresses $X$ as a sum of modes $-e^{(\rho-1/2)u}/\rho$ and known correction terms. A real conjugate-pair mode $y$ with $a=\beta-1/2$ satisfies
-\[
-y''-2ay'+(a^2+\gamma^2)y=0,\qquad
-\frac{d}{du}\frac{y'^2+(a^2+\gamma^2)y^2}{2}=2ay'^2.
-\]
-This is a mode identity, not an independently derived equation of motion for the prime density. Reflection symmetry pairs growth and decay, but does not imply positive energy conservation: $e^{2au}+e^{-2au}=2\cosh(2au)$ is nonconstant for $a\ne0$.
-
-Translations on $L^2(\mathbb R)$ are unitary and have self-adjoint generator $-i\,d/du$ with domain $H^1(\mathbb R)$. They preserve a positive norm but have no nonzero square-integrable eigenfunctions. No identification of their spectrum with zeta zeros has been established.
-
-\begin{proposition}
-If $\int_2^Y|\psi(x)-x|^2x^{-2}\,dx=O(\log Y)$, then RH holds.
-\end{proposition}
-\begin{proof}
-The hypothesis says $\int_{\log2}^L|X(u)|^2du=O(L)$. For every $\delta>0$, Cauchy--Schwarz on successive unit intervals shows that $\int_{\log2}^\infty |X(u)|e^{-\delta u}du<\infty$ (the interval norms are $O(\sqrt{j+1})$). Hence
-\[
-F(s)=\int_2^\infty(\psi(x)-x)x^{-s-1}dx
-\]
-is holomorphic for $\mathrm{Re}\,s>1/2$ by locally uniform domination. For $\mathrm{Re}\,s>1$,
-$F(s)=-\zeta'(s)/(s\zeta(s))-1/(s-1)+A(s)$,
-where $A$ is entire from the finite interval $[1,2]$. The pole at $1$ cancels, while any zero in the open right half of the critical strip would give a nonzero residue. Reflection symmetry then proves RH.
-\end{proof}
-The energy estimate is not established here; the elementary translation symmetry does not imply it. In fact the same proof works with any fixed polynomial bound in $L$ for the integrated energy.
-
-\section{Momentum selection and higher moments}
-\begin{proposition}
-For every positive integer $m$ and finite $N$,
-\[
-\mathcal M|\Phi_N|^{2m}
-=\sum_{\substack{(r_p):\,r_p\ge0\\\sum r_p=m}}
-\left(\frac{m!}{\prod r_p!}\right)^2
-\prod_{p\le N}p^{-2\sigma r_p}
-\le m!\left(\sum_{p\le N}p^{-2\sigma}\right)^m.
-\]
-In particular $\mathcal M|\Phi_N|^4=2(\sum_{p\le N}p^{-2\sigma})^2-\sum_{p\le N}p^{-4\sigma}$.
-\end{proposition}
-\begin{proof}
-Expansion and time averaging retain precisely the terms with
-$\sum_{j=1}^m\log p_j=\sum_{j=1}^m\log q_j$. Unique factorization makes the two multisets equal. Counting their orderings gives the formula; bounding one multinomial factor by $m!$ and applying the multinomial theorem gives the inequality.
-\end{proof}
-This exact resonance selection rule is analogous to momentum conservation. It is not a dynamical conservation law. Applying the bound to prime tails also gives convergence in each fixed Besicovitch $2m$-seminorm for $\sigma>1/2$.
-
-\section{Finite-window near-resonance: the remaining bridge}
-At finite $T$ the averaging kernel is $\sin(T\Delta)/(T\Delta)$ with $\Delta=\log(n/r)$, where $n,r$ are products of $m$ primes. For distinct products bounded by $N^m$, $|\Delta|\ge N^{-m}$ by integration of $1/x$ between the two integers. This elementary separation is not uniform as $N$ grows. The exact selection rule therefore does not control the near-resonances in the infinite spectrum on a fixed window.
-
-A continuous reference density $e^u/u$ for $u\ge\log2$ removes the known logarithmic singularity of the prime zeta function at $1$ in the Laplace transform, initially for $\mathrm{Re}\,s>1$. The resulting signed measure is the difference between the prime counting measure in log coordinates and that reference density. Its local transform estimates remain unproved. Neither finite mean moments nor subtraction of the reference alone provides the positive energy estimate above.
-
-\section{Two invariant metrics and the common spectral-space obstruction}
-For a hypothetical reflected pair $\rho_\pm=1/2\pm a+i\gamma$, consider the normalized modes $\phi_\pm(u)=e^{(\pm a+i\gamma)u}$. Set $E=|\phi_+|^2+|\phi_-|^2$ and $Q=|\phi_+|^2-|\phi_-|^2$. Then
-\[
-E'=2aQ,\qquad Q'=2aE,\qquad E^2-Q^2=4.
-\]
-The last identity is a hyperbolic invariant, not positive energy conservation. Reflection symmetry alone allows growth and decay.
-
-\begin{proposition}
-Let $A=\operatorname{diag}(a+i\gamma,-a+i\gamma)$ for real $a,\gamma$, and let $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Then $A^*J+JA=0$. A positive definite Hermitian matrix $G$ satisfying $A^*G+GA=0$ exists if and only if $a=0$.
-\end{proposition}
-\begin{proof}
-The first identity follows by multiplication. For Hermitian $G=(g_{ij})$, the diagonal entries of $A^*G+GA$ are $2ag_{11}$ and $-2ag_{22}$, and its off-diagonal entries vanish. Positive definiteness implies $g_{11},g_{22}>0$, forcing $a=0$. Conversely $G=I$ works when $a=0$.
-\end{proof}
-The positive metric alone suffices to exclude growth; the indefinite metric records the already known reflection symmetry. The two-mode construction uses the zeros as input and is not an independent arithmetic derivation of a positive metric. It is a finite-dimensional illustration of the general fact that an eigenvector of a skew-adjoint generator in a positive Hilbert space has purely imaginary eigenvalue.
-
-\section{A candidate stationary correlation kernel}
-The proposed bridge is an arithmetic construction of a kernel $K(u,v)$ satisfying
-\[
-K(u+c,v+c)=K(u,v),\qquad
-\sum_{i,j}\overline{c_i}c_j K(u_i,u_j)\ge0.
-\]
-If the kernel is continuous, its reproducing-kernel Hilbert space carries a strongly continuous unitary translation group; equivalently Bochner's theorem represents its stationary correlation function by a finite positive measure on real frequencies. To imply RH one must additionally prove that every nontrivial zero gives a nonzero mode of this same group with exponent $\rho-1/2$, or establish an equivalent pole correspondence through an independently derived transform identity. Neither positivity nor stationarity alone establishes that correspondence.
-
-For comparison, the prime Fourier mean correlation at $\sigma>1/2$ is
-\[
-K_\sigma(u,v)=\sum_p p^{-2\sigma}e^{i(u-v)\log p}.
-\]
-It is continuous, stationary and positive definite by absolute convergence and the sum-of-squares identity. Its spectral measure is supported on the prime logarithms, not identified with the zeta zeros. Subtracting a continuous reference correlation from a positive kernel need not preserve positivity; forming a Gram kernel of a residual field preserves positivity when well-defined but does not establish stationarity, finite energy, or the required zero correspondence.
-
-The unresolved task is therefore a common spectral realization, not another formal conservation law. The relative determinant of Part VI is a possible starting point, but no such realization has been proved here.
-
-\part{Multiplicative symmetry and spectral passivity}
-
-\section{The completed logarithmic derivative and its positive-real criterion}
-Write $z=s-1/2$, $\Xi_0(z)=\xi(1/2+z)$ and $H(z)=\Xi_0'(z)/\Xi_0(z)$. The functional equation implies that $\Xi_0$ is even and $H$ is odd. Pairing the zeros $\lambda=\rho-1/2$ with $-\lambda$ in the Hadamard product gives
-\[
-H(z)=\sum_{\lambda/\pm}\frac{2z}{z^2-\lambda^2},
-\]
-with multiplicities and locally normal convergence away from poles. The pairing removes the genus-one exponential factors; evenness removes the remaining linear exponential. The convergence follows from $\sum_\rho|\rho|^{-2}<\infty$.
-
-\begin{proposition}
-RH is equivalent to $H$ being holomorphic with nonnegative real part on $\mathrm{Re}\,z>0$.
-\end{proposition}
-\begin{proof}
-Under RH each paired term is $(z-i\gamma)^{-1}+(z+i\gamma)^{-1}$, whose real part is positive for $\mathrm{Re}\,z>0$. Conversely, a zero off the critical line gives, by reflection, a pole of $H$ in the right half-plane, with residue equal to its positive multiplicity. This contradicts holomorphy; even without assuming holomorphy, approaching the pole from its left gives negative real part.
-\end{proof}
-
-Define the candidate positive-real kernel
-\[
-K(z,w)=\frac{H(z)+\overline{H(w)}}{z+\overline w}.
-\]
-Under RH, pairing as above gives the absolutely convergent Gram representation
-\[
-K(z,w)=\sum_\gamma
-\frac{1}{(z-i\gamma)(\overline w+i\gamma)},
-\]
-where signed ordinates are counted with multiplicity. Conversely positivity on the diagonal wherever defined forces $\mathrm{Re}\,H(z)\ge0$ and excludes interior poles by the preceding argument. This is an equivalent positivity criterion, not an unconditional construction of a positive kernel.
-
-For $\mathrm{Re}\,s>1$ the same response has the arithmetic representation
-\[
-H(z)=\frac1s+\frac1{s-1}-\frac12\log\pi+
-\frac12\frac{\Gamma'(s/2)}{\Gamma(s/2)}
--\sum_{n\ge2}\Lambda(n)n^{-s}.
-\]
-The pole at $s=1$ cancels in the completed response. The relative determinant of Part VI gives
-$\tfrac12 R'/R=\zeta'(2s)/\zeta(2s)-\zeta'(s)/\zeta(s)$;
-in $\mathrm{Re}\,s>1/2$ the first term is holomorphic, while the second has the known pole at $1$ and any hypothetical off-line zero poles. Thus the relative determinant isolates the relevant zero singularities but does not prove positivity.
-
-\section{The full multiplicative phase symmetry}
-Unique factorization identifies the multiplicative group of positive rationals with the direct sum $\bigoplus_p\mathbb Z$ via the valuation vector $(v_p(n))_p$. Positive integers correspond to its nonnegative cone. The logarithm is the injective additive projection $\log n=\sum_p v_p(n)\log p$ on this group. Its compact character group is
-\[
-\mathcal G=\prod_p U(1),\qquad
-\chi_{\boldsymbol\theta}(n)=\exp(i\sum_p v_p(n)\theta_p).
-\]
-The one-parameter path $\theta_p=-t\log p$ is dense by rational independence on every finite coordinate projection. Haar orthogonality of the characters reproduces the exact momentum selection rules of Part VII. This is a kinematic symmetry of the multiplicative group, not a derived physical conservation law.
-
-\section{Local Cayley passivity and the critical energy threshold}
-For each prime put $r_p(s)=p^{-s}$ and
-\[
-C_p(s)=\frac{1+r_p(s)}{1-r_p(s)},\qquad
-\mathrm{Re}\,C_p(s)=\frac{1-p^{-2\sigma}}{|1-p^{-s}|^2}>0
-\quad(\sigma=\mathrm{Re}\,s>0).
-\]
-Thus each Euler factor admits a positive-real Cayley response, without RH. Equivalently its reflection amplitude is contractive in this half-plane. The sum of squared reflection amplitudes is finite exactly for $\sigma>1/2$ (using divergence of the reciprocal-prime sum at the boundary). This threshold agrees with the reflection centre of the functional equation, but the agreement alone imposes no restriction on zero locations.
-
-\section{The composition and renormalization obstruction}
-The finite sum of local positive-real responses with positive weights is positive-real, but the unweighted infinite sum diverges because $C_p(s)\to1$. Subtracting the constant background yields
-$C_p-1=2p^{-s}/(1-p^{-s})$, which need not have nonnegative real part. Removing also the linear term yields
-\[
-C_p-1-2p^{-s}=\frac{2p^{-2s}}{1-p^{-s}},
-\]
-whose sum converges locally normally for $\sigma>1/2$, but whose real part likewise need not be nonnegative. For example a purely imaginary nonzero $r_p$ makes the real part of the latter expression negative. The first-order term is precisely the obstruction already identified in Part VI.
-
-A possible next step is a scattering composition of the local contractive amplitudes, with an independently justified normalization and a completed response equal to $H$ (or a transform with the same zero poles). Such a composition must preserve passivity, have a well-defined infinite limit, and establish the exact arithmetic-to-spectral identity. None of these joint requirements has been established here. In particular local Cayley passivity does not imply passivity of the completed zeta response. The remaining question is whether the full multiplicative phase symmetry can supply this missing positive realization.
-
-\part{Positive multiplicative measures and relative radial energy}
-
-\section{Scattering dilation and positive multiplicative measures}
-For $r=p^{-s}$ with $\mathrm{Re}\,s>0$, the matrix
-\[
-S_p=\begin{pmatrix}r&\sqrt{1-|r|^2}\\
-\sqrt{1-|r|^2}&-\bar r\end{pmatrix}
-\]
-is unitary pointwise. It is not holomorphic in $s$. For two scalar two-port systems the Redheffer composition has transmission $t_{12}=t_2t_1/(1-r'_1r_2)$ when the denominator is nonzero. This is not an identification of the Euler product with a coherent cascade. In an independent-channel model the product of transmission probabilities is $\prod_p(1-p^{-2\sigma})=1/\zeta(2\sigma)$ for $\sigma>1/2$, and is zero for $0<\sigma\le1/2$.
-
-On the product Haar probability space of Part VIII put $r_p=p^{-\sigma}$ and
-\[
-W_p(\theta)=\frac{1-r_p^2}{|1-r_pe^{i\theta}|^2},\qquad
-W_N=\prod_{p\le N}W_p(\theta_p).
-\]
-The Poisson kernel has mean one and second moment $(1+r_p^2)/(1-r_p^2)$ by Fourier orthogonality. Independence therefore makes $W_N$ a positive mean-one martingale, with
-\[
-\mathbb E W_N^2=\prod_{p\le N}\frac{1+p^{-2\sigma}}{1-p^{-2\sigma}}.
-\]
-For $\sigma>1/2$ it converges in $L^2$ and almost surely to a nonnegative mean-one limit with second moment $\zeta(2\sigma)^2/\zeta(4\sigma)$. For $0<\sigma\le1/2$ the second moments diverge. This is a statement on the product probability space, not on the distinguished dense one-parameter orbit.
-
-For fixed positive integer $m$, the normalized factors $W_p^m/\mathbb E W_p^m$ also define a mean-one martingale. Their second moments are $1+2m^2r_p^2+O_m(r_p^4)$, by expanding the Poisson kernel and integrating. Thus the same $L^2$ threshold holds. The expansion $(1-r)^{-m}=\sum_{k\ge0}\binom{m+k-1}{k}r^k$ counts distributions of $k$ excitations among $m$ labelled channels; no canonical arithmetic channel multiplicity is asserted.
-
-\section{Cyclic weights and arithmetic fluctuation energy}
-With $L_p=\log p$, the identity
-\[
--\frac{d}{ds}\log(1-e^{-sL_p})^{-1}
-=\sum_{k\ge1}\frac{kL_p}{k}e^{-skL_p}
-\]
-explains the cancellation of the logarithmic repetition weight $1/k$ against the repeated length $kL_p$. Summing for $\mathrm{Re}\,s>1$ gives $-\zeta'/\zeta$. The closed-orbit interpretation is an analogy.
-Haar orthogonality of the distinct characters $e^{ik\theta_p}$ yields the squared norm
-\[
-\mathcal E(\sigma)=\sum_p\frac{(\log p)^2}{p^{2\sigma}-1}
-=\sum_{n\ge2}\Lambda(n)^2n^{-2\sigma}.
-\]
-It is finite exactly for $\sigma>1/2$. Writing $u=2\sigma$, one has
-\[
-\mathcal E(u/2)=(\log\zeta)''(u)
--\sum_p\sum_{k\ge2}(k-1)(\log p)^2p^{-ku}.
-\]
-The correction is holomorphic for $\mathrm{Re}\,u>1/2$. The Laurent expansion at $u=1$ gives $\mathcal E(u/2)=(u-1)^{-2}+O(1)$ as $u\downarrow1$, and subtraction of this pole gives a local holomorphic extension. The subtracted quantity has no established positivity.
-
-\section{Oscillator analogy and reflection-paired relative energy}
-An auxiliary oscillator with levels $(k+1/2)L_p$ has partition function $[2\sinh(sL_p/2)]^{-1}$ for $\mathrm{Re}\,s>0$. Its negative logarithmic derivative is $(L_p/2)\coth(sL_p/2)$, odd and positive-real in the right half-plane. Its reflection centre is zero, not $1/2$. The vacuum sum $\tfrac12\sum_p L_p$ diverges; its regulator $\tfrac12\sum_p L_pp^{-\varepsilon}=-P'(\varepsilon)/2$ is defined for $\varepsilon>1$. This auxiliary model does not derive a physical vacuum from arithmetic.
-
-Independently, set $s=1/2+z$, $a=\mathrm{Re}\,z$ and define $r_{p,\pm}=p^{-1/2\mp z}$. Their product is $1/p$. The sum of squared moduli is $2p^{-1}\cosh(2aL_p)$, minimized uniquely at $a=0$. Subtracting this minimum gives
-\[
-V_N(a)=4\sum_{p\le N}p^{-1}\sinh^2(aL_p)\ge0.
-\]
-For fixed $a\ne0$ the summands are asymptotic to $p^{-1+2|a|}$, so the limit is infinite; for $a=0$ it is zero. The curvature is
-\[
-V_N''(0)=8\sum_{p\le N}\frac{(\log p)^2}{p}
-\sim4(\log N)^2
-\]
-by partial summation and the prime number theorem. This is a rigorous stiffness statement for the chosen auxiliary energy, not a statement about the energy of zeta zeros.
-
-\section{The constraint projection and its limitation}
-For any self-adjoint operator $A$ on a Hilbert space, bounded spectral calculus defines $e^{-\tau V_N(A)}$ for $\tau>0$. Pointwise convergence of the multipliers and dominated convergence against each vector's spectral measure give
-\[
-\mathrm{s}\!-\!\lim_{N\to\infty}e^{-\tau V_N(A)}
-=\mathbf 1_{\{0\}}(A).
-\]
-This is the orthogonal projection onto $\ker A$. It is zero if zero is not an eigenvalue, including multiplication by the radial coordinate on ordinary Lebesgue $L^2$. A nontrivial constrained space and its exact correspondence with all completed zeta zeros must be independently constructed. Requiring every zero to have finite $V_\infty$ is already equivalent to RH and cannot serve as an independent premise. Quantum uncertainty, measurement collapse, and gauge constraints are possible analogies only; computation does not alter the locations of zeros.
-
-\part{Arithmetic uncertainty and paired-channel constraints}
-
-\section{Prime shifts and arithmetic uncertainty}
-On $\ell^2(\mathbb N)$ let $D|n\rangle=(\log n)|n\rangle$ and $S_p|n\rangle=|pn\rangle$. On the finite-support core, and by extension on the domain of $D$,
-\[
-[D,S_p]=(\log p)S_p,\qquad
-[D,S_p^\dagger]=-(\log p)S_p^\dagger.
-\]
-The bounded self-adjoint quadratures $X_p=(S_p+S_p^\dagger)/2$ and $Y_p=(S_p-S_p^\dagger)/(2i)$ satisfy
-\[
-[D,X_p]=i(\log p)Y_p,\qquad [D,Y_p]=-i(\log p)X_p.
-\]
-Robertson's inequality for normalized vectors in the domain of $D$ therefore implies
-\[
-(\Delta D)^2((\Delta X_p)^2+(\Delta Y_p)^2)
-\ge\frac{(\log p)^2}{4}|\langle S_p\rangle|^2.
-\]
-Since $S_p^\dagger S_p=I$ and $S_p S_p^\dagger=I-Q_p$, where $Q_p$ projects onto integers not divisible by $p$, one also has $[X_p,Y_p]=-iQ_p/2$. In the arithmetic vacuum $\Omega=|1\rangle$, both quadratures have zero mean and variance $1/4$, saturating their Robertson bound.
-
-For $X_N(\sigma)=\sum_{p\le N}p^{-\sigma}X_p$ and the analogous $Y_N$, orthogonality of the vectors $|p\rangle$ gives
-\[
-\operatorname{Var}_\Omega X_N(\sigma)=\operatorname{Var}_\Omega Y_N(\sigma)
-=\tfrac14\sum_{p\le N}p^{-2\sigma}.
-\]
-The vacuum variance is bounded in the cutoff exactly for $\sigma>1/2$. This does not assert convergence of the operators on the entire Hilbert space. The relative energy of Part IX satisfies the exact identity
-\[
-V_N(a)=4\bigl(\operatorname{Var}_\Omega X_N(1/2+a)
-+\operatorname{Var}_\Omega X_N(1/2-a)
--2\operatorname{Var}_\Omega X_N(1/2)\bigr).
-\]
-Thus the auxiliary radial energy is a difference of vacuum variances, not the variance of a zero's real part. Distinct prime shifts and their adjoints commute; these relations alone do not establish chaotic dynamics.
-
-\section{A single-channel conservation obstruction}
-Let $N_p|n\rangle=v_p(n)|n\rangle$. Then $D=\sum_p(\log p)N_p$ on its natural domain. Unique factorization implies that equality of total logarithmic scales implies equality of every prime occupation. In particular $D$ has simple point spectrum, and every bounded operator commuting with its spectral projections is diagonal in the integer basis. A coupling conserving $D$ exactly cannot transfer occupation between distinct integer states in this representation.
-
-\section{Paired channels and exact cancellation of fluctuations}
-On $\ell^2(\mathbb N)\otimes\ell^2(\mathbb N)$ define the diagonal self-adjoint operators $D_+=D\otimes I$, $D_-=I\otimes D$, $Q=D_+-D_-$ and $E=D_++D_-$ by their joint spectral calculus. Then
-\[
-Q|m,n\rangle=\log(m/n)|m,n\rangle,\qquad
-\ker Q=\overline{\operatorname{span}}\{|n,n\rangle:n\ge1\}.
-\]
-The paired shifts $B_p=S_p\otimes S_p$ preserve every spectral subspace of $Q$ and satisfy $[E,B_p]=2(\log p)B_p$ on the finite-support core. Consequently the bounded self-adjoint finite sum $H_N=\sum_{p\le N}g_p(B_p+B_p^\dagger)$ for real $g_p$ generates a unitary group preserving $\ker Q$.
-
-For real $\sigma>1/2$, the normalized vector
-\[
-\Psi_\sigma=\zeta(2\sigma)^{-1/2}\sum_{n\ge1}n^{-\sigma}|n,n\rangle
-\]
-belongs to the domains of both logarithmic operators and satisfies $Q\Psi_\sigma=0$. Differentiating the absolutely convergent Dirichlet series shows
-\[
-\operatorname{Var}_{\Psi_\sigma}(D_+)
-=\operatorname{Var}_{\Psi_\sigma}(D_-)
-=\operatorname{Cov}_{\Psi_\sigma}(D_+,D_-)
-=(\log\zeta)''(2\sigma).
-\]
-Hence $\operatorname{Var}_{\Psi_\sigma}(Q)=0$ identically, while the individual variances diverge as $(2\sigma-1)^{-2}$ when $\sigma\downarrow1/2$. The cancellation uses positive covariance in a difference observable. It is exact at every admissible parameter, not a subtraction of undefined infinite quantities. The formal critical vector is not normalizable; indeed $\Psi_\sigma$ converges weakly to zero by coordinatewise convergence and bounded norms, so no normalized strong limit exists.
-
-\section{Constraint-preserving interactions and the missing spectral identity}
-For a finite prime set and real coefficients $J_{pq}$, the bounded self-adjoint interaction
-\[
-H_{\rm int}=\sum_{p<q}J_{pq}(B_p^\dagger B_q+B_q^\dagger B_p)
-\]
-commutes with all spectral projections of $Q$. It allows transfers between paired occupations while preserving the difference constraint, but does not in general conserve $E$. Neither chaos nor GUE statistics follow from this construction. The coefficients and doubled representation are auxiliary choices, not derived from the functional equation.
-
-The nontrivial kernel of $Q$ supplies an example of a constrained Hilbert space with nonzero local fluctuations and exact global balance. It does not identify $Q$ with the radial displacement of a zeta zero. In particular the diagonal pairing is imposed by construction, not forced on all spectral modes of $\xi$. An independent arithmetic spectral realization, with completeness and multiplicities and an exact correspondence between the constraint and the real parts of all zeros, remains necessary. No measurement-induced change of zero locations or proof of RH is claimed.
-
-
 \part{The ledger: divisibility against size}
 
 \section{Obstructions to the Chebyshev energy route}\label{sec:energyobs}
@@ -1161,9 +741,9 @@ balances the two measurements, and for an integer every finite term is $\le0$. I
 
 According to the guides \cite{Rubinstein2026,Zhang2026}, the verified proof has this form, with the integer $\binom{2n}{n}$ replaced by a nonzero minor of a map between lattices, built from a chain of about $\sqrt x$ theta lifts, whose divisibility at inert primes grows with the length of the chain while its normalised size is controlled. The guides call this step Chebyshev's principle for lattices. The binomial itself cannot see a zero off the line: such a zero forces $\vartheta(2n)-\vartheta(n)-n>Cn^\sigma$ for some $\sigma>\tfrac12$ at arbitrarily late $n$, but the unused capacity $n\log4-n$ of $\binom{2n}{n}$ is of order $n$ and absorbs it (repository round~66).
 
-\paragraph{The ledger in the picture of this note.} A zero off the circle, at radius $b^\beta$ with $\beta>\tfrac12$, forces the prime sums to deviate from their main term by more than $Cx^\sigma$ for every $\sigma<\beta$, in both directions and at arbitrarily late $x$; for the smoothed sum below this happens in every sufficiently late window $[Y,Y^{3/2}]$ \cite{KaczorowskiPintz1986}. It is an oscillation, not a fixed excess at every scale. A ledger fine enough converts such a deviation into excess divisibility of the auxiliary object, which the size bound cannot accommodate, and the product formula is contradicted. The argument is a contradiction, not a restoring force: nothing moves the zeros, and the conclusion is that there never was a zero off the circle. This is consistent with the conclusion of Section~\ref{sec:critical} that the protection, if it exists, is a hard wall and not a buffer.
+\paragraph{The ledger in the picture of this note.} A zero off the circle, at radius $b^\beta$ with $\beta>\tfrac12$, forces the prime sums to deviate from their main term by more than $Cx^\sigma$ for every $\sigma<\beta$, in both directions and at arbitrarily late $x$; for the smoothed sum below this happens in every sufficiently late window $[Y,Y^{3/2}]$ \cite{KaczorowskiPintz1986}. It is an oscillation, not a fixed excess at every scale. A ledger fine enough converts such a deviation into excess divisibility of the auxiliary object, which the size bound cannot accommodate, and the product formula is contradicted. The argument is a contradiction, not a restoring force: nothing moves the zeros, and the conclusion is that there never was a zero off the circle. This is consistent with the conclusion of Appendix~\ref{sec:critical} that the protection, if it exists, is a hard wall and not a buffer.
 
-We read the ledger as measuring the radius rather than the angles. This is an interpretation, not a theorem. In prime sums the angles $\gamma\log p$ appear as phases that cancel, whereas divisibility has no sign and cannot cancel. On the zero side the residues of $\sum_\chi(-L'/L)$ are all $-m(\rho)$ (Section~\ref{sec:human}), but after the Mellin kernel the complex residues, $-m(\rho)/\rho$ or $-m(\rho)/(\rho(\rho-1))$, have no common sign; what a one-sided bound uses is that a zero to the right forces oscillation of both signs, as above, so the bound is violated whichever side it controls. The quantity on each line of the ledger is a logarithm of an absolute value, which is of first order in the offset of a zero; the author described it as a difference of radial momentum rather than of radial energy. The relative radial energy of Part~IX is of second order and is computed from an assumed offset, so it is a price without a capacity. Energies are squares, and their cross terms carry differences of angles. This is the structural reason why the energy attempts of Section~\ref{sec:energyobs} stop at a cross term between factorisations, and why the threshold $\tfrac12$ of Part~X came from square-summability (the pole at $s=1$ reached through $2\sigma=1$) and not from the zeros.
+We read the ledger as measuring the radius rather than the angles. This is an interpretation, not a theorem. In prime sums the angles $\gamma\log p$ appear as phases that cancel, whereas divisibility has no sign and cannot cancel. On the zero side the residues of $\sum_\chi(-L'/L)$ are all $-m(\rho)$ (Section~\ref{sec:human}), but after the Mellin kernel the complex residues, $-m(\rho)/\rho$ or $-m(\rho)/(\rho(\rho-1))$, have no common sign; what a one-sided bound uses is that a zero to the right forces oscillation of both signs, as above, so the bound is violated whichever side it controls. The quantity on each line of the ledger is a logarithm of an absolute value, which is of first order in the offset of a zero; the author described it as a difference of radial momentum rather than of radial energy. The relative radial energy of the former Part~IX (Appendix~\ref{app:parts}) is of second order and is computed from an assumed offset, so it is a price without a capacity. Energies are squares, and their cross terms carry differences of angles. This is the structural reason why the energy attempts of Section~\ref{sec:energyobs} stop at a cross term between factorisations, and why the threshold $\tfrac12$ of the former Part~X came from square-summability (the pole at $s=1$ reached through $2\sigma=1$) and not from the zeros.
 
 \paragraph{Orientation.} A Chebyshev-type ledger yields upper bounds for prime sums: the primes divide the auxiliary object, so their product is at most its size. The criterion of step~1 in Section~\ref{sec:human}, and its Lean form, is a lower bound $x-\psi(x)\le Cx^\theta$, chosen because a lower bound sees real zeros. The guides state the criterion for the smoothed sum
 \[
@@ -1206,15 +786,10 @@ and $h_c=l_c^{-1}\circ L_+$ with $L_+(U)=\sum_{e\ge0}U^{q^e}/p^e$ is integral: t
 
 The construction shows which structure the circle of this note lacks. Integrating the same constant terms without the elliptic substitution gives $\sum_k\binom{2k}{k}T^{k+1}/(k+1)=(1-\sqrt{1-4T})/2$, a strict integral coordinate on the \emph{additive} formal group, whose multiplication by $p$ reduces to $0$. The lemniscatic group has height two: its multiplication by $p$ reduces to a series of degree $p^2$. Locally, at an inert prime, the CM formal group supplies the Frobenius-like structure that $\mathbb Z$ lacks (Section~\ref{sec:stepanov}); this is the arithmetic behind the appended blocks of Tate twists in step~4 of the repository's human path. The reconstruction is local. It neither bounds the heights of a global family nor identifies this kernel with the theta kernels of the verified proof.
 
-\section{Radial annihilation and auxiliary dynamics}\label{sec:annihilation}
-The author proposed that a reflected pair of zeros $\tfrac12\pm\delta+i\gamma$ might interact so that their opposite radial offsets annihilate, leaving the circle as the only stable arithmetic configuration (repository round~67, developed by ChatGPT and Codex). Reflection fixes the sum of the offsets and leaves their difference free, so a separate time is needed in which the zeros move. The de Bruijn--Newman family $H_\tau$ of Section~\ref{sec:critical} provides one \cite{deBruijn1950,Newman1976}. There a conjugate pair moves toward the real axis under its own attraction, collides with its multiplicity preserved, and separates along the axis: in the coordinates of this note, radial offset is lost and angular separation appears. For $(z-a)^2+b_0^2$ the flow is exactly $(z-a)^2+b_0^2-2\tau$. Neighbours can oppose the motion. For $(z^2+1)(z^2+4)$ the inner root $i$ initially moves away from the axis with velocity $+\tfrac13$, and its first collision happens off the axis; a pair $c\pm id$ helps the contraction of $a\pm ib$ exactly when $d^2<(a-c)^2+b^2$.
-
-None of this concerns the zeros of $\xi$ themselves. The flow changes the divisor: if $H_\tau$ and $H_0$ had the same zeros for some $\tau\ne0$, then $H_\tau=cH_0$, and Fourier injectivity would give $(e^{\tau u^2}-c)\Phi(u)=0$, impossible since $\Phi>0$. The formal heat operator on the Dirichlet series either diverges or destroys multiplicativity, since its weights satisfy $w(mn)/(w(m)w(n))=e^{(\tau/2)\log m\log n}$. A fixed-point argument would need an arithmetic evolution that leaves the zeros of $\xi$ fixed and satisfies a strict inequality $D\,K(D)>0$ for the difference $D$ of the offsets on that same object; both are missing. This is the fourth dynamical picture in this note that fails in the same way, after the buffer and latent heat of Section~\ref{sec:critical} and the damping of Section~\ref{sec:energyobs}. The zeros of $\xi$ do not move, and a motion in an auxiliary time proves nothing about them without a fixed point and a strict sign on the original object.
-
 \section{Conclusion}\label{sec:conclusion}
 The experiments separate two objects that are often identified. \emph{The helix} (the critical line with its heights) carries the arithmetic: the explicit formula ties the zeros to the prime powers through an exact identity (Table~\ref{tab:heights}), Landau's formula imprints each prime on the angles (Table~\ref{tab:filling}), and the zeros repel like eigenvalues along it (Tables~\ref{tab:spacing} and~\ref{tab:wrap}). \emph{The circle} carries the shape: the projected angles become equidistributed for any base and lose the arithmetic, and what survives is the radius. The Riemann Hypothesis is the statement that the closure of the picture consists of the circle together with the known impurities of Section~\ref{sec:impurities}. This division is a geometric interpretation, not a separation theorem: the explicit formula depends on both coordinates of every zero.
 
-The circle is therefore the answer, and the problem is to reach it from the primes. Both known routes have been followed here as far as computation allows. The positivity route produces, from primes alone, a form that is positive and locates the zeros, but with no margin. The amplitude route reduces to a uniform bound with a constant loss; where Frobenius exists, Stepanov's multiplicity supplies it, and the computation of Section~\ref{sec:stepanov} shows the multiplicity doing so; where it does not, the announced quasi-Riemann method stops at a limit fixed by a constant counting exponent. In the function-field case Frobenius supplies the exact structure each route needs, a positive degree form for the first and the map $x\mapsto x^q$ for the second. For $\Z$ the missing object is an operation, most naturally a flow, that is built from the primes and carries such a structure. The route explored in Part~IV, which gives each prime its own circle and lets the arms rotate in a family, reaches the same gap from a different direction: numerically, the off-diagonal terms cancel far beyond the range that current arguments control. This note locates that gap; it does not fill it. A formally verified proof now fills it by a different arrangement: one-sided bounds on positive-weight families, with Stepanov-type multiplicity built from theta lifts (Section~\ref{sec:verified}). Section~\ref{sec:human} begins a human-readable path along that architecture and reaches its expert core, multiplicity at linear cost. Part~XI places all of this in one frame. The verified proof weighs the radius of the zeros with a ledger of divisibility against size over all places of $\mathbb Q$; the direct energy attempts fail because they rearrange a fixed signal instead of building a finer ledger, and because energies are second order and bring the angles back. What is still missing for a human reader is the construction of the ledger itself; one local piece of it, an integrality condition at inert primes, has been reconstructed for a lemniscatic kernel (Section~\ref{sec:b4}).
+The circle is therefore the answer, and the problem is to reach it from the primes. Both known routes have been followed here as far as computation allows. The positivity route produces, from primes alone, a form that is positive and locates the zeros, but with no margin. The amplitude route reduces to a uniform bound with a constant loss; where Frobenius exists, Stepanov's multiplicity supplies it, and the computation of Section~\ref{sec:stepanov} shows the multiplicity doing so; where it does not, the announced quasi-Riemann method stops at a limit fixed by a constant counting exponent. In the function-field case Frobenius supplies the exact structure each route needs, a positive degree form for the first and the map $x\mapsto x^q$ for the second. For $\Z$ the missing object is an operation, most naturally a flow, that is built from the primes and carries such a structure. The route explored in Part~IV, which gives each prime its own circle and lets the arms rotate in a family, reaches the same gap from a different direction: numerically, the off-diagonal terms cancel far beyond the range that current arguments control. This note locates that gap; it does not fill it. A formally verified proof now fills it by a different arrangement: one-sided bounds on positive-weight families, with Stepanov-type multiplicity built from theta lifts (Section~\ref{sec:verified}). Section~\ref{sec:human} begins a human-readable path along that architecture and reaches its expert core, multiplicity at linear cost. Part~VI places all of this in one frame. The verified proof weighs the radius of the zeros with a ledger of divisibility against size over all places of $\mathbb Q$; the direct energy attempts fail because they rearrange a fixed signal instead of building a finer ledger, and because energies are second order and bring the angles back. What is still missing for a human reader is the construction of the ledger itself; one local piece of it, an integrality condition at inert primes, has been reconstructed for a lemniscatic kernel (Section~\ref{sec:b4}).
 
 \section{Limitations and reproducibility}\label{sec:limits}
 \begin{enumerate}[label=(\roman*)]
@@ -1225,9 +800,9 @@ The circle is therefore the answer, and the problem is to reach it from the prim
 \item The truncated Weil form of Section~\ref{sec:weilform} is computed with high-precision floating-point arithmetic and adaptive quadrature, checked by raising the precision; it is not interval-certified, and positivity of finite truncations is consistent with, not evidence for, the Riemann Hypothesis beyond the verified range.
 \item The off-circle example of Section~\ref{sec:amplitude} is a polynomial, not a curve; it shows that point counts alone are consistent with roots off the circle, not that any geometric object has them.
 \item The Stepanov computations of Section~\ref{sec:stepanov} are exact over $\mathbb F_p$ for $p\in\{101,211,307,401\}$; the figures quoted for larger $p$ come from the parameter count alone and are conditional on the auxiliary polynomial being nonzero.
-\item The experiments of Part~IV are exploratory. The family and amplifier computations use a single height $t=14.1347$ and compute the family moments exactly, far outside the ranges in which they could be estimated in a proof. The torus search is restricted to the times at which the coordinate of $2$ vanishes, and the figures for height $3\times10^{12}$ are extrapolations of the measured growth. The computations of Section~\ref{sec:impure} cover finitely many moduli and finite ranges; they illustrate the distinction between extreme values and impurities but exclude neither Siegel zeros nor sparse off-line zeros. The computations of Section~\ref{sec:critical} use the first $1200$ zeros and a finite-cluster approximation of the zero dynamics (zeros above the $1200$th are ignored; the sensitivity to the cluster size is reported, the error relative to the full deformation is not bounded); the counting check is not interval-certified; the phase-transition and Lee--Yang discussions are analogies, and the Ising model is not claimed to be related to $\zeta$.
+\item The experiments of Part~IV are exploratory. The family and amplifier computations use a single height $t=14.1347$ and compute the family moments exactly, far outside the ranges in which they could be estimated in a proof. The torus search is restricted to the times at which the coordinate of $2$ vanishes, and the figures for height $3\times10^{12}$ are extrapolations of the measured growth. The computations of Section~\ref{sec:impure} cover finitely many moduli and finite ranges; they illustrate the distinction between extreme values and impurities but exclude neither Siegel zeros nor sparse off-line zeros. The computations summarised in Appendix~\ref{sec:critical}, and given in full in the archive, use the first $1200$ zeros and a finite-cluster approximation of the zero dynamics (zeros above the $1200$th are ignored; the sensitivity to the cluster size is reported, the error relative to the full deformation is not bounded); the counting check is not interval-certified; the phase-transition and Lee--Yang discussions are analogies, and the Ising model is not claimed to be related to $\zeta$.
 \item Section~\ref{sec:quasirh} reproduces the recursion from the formulas stated in \cite{Liu2026} and checks their internal consistency; it does not verify the analytic estimates behind them, and parts of that paper (its final optimality section) were not examined in full. The quasi-Riemann announcement had not been refereed at the time of writing. Alp\"oge's proof had been certified by the Lean and Mathlib community but had no human-readable account. The comparison of Section~\ref{sec:verified} rests on an unsigned architecture guide whose later sections were not re-derived by its author, and nothing in Parts~I--IV depends on either announcement. In Section~\ref{sec:human} the proposition of step 1 is proved in full but is a simplified, global version of the statistic described for the verified proof. The data of steps 1 and 2 are finite. The engine computations of step 3 are toys, and the comparisons with the 2/3 barrier and with Roth's theorem are our own heuristic readings.
-\item Parts~VI--X are exploratory reformulations; by the counterfactual test adopted in Section~\ref{sec:energyobs}, Part~X holds whether or not RH is true. The Lean development verifies the statements listed in Section~\ref{sec:energyobs} and records an axiom audit for each declaration; it does not verify the written arguments of the repository's exploration notes, and the label ``verified in Lean'' applies only to the declarations named. Section~\ref{sec:ledger} interprets the verified proof through secondary guides, one of them largely AI-written \cite{Rubinstein2026}, and the guides themselves leave hypotheses unproved. The reading of the ledger as a measurement of the radius without the angles is heuristic. Section~\ref{sec:b4} is a local reconstruction for one kernel, checked in one explicit coefficient; Section~\ref{sec:annihilation} concerns an auxiliary deformation, its finite examples are toy polynomials, and its numerical root snapshots are not certified.
+\item Parts~VI--X of versions~17--24, now archived (Appendix~\ref{app:parts}), were exploratory reformulations; by the counterfactual test adopted in Section~\ref{sec:energyobs}, the uncertainty relations of the former Part~X hold whether or not RH is true. The Lean development verifies the statements listed in Section~\ref{sec:energyobs} and records an axiom audit for each declaration; it does not verify the written arguments of the repository's exploration notes, and the label ``verified in Lean'' applies only to the declarations named. Section~\ref{sec:ledger} interprets the verified proof through secondary guides, one of them largely AI-written \cite{Rubinstein2026}, and the guides themselves leave hypotheses unproved. The reading of the ledger as a measurement of the radius without the angles is heuristic. Section~\ref{sec:b4} is a local reconstruction for one kernel, checked in one explicit coefficient; The annihilation analysis of Appendix~\ref{sec:annihilation} concerns an auxiliary deformation, its finite examples are toy polynomials, and its numerical root snapshots are not certified.
 \end{enumerate}
 The scripts in the accompanying repository
 \begin{center}\url{https://github.com/zetacheng/riemann-zeros-angles-radii}\end{center}
@@ -1255,7 +830,7 @@ regenerate every number, table and figure from the stored zeros (or recompute th
 
 \paragraph{Changes in version 12.} Revisions in response to an independent review by ChatGPT of Part~IV (repository issue~2). Section~\ref{sec:torus}: the torus experiment is described as a quantitative obstruction to a common period, not an approximate Stepanov mechanism, and the figure of $17$ primes as a heuristic extrapolation. Section~\ref{sec:arms}: the critical-line behaviour of the arm sums is restated. Absolute convergence holds only for $\sigma>1$; the outward winding is attributed to the main term $x^{1-s}/((1-s)\log x)$ of prime counting, which reflects the pole; the pole is no longer presented as the general reason for non-convergence (a review point adopted in part, since the winding itself is the pole term). Section~\ref{sec:families}: orthogonality is stated to be always exact, with the restriction placed on the vanishing of congruence off-diagonal terms, and the amplifier result is labelled empirical concentration in the abstract and in Section~\ref{sec:stands}. Section~\ref{sec:impure}: apparent and genuine impurities are defined, the extreme-value comparison is labelled a finite-sample heuristic, and Table~\ref{tab:worst} now shows all eight moduli. Section~\ref{sec:stands}: the link to the quasi-Riemann limit is presented as an analogy, and the next problem is stated as a uniform off-diagonal estimate for the amplified moment. All Part~IV scripts were rerun.
 
-\paragraph{Changes in version 13.} Section~\ref{sec:critical} is added (Tables~\ref{tab:count}--\ref{tab:leeyang}, Figures~\ref{fig:phase}--\ref{fig:leeyang}): counting sign changes against the argument principle up to $T=1500$; the de Bruijn--Newman heat flow on the first $1200$ zeros; the flow viewed as a phase transition; a test for a protective buffer; and the Lee--Yang theorem reproduced for a $4\times4$ Ising model. Section~\ref{sec:stands}, the abstract, the introduction and the limitations are updated, and Turing, Levinson, Conrey, Polymath~15, Rodgers--Tao, Ben Arous--Bourgade, Lee--Yang, Bost--Connes and Knauf are added to the references. The section was written by Claude at the author's request and had not been reviewed by ChatGPT at the time of writing.
+\paragraph{Changes in version 13.} Section~17 is added (its tables and figures are now in the exploration archive): counting sign changes against the argument principle up to $T=1500$; the de Bruijn--Newman heat flow on the first $1200$ zeros; the flow viewed as a phase transition; a test for a protective buffer; and the Lee--Yang theorem reproduced for a $4\times4$ Ising model. Section~\ref{sec:stands}, the abstract, the introduction and the limitations are updated, and Turing, Levinson, Conrey, Polymath~15, Rodgers--Tao, Ben Arous--Bourgade, Lee--Yang, Bost--Connes and Knauf are added to the references. The section was written by Claude at the author's request and had not been reviewed by ChatGPT at the time of writing.
 
 \paragraph{Changes in version 14.} Section~\ref{sec:verified} is added as a postscript (Table~\ref{tab:verified}). It records the certification of Alp\"oge's proof by the Lean and Mathlib community and compares the architecture of the proof, as described in an unsigned guide, with the sticking points of this note, stating what the note got right and wrong. Section~\ref{sec:quasirh} (the description of the announcement), Sections~\ref{sec:critical} and~\ref{sec:stands}, the abstract, the introduction, the conclusion and the limitations are updated. The postscript was written by Claude at the author's request and had not been reviewed by ChatGPT at the time of writing.
 
@@ -1270,6 +845,8 @@ regenerate every number, table and figure from the stored zeros (or recompute th
 \paragraph{Changes in version 23.} Part~XI is added: Section~\ref{sec:energyobs} summarises the Chebyshev energy attempts and their obstructions together with the formally verified bridge to Mathlib's statement of RH, and Section~\ref{sec:ledger} reads the verified proof as a ledger of divisibility against size, explains the orientation supplied by smoothing, and relates the ledger to the routes of this note. In Section~\ref{sec:pictures} the orientation of Li's transformation is corrected; versions~6--22 placed the left half of the strip inside the unit circle, and the error was found by ChatGPT in the repository's round~63. A caution on single-base sampling is added to Section~\ref{sec:amplitude}. The abstract, conclusion, limitations, author contributions and acknowledgement are updated, and Chebyshev, Rubinstein's guide and Zhang's note are added to the references. Part~XI was written by Claude at the author's request.
 
 \paragraph{Changes in version 24.} In Section~\ref{sec:ledger}, following the repository's round~66: the closed balance is shown by a determinant-one example to constrain nothing without one-sided integrality and an independent size bound; the effect of a zero off the line is stated as an oscillation of both signs in late windows rather than a fixed excess; the reading ``radius without angles'' is marked as heuristic, with the correct statement about residues; the orientation paragraph is corrected (for $\zeta$ either sign suffices, since $\zeta$ has no zero in $(0,1)$; a Chebyshev-type upper bound for $\psi$ gives a lower bound for $G$, and the guides' upper bound for $G$ comes from their positive-weight family); and the failure of the binomial to see a zero is quantified. Section~\ref{sec:b4} adds the round~66 reconstruction of a local integrality condition at inert primes, whose explicit coefficient Claude checked independently. Section~\ref{sec:annihilation} adds the round~67 analysis of radial annihilation under the de Bruijn--Newman flow. Abstract, conclusion, limitations, author contributions and references are updated. The revisions were written by Claude from the round~66 and~67 reports of ChatGPT and Codex.
+
+\paragraph{Changes in version 25.} At the author's request the explorations that did not lead toward a proof are removed from the main text and kept, unchanged, in a separate document, \emph{Exploration Archive} (\texttt{paper/Exploration\_Archive.pdf}): Section~17 of versions~13--24 (counting, heat flow, phase transition, buffer and Lee--Yang), Parts~VI--X of versions~17--24, and Section~45 of version~24 (radial annihilation). Appendix~\ref{app:archive} summarises each and says why it was set aside; Part~IV and Section~\ref{sec:energyobs} remain in the main text. The former Part~XI is now Part~VI, and sections after Section~16 are renumbered. Abstract, introduction, Section~\ref{sec:stands}, conclusion, limitations, author contributions and acknowledgement are updated accordingly. The reorganisation was done by Claude.
 
 \paragraph{Author contributions.} The theoretical content of this note is classical, and much of the work consisted of translating the author's geometric intuitions into the language of existing results (the explicit formula, Li's criterion, Hlawka's theorem, Weil positivity) and testing them numerically. The questions and syntheses that determined its structure are the author's. In the order in which they arose in the discussion that led to this note:
 \begin{enumerate}[label=(\arabic*),itemsep=1pt]
@@ -1286,15 +863,28 @@ regenerate every number, table and figure from the stored zeros (or recompute th
 \item \emph{Pulling the circle apart.} The author proposed looking for a route of our own rather than waiting for published work, and observed that the discrete circle fills the circle only in the limit, so that pulling it apart in a further dimension gives the helix. Refined to one circle per prime, this became Section~\ref{sec:torus}.
 \item \emph{One arm per prime.} The author drew a spiral with one arm per prime winding into a common centre. Computing it showed that for $\zeta$ the arms coincide, and that they separate only when twisted by characters; this led to Sections~\ref{sec:arms} and~\ref{sec:families}.
 \item \emph{A third impurity.} The author suggested that the known impurities may not be the only ones: a third might appear so slowly that it looks like gradual worsening and be too rare to see in the aggregate. He then suggested that a suspected impurity such as a Siegel zero might be ``false'', an extreme value rather than a zero, and asked to test $q=163$. This led to Section~\ref{sec:impure}, where the worst member proved to be an extreme value and $q=163$ showed a slow wave from a zero on the line, a phenomenon already in the literature.
-\item \emph{A critical point and a hard wall.} The author asked whether spacing could remove the height limit of counting. He compared the result to a singularity, proposed treating it as a phase transition, and asked whether a latent-heat-like buffer might prevent crossing. He then concluded that the protection must be a hard wall, compared it to the Meissner effect, and suggested that the synchronising element is $1$, the identity. This led to Section~\ref{sec:critical}: the singularity was refined into a critical point, the buffer was excluded by the Rodgers--Tao theorem, and the hard wall and synchronisation led to the Lee--Yang theorem and to the Bost--Connes system, in which $\zeta$ is the trivial-character member.
+\item \emph{A critical point and a hard wall.} The author asked whether spacing could remove the height limit of counting. He compared the result to a singularity, proposed treating it as a phase transition, and asked whether a latent-heat-like buffer might prevent crossing. He then concluded that the protection must be a hard wall, compared it to the Meissner effect, and suggested that the synchronising element is $1$, the identity. This led to the critical-point experiments now summarised in Appendix~\ref{sec:critical}: the singularity was refined into a critical point, the buffer was excluded by the Rodgers--Tao theorem, and the hard wall and synchronisation led to the Lee--Yang theorem and to the Bost--Connes system, in which $\zeta$ is the trivial-character member.
 \item \emph{A human path.} After the verified proof appeared, the author judged that the direction of this note had been right in large part, and that the detours were now known. What was missing was a human way to walk the route, and he proposed to try to walk it out. This led to Section~\ref{sec:human}, where his earlier remark that the identity synchronises the primes takes the exact form of the equal-weight family in step 1.
-\item \emph{Phases, conservation and fluctuation.} The author proposed using an imaginary phase to control signs and keep positivity, a relative determinant, the prime spectrum as Fourier epicycles and longitudinal waves, constraints on the radial offset from two conservation symmetries, and links between zero-point energy, uncertainty, fluctuation and chaos. ChatGPT turned these into Parts~VI--X and, with Codex, the Lean development; the later energy, buffering, damping and $E_8$ rounds of the repository followed further proposals of the author.
+\item \emph{Phases, conservation and fluctuation.} The author proposed using an imaginary phase to control signs and keep positivity, a relative determinant, the prime spectrum as Fourier epicycles and longitudinal waves, constraints on the radial offset from two conservation symmetries, and links between zero-point energy, uncertainty, fluctuation and chaos. ChatGPT turned these into Parts~VI--X of versions~17--24, archived in version~25, and, with Codex, the Lean development; the later energy, buffering, damping and $E_8$ rounds of the repository followed further proposals of the author.
 \item \emph{The ledger.} Asked what the auxiliary object of Chebyshev's principle is in the picture of this note, the author described it successively as measuring radial energy, as a difference of radial momentum, and as the balance of a closed system with zero net total. In discussion these became the first-order, one-sided reading and the product formula over all places of Section~\ref{sec:ledger}. Two further readings were corrected: that the momentum difference acts as a force pulling the zeros back (the argument is a contradiction), and that moving time across turns it into work (it gives an impulse, a first-order quantity; work would be second order).
-\item \emph{Radial annihilation.} The author proposed that reflected inner and outer zeros interact so that their radial offsets annihilate, with the circle as the only stable arithmetic equilibrium, and asked that merging with multiplicity be separated from disappearance. This led to Section~\ref{sec:annihilation}: the annihilation exists in the auxiliary de Bruijn--Newman time, with multiplicity preserved, but neighbours can oppose it and the flow cannot leave the zeros of $\xi$ fixed.
+\item \emph{Radial annihilation.} The author proposed that reflected inner and outer zeros interact so that their radial offsets annihilate, with the circle as the only stable arithmetic equilibrium, and asked that merging with multiplicity be separated from disappearance. This led to the analysis now summarised in Appendix~\ref{sec:annihilation}: the annihilation exists in the auxiliary de Bruijn--Newman time, with multiplicity preserved, but neighbours can oppose it and the flow cannot leave the zeros of $\xi$ fixed.
 \end{enumerate}
 Several of these intuitions were partly corrected by the experiments they prompted, notably items~(2), (4), (6), (9), (11), (12), (13), (14), (17) and~(18); the corrections are part of the record.
 
-\paragraph{Acknowledgement and AI collaboration.} This note is the product of a collaboration between the author and two AI systems, used in complementary roles. Claude (Anthropic; Claude Opus~5.5 as configured in the working sessions) carried out the computations, wrote the scripts, drafted the text and produced the revisions. ChatGPT (OpenAI) acted as an independent reviewer of successive versions: its reviews identified the overstatements corrected in version~2 (the claims that the weights are carried by the heights alone and that the radius is invisible at finite scale, the single-term dominance heuristic, and the unquantified truncation error), and the four precision issues corrected in version~4 (the test-function class in Weil's criterion, the status of the Poisson spacings, the finite-height Landau bias, and the description of peak positions). Sections~\ref{sec:amplitude}--\ref{sec:operation}, added in versions~7 and~8 and written by Claude, were reviewed by ChatGPT for version~9; its review led to the qualifications listed under the changes in version~9. Part~IV, added in versions~10 and~11 and written by Claude, was reviewed by ChatGPT for version~12; its review led to the qualifications listed under the changes in version~12. Sections~\ref{sec:critical}, \ref{sec:verified} and~\ref{sec:human}, added in versions~13--15, were reviewed by ChatGPT for version~16 (repository issue~3); its review led to the qualifications listed under the changes in version~16. From version~17 onward ChatGPT also developed mathematical content: Parts~VI--X, the repository's later exploration rounds and, with Codex, the Lean formalisation, while Claude reviewed them; Part~XI was written by Claude. The author directed the research questions, the geometric picture of zeros on a circle, and the decisions on scope. Neither AI system is listed as an author, in line with the policies of arXiv and most journals. The author is responsible for the content.
+\paragraph{Acknowledgement and AI collaboration.} This note is the product of a collaboration between the author and two AI systems, used in complementary roles. Claude (Anthropic; Claude Opus~5.5 as configured in the working sessions) carried out the computations, wrote the scripts, drafted the text and produced the revisions. ChatGPT (OpenAI) acted as an independent reviewer of successive versions: its reviews identified the overstatements corrected in version~2 (the claims that the weights are carried by the heights alone and that the radius is invisible at finite scale, the single-term dominance heuristic, and the unquantified truncation error), and the four precision issues corrected in version~4 (the test-function class in Weil's criterion, the status of the Poisson spacings, the finite-height Landau bias, and the description of peak positions). Sections~\ref{sec:amplitude}--\ref{sec:operation}, added in versions~7 and~8 and written by Claude, were reviewed by ChatGPT for version~9; its review led to the qualifications listed under the changes in version~9. Part~IV, added in versions~10 and~11 and written by Claude, was reviewed by ChatGPT for version~12; its review led to the qualifications listed under the changes in version~12. Sections~\ref{sec:critical}, \ref{sec:verified} and~\ref{sec:human}, added in versions~13--15, were reviewed by ChatGPT for version~16 (repository issue~3); its review led to the qualifications listed under the changes in version~16. From version~17 onward ChatGPT also developed mathematical content: Parts~VI--X of versions~17--24 (now archived), the repository's later exploration rounds and, with Codex, the Lean formalisation, while Claude reviewed them; the present Part~VI and the reorganisation of version~25 were written by Claude. The author directed the research questions, the geometric picture of zeros on a circle, and the decisions on scope. Neither AI system is listed as an author, in line with the policies of arXiv and most journals. The author is responsible for the content.
+
+\appendix
+\section{Routes that did not work}\label{app:archive}
+The following explorations were part of versions~13--24 and are kept in full in the \emph{Exploration Archive}. They are summarised here because later sections refer to their conclusions.
+
+\subsection{Counting, spacing and a critical point}\label{sec:critical}
+Turing's method, comparing sign changes of $Z(t)$ with the argument principle, forces every zero up to height $1500$ onto the line, but only up to that height. Under the de Bruijn--Newman heat flow, run as a finite-cluster approximation on the first $1200$ zeros, the closest pair ($\gamma=1329.04$) collides at $t\approx-0.0132$, a value stable under enlarging the cluster; the squared gap decreases linearly to the collision, with no slowing near $t=0$ and no latent heat, so no protective buffer exists, as the theorem $\Lambda\ge0$ of Rodgers and Tao \cite{RodgersTao2020} requires. The Lee--Yang theorem \cite{LeeYang1952}, reproduced for a $4\times4$ Ising model, shows the kind of exact, collective, integral protection, a ``hard wall'', that would be needed instead; it is a structural analogy only, and no Lee--Yang mechanism for $\zeta$ is known. Written by Claude in versions~13--16; reviewed by ChatGPT for version~16.
+
+\subsection{Parts VI--X of versions 17--24}\label{app:parts}
+Developed by ChatGPT, with Codex for Lean, from directions proposed by the author: phase encoding of M\"obius weights and relative regularised determinants; prime Fourier epicycles with a conditional energy criterion; two invariant metrics and a stationary-kernel proposal; the positive-real criterion for $\xi'/\xi(\tfrac12+z)$, which is classical, with Cayley passivity; positive multiplicative martingales and a relative radial energy; and arithmetic uncertainty relations with paired channels. The mathematics was checked and is correct, but each part ends at the same missing spectral identification, and none passes the counterfactual test of Section~\ref{sec:energyobs}: the constructions hold whether or not RH is true. In particular every threshold $\tfrac12$ in the former Part~X is the square-summability threshold $2\sigma=1$, reached through the pole of $\zeta$ at $s=1$, not through the zeros.
+
+\subsection{Radial annihilation}\label{sec:annihilation}
+The author proposed that reflected zeros $\tfrac12\pm\delta+i\gamma$ annihilate their radial offsets, leaving the circle as the only stable equilibrium (repository round~67, ChatGPT and Codex). Under the de Bruijn--Newman flow such a pair does move together, collide with its multiplicity preserved and separate along the axis; but neighbours can oppose the motion (for $(z^2+1)(z^2+4)$ the inner root initially moves outward with velocity $\tfrac13$), and the flow changes the zeros of $\xi$, so no fixed point of the original object results. A proof of this kind would need an arithmetic evolution fixing the zeros of $\xi$ together with a strict sign on the same object.
 
 \begingroup\small
 \begin{thebibliography}{99}

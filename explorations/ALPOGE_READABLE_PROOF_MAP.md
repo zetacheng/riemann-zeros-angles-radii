@@ -130,3 +130,14 @@ Lean verifies scalar preimages and intersections of tests, and diagonal cost ari
 | H10–H11 | Actual projection compression and an explicit completion charge; Lean verifies its deficit transfer. |
 
 [Round 80](round80-theorem-c-global-balance.md)
+
+## Round 81. Joint feasibility and radial confinement
+
+| H0–H12 edges | Status |
+|---|---|
+| H0, H2–H4 and H12 | A larger m requires a new scale theorem; endpoint estimates remain hypotheses when data change. |
+| H1, H5–H7 | Shortness, gain and index are on one family. Raw minor necessity is restricted to the fixed lattice model. |
+| H8–H9 | Elimination retains the signed deficit. Analytic limsup enforces a joint bound, with no minimal individual cost. |
+| H10–H11 | Completion and selection remain in the same comparison. Lean checks the finite cancellation algebra and the radial annulus interface. |
+
+[Round 81](round81-coupled-arithmetic-hard-wall.md)

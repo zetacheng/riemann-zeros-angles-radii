@@ -257,6 +257,23 @@ theorem completion_cost_from_deficit (d n deficit cost : ℝ)
     (d - n) * cost ≤ deficit * d * cost := by
   exact mul_le_mul_of_nonneg_right (by linarith) hcost
 
+/-- The joint A–C comparison with the actual completion deficit retained. -/
+theorem coupled_budget (n d multiple main rem size error index completion covolume : ℝ)
+    (hA : covolume ≤ n * (main - multiple * rem + size))
+    (hC : d * (main - error) ≤ covolume + 2 * index + (d - n) * completion) :
+    n * (multiple * rem) ≤ n * size + d * error + 2 * index +
+      (d - n) * (completion - main) := by
+  linarith [hA, hC]
+
+/-- A verified real-part slab produces a closed annulus under the author's map. -/
+theorem bound_from_radial_log (base beta tolerance : ℝ) (hbase : 1 < base)
+    (hlo : -(tolerance) ≤ beta - 1 / 2) (hhi : beta - 1 / 2 ≤ tolerance) :
+    Real.exp (-tolerance * Real.log base) ≤ Real.exp ((beta - 1 / 2) * Real.log base) ∧
+      Real.exp ((beta - 1 / 2) * Real.log base) ≤ Real.exp (tolerance * Real.log base) := by
+  have hn : 0 ≤ Real.log base := (Real.log_pos hbase).le
+  exact ⟨Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hlo hn),
+    Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hhi hn)⟩
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -280,3 +297,5 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.greedy_rank_deficit
 #print axioms RiemannResearch.LocalCost.gram_det_change_of_basis
 #print axioms RiemannResearch.LocalCost.completion_cost_from_deficit
+#print axioms RiemannResearch.LocalCost.coupled_budget
+#print axioms RiemannResearch.LocalCost.bound_from_radial_log

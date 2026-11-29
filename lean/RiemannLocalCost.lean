@@ -232,6 +232,18 @@ theorem shortness_recenter (chain gain main remainder longJet rows restriction
         (source + overhead + (rows - chain) + (longJet - restriction) + 2 * clearing) := by
   linarith
 
+/-- Iterate the translate-selection contraction about its nonzero error floor. -/
+theorem greedy_rank_deficit (deficit : ℕ → ℝ) (q floor : ℝ) (hq : 0 ≤ q)
+    (step : ∀ k, deficit (k + 1) - floor ≤ q * (deficit k - floor)) (n : ℕ) :
+    deficit n - floor ≤ q ^ n * (deficit 0 - floor) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc
+      deficit (n + 1) - floor ≤ q * (deficit n - floor) := step n
+      _ ≤ q * (q ^ n * (deficit 0 - floor)) := mul_le_mul_of_nonneg_left ih hq
+      _ = q ^ (n + 1) * (deficit 0 - floor) := by rw [pow_succ]; ring
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -252,3 +264,4 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.recover_on_image_of_factorization
 #print axioms RiemannResearch.LocalCost.reverse_compose
 #print axioms RiemannResearch.LocalCost.shortness_recenter
+#print axioms RiemannResearch.LocalCost.greedy_rank_deficit

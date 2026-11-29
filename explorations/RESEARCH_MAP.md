@@ -47,6 +47,7 @@ Rules for citing:
 | 7. Proportional-rank minor witness | (O) Controlled inverse for the actual residual Up | Transfer through the input preimage costs at most \(jhf k\) in \(N\)-units. The surviving direct-chain parent and the short-pool comparison remain open. See [Round 76](round76-proportional-rank-minor-witness.md). |
 | 77. Projected recoverability | C. Exact projected kernel and conjugate Gram recovery test. | The required direct-image determinant valuation remains open. [Round 77](round77-arithmetic-recoverability.md) |
 | 78. Arithmetic shortness | B. Unabsorbed signed size ledger and tighter row allowance. | The main cleared-scalar budget and necessity of any size losses remain open. [Round 78](round78-theorem-a-arithmetic-shortness.md) |
+| 79. Rank supply | B. Written b⁻⁴ deficit bound using both sharp pinned moments. | Translate allowance changes within O(D_T log b); local low-depth rank remains open. [Round 79](round79-theorem-b-rank-survival.md) |
 | Global lattice projection and arithmetic capacity | Superseded by modules 2–3 | Read from the primary source rather than reconstructed independently. |
 
 Working principle (Zeta, 29 Nov 2026): first understand the verified proof completely, then ask whether the zero-circle picture and the closed arithmetic system give a more natural, simpler or more general framework. The manuscript is not to be modified for now.

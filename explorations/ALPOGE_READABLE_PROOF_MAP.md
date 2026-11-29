@@ -107,3 +107,14 @@ Lean verifies scalar preimages and intersections of tests, and diagonal cost ari
 | H10–H11 | The projection has an explicit upper overhead. This bound contains no rank-supply conclusion. |
 
 [Round 78](round78-theorem-a-arithmetic-shortness.md)
+
+## Round 79. Rank supply
+
+| H0–H12 edges | Status |
+|---|---|
+| H0, H2–H3, H12 | Same data. The field, level and second-moment bounds are not generalized to larger m. |
+| H1, H5 | Short images retain their sizes; the new translate count must enter the index budget. |
+| H4, H10–H11 | Two-error greedy proof improves the complex rank deficit after ramification. Projection affects the preimage in the proof. |
+| H6–H9 | Recovery and local slope estimates are separate. The sharpened rank deficit can enter C's completion cost. |
+
+[Round 79](round79-theorem-b-rank-survival.md)

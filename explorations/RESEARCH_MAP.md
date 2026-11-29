@@ -46,6 +46,7 @@ Rules for citing:
 | 6. All-twist determinantal ideals | (O) Exact fixed-DVR dual tests and intrinsic carrying-cost formula | A smaller direct Fourier denominator in A, and bounds on the central \(Up\) and ambient projection factors. A proportional low-valuation minor of the same full surviving image remains open. See [Round 75](round75-all-twist-determinantal-ideals.md). |
 | 7. Proportional-rank minor witness | (O) Controlled inverse for the actual residual Up | Transfer through the input preimage costs at most \(jhf k\) in \(N\)-units. The surviving direct-chain parent and the short-pool comparison remain open. See [Round 76](round76-proportional-rank-minor-witness.md). |
 | 77. Projected recoverability | C. Exact projected kernel and conjugate Gram recovery test. | The required direct-image determinant valuation remains open. [Round 77](round77-arithmetic-recoverability.md) |
+| 78. Arithmetic shortness | B. Unabsorbed signed size ledger and tighter row allowance. | The main cleared-scalar budget and necessity of any size losses remain open. [Round 78](round78-theorem-a-arithmetic-shortness.md) |
 | Global lattice projection and arithmetic capacity | Superseded by modules 2–3 | Read from the primary source rather than reconstructed independently. |
 
 Working principle (Zeta, 29 Nov 2026): first understand the verified proof completely, then ask whether the zero-circle picture and the closed arithmetic system give a more natural, simpler or more general framework. The manuscript is not to be modified for now.

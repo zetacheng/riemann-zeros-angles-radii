@@ -223,6 +223,15 @@ theorem reverse_compose {R : Type*} [CommRing R]
     (x : X) : U (V (G (F x))) = (b * a) • x := by
   rw [hV, map_smul, hU, smul_smul]
 
+/-- Separate the long-jet charge from squared-norm normalization. -/
+theorem shortness_recenter (chain gain main remainder longJet rows restriction
+    source overhead clearing : ℝ)
+    (h : chain - 2 * gain = main - remainder + longJet) :
+    source + overhead + rows - restriction - 2 * gain + 2 * clearing =
+      main - remainder +
+        (source + overhead + (rows - chain) + (longJet - restriction) + 2 * clearing) := by
+  linarith
+
 end RiemannResearch.LocalCost
 
 #print axioms RiemannResearch.LocalCost.det_submatrix_smul
@@ -242,3 +251,4 @@ end RiemannResearch.LocalCost
 #print axioms RiemannResearch.LocalCost.proportional_loss_of_minor
 #print axioms RiemannResearch.LocalCost.recover_on_image_of_factorization
 #print axioms RiemannResearch.LocalCost.reverse_compose
+#print axioms RiemannResearch.LocalCost.shortness_recenter

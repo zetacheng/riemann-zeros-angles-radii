@@ -95,3 +95,15 @@ Lean verifies scalar preimages and intersections of tests, and diagonal cost ari
 | H10–H11 | Good action commutes with lifting. The lower lift preserves rank; projected lattice saturation remains open. |
 
 [Round 77](round77-arithmetic-recoverability.md)
+
+## Round 78. Arithmetic shortness
+
+| H0–H12 edges | Status |
+|---|---|
+| H0, H2–H4, H12 | Same data and level. The level interval funds the long-row restriction and retains the endpoint terms. |
+| H1 | Jet growth, exact row count and arithmetic shortness reconstructed. The tighter written allowance keeps the k−1 count. |
+| H5–H7 | Separate source index, all-twist gain, allowed loss and exact flooring. The finite signed algebra is in Lean. |
+| H8–H9 | The individual size is compared to the same direction amount as C. |
+| H10–H11 | The projection has an explicit upper overhead. This bound contains no rank-supply conclusion. |
+
+[Round 78](round78-theorem-a-arithmetic-shortness.md)

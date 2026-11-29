@@ -172,3 +172,13 @@ Exponent's ordinary product belongs to a two-index sector, while the associative
 ## Round 85. Curvature does not replace a coefficient comparison
 
 The integer-indexed Riemann seed has a genuine rational-prime parity split and separate Mellin multipliers. Neither sector inherits the original scalar Poisson normalization. There is no transport of odd-coupling units and partner deductions to its signed cosine moments, no survival or saturation comparison, and no Hermitian or height inequality implying the real Laguerre sign. The certified analytical counterexamples and the low-frequency window therefore do not change any A–C proof input. [Round 85 source audit](round85-arithmetic-curvature-positivity.md#c-a-genuine-parity-split-of-the-riemann-seed-and-its-first-missing-comparison)
+
+## Round 86. Polarized Hom lattice and trace comparison
+
+| Interface | What the polarized square supplies |
+|---|---|
+| H5, H6–H8 | Norm graph gluing changes the trace covolume by exactly \(p^{-2}\). It preserves the original factors by intersection and introduces negative-depth mixed vectors, so it does not implement the original arithmetic lattice normalization or a slope estimate. |
+| H10–H11 | The right quaternionic module has rank two and invariant common \(P\)-adic filtration. No map into the projected translate family, no surviving rank bound, and no all-twist saturation comparison were obtained. |
+| C | The trace determinant comparison is a scalar product-formula identity for a fixed rational space. The pinned Rallis adjoint composite uses a twist-dependent operator and Hermitian pairings on different spaces. A matching ramified test vector with the actual coefficient gauges is still missing. |
+
+These are comparison boundaries for the existing H0–H12 assignments. [Round 86, actual interfaces and pins](round86-double-cm-filtered-e8.md#g-i-theta-volume-and-the-pinned-proof)

@@ -7530,3 +7530,98 @@ theorem rationalLedger_numerator_budget (a : ℚ) (ha : a ≠ 0) (P : Finset ℕ
 #print axioms rationalLedger_numerator_budget
 
 end RiemannResearch
+
+namespace RiemannResearch
+
+/-- The two signed radial rates change by opposite amounts under an antisymmetric coupling. -/
+theorem radialCoupling_sum_deriv {P Q : ℝ → ℝ} {K : ℝ → ℝ} {t : ℝ}
+    (hp : HasDerivAt P (-K (P t - Q t)) t) (hq : HasDerivAt Q (K (P t - Q t)) t) :
+    HasDerivAt (fun u => P u + Q u) 0 t := by
+  simpa only [neg_add_cancel] using hp.add hq
+
+/-- At a fixed reflected pair, strict attraction would force zero radial rates. -/
+theorem radialFixedPair_eq_zero {p q : ℝ} (K : ℝ → ℝ)
+    (hs : p + q = 0) (hK : ∀ d, d ≠ 0 → 0 < d * K d) (hfixed : K (p - q) = 0) :
+    p = 0 ∧ q = 0 := by
+  have h : p - q = 0 := by
+    by_contra hn
+    have := hK (p - q) hn
+    rw [hfixed, mul_zero] at this
+    exact (lt_irrefl 0) this
+  constructor <;> linarith
+
+/-- The vertical component of the backward-heat interaction kernel. -/
+theorem heatKernel_im (z w : ℂ) :
+    (2 / (z - w)).im =
+      -(2 * (z.im - w.im)) / ((z.re - w.re)^2 + (z.im - w.im)^2) := by
+  rw [Complex.div_im]
+  simp [Complex.normSq_apply, pow_two, neg_div]
+
+/-- A conjugate neighbour pair changes the vertical speed by an explicit signed amount. -/
+theorem heatConjugateNeighbours (d b c : ℝ)
+    (hp : d^2 + (b - c)^2 ≠ 0) (hm : d^2 + (b + c)^2 ≠ 0) :
+    -(2 * (b - c)) / (d^2 + (b - c)^2) -
+      (2 * (b + c)) / (d^2 + (b + c)^2) =
+    -(4 * b * (d^2 + b^2 - c^2)) / ((d^2 + (b - c)^2) * (d^2 + (b + c)^2)) := by
+  field_simp
+  ring
+
+/-- For the topmost member all individual vertical contributions are inward. -/
+theorem heatOtherRoot_vertical_nonpos (d b c : ℝ) (hc : c ≤ b) :
+    -(2 * (b - c)) / (d^2 + (b - c)^2) ≤ 0 := by
+  apply div_nonpos_of_nonpos_of_nonneg
+  · linarith
+  · positivity
+
+/-- In the polynomial with roots ±i and ±2i, the inner upper root initially moves up. -/
+theorem heatQuartic_inner_vertical_gain :
+    - (1 : ℝ) - (2 * (1 - 2)) / ((1 - 2)^2) -
+      (2 * (1 + 2)) / ((1 + 2)^2) = 1 / 3 := by norm_num
+
+/-- Antisymmetrizing a pair of vertical impulses yields a nonpositive quadratic contribution. -/
+theorem heatPair_radialEnergy_identity (d b c : ℝ) :
+    (2 * b) * (-(2 * (b - c)) / (d^2 + (b - c)^2)) +
+      (2 * c) * ((2 * (b - c)) / (d^2 + (b - c)^2)) =
+    -(4 * (b - c)^2) / (d^2 + (b - c)^2) := by
+  simp only [← mul_div_assoc, ← add_div]
+  congr 1
+  ring
+
+open Polynomial in
+/-- On a quadratic, the backward heat exponential stops after the second derivative. -/
+theorem heatQuadratic_polynomial (a b t : ℝ) :
+    ((X - C a)^2 + C (b^2) : ℝ[X]) -
+      C t * derivative (derivative ((X - C a)^2 + C (b^2))) =
+      (X - C a)^2 + C (b^2 - 2*t) := by
+  have h : derivative ((X - C a)^2 + C (b^2) : ℝ[X]) =
+      C 2 * (X - C a) := by
+    simp [derivative_pow, mul_comm]
+  have h₂ : derivative (derivative ((X - C a)^2 + C (b^2) : ℝ[X])) = C 2 := by
+    rw [h, derivative_C_mul]
+    simp
+  rw [h₂, ← C_mul, add_sub_assoc, ← C_sub, mul_comm t 2]
+
+/-- Coefficientwise Dirichlet heat weights fail multiplicativity at any nonzero time. -/
+theorem dirichletHeatWeight_mul_ne {t x y : ℝ} (ht : t ≠ 0) (hx : 1 < x) (hy : 1 < y) :
+    Real.exp (t * Real.log (x*y)^2 / 4) ≠
+      Real.exp (t * Real.log x^2 / 4) * Real.exp (t * Real.log y^2 / 4) := by
+  intro he
+  rw [Real.log_mul (by linarith : x ≠ 0) (by linarith : y ≠ 0), ← Real.exp_add] at he
+  have h := Real.exp_injective he
+  have hpoly : t * (Real.log x + Real.log y)^2 / 4 -
+      (t * Real.log x^2 / 4 + t * Real.log y^2 / 4) =
+        (t * Real.log x * Real.log y) / 2 := by ring
+  have hxy : t * Real.log x * Real.log y = 0 := by linarith
+  exact (mul_ne_zero (mul_ne_zero ht (Real.log_pos hx).ne') (Real.log_pos hy).ne') hxy
+
+#print axioms radialCoupling_sum_deriv
+#print axioms radialFixedPair_eq_zero
+#print axioms heatKernel_im
+#print axioms heatConjugateNeighbours
+#print axioms heatOtherRoot_vertical_nonpos
+#print axioms heatQuartic_inner_vertical_gain
+#print axioms heatPair_radialEnergy_identity
+#print axioms heatQuadratic_polynomial
+#print axioms dirichletHeatWeight_mul_ne
+
+end RiemannResearch

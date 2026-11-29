@@ -77,7 +77,13 @@ flowchart TD
   BH["Twisted lemniscate satisfies B4 in all degrees · written, round 66"]
   MH["Mixed Hankel exact valuations and full restoration cost · obstruction"]
   DY["Right-hand pole forces excess dyadic prime mass along a sequence"]
-  CO["Certified nonzero object with same-prime gains exceeding full capacity · open"]
+  CAP["Certified nonzero object with same-prime gains exceeding full capacity · open"]
+  HF["Backward heat for completed xi · classical"]
+  HCOL["Isolated real collision preserves multiplicity and splits tangentially"]
+  NV["Exact conjugate-neighbour sign and expanding inner quartic pair · Lean"]
+  HKF["Finite unweighted radial square decreases, weighted sign can fail"]
+  HS["Ordinary heat cannot fix the complete xi divisor · written"]
+  IF["Intrinsic arithmetic fixed point with independently strict radial law · open"]
   HX["Compact and adelic Haar Fourier isometries · round 64"]
   VT["Exact prime trace in a weighted translation space · round 64"]
   A --> P
@@ -183,10 +189,18 @@ flowchart TD
   LL -->|"Le12 and Le14, addition kernel and tame projection"| BH
   LG -->|"one-sided test and dyadic summation in the contrapositive"| DY
   CB -->|"prime mass occurs on the same binomial integer"| DY
-  DY -.->|"current height has linear unused capacity"| CO
-  BH -.->|"require simultaneous local lifts and compatible global rank"| CO
-  MH -.->|"even minimal integer restoration exceeds the target coefficient"| CO
-  CO -->|"conditional one-sided capacity certificate"| LG
+  DY -.->|"current height has linear unused capacity"| CAP
+  BH -.->|"require simultaneous local lifts and compatible global rank"| CAP
+  MH -.->|"even minimal integer restoration exceeds the target coefficient"| CAP
+  CAP -->|"conditional one-sided capacity certificate"| LG
+  WC -->|"heat-coordinate conversion of collision and angles"| HCOL
+  HF -->|"Weierstrass factor and heat equation"| HCOL
+  HF -->|"root velocity and symmetric summation"| NV
+  NV -->|"pair antisymmetry and separate weight transport"| HKF
+  HF -->|"even Hadamard products and Fourier injectivity"| HS
+  HS -.->|"an intrinsic evolution needs a different fixed-point mechanism"| IF
+  PL -.->|"signed place balance does not determine the radial law"| IF
+  IF -->|"conditional strict radial law at a faithful fixed point"| ZF
 ```
 
 Here $X(u)=e^{-u/2}(\psi(e^u)-e^u)$. The missing estimate is on **this** fluctuation or a proved equivalent arithmetic transform. Round 42 checks the change of variables $x=e^u$ and proves that a cumulative bound $\int_{\log 2}^{L}|X(u)|^2\,du=O(L^k)$ for any fixed nonnegative integer $k$ gives finite damped square energy at every rate $\delta>0$. The proof bounds each unit interval by the cumulative mass through its right endpoint and sums after exponential damping. The inequality $|X|\le 1+X^2$ gives absolute integrability of the logarithmic Mellin integrand. For each point in $\Re s>1/2$, one chooses a positive damping rate smaller than its distance to the critical line, then applies the existing Mellin analyticity theorem. A direct energy-to-pointwise implication needs additional information about the arithmetic fluctuation.
@@ -323,3 +337,6 @@ Round 65 connects the Chebyshev auxiliary integer with Haar constant terms and p
 
 
 Round 66 adopts v23 and distinguishes the logarithmic scale velocity of the zero circle from the log absolute-value increments of an actual arithmetic chain. Lean verifies the rational product formula, its chain identities, the numerator comparison with denominator cost, and that determinant one permits reciprocal expansion. In the concrete twisted lemniscatic example both B4 kernel differences are integral in all degrees by the invariant differential, addition identity, functional equation and tame root-of-unity projection. The mixed Hankel determinant's local deficit and exact minimal integer restoration rule out its proposed leading budget. A right-hand pole implies one-sided excess dyadic prime mass on a sequence, measured by an actual component of the binomial ledger. This gives neither a new bound for that ledger nor a common nonzero auxiliary object with enough local multiplicity at lower height. The candidate v24 chapter documents the sign, window and scope corrections separately from the formal manuscript. [Round 66 assessment](v23-radial-momentum-impulse-ledger.md)
+
+
+Round 67 tests Zeta's proposed inner–outer radial annihilation against the de Bruijn–Newman deformation. A real collision preserves multiplicity and can convert radial offset to angular separation. The exact conjugate-neighbour sign and quartic example show that inner pairs can initially move away from the line, although a topmost pair moves inward and the finite unweighted radial square decreases. The full heat divisor cannot be fixed at nonzero time by even Hadamard factorization and Fourier injectivity. The coefficient heat weights also fail the Euler-product test. Lean checks the finite kernel and conditional equilibrium steps. The independent arithmetic evolution fixing the complete original divisor with a strictly inward law remains open. [Round 67 assessment](v23-radial-annihilation-fixed-point.md)

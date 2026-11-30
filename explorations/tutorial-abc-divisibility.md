@@ -344,6 +344,12 @@ The theta correspondence supplies all three *from the same functions*. That is w
 
 A smaller structure would have to reproduce this coincidence. For example, an auxiliary-polynomial argument (Stepanov) supplies 1 and 2 but has no counterpart of 3 over ℚ; this was the missing operation of Section 12 of the paper. So our provisional answer is that the automorphic structure is used for requirement 3, the matching lower bound, and probably cannot be replaced by a purely elementary device there.
 
+### 5.1 What full tensor and symmetric powers preserve
+
+For the two eigenvalues \(\alpha,\beta\) of a CM Frobenius, a symmetric power has monomial eigenvalues \(\alpha^{m-j}\beta^j\). Their common modulus follows from \(|\alpha|=|\beta|=\sqrt p\). At an inert prime, parity gives only two normalized eigenvalues, even as the multiplicities grow. The full tensor power is invariant under the quadratic twist of the CM field. In the quotient by that twist its Euler factors cancel. An even symmetric power has one extra middle character, which can retain a zeta-sensitive logarithmic derivative once. Its contribution does not increase with \(m\).
+
+Actual theta coefficients can be multiplied in independent variables so that valuations add and the common multiplier is raised to a power. For full powers of a \(d\)-dimensional Gram family, the determinant ratio is the old ratio to the power \(mN_m/d\), where \(N_m\) is the new dimension. Both height certificates and the transported index charge scale by this same exponent. The diagonal product of jets can also merge independent directions or cancel coefficients. An alternative to the lift chain would need an explicitly selected family, a guaranteed weight on its actual integral coefficients, and a lower comparison for that family that does not follow by powering the old comparison. [Round 92 proof and R1–R6 screen](round92-alternative-multiplicity.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

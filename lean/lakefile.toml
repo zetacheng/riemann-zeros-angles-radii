@@ -1,6 +1,6 @@
 name = "RiemannResearch"
 version = "0.1.0"
-defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression"]
+defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression", "RiemannAlternativeMultiplicity"]
 
 [[require]]
 name = "mathlib"
@@ -42,3 +42,6 @@ name = "RiemannSixRowGlobalSharpness"
 
 [[lean_lib]]
 name = "RiemannExteriorCompression"
+
+[[lean_lib]]
+name = "RiemannAlternativeMultiplicity"

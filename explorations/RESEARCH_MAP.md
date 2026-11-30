@@ -98,3 +98,7 @@ The written construction realizes the six-copy local witness by width-generic Fo
 ## Round 91. Exterior compression and the projected integral image
 
 An exterior expansion of the actual gluing frame reduces the all-conjugate compression bound. Retaining the unbundled clearing witnesses for the same selected twists reduces the large projection allowance. Both changes pass through the original reciprocal height alongside the six-row saving. Locally the denominator is the positive difference of two indices into a common lattice. Further credit from the actual compressed image remains unquantified. [Round 91 report](round91-exterior-arithmetic-compression.md) · [Tutorial §4.5](tutorial-abc-divisibility.md#45-exterior-powers-and-the-projected-integral-image)
+
+## Round 92. CM powers and arithmetic multiplicity
+
+The full tensor power and the full Rankin–Selberg parameter are self-twisted by the CM quadratic character. Their Euler-product quotient loses the detecting channel. Even symmetric powers have one surviving middle character. With actual theta jets included, full functorial Gram powers multiply both height certificates by the same determinant exponent. The open alternative is an explicit selective construction with its own integral rank and a new lower comparison. [Round 92 report and review handoff](round92-alternative-multiplicity.md)

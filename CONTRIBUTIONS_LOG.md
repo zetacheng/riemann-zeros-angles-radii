@@ -421,3 +421,7 @@ The *Outcome* column records what happened to each entry, including corrections.
 ## Round 98 — Arithmetic capacity and scalar–projective metric separation
 
 Zeta set the capacity and scalar-versus-shape research question in the angles/radii programme. Codex audited Round 97, deduced a four-evaluation endpoint witness and a local paired-defect denominator bound, separated the scalar factors and proved the residual bound, and added the Lean module and exact rational tests. Alpöge and upstream contributors supply the original theta, Hecke, volume and arithmetic facts. Claude's independent review of Round 98 is pending. The result establishes no new zero-sensitive spectral identity. [Report and review handoff](explorations/round98-scalar-projective-arithmetic-capacity.md)
+
+## Round 99 — Coefficient-level theta pairings and sharpness
+
+Zeta proposed tracking the actual coefficient marks through global comparison. Alpöge and the upstream contributors supplied the formal-group bounds, sharpness, point-form class sums, Siegel–Weil and Rallis identities, and height comparison. Codex audited the quantifiers and normalizations, extracted the finite labelled two-slot presentation and unweighted Fourier ideal comparison, and added a tutorial, scope counterexamples and Lean checks. Claude's independent Round 99 review is pending. [Round 99 report and review handoff](explorations/round99-coefficient-level-siegel-weil-rallis-sharpness.md)

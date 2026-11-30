@@ -390,6 +390,10 @@ A non-scalar shape can be detected without taking a determinant root. Evaluate t
 
 Theorem C depends numerically on \(s^d\). Its certificates continue to apply when the same number is written in this way. Their proofs still use the original finite-place data. For example, \(\operatorname{diag}(1,p^4)\) and \(p^2I\) have the same Gram determinant and different valuations on the first coordinate of the same lattice. The prime-dependent contribution enters through the original derivative tests and the prime-sum identity. A scalar determinant formula alone does not recover those tests. [Round 98 proofs and source declarations](round98-scalar-projective-arithmetic-capacity.md)
 
+### 5.8 What the inverse height retains from the coefficients
+
+The selected sharpness coefficient is transported to a marked rank-one kernel pairing by an integral point form and three auxiliary class sums. At the conjugate gauge the proof chooses another test for the same selected twist. The two tests share the common multiplier, while their indicators and derivative allocations may differ. [Coefficient-to-pairing tutorial](tutorial-coefficient-to-global-pairing.md) · [Round 99 audit](round99-coefficient-level-siegel-weil-rallis-sharpness.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

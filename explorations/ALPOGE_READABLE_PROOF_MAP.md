@@ -219,3 +219,7 @@ H6–H7 now have a paired defect identity for the scaled individual endpoint tes
 ## Round 98. Scalar–projective separation
 
 H6–H7 retain the original paired gauges and now bound local eigenvalue-ratio denominator depth by the sum of two Gram determinant valuations away from the twist conductor. H8–H9 separate the actual normalized scalar and the small split residual, and have a four-evaluation shape witness on the unchanged auxiliary basis. H10–H12 still require the original filtered selection and scale supply. The same-twist certificates apply to the unchanged determinant ratio, while replacing the lifted forms by scalar models has no compatibility theorem. [Round 98 source audit](round98-scalar-projective-arithmetic-capacity.md)
+
+## Round 99. Coefficient-to-pairing and inverse-height certificate
+
+H6–H7 retain the labelled derivative allocation, indicator and character factors in the original twisted pairings, with the same twist in both conjugate gauges. H8–H9 use the resulting numerical height bound with the independent Rallis determinant comparison. H10–H12 still need the original projection, surviving rank and scale supply. The fixed rank-one tests do not furnish a rank theorem on the good space. [Source audit and dependency table](round99-coefficient-level-siegel-weil-rallis-sharpness.md)

@@ -102,3 +102,7 @@ An exterior expansion of the actual gluing frame reduces the all-conjugate compr
 ## Round 92. CM powers and arithmetic multiplicity
 
 The full tensor power and the full Rankin–Selberg parameter are self-twisted by the CM quadratic character. Their Euler-product quotient loses the detecting channel. Even symmetric powers have one surviving middle character. With actual theta jets included, full functorial Gram powers multiply both height certificates by the same determinant exponent. The open alternative is an explicit selective construction with its own integral rank and a new lower comparison. [Round 92 report and review handoff](round92-alternative-multiplicity.md)
+
+## Round 93. Arithmetic slopes and selective multiplicity
+
+The pinned comparison has an exact determinant-line certificate dictionary. Common descent to a single Hermitian bundle is open. Bombieri's square-field bound separates injective pole filtration, auxiliary selection, forced vanishing and principal-divisor comparison. Tensor slope bounds retain the initial Harder–Narasimhan spread, and the source applies its arithmetic normalization once after the repeated local gain. [Round 93 report and P1–P4 assessment](round93-arithmetic-selection-slopes.md)

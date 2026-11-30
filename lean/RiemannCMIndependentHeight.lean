@@ -1,7 +1,10 @@
 import RiemannArithmeticCapacity
 
 /-! Round 101 checks the scalar bookkeeping for the endpoint measure and
-the retained comparison factor. CM special-value theorems are cited in writing. -/
+the retained comparison factor. The boundary input is the cleared rank-two
+determinant period, and the inverse-volume input uses the compression on the
+good-lift image. These upstream inputs and the CM special-value theorems are
+documented in the Round 101 report. -/
 
 namespace RiemannResearch.CMIndependentHeight
 

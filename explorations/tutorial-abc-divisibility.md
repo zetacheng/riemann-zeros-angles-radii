@@ -382,6 +382,14 @@ Over the actual admissible scales the relative prefix Gram metrics become unifor
 
 At the endpoint the paired finite-place gauges bound the lattice defect by the valuation of the scaled Gram determinant. Independently, the normalized variance of the relative eigenvalues is an algebraic scalar that uses only traces. If this variance is nonzero, its very small value at the defining embedding must be paid for by finite denominators or large values at other embeddings. Theorem C controls the determinant scale, and an upper bound for the variance cost still requires additional Galois and finite-place information. [Round 97 asymptotic bounds and product-formula dichotomy](round97-asymptotic-adelic-metric-rigidity.md)
 
+### 5.7 Scale, shape and the original coefficient tests
+
+For the positive relative Gram operator \(X\) in dimension \(d\), write \(X=s\widehat X\), with \(s=(\det X)^{1/d}\). In the actual chain the scalar is the product of the triangle and level normalization ratio and a normalized determinant of split operators. The common nonsplit factors cancel. This separates the scalar used in the volume comparison from the shape measured by \(\widehat X\).
+
+A non-scalar shape can be detected without taking a determinant root. Evaluate the two scaled endpoint forms on \(e_i\), \(e_i+e_j\) and \(e_i+i e_j\) in their common auxiliary basis. If the two forms have the same ratio at every test, polarization shows that the whole forms have that ratio. Otherwise a pair of probes suffices, giving a witness from four evaluations.
+
+Theorem C depends numerically on \(s^d\). Its certificates continue to apply when the same number is written in this way. Their proofs still use the original finite-place data. For example, \(\operatorname{diag}(1,p^4)\) and \(p^2I\) have the same Gram determinant and different valuations on the first coordinate of the same lattice. The prime-dependent contribution enters through the original derivative tests and the prime-sum identity. A scalar determinant formula alone does not recover those tests. [Round 98 proofs and source declarations](round98-scalar-projective-arithmetic-capacity.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

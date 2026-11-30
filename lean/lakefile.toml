@@ -1,6 +1,6 @@
 name = "RiemannResearch"
 version = "0.1.0"
-defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression", "RiemannAlternativeMultiplicity", "RiemannArithmeticSlopes", "RiemannArithmeticDirac", "RiemannHeckeSpectralDecomposition", "RiemannArithmeticQuasiHermitian", "RiemannAdelicMetricRigidity"]
+defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression", "RiemannAlternativeMultiplicity", "RiemannArithmeticSlopes", "RiemannArithmeticDirac", "RiemannHeckeSpectralDecomposition", "RiemannArithmeticQuasiHermitian", "RiemannAdelicMetricRigidity", "RiemannArithmeticCapacity"]
 
 [[require]]
 name = "mathlib"
@@ -60,3 +60,6 @@ name = "RiemannArithmeticQuasiHermitian"
 
 [[lean_lib]]
 name = "RiemannAdelicMetricRigidity"
+
+[[lean_lib]]
+name = "RiemannArithmeticCapacity"

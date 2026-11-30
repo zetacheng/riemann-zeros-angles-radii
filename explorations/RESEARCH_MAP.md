@@ -122,3 +122,7 @@ The prefix coordinates give a square-root-free weighted chain with the original 
 ## Round 97. Asymptotic relative metrics and arithmetic discreteness
 
 The actual scales give a uniform \(2^{-x^5/2}\) logarithmic relative-metric bound. Normalized trace errors are quadratic, while the dimension supplied by Green's character-degree bound makes both dimension-weighted error budgets diverge. The scaled endpoint gauges yield an exact paired local lattice defect and a root-free scalar-or-height-cost theorem. Exact scalar rigidity, intermediate descent, and the all-embedding height input remain open. [Round 97 report and review handoff](round97-asymptotic-adelic-metric-rigidity.md) · [Tutorial §5.6](tutorial-abc-divisibility.md#56-the-size-of-the-metric-deformation-and-the-cost-of-nontriviality)
+
+## Round 98. Arithmetic capacity and scalar scale
+
+Four marked endpoint Gram evaluations detect every non-scalar deformation on a bounded-rank subspace in the actual auxiliary basis, with no spectral projector. At good finite places, paired Gram determinant defects bound eigenvalue-ratio denominators through the Smith spread. The exact analytic scalar factors into the pinned common normalization and a logarithmically small split contribution. Theorem C retains its existing numerical certificates when rewritten in terms of this scalar. The actual derivative and rank tests are still needed, and the all-place capacity needed for exact rigidity remains open. [Round 98 report and review handoff](round98-scalar-projective-arithmetic-capacity.md)

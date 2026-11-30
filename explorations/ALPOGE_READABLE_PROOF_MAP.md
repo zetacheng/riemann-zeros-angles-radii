@@ -215,3 +215,7 @@ The original determinant comparison (H8–H9) has a new archimedean shape bound 
 ## Round 97. Projective endpoint metrics and the arithmetic cost of dispersion
 
 H6–H7 now have a paired defect identity for the scaled individual endpoint tests. H8–H9 have uniform projective attenuation at the defining embedding and a root-free deformation-cost lower bound from the product formula. The determinant certificate has no proved bound for that projective invariant. H10–H12 retain the same selection and scale supply; the actual dimension lower bound prevents the available normalized estimates from controlling ordinary trace errors. [Round 97 pinned source audit](round97-asymptotic-adelic-metric-rigidity.md)
+
+## Round 98. Scalar–projective separation
+
+H6–H7 retain the original paired gauges and now bound local eigenvalue-ratio denominator depth by the sum of two Gram determinant valuations away from the twist conductor. H8–H9 separate the actual normalized scalar and the small split residual, and have a four-evaluation shape witness on the unchanged auxiliary basis. H10–H12 still require the original filtered selection and scale supply. The same-twist certificates apply to the unchanged determinant ratio, while replacing the lifted forms by scalar models has no compatibility theorem. [Round 98 source audit](round98-scalar-projective-arithmetic-capacity.md)

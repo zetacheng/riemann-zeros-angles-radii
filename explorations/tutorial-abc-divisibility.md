@@ -364,6 +364,12 @@ The endpoint can only be reached in \(m\) steps by taking every lift forwards. T
 
 The coefficient gauges and rank estimates still enter through A and B. Hilbert adjoints can introduce denominators when the metrics change. Even with ordinary Euclidean metrics, the two-edge chains \((1,8)\) and \((4,7)\) have the same eigenvalues and different \(2\)-adic depths at the boundary. An angular spectral interpretation would need compatible chains across scales and an independent identity relating the resulting spectral data to zeta. [Round 94 construction and source audit](round94-arithmetic-dirac-operator.md)
 
+### 5.4 Why the lower row splits into Hecke channels
+
+Group the finite Rallis series by conjugate pairs of places. At a split pair, the included local operators are bi-invariant spherical convolutions on \(\mathrm{GL}_r\), so they commute. At a nonsplit place, the determinant of a local unitary matrix is an integral norm-one unit. It is also the determinant of an integral diagonal matrix. The unramified determinant character is therefore trivial there, so all steps use the same local vacuum operator. These two facts apply before taking the convergent product. Together they give one orthogonal decomposition of the prefix Gram operators.
+
+In a joint channel, the square of the next Jacobi weight is the new Gram eigenvalue divided by the previous one. All prior Rallis factors cancel, leaving the new local Hecke product and a scalar shared by the channels. The boundary moment still gives the determinant comparison for the whole good space. Integral eigenprojectors require extra control: congruent eigenvalues can introduce denominators even for commuting integral matrices. The finite spectral functions also lack the prime-power identity needed for the zeta explicit formula. [Round 95 proof, local weights and lattice tests](round95-hecke-joint-spectral-decomposition.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

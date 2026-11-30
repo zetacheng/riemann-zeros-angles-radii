@@ -207,3 +207,7 @@ The marked spectral moment recovers the same determinant family and works with t
 ## Round 95. Joint Hecke decomposition on the lower row
 
 The split local commutation theorem and the common nonsplit vacuum operator give actual commutation of the prefix Grams. The marked Jacobi weights retain the collective chain determinant (H8–H9). A compatible splitting of the finite-place gauges, including the cost of congruent eigensystems and their projectors, has not been established (H6–H7 and H10–H11). [Round 95 source audit and written deduction](round95-hecke-joint-spectral-decomposition.md)
+
+## Round 96. Relative prefix metrics and endpoint arithmetic descent
+
+The original determinant comparison (H8–H9) has a new archimedean shape bound at the defining embedding, from uniform split vacuum estimates after cancellation of the common nonsplit factors. The actual auxiliary basis and conjugate-place gauges give algebraic scaled endpoint Gram matrices (H6–H7), without an all-place dual-lattice comparison on the intermediate images. Theorem B retains its original selected family, and there is no new scale-compatibility input (H10–H12). [Round 96 pinned dependencies and deductions](round96-adelic-metric-rigidity.md)

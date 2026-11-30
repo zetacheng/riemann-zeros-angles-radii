@@ -370,6 +370,12 @@ Group the finite Rallis series by conjugate pairs of places. At a split pair, th
 
 In a joint channel, the square of the next Jacobi weight is the new Gram eigenvalue divided by the previous one. All prior Rallis factors cancel, leaving the new local Hecke product and a scalar shared by the channels. The boundary moment still gives the determinant comparison for the whole good space. Integral eigenprojectors require extra control: congruent eigenvalues can introduce denominators even for commuting integral matrices. The finite spectral functions also lack the prime-power identity needed for the zeta explicit formula. [Round 95 proof, local weights and lattice tests](round95-hecke-joint-spectral-decomposition.md)
 
+### 5.5 Changing coordinates and comparing the actual metrics
+
+Pull each grade back to the source by its prefix lift. The forward map then becomes the identity and the backward map is the adjacent Gram ratio. The original source metric uniquely fixes such a grade-diagonal metric on the chain, and the finite weighted operator retains the same spectrum. The local lattices pulled back from different grades can differ.
+
+For two twists of the same datum, the nonsplit Rallis factors cancel from their relative metrics. A count of split double cosets, using the actual target-to-source rank ratio, then bounds the remaining operator within a small relative factor of its determinant scale at the defining complex embedding. At the endpoint, the original auxiliary basis gives algebraic Gram entries after the pinned twist scalar is applied. The normalized relative endpoint metrics therefore descend for any finite list of twists. These conclusions still leave the intermediate algebraic metrics, simultaneous integral duality and a zeta spectral identification open. [Round 96 metric comparison, descent and counterexamples](round96-adelic-metric-rigidity.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

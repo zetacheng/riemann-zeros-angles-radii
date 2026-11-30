@@ -68,7 +68,7 @@ The table shows one structural difference.
 
 - **[P]** The passive-power obstruction is the additivity of slopes. For a full tensor power, μ̂(Ē^{⊗m}) = m·μ̂(Ē). For full symmetric and exterior powers the slope is m·μ̂(Ē) up to the multinomial normalisation terms.
 - **[P]** Even *selectively*, inside a tensor power, no sublattice beats m·μ̂_max(Ē) by more than m·log rk E (Chen).
-- **[D]** Therefore **no selection inside a functorial power can produce a multiplicity gain larger than O(m log rank)**, which is far below the gain m·rem·(scale) that the proof needs.
+- **[D, corrected after Round 93]** Therefore no selection inside a functorial power can exceed m·μ̂_max(Ē) by more than O(m log rank). *The first version said "a multiplicity gain larger than O(m log rank)" without saying relative to what. Relative to the mean slope m·μ̂(Ē) the gain can be as large as m(μ̂_max − μ̂). Round 93 gives the counterexample ℤ² with norms p^{−A}, p^{A}: mean 0, while e₁^{⊗m} has slope mA log p. Equal mean and maximal slopes also do not fix the best near-full-rank degree. The bound is absolute, not relative to the mean.*
 - This strengthens round 92's conclusion from full powers to all sublattices of tensor powers.
 
 ## 5. The principle this suggests [H]

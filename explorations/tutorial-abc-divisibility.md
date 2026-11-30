@@ -394,6 +394,10 @@ Theorem C depends numerically on \(s^d\). Its certificates continue to apply whe
 
 The selected sharpness coefficient is transported to a marked rank-one kernel pairing by an integral point form and three auxiliary class sums. At the conjugate gauge the proof chooses another test for the same selected twist. The two tests share the common multiplier, while their indicators and derivative allocations may differ. [Coefficient-to-pairing tutorial](tutorial-coefficient-to-global-pairing.md) · [Round 99 audit](round99-coefficient-level-siegel-weil-rallis-sharpness.md)
 
+### 5.9 What carrying says about smaller minors
+
+The original paired carrying matrices bound every auxiliary Gram minor by their determinant costs through complementary minors. Theorem B supplies the rank of the selected columns, while the current marked Sharpness tests live in a separate rank-one target. [Divisibility, rank and determinantal filtration](tutorial-divisibility-rank-and-determinantal-filtration.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

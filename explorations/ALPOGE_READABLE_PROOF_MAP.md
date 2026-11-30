@@ -223,3 +223,7 @@ H6–H7 retain the original paired gauges and now bound local eigenvalue-ratio d
 ## Round 99. Coefficient-to-pairing and inverse-height certificate
 
 H6–H7 retain the labelled derivative allocation, indicator and character factors in the original twisted pairings, with the same twist in both conjugate gauges. H8–H9 use the resulting numerical height bound with the independent Rallis determinant comparison. H10–H12 still need the original projection, surviving rank and scale supply. The fixed rank-one tests do not furnish a rank theorem on the good space. [Source audit and dependency table](round99-coefficient-level-siegel-weil-rallis-sharpness.md)
+
+## Round 100. Carrying, spanning and marked rank
+
+H6–H7 give an all-order minor denominator bound under the original paired carrying on auxiliary evaluations. H8–H9 retain the independent top Gram comparison; the inverse Gram is the needed metric on the auxiliary evaluations. H10–H12 use Theorem B's analytic spreading and actual chosen translates. The marked rank-one kernel matrix has higher Fourier/flat-block ideal comparisons of its own; it has no pinned transport to the good-space columns. [Round 100 report](round100-rank-sensitive-arithmetic-evaluation.md)

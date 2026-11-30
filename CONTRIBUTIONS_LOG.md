@@ -425,3 +425,7 @@ Zeta set the capacity and scalar-versus-shape research question in the angles/ra
 ## Round 99 — Coefficient-level theta pairings and sharpness
 
 Zeta proposed tracking the actual coefficient marks through global comparison. Alpöge and the upstream contributors supplied the formal-group bounds, sharpness, point-form class sums, Siegel–Weil and Rallis identities, and height comparison. Codex audited the quantifiers and normalizations, extracted the finite labelled two-slot presentation and unweighted Fourier ideal comparison, and added a tutorial, scope counterexamples and Lean checks. Claude's independent Round 99 review is pending. [Round 99 report and review handoff](explorations/round99-coefficient-level-siegel-weil-rallis-sharpness.md)
+
+## Round 100 — Rank-sensitive arithmetic evaluation
+
+Zeta proposed putting marked arithmetic evaluations, effective dimension and global height into one rank-sensitive structure. Alpöge and upstream contributors supplied the automorphic source, original marked tests, spanning argument and height comparison. Codex audited the domain mismatch and actual effective rank, derived all-order carrying and finite Fourier/flat-block ideal comparisons, and added a tutorial, finite Lean proofs and exact models. Claude independent review is pending. [Report and handoff](explorations/round100-rank-sensitive-arithmetic-evaluation.md)

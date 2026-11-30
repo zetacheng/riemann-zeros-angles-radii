@@ -1,6 +1,10 @@
 import RiemannArithmeticDirac
 
-/-! Algebraic identities for the finite Hecke Jacobi channels of Round 95. -/
+/-!
+Algebraic identities for the finite Hecke Jacobi channels of Round 95.
+The commutation interface applies at the lift exponent where the nonsplit
+factor is shared. It does not assume joint diagonalisation of a deformed family.
+-/
 
 open Matrix
 

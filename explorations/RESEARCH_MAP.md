@@ -142,3 +142,14 @@ The actual \(z=1\) values are critical and have a separate pinned integral \(U(2
 ## Round 102. Paired nonvanishing and independent compression
 
 The pinned main-pair multiplier becomes \(c=A_1H\) in the integral twist measure, with its archimedean budget on \(c/A_1\). The two valuations of the same real normalized ratio agree at conjugate gauges. The actual negative budget forces an algebraic multiplier with a quantified denominator contribution. Simultaneous selection requires projected Fourier depth on the actual admissible spectrum. The screened tower theorems miss the weight-zero critical points or the tame and comparison-place conditions. For the high-rank determinant, the original carrying step suffices after local preservation, leaving that preservation and the all-conjugate estimate to be proved without the frame. Both tracks are C/D. [Round 102 and review handoff](round102-paired-nonvanishing-compression.md) · [Nonvanishing tutorial](tutorial-cm-nonvanishing-and-compression.md)
+
+## Excluded: "the number of inert primes is the rank" (30 Nov 2026)
+
+Proposed by Zeta, analysed by Claude and ChatGPT. **Excluded in its original form.**
+- **Scale.** The effective rank d_T is at least about q^{r(r−1)/2} with r ≥ x⁵. The number of inert primes in the prime sum is about x/(2 log x).
+- **Structure.** Each inert prime cuts a *full-rank* sublattice of index p^{g_p d_T}, so log(index) = d_T Σ_p g_p log p. The structure is rank × primes, not rank = primes, and the main inequality is per dimension.
+- **Diagonal model.** A diagonal operator with entries p^{D_p(n)} is an exact Chebyshev-type identity with no slack (Part VIII §34–35).
+- **Where primes do index something.** In Theorem C, the comparison primes index the height family `HeightLe` over `PrimePadicIso`, one selected twist per prime: a family of lattices of the same rank, not directions in one lattice.
+- **Scope of "prime-insensitive" (ChatGPT's caveat, accepted).** The high-rank parts do not supply the weighted prime sum. They still use local gauge and carrying data.
+
+The correct form of the intuition is that each inert prime is an independent *local constraint* acting on every direction. See [b6](b6-hurwitz-inert-valuations.md) for a rank-one test of that form.

@@ -134,3 +134,7 @@ The pinned inverse-height proof has a finite labelled presentation at two conjug
 ## Round 100. Rank-sensitive evaluation and determinantal filtration
 
 The actual auxiliary forms give a full-rank evaluation on the good space. The original carrying determinants bound the denominator of every minor by complementary-minor recovery. The finite rank-one probe matrix has all-order Fourier and weighted row-recovery comparisons, but its marked tests have a different target and factor through one line after projection. No higher-rank Sharpness, saturation estimate or new spectral bridge was obtained. [Round 100 audit and review handoff](round100-rank-sensitive-arithmetic-evaluation.md) · [Rank and filtration tutorial](tutorial-divisibility-rank-and-determinantal-filtration.md)
+
+## Round 101. Rank-one CM values and independent height comparison
+
+The actual \(z=1\) values are critical and have a separate pinned integral \(U(2)\) determinant-period realization. The squared conductor-corrected ratio proves fixed-twist algebraicity for the endpoint scale. The per-dimension analytic reduction has an exponentially small split remainder, while the independent arithmetic comparison still charges a high-rank compression budget of the same pre-envelope finite-place order as the inverse CM budget. No screened special-value theorem supplies the paired inverse bounds for the original selector. [Round 101 and review handoff](round101-rank-one-cm-independent-height.md) · [CM periods tutorial](tutorial-cm-periods-and-independent-height.md)

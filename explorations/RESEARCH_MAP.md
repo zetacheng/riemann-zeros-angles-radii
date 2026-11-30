@@ -106,3 +106,7 @@ The full tensor power and the full Rankin–Selberg parameter are self-twisted b
 ## Round 93. Arithmetic slopes and selective multiplicity
 
 The pinned comparison has an exact determinant-line certificate dictionary. Common descent to a single Hermitian bundle is open. Bombieri's square-field bound separates injective pole filtration, auxiliary selection, forced vanishing and principal-divisor comparison. Tensor slope bounds retain the initial Harder–Narasimhan spread, and the source applies its arithmetic normalization once after the repeated local gain. [Round 93 report and P1–P4 assessment](round93-arithmetic-selection-slopes.md)
+
+## Round 94. Arithmetic Dirac operator and marked endpoint
+
+The weighted lower theta row gives a finite graded self-adjoint operator. The truncated Rallis triangle computes each prefix Gram, and the \(m\)-th marked spectral moment recovers the chain whose determinant enters the reciprocal height certificates. The full self-adjoint system has no proved intermediate finite-place lattice comparison. Exact rational chains can have equal unmarked spectrum and different endpoint divisibility. Inter-scale embeddings and a zeta spectral identity remain open. [Round 94 report and independent-review handoff](round94-arithmetic-dirac-operator.md) · [Tutorial §5.3](tutorial-abc-divisibility.md#53-what-the-self-adjoint-lift-chain-retains)

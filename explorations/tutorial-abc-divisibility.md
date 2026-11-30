@@ -356,6 +356,14 @@ The log Gram determinant is twice the log of the determinant-line norm. A carryi
 
 The chain accumulates guaranteed divisibility before the rational scalar \(c_B\) is applied. At \(p\), division by the guaranteed power adds \(g_p\log p\) to the local log norm, while it subtracts \(\sum_p g_p\log p\) at infinity. This trades divisibility for shortness. Rank and the independently controlled lower volume are what make the trade effective. A maximal slope of a functorial power bounds it relative to the original maximal slope. A comparison relative to the mean still needs the original slope spread or information on the selected determinant. In Bombieri's square-field bound, a vanishing filtration and the independent pole-degree budget give the analogous comparison on a nonzero function. [Round 93, precise dictionary and counterexamples](round93-arithmetic-selection-slopes.md)
 
+### 5.3 What the self-adjoint lift chain retains
+
+Take the good test space on \(Y_0\) and carry it forward along the weighted lower row. Use the image at each stage, keeping the final LevelForm metric. On the direct sum the raising map \(C\) advances one grade, its adjoint moves one grade back, and \(D_m=C+C^\ast\) is self-adjoint. The grade signs pair the nonzero eigenvalues. The parity pairing follows from the nearest-neighbor structure alone.
+
+The endpoint can only be reached in \(m\) steps by taking every lift forwards. Thus the boundary block of \(D_m^m\) is the original lower chain. The spectral measure between these two marked grades recovers this block in its \(m\)-th moment. Its Gram determinant is the one used in C. The triangle argument also works on each initial segment with the original weights and gives the Gram operators that determine the finite chain in polar coordinates. A single Rallis formula comparing \(W_j\) and \(V_j\) has a different domain from an intermediate lower-row arrow.
+
+The coefficient gauges and rank estimates still enter through A and B. Hilbert adjoints can introduce denominators when the metrics change. Even with ordinary Euclidean metrics, the two-edge chains \((1,8)\) and \((4,7)\) have the same eigenvalues and different \(2\)-adic depths at the boundary. An angular spectral interpretation would need compatible chains across scales and an independent identity relating the resulting spectral data to zeta. [Round 94 construction and source audit](round94-arithmetic-dirac-operator.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

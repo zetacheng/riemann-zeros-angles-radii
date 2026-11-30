@@ -192,3 +192,14 @@ These are comparison boundaries for the existing H0–H12 assignments. [Round 86
 | Theorem C | Same-twist forward and inverse height certificates multiply to the constant family one. Its nonnegative budget follows from the rational product formula for the norm of the common multiplier. |
 
 [Round 88 declaration-level dependency map](round88-siegel-weil-rallis-norm.md)
+
+## Round 94. Finite graded operator on the weighted lower row
+
+| Interface | Pinned result and Round 94 deduction |
+| --- | --- |
+| H6–H7 | The glued upper gain is certified on the original gauge-tested source. The lower comparison in `exists_lowerChain_poincare_eq` carries the same endpoint test into the maximal-displacement block. Full adjoint integrality remains open. |
+| H8–H9 | `exists_inner_weightedChain_eq` and the truncated TauCeti triangle give prefix Gram operators. The full Rallis product and its scalar yield the endpoint Gram; intermediate common Hecke diagonalization is conditional. |
+| H10–H11 | Good projection and surviving translates have the original index and rank witnesses. The finite operator uses the images of the good *lower* test space, whose injectivity comes from `lowerChainAtLevel_injective`. |
+| H12 | The scale supply changes the CM field and test spaces with multiplicity. No isometric transition compatible with the arithmetic gauges is supplied. |
+
+The marked spectral moment recovers the same determinant family and works with the same reciprocal height certificates. Spectrum without the grade marks can lose even the endpoint valuation. [Round 94 pinned declarations, deductions and counterexamples](round94-arithmetic-dirac-operator.md)

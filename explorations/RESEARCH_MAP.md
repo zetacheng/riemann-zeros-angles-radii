@@ -153,3 +153,7 @@ Proposed by Zeta, analysed by Claude and ChatGPT. **Excluded in its original for
 - **Scope of "prime-insensitive" (ChatGPT's caveat, accepted).** The high-rank parts do not supply the weighted prime sum. They still use local gauge and carrying data.
 
 The correct form of the intuition is that each inert prime is an independent *local constraint* acting on every direction. See [b6](b6-hurwitz-inert-valuations.md) for a rank-one test of that form.
+
+## Round 103. Hurwitz residuals and supersingular congruences
+
+The independent exact recurrence reproduces b6 and extends it to discriminant \(-7\) and a fixed-period Gaussian tame example. Katz–Chellali gives a uniform one-unit lower bound, while the Gaussian weights \(n=(p^2)^h-1\) give exact residual \(h-2\) at every odd inert prime. The digit-dependent floor residual is therefore unbounded even at fixed \(p\). The period dictionary and the Mellin calculation identify the missing partner-truncation bridge to Theorem C. [Audit and Claude handoff](round103-hurwitz-sharpness-audit.md)

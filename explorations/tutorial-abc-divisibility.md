@@ -376,6 +376,12 @@ Pull each grade back to the source by its prefix lift. The forward map then beco
 
 For two twists of the same datum, the nonsplit Rallis factors cancel from their relative metrics. A count of split double cosets, using the actual target-to-source rank ratio, then bounds the remaining operator within a small relative factor of its determinant scale at the defining complex embedding. At the endpoint, the original auxiliary basis gives algebraic Gram entries after the pinned twist scalar is applied. The normalized relative endpoint metrics therefore descend for any finite list of twists. These conclusions still leave the intermediate algebraic metrics, simultaneous integral duality and a zeta spectral identification open. [Round 96 metric comparison, descent and counterexamples](round96-adelic-metric-rigidity.md)
 
+### 5.6 The size of the metric deformation and the cost of nontriviality
+
+Over the actual admissible scales the relative prefix Gram metrics become uniformly close to a scalar at the defining embedding. Removing the scalar makes the trace of their logarithm zero, so the normalized trace changes to second order. The space of good forms already contains a large finite-group representation. Its dimension grows too fast for the same bounds to control the ordinary trace.
+
+At the endpoint the paired finite-place gauges bound the lattice defect by the valuation of the scaled Gram determinant. Independently, the normalized variance of the relative eigenvalues is an algebraic scalar that uses only traces. If this variance is nonzero, its very small value at the defining embedding must be paid for by finite denominators or large values at other embeddings. Theorem C controls the determinant scale, and an upper bound for the variance cost still requires additional Galois and finite-place information. [Round 97 asymptotic bounds and product-formula dichotomy](round97-asymptotic-adelic-metric-rigidity.md)
+
 ## 6. Where the zero-circle picture sits
 
 **(I)** Every quantity in A, B and C is an absolute value: archimedean sizes, ℓ-adic valuations, heights and determinants. Phases never enter the ledger. In the picture of the paper, the proof reads the **radius** of the zeros (Section 2: α = b^ρ, with |α| = b^{Re ρ}) and is blind to the **angle** γ log b.

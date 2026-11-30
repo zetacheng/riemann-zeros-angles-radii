@@ -211,3 +211,7 @@ The split local commutation theorem and the common nonsplit vacuum operator give
 ## Round 96. Relative prefix metrics and endpoint arithmetic descent
 
 The original determinant comparison (H8–H9) has a new archimedean shape bound at the defining embedding, from uniform split vacuum estimates after cancellation of the common nonsplit factors. The actual auxiliary basis and conjugate-place gauges give algebraic scaled endpoint Gram matrices (H6–H7), without an all-place dual-lattice comparison on the intermediate images. Theorem B retains its original selected family, and there is no new scale-compatibility input (H10–H12). [Round 96 pinned dependencies and deductions](round96-adelic-metric-rigidity.md)
+
+## Round 97. Projective endpoint metrics and the arithmetic cost of dispersion
+
+H6–H7 now have a paired defect identity for the scaled individual endpoint tests. H8–H9 have uniform projective attenuation at the defining embedding and a root-free deformation-cost lower bound from the product formula. The determinant certificate has no proved bound for that projective invariant. H10–H12 retain the same selection and scale supply; the actual dimension lower bound prevents the available normalized estimates from controlling ordinary trace errors. [Round 97 pinned source audit](round97-asymptotic-adelic-metric-rigidity.md)

@@ -1,56 +1,42 @@
-name: Pinned upstream dependency extraction
+name: Recover pinned dependency extraction
 
 on:
-  workflow_dispatch:
   push:
     branches: [round111-dependency-extraction]
-    paths: ['scripts/extract_upstream_dependencies.lean', 'scripts/analyze_dependency_graph.py', '.github/workflows/upstream-dependency-extraction.yml']
+    paths: ['.github/workflows/upstream-dependency-extraction.yml']
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 jobs:
-  extract:
+  repack:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          repository: leanprover-community/riemann-hypothesis
-          ref: 5b395ffb49b628e2f373f664a8160f4fbfb7e88c
-          path: pinned-upstream
-          persist-credentials: false
-      - name: Install pinned Lean
+          name: pinned-dependency-graph
+          path: recovered
+          run-id: 46645584139
+          github-token: ${{ github.token }}
+      - name: Repack the checked graph losslessly
         run: |
-          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Load pinned upstream oleans
-        working-directory: pinned-upstream
-        run: |
-          lake exe cache get
-          lake build --no-build
-      - name: Extract and compare two independent traversals
-        run: |
-          cd pinned-upstream
-          lake env lean --run ../scripts/extract_upstream_dependencies.lean "$RUNNER_TEMP/dependencies.jsonl"
-          lake env lean --run ../scripts/extract_upstream_dependencies.lean "$RUNNER_TEMP/dependencies-again.jsonl"
-          cmp "$RUNNER_TEMP/dependencies.jsonl" "$RUNNER_TEMP/dependencies-again.jsonl"
-          cd ..
-          python3 scripts/analyze_dependency_graph.py "$RUNNER_TEMP/dependencies.jsonl" explorations/dependency-graph
+          echo '2939eac89b493e27a02503372c7b187f76c26defc2013a694a130390498f811c  recovered/raw-dependencies.json' | sha256sum -c
+          python3 scripts/analyze_dependency_graph.py recovered/raw-dependencies.json explorations/dependency-graph --from-raw
+          cmp recovered/classified-dependencies.json explorations/dependency-graph/classified-dependencies.json
+          cmp recovered/interface-candidates.json explorations/dependency-graph/interface-candidates.json
+          cmp recovered/theorem-dependencies.dot explorations/dependency-graph/theorem-dependencies.dot
+          wc -c explorations/dependency-graph/*
           sha256sum explorations/dependency-graph/*
       - uses: actions/upload-artifact@v4
         with:
-          name: pinned-dependency-graph
+          name: pinned-dependency-graph-compact
           path: explorations/dependency-graph/
-      - name: Commit data to the extraction branch
-        if: github.ref == 'refs/heads/round111-dependency-extraction' && github.event_name == 'push'
+      - name: Commit data to extraction branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add explorations/dependency-graph
-          if ! git diff --cached --quiet; then
-            git commit -m 'Record pinned upstream ConstantInfo dependency graph'
-            git push origin HEAD:round111-dependency-extraction
-          fi
+          git commit -m 'Record complete pinned dependency graph with delta-encoded edges'
+          git push origin HEAD:round111-dependency-extraction

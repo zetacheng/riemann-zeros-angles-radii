@@ -15,3 +15,5 @@ Build the current paper with `pdflatex` from the paper directory. For the origin
 ## Finalisation of v48
 
 Claude's independent review ([review-round115](../explorations/review-round115.md), [review-v48](../explorations/review-v48.md)) found no mathematical error. Before approval: the missing "Changes in version 47" note was added; the conclusion and limitations now record the original theorems Part XI still uses and the scope of the Prime Circles reformulation; the author contributions record Zeta Cheng's Prime Circles proposal with the ChatGPT, Codex and Claude contributions stated separately; the review-candidate labels were removed. The PDF was rebuilt and checked. v47 remains in `history/v47/`.
+
+**Post-approval correction (1 December 2026).** Author-contribution item (20) is reclassified as an author-originated geometric insight, mathematically refined and coordinate-qualified, and removed from the list of intuitions partly corrected by experiments: the fixed relative vector was qualified by derivation (it holds in Frobenius orbit coordinates and is start-dependent in additive residue coordinates), not by experiment. No mathematical content changed.

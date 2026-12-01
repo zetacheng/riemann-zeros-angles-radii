@@ -512,3 +512,13 @@ The author-originated concept in entry 412 is preserved verbatim. [Role and veri
 | 413 | ChatGPT | Developed the Prime Circles mathematical formulation from Zeta Cheng's original concept. | Additive versus orbit coordinates, fixed orbit angles, finite shift, parity anticommutation and Fourier pairing, and nonlinear weighted coupling. Exact algebraic reformulation. |
 | 414 | Codex | Integrated the v48 review candidate, preserving v47. | Audited the pinned arithmetic chain and marking consistency, verified the written identities, added exact polynomial tests and Lean index and coupling checks, and compiled and visually reviewed the paper. Prepared the independent handoff. |
 | 415 | Claude | Independent findings carried forward from Rounds 113 and 114. | Corrected the full-place self-loop reading and distinguished parity covering from coefficient control. Raised the base-point consistency and exponent-asymmetry checks. Independent v48 review pending. |
+
+## Independent research track — Prime Circle Product Sieve
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 416 | Zeta Cheng (author) | **Author-originated insight — Common-Origin Prime Circles and Multiplicative Prime Detection.** | Zeta Cheng proposed placing prime circles at a common origin and multiplying their relative displacement vectors. A nonzero product indicates that none of the individual prime circles has returned to the common origin, suggesting a geometric mechanism for identifying new primes. The conceptual origin of the common-origin vector-product construction is attributed to Zeta Cheng. |
+| 417 | ChatGPT | Subsequent mathematical development. | ChatGPT subsequently formalized the construction through complex displacement vectors, finite products, primality criteria, Fourier representations, spectral formulations and shifted prime correlations. |
+| 418 | Codex | Written audit, Lean formalization, exact computation and independent review handoff. | Checked period and phase injectivity, full-period weight concentration, shifted correlations and the interval and analytic limits. This is an author-originated geometric construction with an exact reformulation of classical primality and sieve conditions. Independent advances in prime distribution, the twin-prime conjecture or the Riemann hypothesis remain to be established. Independent review is pending. |
+
+Subsequent mathematical developments, formal verification and independent review are attributed separately to the respective AI collaborators.

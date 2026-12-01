@@ -1,0 +1,9 @@
+# A wheel sieve drawn with circles
+
+Draw a unit circle for each prime. Number \(n\) goes to angle \(2\pi n/p\) on circle \(p\). The chord from the common start vanishes when \(n\) is a multiple of \(p\). Multiplying the complex chords gives zero if any tested prime divides \(n\). Test all primes through \(\sqrt n\), including equality, and the classical least-factor argument gives a primality test.
+
+For example, 49 returns to the start on the 7-circle and fails. The numbers 11 and 341 have the same residue mod 2, 3 and 5, so those three circles see exactly the same product. Expanding the cutoff to include 11 rejects 341. This illustrates what choosing the cutoff does and what the fixed wheel omits.
+
+The squared and normalized chord product is a nonnegative weight. Averaged over the whole wheel, its value is exactly 1. The fraction of survivors is instead \(\prod_{p\le N}(1-1/p)\). Some survivors have tiny weights, so positivity and a reliably large weight are different facts. The finite Fourier tensor has a sector giving the product exactly. It also has zero modes even on survivors, so invertibility of the whole operator would give the wrong test.
+
+For pairs \(n,n+h\), the second point is rotated by \(2\pi h/p\) at every prime. The two tests forbid \(0\) and \(-h\), which coincide when \(p\mid h\). For twin candidates the product of these local counts, after dividing by the independent one-point densities, gives \(2C_2\) in the limit. The chord-weight correlation uses a different cosine product. An actual interval near the origin does not sample the whole wheel at the square-root cutoff. Estimating it is the unresolved step. [Definitions](prime-circle-product-sieve.md) · [Twin-prime correlation](prime-circle-twin-prime-correlation.md) · [Limits](prime-circle-product-sieve-barriers.md)

@@ -263,3 +263,7 @@ Squaring the supported phase gives a primitive CRT character. Removing the deter
 **Scope of the pause.** Paused: the common-origin vector product, the phase sieve and their use for prime distribution (Rounds 116–117). All mathematical results, Lean theorems, computations and author contributions are retained. Not paused: the Prime Circles orbit formulation, Frobenius orbit geometry and the marked Hecke work of Rounds 114–115. **Conditions for reopening:** a mechanism beyond the Brun sieve range, a way around the Selberg parity barrier, or a signed-to-unsigned transfer at a growing cutoff (see the unresolved research register).
 
 **Next stage.** CM elliptic curves, height-two formal groups, Frobenius anticommutation and the construction of actual integral operators. v48 unchanged; spectral bridge S2.
+
+## Round 118. Frobenius chiral and quaternion geometry
+
+The author proposed the \(SO(3)\) connection to Frobenius anticommutation and phase reversal. Complex antipodal blocks give a quaternion spin realization. Their rational orbit algebra is split with an explicit index-\(2^{2r}\) integral order. Inert supersingular endomorphisms are division at \(p\), and the arithmetic uniformizer cannot intertwine the original finite-order shift. A scalar-extension model compares the transitions at the cost of a nonunimodular lattice change. Odd relabeling reverses the actual marked depth with the mark fixed. No new Hecke or spectral bridge. [Report](round118-frobenius-chiral-quaternion-geometry.md) · [Review handoff](round118-research-decision.md)

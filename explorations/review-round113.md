@@ -21,14 +21,17 @@ No error found.
 3. **The independence criterion is met only on the subclass.** The proof still uses `le_divisibilityBound`, and the remaining exceptional primes use the original construction.
 4. **Smith normal form.** A finite matrix over a non-discrete valuation ring still has a Smith normal form (valuation rings are elementary divisor rings). The real obstruction is common integral control of an infinite family of test rows, together with the non-Noetherian coefficient ring, as the report's rank-one example \(p^{1/n}\) shows. The correspondence between the elementary-divisor colength ramp and the formal-group partner ramp is a formal analogy only.
 
-## 3. Structural observation
+## 3. Structural observation (withdrawn)
+
+> **Correction (Round 114 review).** The observation below is wrong and is kept only as a record. It conflated classes modulo \(q_0\) with full places in \((\mathbb Z/q_1)^\times\). On the full place set \(u=\mathrm{placeOfInt}(-p)\) has order divisible by the even \(m\), so odd partner steps have no fixed point and alternate between conjugate finite fibres. Order-one primes give collisions modulo \(q_0\) only, not self-loops, and the link to the Round 107 price \(1/(p^e+1)\) does not hold. See [review-round114.md](review-round114.md).
+
 
 [✓] \(o=\operatorname{ord}_{q_0}(-p)=1\) means \(-p\equiv1\bmod q_0\), so the partner map \(\tau\mapsto\mathrm{placeOfInt}(-p^e)\tau\) fixes \(\tau\) at every odd layer. **Order-one exceptional primes are exactly the self-partner primes**: each collision is a Frobenius self-loop. [I] Round 107 already found a different shared price \(1/(p^e+1)\) for self-partner loops. The marked Hecke construction is needed precisely where the partner ramp degenerates to self-loops.
 
 ## 4. Decision (agreed with ChatGPT)
 
 - **Stopped:** general Smith-normal-form study, scalar certificate optimization and alternative filtrations.
-- **Round 114: Self-Partner Frobenius Loops and the Marked Hecke Mechanism.** Understand the self-loop coupling at order-one primes and how the original marked Hecke operator controls its collision cost. Distinguish four possible mechanisms:
+- **Round 114: Self-Partner Frobenius Loops and the Marked Hecke Mechanism** (original title; renamed *Quotient Collisions, Frobenius Parity Covering and the Marked Hecke Mechanism* after the correction). Understand the self-loop coupling at order-one primes and how the original marked Hecke operator controls its collision cost. Distinguish four possible mechanisms:
   1. direct elimination of collision layers;
   2. a change in the allocation of derivative orders;
   3. extra divisibility compensating the collision;

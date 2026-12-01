@@ -1,4 +1,6 @@
-# Round 114 — Order-one Frobenius collisions and marked Hecke
+# Round 114 — Quotient Collisions, Frobenius Parity Covering and the Marked Hecke Mechanism
+
+*Planned as "Self-Partner Frobenius Loops and the Marked Hecke Mechanism"; renamed after the self-partner premise was corrected.*
 
 **The exceptional partners are distinct on the full place set.** Correcting the structural observation in Claude's Round 113 review, order one is a fixed label only modulo \(q_0\). On the full cyclotomic place group the order of \(-p\) is a multiple of the even integer \(m\). Every odd layer pairs distinct embeddings with conjugate induced primes. A full mark covers an endpoint of every such \(a\)-place collision at once.
 

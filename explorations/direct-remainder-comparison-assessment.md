@@ -1,0 +1,12 @@
+# Direct long-remainder comparison
+
+The smallest arithmetic output tested in this round is an eventual upper estimate \(m\mathcal R\le faE\) with the same admissible selections, whereby \(E\) may be any fixed polylogarithmic power of \(b\) or a suitably quantified subpower of \(x\). The analytic module uses only this upper estimate in its conversion. It still needs the original residue-class kernel, cardinality relation and \(x_1\) estimates. An isolated scalar short-direction invariant cannot supply it: long-order coefficients already occur beyond the short support. [Analytic tolerance](minimal-analytic-zero-detection.md) · [Support separation](long-order-prime-remainder-extraction.md)
+
+| Candidate | What would make it strictly simpler | Result |
+| --- | --- | --- |
+| Normalize the volume to remove the direction term at each end | An independent estimate on the common nonzero relative volume, at all selected gauges, that retains the negative long-term coefficient | Recombining the two existing bounds gives exactly the retained-rank inequality. Equivalent reformulation. |
+| Compare a partial determinant directly | A same-twist partial-rank reciprocal estimate with compatible index and both integral gauge conditions, or a theorem supplying bounded completion | Removing formal full dimension leaves an unresolved comparison for actual lattices. |
+| Only keep short-order factorial and partner depths | An identity recovering the long-order residue correction with its actual cutoff | Short support ends at \(x_1/x\). Proxy modifications inside the long-only support disprove recovery from these coefficients alone. |
+| Isolate the common \(N\)-window | An independent comparison supplying both the squared-norm offset and compatible spanning/carrying under the same chosen level | The required statements are explicit, and no replacement construction has been found. |
+
+Next investigation should focus on the **same-\(N\) existence window** as one concrete compatibility bottleneck. A replacement must supply a norm-prime level for which the long expected size is absorbed with normalized \(x^{o(1)}\) loss and enough short integral translates at that very level, with the carrying bound. The target is to identify which side of the window independently forces its location, before changing field, level or rank parameters. The selection and reciprocal comparison remain separate pinned inputs. Paused auxiliary contractions and height-multiplier optimization are outside this comparison.

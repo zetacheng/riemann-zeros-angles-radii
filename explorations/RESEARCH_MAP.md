@@ -201,3 +201,7 @@ The four factors of the main-pair inverse height comparison give a signed budget
 **Classification.** \(6B\to o(B)\) is a magnitude audit showing the positive budget negligible (\(D_{\rm arith}\ge x^{3.97}B\)), not a simplification. Structurally necessary costs and optimality of the common multiplier remain unresolved.
 
 **Status: paused (Gate 16).** Direct global height certificate and common-multiplier optimization. Next (Round 111): AdmissibleData dependency and slack audit, to separate numerical from structural bottlenecks rather than merely relax parameters; and a backward dependency trace from the final one-sided inequality on `totalRemainder`, separating constructions that transmit zero information from those that only arrange the main-amount cancellation and error control. Spectral bridge S2.
+
+## Round 111. Structural bottlenecks and the long-order remainder
+
+Pinned Lean proof-expression extraction is paired with a semantic trace of the long-order gain through the short integral span and the terminal reciprocal comparison. The retained dimension mismatch contributes \(-\delta M_{\rm dir}\) and the completion contributes \(+\delta C\); the latter admits a proved downstream rank relaxation. Fixed polylogarithmic losses preserve the eventual one-sided zero test under the original scale selections. The next bottleneck is the common norm-prime level window used by both forward size and rank generation. Spectral bridge S2. [Report and review handoff](round111-structural-bottlenecks.md)

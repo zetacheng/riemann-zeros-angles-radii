@@ -1,0 +1,35 @@
+digraph Round111 {
+  rankdir=LR;
+  node [shape=box];
+  "New.grh" -> "New.eventually_primeRemainder_le_mul_rpow";
+  "New.grh" -> "New.LFunction_ne_zero_of_primeRemainder_le";
+  "New.LFunction_ne_zero_of_primeRemainder_le" -> "New.sum_entireL_orders_eq_twisted_of_primeRemainder_le";
+  "New.sum_entireL_orders_eq_twisted_of_primeRemainder_le" -> "New.isPolar_primeRemainder";
+  "New.sum_entireL_orders_eq_twisted_of_primeRemainder_le" -> "New.IsPolar.landau";
+  "New.isPolar_primeRemainder" -> "New.integral_primeRemainder";
+  "New.eventually_primeRemainder_le_mul_rpow" -> "New.eventually_primeRemainder_natCast_le";
+  "New.eventually_primeRemainder_natCast_le" -> "New.Data.primeRemainder_le";
+  "New.eventually_primeRemainder_natCast_le" -> "New.eventually_exists_data_scales";
+  "New.eventually_primeRemainder_natCast_le" -> "New.eventually_abs_primeRemainder_exp_le";
+  "New.Data.primeRemainder_le" -> "New.star_inequality";
+  "New.Data.primeRemainder_le" -> "New.Data.totalRemainder_eq";
+  "New.star_inequality" -> "New.Data.enough_forms";
+  "New.star_inequality" -> "New.Data.integral_forms_long";
+  "New.star_inequality" -> "New.Data.span_short_integralRamified_eq_top";
+  "New.star_inequality" -> "New.Data.indexLe_normalizedPoincare";
+  "New.Data.span_short_integralRamified_eq_top" -> "New.Data.mainAmount_sub_add_two_mul_sum_gain";
+  "New.Data.mainAmount_sub_add_two_mul_sum_gain" -> "New.Data.two_mul_sum_gain_mul_log";
+  "New.Data.mainAmount_sub_add_two_mul_sum_gain" -> "New.Data.totalRemainder";
+  "New.Data.mainAmount_sub_add_two_mul_sum_gain" -> "New.Data.directionAmount";
+  "New.Data.totalRemainder_eq" -> "New.Data.sum_aPlaces_primeSum";
+  "New.Data.sum_aPlaces_primeSum" -> "New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart";
+  "New.Data.integral_forms_long" -> "New.Data.integral_forms_long_with_completion_cost";
+  "New.Data.integral_forms_long_with_completion_cost" -> "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div";
+  "New.Data.integral_forms_long_with_completion_cost" -> "New.Data.exists_span_isAuxiliaryForm_eq_top";
+  "New.Data.integral_forms_long_with_completion_cost" -> "New.TwistedLattice.covolume_add_index_nonneg";
+  "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div" -> "New.exists_isRegularFamily";
+  "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div" -> "New.Data.heightLe_liftDeterminant_ratio";
+  "New.Data.heightLe_liftDeterminant_ratio" -> "New.Data.heightLe_inv_heckeValueProd_div";
+  "New.TwistedLattice.covolume_add_index_nonneg" -> "New.TwistedLattice.heightLe_volume_div";
+  "New.TwistedLattice.covolume_add_index_nonneg" -> "TauCeti.PrimePadicIso.HeightLe.nonneg_of_one";
+}

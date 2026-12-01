@@ -1,0 +1,9 @@
+# Prime Circles and quotient congruence
+
+**Author-originated geometric insight.** Zeta Cheng proposed interpreting the quotient congruence of Frobenius partners in his original Prime Circles framework, with a fixed relative vector connecting designated positions across modular circles. ChatGPT developed the distinction between angular coordinates, and Codex checked the identities. [Original attribution, entry 412](../CONTRIBUTIONS_LOG.md)
+
+For \(q>0\), set \(\Phi_q(n)=e^{2\pi i n/q}\). Equality is equivalent to congruence modulo \(q\) since \(e^{2\pi i t}=1\) precisely for integral real \(t\). If \(q_0\mid q_1\), exponentiation to \(q_1/q_0\) commutes with reduction of the index. Thus \(\Phi_{q_1}(n)^{q_1/q_0}=\Phi_{q_0}(n)\). The additive circle records residue labels. Multiplicative units act on those labels, with the resulting angle generally depending on the starting label.
+
+At order one, \(\pi(u)=1\) in the quotient unit group. For the same orbit pair \(\tau,u^e\tau\), the torus displacement is \((0,2\pi\tau(u^e-1)/q_1)\bmod2\pi\). For example \(q_0=4,q_1=16,u=5\) gives different full-circle differences at \(\tau=1,3\). This example uses no admissible theta data. The rule is well defined on the torus and does not yield a global constant Euclidean displacement.
+
+On the full orbit set \(\tau_j=u^j\tau_0\), the angle is instead \(2\pi j/n\), \(n=\mathrm{ord}(u)\). The difference for a step \(e\) is fixed at \(2\pi e/n\) modulo \(2\pi\), and changing the origin does not affect this relative step. For compatible modulus towers \(q_i\mid q_j\mid q_k\), reduction from \(q_k\) to \(q_i\) factors through \(q_j\). The order of an image divides the original order. With compatible origins the lower orbit index is reduction modulo its order, so orbit angle coverings have degree equal to the ratio of the orbit orders. These statements remain finite. [Formal presentation and diagrams](../paper/sections/prime_circle_orbits_v48.tex)

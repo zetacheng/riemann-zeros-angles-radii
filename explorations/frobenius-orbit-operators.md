@@ -1,0 +1,5 @@
+# Frobenius orbit operators
+
+On \(\ell^2(\mathbb Z/n\mathbb Z)\) let \(Uf(j)=f(j-1)\). It sends \(\delta_j\) to \(\delta_{j+1}\), preserves the inner product by a permutation, and \(U^n=I\). For \(\omega=e^{2\pi i/n}\), \(f_k(j)=n^{-1/2}\omega^{-kj}\) is an orthonormal basis by the geometric sum. Direct evaluation gives \(Uf_k=\omega^kf_k\), so precisely the \(n\)-th roots of unity occur.
+
+For even \(n\), \(P\) is multiplication by \((-1)^j\), well defined through wrap-around. It is self-adjoint and squares to the identity. Evaluating at \(j\) gives \(PU^e=(-1)^eU^eP\), hence \(PU=-UP\). With \(P_\pm=(I\pm P)/2\), odd steps have zero same-side blocks, and even steps preserve both sides. Also \(Pf_k=f_{k+n/2}\), which pairs opposite eigenvalues. This is finite cyclic spectral symmetry. It provides neither a self-adjoint RH realization nor an identification with the zero spectrum. Spectral bridge S2. [Formal proof in v48](../paper/sections/prime_circle_orbits_v48.tex) · [Lean index identities](../lean/RiemannPrimeCircleOrbit.lean)

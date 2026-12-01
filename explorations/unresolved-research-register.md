@@ -1,0 +1,10 @@
+# Unresolved research register
+
+| Open question | Current limit |
+| --- | --- |
+| Independent charged-jet estimate | The orbit parity identity accounts for collision coverage. The actual weight-sensitive coefficient bound still comes from the congruence cover and matrix-jet theorem. |
+| Edge colength and Hecke transfer | Exact operator action and the role of the depth count are understood. No new proof of these estimates or alternate integral all-twist construction. |
+| Reciprocal height and rank | The carrying dimension and signed volume budget are explicit. No independent selector, common multiplier, projected comparison, or new theorem about source or target rank. |
+| Fourier coordinates and integral jets | The finite spectrum is computed in a Hilbert space. An intertwiner preserving the integral jet filtration or the actual marked Hecke action has not been built. |
+| Spectral identification, S2 | The finite roots of unity and their parity pairing have no established link to Riemann zeros. The original \(E_8\) spectral programme retains its unresolved hypotheses. |
+| Round 116 | Direction to be assessed after independent review. A separate future question concerns two-point prime correlations, with no investigation for v48. |

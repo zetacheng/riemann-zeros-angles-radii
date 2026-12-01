@@ -165,3 +165,7 @@ Exact return counts recover the valuation filtration. Narrowing the Fourier rows
 ## Round 105. Common origins, simultaneous twists and content
 
 The common origin gives integer LCM returns. Actual CM bad fibres admit multiplicative Frobenius orbits and can lack any nonzero additive period. Elliptic pole counting gives a growing support bound, and split single-orbit transitivity gives a conditional common selector. A formal-group lower bound and a conjugate trace upper bound determine the inert content on seeded classes, with unbounded \(n!\) excess from \(v_p(n)\). General inert simultaneous selection and the global inverse certificate remain open. [Report and Claude handoff](round105-common-origin-simultaneous-selector.md)
+
+## Round 106. Higher CM fields and the partner ramp
+
+The positive part in the pinned theta proof is the residual of the cheaper root-rescaled congruence cover against the factorial baseline. Genuine nonuniform conductor-one characters in two higher CM fields give exact Euler-deletion valuations clipped at a signed Frobenius orbit sum. Octic profiles with identical orbit sums and different candidate ramps, plus a nonpartner mixed difference, separate that independent local mechanism from the source ramp. Absolute normalized values and a zero-sensitive bridge remain unresolved. [Report and Claude handoff](round106-higher-cm-partner-ramp.md)

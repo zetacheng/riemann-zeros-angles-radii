@@ -1,6 +1,6 @@
 name = "RiemannResearch"
 version = "0.1.0"
-defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression", "RiemannAlternativeMultiplicity", "RiemannArithmeticSlopes", "RiemannArithmeticDirac", "RiemannHeckeSpectralDecomposition", "RiemannArithmeticQuasiHermitian", "RiemannAdelicMetricRigidity", "RiemannArithmeticCapacity", "RiemannCoefficientCorrespondence", "RiemannRankSensitiveEvaluation", "RiemannCMIndependentHeight", "RiemannPairedNonvanishingCompression", "RiemannHurwitzSharpness", "RiemannPrimeCircleSelector", "RiemannCommonReturnSelector", "RiemannCMPartnerRamp", "RiemannFrobeniusGradedAlgebra", "RiemannNormalJetComparison"]
+defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression", "RiemannAlternativeMultiplicity", "RiemannArithmeticSlopes", "RiemannArithmeticDirac", "RiemannHeckeSpectralDecomposition", "RiemannArithmeticQuasiHermitian", "RiemannAdelicMetricRigidity", "RiemannArithmeticCapacity", "RiemannCoefficientCorrespondence", "RiemannRankSensitiveEvaluation", "RiemannCMIndependentHeight", "RiemannPairedNonvanishingCompression", "RiemannHurwitzSharpness", "RiemannPrimeCircleSelector", "RiemannCommonReturnSelector", "RiemannCMPartnerRamp", "RiemannFrobeniusGradedAlgebra", "RiemannNormalJetComparison", "RiemannMultiplicativeRankLifting"]
 
 [[require]]
 name = "mathlib"
@@ -93,3 +93,6 @@ name = "RiemannFrobeniusGradedAlgebra"
 
 [[lean_lib]]
 name = "RiemannNormalJetComparison"
+
+[[lean_lib]]
+name = "RiemannMultiplicativeRankLifting"

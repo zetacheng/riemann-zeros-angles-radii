@@ -473,3 +473,7 @@ Codex audited the pinned forward and inverse quantifiers, established the multig
 ## Round 108 — Diagonal restriction and normal jets
 
 Claude's Round 107 review identified the complete diagonal unit lemma and proposed the normal-jet test. Alpöge and upstream contributors supplied the all-orders integrality, coupling coefficient, twelve-copy indicator, and Schur domination results. Codex reconstructed their interfaces and proved the first-step formal rank-one kernel obstruction at the admissible diagram. The Lean file verifies its algebraic ingredients. A realized transport on the restricted lifting lattice remains open. [Round 108 and independent-review handoff](explorations/round108-diagonal-normal-jets.md)
+
+## Round 109 — Rank lifting and Schur transport
+
+Codex audited the pinned rank ratio and both first-step column counts, proved a written marked recovery theorem using one entry in the pinned Schur basis and constructed a separate residue-function extension into scaled standard data. The work identifies the missing contraction and restricted source-lattice transport. The Smith and finite jet tests verify algebraic proxies, and Lean covers their formal ingredients. [Round 109 and Claude handoff](explorations/round109-multiplicative-rank-lifting.md)

@@ -1,0 +1,31 @@
+# An exact marked recovery in the actual formal Schur diagram
+
+Use the actual first-step counts \(A_\sigma,Q_\sigma\) from the [rank audit](upstream-rank-transport-requirements.md). Choose compatible enumerations of source rows and of the first \(k\) target rows. On the rectangular diagonal, set \(Z_{\sigma,ii}=x_{\sigma i}\) for \(1\le i\le k\) and all other entries to zero. Put \(\gamma_\sigma=(Q_\sigma+A_\sigma,Q_\sigma,\ldots,Q_\sigma)\).
+
+**Exact written theorem.** Some pair of actual pinned filling indices \((i',i)\) has Schur differential polynomial whose restriction to this rectangular diagonal is precisely \(\epsilon\prod_\sigma x_\sigma^{\gamma_\sigma}\), with \(\epsilon=\pm1\). Its jet functional on rectangular-diagonal series therefore picks out the \(\gamma\)-coefficient times \(\epsilon\gamma!\). This is a single Schur entry.
+
+**Proof.** At each place evaluate target basis products at the array with first \(k\) rows the identity and remaining rows zero. The leading filling, which uses the first \(h\) rows for each height-\(h\) column, evaluates to 1. The integral spanning property of BasisTableau implies some actual basis filling has nonzero evaluation. Every individual minor at this array is \(0,1,-1\), and nonzero means precisely that its row labels are the first \(h\) rows in some order. With the diagonal \(Z\) just specified, the same filling product evaluated on \(ZY\) is therefore
+\[
+ \epsilon_\sigma x_\sigma^{\gamma_\sigma}(Y_{\sigma,11})^{A_\sigma}\det(Y_\sigma)^{Q_\sigma}.
+\]
+The source basis uses heights below \(k\), so its polynomials consist only of degree-\(A_\sigma\) monomials in the first column of \(Y_\sigma\). The monomial \(Y_{\sigma,11}^{A_\sigma}\) occurs as exactly one basis element by spanning and independence. At all places multiply these identities. Uniqueness of the coordinates in the source basis times the determinant factor identifies the specified Schur entry. Coefficient support gives the stated jet formula. This proof uses integral spanning and does not assume the chosen basis is semistandard or use the converse of Schur domination. [Integral basis and rectangular Schur coordinates](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/Lib/GLn/SchurModule/Basic.lean#L122-L197) · [Expansion defining the entries](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/Divisibility/Count.lean#L735-L791)
+
+## Coefficient section at the marked profile
+
+For fixed \(l,\alpha,y_0\) let \(F\) range over the full place-homogeneous inverse polynomial module of degrees \(l_\sigma\). By the main-pair upper bound \(l_\sigma\le\kappa_\sigma+(2m+1)H\), while \(Q_\sigma\ge\kappa_\sigma+2H\). Reserve twelve disjoint groups of \(2m+1\) diagonal slots per place. There are enough slots since \(12(2m+1)\le100m\le k\). In group \(c\) split the exponent \(\beta_{\sigma c}\) of every inverse monomial greedily over the slots with capacity \(Q_\sigma\) each. The resulting exponent vector \(b(\beta)\) is distinct for distinct \(\beta\), as sums within each group recover \(\beta\). Each coordinate of \(b(\beta)\) is bounded by the corresponding \(\gamma\) coordinate. Define the integral linear map on raw coefficients
+\[
+ L_\alpha(F)=x^{\gamma-b(\alpha)}\sum_\beta [z^\beta]F\,x^{b(\beta)}.
+\]
+All output monomials have the actual degree \(d_\sigma\) at each place. Subtracting the fixed padding exponent and summing inside the groups gives an integral coefficient retraction on the image. The specified actual Schur entry gives
+\[
+ \mathrm{schurJet}_{i',i}(L_\alpha F)
+ =\epsilon\gamma![z^\alpha]F
+ =\left(\frac{\epsilon\gamma!\,t_{\rm sharp}}
+                {\mathrm{vacuumScale}^{12}\prod_\sigma l_\sigma!}\right)
+ C_{\alpha,y_0},
+\]
+where the inverse normalization is applied to the coefficient in \(F\), and all scalars are read at the chosen embedding. This realizes \(\ker(S_\lambda L_\alpha)\subseteq\ker\ell_\alpha\) on the formal module. Recovery *after* Schur pairing requires division by the known factorial and, for the normalized comparison, the displayed factors. Its local valuation shift is exactly \(v_p(\gamma!)-\sum_\sigma v_p(l_\sigma!)+v_p(t_{\rm sharp})-12v_p(\mathrm{vacuumScale})\). No unit or budget claim follows. For the pinned inverse series take its degree-\(l\) part and keep \(y_0\) as an external label. The section is tailored to \(\alpha\), respects raw coefficient integrality, and is not a ring homomorphism, a theta operation, or a claim about the image of arithmetic data. The source determinant twist follows from the defining expansion. No integral Littlewood–Richardson splitting or averaging projector is used. [Main-pair degree bounds](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/OneLift/HeckeValues/AlgebraicPartSize.lean#L453-L472)
+
+## An obstruction to retaining the original column degree
+
+Right multiplication by a diagonal source torus shows that every first-step Schur entry is homogeneous of degree \(Q_\sigma+u_{\sigma i}\) in source column \(i\), where \(u_{\sigma i}\ge0\) and \(\sum_i u_{\sigma i}=A_\sigma\). Indeed the source determinant provides \(Q_\sigma\) per column and the source height-one monomials give \(u\). Thus simply inserting the entire degree-\(l_\sigma\) mark into one column and filling the others independently cannot work if \(l_\sigma>Q_\sigma+A_\sigma\), even when the extra columns are primitive. Even adding extra powers within the marked column cannot help in that range. For a main pair of lift \(j\ge2\) the pinned lower bound gives \(l_\sigma\ge \kappa_\sigma+(2j+1)H-t\) since \(z\le r\). This exceeds \(Q_\sigma\) because \(2H>t\). The obstruction consequently applies at every place with \(A_\sigma=0\) in this case. This is conditional on the specified profiles and locations. The marked section above redistributes exponents across columns and avoids the restriction. [Main-pair hypotheses](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Determinant/Twist/FitTwists.lean#L132-L146)

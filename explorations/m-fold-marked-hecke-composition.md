@@ -1,0 +1,30 @@
+# From a marked neighbor to the \(m\)-fold certificate
+
+Fix \(p,\iota,D\) and one full mark \(\Lambda\). Write \(V=D.\mathrm{SourceForm}\), \(L=D.\mathrm{integralSourceForms}\), \(Y=\prod_{\mathfrak l\in\Lambda}H_{\mathfrak l}\) in the source's chosen list order, and \(J=\lceil2mfa/p\rceil\). Upstream exponentiates this **same** \(Y\) to \(Y^m\). The sum \(Y^mL+p^JL\) is fixed before the twist, the chain datum and the input form. The coefficient operators obtained by transfer can depend on the twist and step. The source endomorphism and its image do not have that dependence.
+
+## One copy of \(Y\) per lift
+
+Let \(C_j\) be a chain prefix for one translated datum in a weak chain. For each \(j\), \(\mathrm{exists\_lift\_eq\_chain\_scaledHeckeOperator}\) gives an endomorphism of the stage \(j\) finite datum. The lift of \(C_j(v)\) with that modified datum is \(C_{j+1}(Yv)\). Replacing the first \(j\) data yields \(C_j(Y^jv)\) by induction. At the next step apply the transfer identity with \(Y^jv\). The modified chain thus realizes \(C_m(Y^mv)\). Summing with the weak coefficients and restricting to \(Y_m\) gives the actual restricted chain. This is a prefix transfer, with one copy per lift; \(m\) does not enumerate Frobenius layers.
+
+Define \(B_j=\mathrm{divisibilityBound}(p,j,S)\), \(S=\mathrm{placesInducing}(\Lambda)\), and \(U_j=r_p\sum_{\tau\in S}\mathrm{lowColumns}(j,\tau)\). The single-lift gauge multiplier on the modified datum is bounded by \(p^{|\Lambda|\nu+U_j-B_j}\), \(\nu=\mathrm{transferExponent}(p)\). Starting with \(p^0\), the prefix bound for length \(k\) is the multiplier \(p^{\sum_{j<k}(|\Lambda|\nu+U_j-B_j)}\). This tracks upper bounds, with no equality of gauges. The ultrametric chain estimates, weak coefficients, and restriction for \(p\ne N\) give the same type of final bound. No independent cancellation between lifts is assumed.
+[Exact transfer and induction](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L875)
+
+At the inert exceptional primes \(v_p(\pi_p)=1\), and the jet bound gives
+\[
+B_j\ge g_p^{\rm real}/m-C_p(S)+|\Phi_a\cap S|a/x_1-fa(\log b)^2/(mp).
+\]
+The marked-place lemma gives \(|\Lambda|\nu+U_j\le \lambda/m+|\Phi_a\cap S|a/x_1\) with \(\lambda=\mathrm{loss}(p)\). Since the logarithmic jet error is at most \(\lambda/m\), the stage exponent is at most \(C_p(S)+(2\lambda-g_p^{\rm real})/m\). This isolates the compensation. The common mark makes \(C_p(S)=0\) **for every odd layer at once**. At order one, odd steps stay in \(\Phi_a\) and exchange the two finite fibres. More generally any collision already has two \(a\)-place endpoints, and full marking forces exactly one to be marked. The collision estimate applies to all odd layers, even where the positive-part gain has reached its cutoff. Balance also gives \(|\Phi_a\cap S|=|\Phi_a|/2\) at order one, since the step \(u\) is a bijection interchanging the halves. Thus the total neighbor normalization \(\sum_{\mathfrak l}A_{\mathfrak l}=a|\Phi_a|/2\). None of these identities removes terms from the formal series.
+[Marked surplus and transfer](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L252) · [Full mark collision identity](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/UpperBound/Divisibility/MarkedPrimes.lean#L441)
+
+## Controlled image and reserve
+
+The actual carrier argument composes the single-prime bounds in the concatenation of \(m\) copies of the full list \(\Lambda\). Each factor keeps \(L\) and \(p^J L\); for successive prefixes the modules are their image of \(L\) plus \(p^J L\). Given a finite tuple, the colength composition lemma pushes forward its carrier and multiplies the determinant divisors. The bounds add, giving an exponent \(j\) with
+\[
+j\le m\sum_{\mathfrak l\in\Lambda}\left(\frac{12 A_{\mathfrak l}}{mp}+\frac{J}{m^2 f}\right)\dim_{\mathbb C}V\le\lambda\dim_{\mathbb C}V.
+\]
+For the last step the \(m\) from repetition cancels the \(1/m\) in the leading edge estimate; the summed reserve term is likewise small since \(|\Lambda|\le f\) and \(J\le2mfa/p+1\). The source bounds the prefactor by \(14fa/p+1/m\) and then by \(\lambda\). This is a determinant-carrier upper bound over the nondiscrete valuation ring, not a product formula for exact image indices. It has no factor \(m\) in its leading \(fa/p\) scale, while the unmarked scalar cost at fixed order one carries that factor. No optimality claim for either actual image is made.
+
+The actual carrier yields a further check on the image. On the free source chart, a submodule contained in \(p^sL\) can pass the original basis with determinant valuation at least \(s\dim V\). If \(J>\lambda\) and \(\lambda<s\le J\) for an integer \(s\), the proved bound forces \(Y^mL\not\subseteq p^sL\), since otherwise the whole image plus reserve would lie in \(p^sL\). In particular it is strictly larger than the scalar reserve. This tests an actual image and does not identify its exact rank or elementary divisors.
+
+On \(Y^mL\) the transferred chain gives exponent \(2\lambda-g_p^{\rm real}\). On \(p^J L\) the full crude \(J\) pays the unmarked collision bound, yielding the stronger \(\lambda-g_p^{\rm real}\); ultrametricity gives \(2\lambda-g_p^{\rm real}\) on their sum. The theorem can then restrict to ramified sources. This is exactly the original common-submodule quantifier order and gauge target. It works because the large selective image, rather than the small scalar reserve by itself, carries the finite tuples.
+[Composition of carriers](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Reduction/Lattices/Colength.lean#L97) · [Composition cost and common submodule](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L295)

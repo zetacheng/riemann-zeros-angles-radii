@@ -227,3 +227,7 @@ The actual source module has free Weyl evaluation coordinates over a nondiscrete
 **Stopped:** general SNF study, scalar certificate optimization, alternative filtrations.
 
 **Next (Round 114): Self-Partner Frobenius Loops and the Marked Hecke Mechanism.** How the marked Hecke operator controls self-loop collision cost at order-one primes, distinguishing (1) direct elimination of collision layers, (2) reallocation of derivative orders, (3) compensating extra divisibility, (4) selective restriction of source coordinates, without presupposing layer-by-layer elimination; from a single operator to the \(m\)-fold composition. Stopping rule: if the effect is describable only through the original matrix-jet estimate, record it and close the direction. Spectral bridge S2.
+
+## Round 114. Quotient collisions and the marked Hecke mechanism
+
+Order-one collisions are loops modulo \(q_0\) only. The full partner order is divisible by even \(m\), so odd steps alternate between distinct conjugate finite fibres. One full mark covers every odd collision; prefix transfer uses one copy of the same marked Hecke product per lift. The actual edge action and colength explain the selective restriction. The independent-letter mixed monomials obstruct the proposed coordinatewise common generator. The charged matrix-jet estimate remains essential to the recovered proof. The self-partner and marked Hecke simplification route is closed. Spectral bridge S2. [Report and review handoff](round114-self-partner-marked-hecke.md)

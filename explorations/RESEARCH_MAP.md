@@ -157,3 +157,7 @@ The correct form of the intuition is that each inert prime is an independent *lo
 ## Round 103. Hurwitz residuals and supersingular congruences
 
 The independent exact recurrence reproduces b6 and extends it to discriminant \(-7\) and a fixed-period Gaussian tame example. Katz–Chellali gives a uniform one-unit lower bound, while the Gaussian weights \(n=(p^2)^h-1\) give exact residual \(h-2\) at every odd inert prime. The digit-dependent floor residual is therefore unbounded even at fixed \(p\). The period dictionary and the Mellin calculation identify the missing partner-truncation bridge to Theorem C. [Audit and Claude handoff](round103-hurwitz-sharpness-audit.md)
+
+## Round 104. Prime-circle mapping and tame-twist selection
+
+Exact return counts recover the valuation filtration. Narrowing the Fourier rows can lose a raw-depth witness, as it does for actual Gaussian weight 4 at 3. After removing the constant term, a degree bound on distinct reduced CM torsion inputs guarantees an allowed twist at the corrected depth for one value and gauge in the two fixed edge models. Certified examples show both success and failure when the same twist must control both powers and gauges. The actual upstream common multiplier, negative height certificate and partner ramp remain separate. [Audit and Claude handoff](round104-prime-circle-twist-selector.md)

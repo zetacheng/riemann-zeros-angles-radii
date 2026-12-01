@@ -8,3 +8,5 @@
 | Fourier coordinates and integral jets | The finite spectrum is computed in a Hilbert space. An intertwiner preserving the integral jet filtration or the actual marked Hecke action has not been built. |
 | Spectral identification, S2 | The finite roots of unity and their parity pairing have no established link to Riemann zeros. The original \(E_8\) spectral programme retains its unresolved hypotheses. |
 | Round 116 | Direction to be assessed after independent review. A separate future question concerns two-point prime correlations, with no investigation for v48. |
+| Round 117 signed wheel at a power cutoff | The polylogarithmic signed discrepancy proof is uniform in the start. The truncation cost prevents this proof from controlling a signed main term at the primality cutoff. |
+| Round 117 support transfer | Full-frequency energy recovers unweighted support exactly. Signed cancellation alone gives no lower bound for supported pairs; a useful estimate of the energy at a growing cutoff is open. |

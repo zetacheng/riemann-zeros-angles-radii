@@ -523,3 +523,12 @@ The author-originated concept in entry 412 is preserved verbatim. [Role and veri
 | 418 | Codex | Written audit, Lean formalization, exact computation and independent review handoff. | Checked period and phase injectivity, full-period weight concentration, shifted correlations and the interval and analytic limits. This is an author-originated geometric construction with an exact reformulation of classical primality and sieve conditions. Independent advances in prime distribution, the twin-prime conjecture or the Riemann hypothesis remain to be established. Independent review is pending. |
 
 Subsequent mathematical developments, formal verification and independent review are attributed separately to the respective AI collaborators.
+
+## Round 117 — Prime Circle phase geometry and short-interval correlations
+
+The foundational Prime Circles geometry and common-origin product remain attributed to Zeta Cheng in entries 412 and 416.
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 419 | ChatGPT | Subsequent phase research formulation. | Proposed amplitude–phase separation, phase-square linearization, floor signs, the relative-phase cocycle, midpoint factor parity and the signed-correlation research programme. |
+| 420 | Codex | Round 117 proofs, exact verification and independent review handoff. | Derived the exact CRT decoding, phase correlations and Fourier formulas, and proved a signed polylogarithmic-cutoff discrepancy bound using sparse CRT inclusion-exclusion. Added integer-label Lean verification and cyclotomic computations. No new prime-distribution or spectral result. Claude review pending. |

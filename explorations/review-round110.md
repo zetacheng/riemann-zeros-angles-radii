@@ -8,7 +8,13 @@
 \[
  \mathrm{totalRemainder}=\sum_{\tau\in\Phi_a}\big(\mathrm{primeSum}(a,\tau)-\mathrm{mainPrimeSum}\big),
 \]
-the prime-sum remainder at \(y=a\). The analytic zero test (Mellin/Landau one-sided criterion on the smoothed residue-class remainder) acts there. The height deficit is a scale that must dominate the budget and carries no zero information of its own. Consequently the partner ramp, the common multiplier and the budget, studied in Rounds 102–110, are not where the zeros enter the proof.
+the prime-sum remainder at \(y=a\). The analytic zero test (Mellin/Landau one-sided criterion on the smoothed residue-class remainder) acts there. The height deficit is a scale that must dominate the budget and carries no zero information of its own. Consequently the common multiplier and the budget, studied in Rounds 102–110, are not where the zeros enter the proof.
+
+**Correction (Round 112 review).** The first version of this review also listed the partner ramp here. That was wrong. The ramp \((y/p^e-\kappa_{\rm partner})_+\) plays two distinct roles:
+- **Short order (\(y=\kappa_\tau\)).** It enters the direction main amount \(D_{\rm arith}=J-P_*\), which cancels between the two volume estimates and carries no zero information.
+- **Long order (\(y=a\)).** For \(\tau\in\Phi_a\) the partner weight is \(b\) or \(a/x_1\), so the term is \(a(1/p^e-1/x)\) or \(a(1/p^e-1/x_1)\). Weighted by \((1-\chi_K)\Lambda\), these sum to the smoothing kernel \((1/n-1/y)\) of \(R_q(y)\). The long-order ramp therefore produces the smoothed prime sum and is the carrier of the zero information.
+
+The formal-group origin of the ramp reconstructed in Round 106 is thus the arithmetic mechanism through which the zero information enters.
 
 ## 2. Checks
 

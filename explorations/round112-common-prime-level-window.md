@@ -1,11 +1,11 @@
 # Round 112 — Common prime level and long-order short vectors
 
-**Class I — numerical slack** for the common norm-prime window on the original eventual families. The qualified interval has log width at least \(W^2\) times the width needed in the pinned prime theorem. This also holds for the two separate end subintervals after fixing the pre-level data, with the same splitting and norm conditions. The root of the present construction's difficulty is the long-order arithmetic normalization and carrying of the realized forward maps. The source short span itself is constructed first through interpolation and ramification.
+**Prime-existence slack** for the common norm-prime window on the original eventual families. The qualified interval has log width at least \(W^2\) times the width needed in the pinned prime theorem. This also holds for the two separate end subintervals after fixing the pre-level data, with the same splitting and norm conditions. The root of the present construction's difficulty is the long-order arithmetic normalization and carrying of the realized forward maps. The source short span itself is constructed first through interpolation and ramification.
 
 Baseline is Round 111 implementation f82b673ecd7022b19c1fe501b08d2e376e04c4b0 and Claude review 1f066de. Pinned upstream 5b395ffb49b628e2f373f664a8160f4fbfb7e88c and TauCeti 2a9233e5be32675476ae438bef6f6dd4ba93eb64. The prior rank and analytic slack remain audits of the existing numerical requirements. The dependency graph, v47 and S2 classification are unchanged.
 
 - [Level object and endpoints](prime-level-window-reconstruction.md) · [Logarithmic scales and residual](prime-level-logarithmic-scale-audit.md)
-- [Unconditional prime existence and compatibility](prime-level-existence-and-compatibility.md) · [Class I checkpoint](prime-level-window-decision.md)
+- [Unconditional prime existence and compatibility](prime-level-existence-and-compatibility.md) · [Prime-existence slack checkpoint](prime-level-window-decision.md)
 - [Theorem A and the short span](long-order-short-vector-existence.md) · [Arithmetic-to-vector mechanism](theorem-a-arithmetic-to-vector-mechanism.md)
 - [Independent construction assessment and falsification](independent-short-vector-construction-assessment.md) · [Tutorial](tutorial-prime-level-and-short-vector-existence.md)
 
@@ -22,7 +22,7 @@ Baseline is Round 111 implementation f82b673ecd7022b19c1fe501b08d2e376e04c4b0 an
 | 7 | Complete, exact width and bounds for relative width and multiplicative span. |
 | 8 | Complete, quantitative slack. The applicable short prime windows tile disjoint subintervals across the prescribed window. |
 | 9 | Complete, conditional estimate. The explicit slopes and the destination of the extra \(n_a a\max(0,-\Delta)\) term are isolated; shifting outside the prescribed window assumes the other comparison witnesses and budgets. |
-| 10 | Complete, Class I within the original eventual choices. |
+| 10 | Complete, prime-existence slack within the original eventual choices. |
 | 11 | Complete as a source diagnostic. Both endpoints are sufficient; structural necessity is unresolved and further endpoint optimization was not triggered. |
 | 12 | Not triggered. No new out-of-window construction is asserted. |
 | 13 | Not triggered as an optimization. The weaker downstream rank inequality does not change the existing filling premises. |

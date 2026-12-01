@@ -161,3 +161,7 @@ The independent exact recurrence reproduces b6 and extends it to discriminant \(
 ## Round 104. Prime-circle mapping and tame-twist selection
 
 Exact return counts recover the valuation filtration. Narrowing the Fourier rows can lose a raw-depth witness, as it does for actual Gaussian weight 4 at 3. After removing the constant term, a degree bound on distinct reduced CM torsion inputs guarantees an allowed twist at the corrected depth for one value and gauge in the two fixed edge models. Certified examples show both success and failure when the same twist must control both powers and gauges. The actual upstream common multiplier, negative height certificate and partner ramp remain separate. [Audit and Claude handoff](round104-prime-circle-twist-selector.md)
+
+## Round 105. Common origins, simultaneous twists and content
+
+The common origin gives integer LCM returns. Actual CM bad fibres admit multiplicative Frobenius orbits and can lack any nonzero additive period. Elliptic pole counting gives a growing support bound, and split single-orbit transitivity gives a conditional common selector. A formal-group lower bound and a conjugate trace upper bound determine the inert content on seeded classes, with unbounded \(n!\) excess from \(v_p(n)\). General inert simultaneous selection and the global inverse certificate remain open. [Report and Claude handoff](round105-common-origin-simultaneous-selector.md)

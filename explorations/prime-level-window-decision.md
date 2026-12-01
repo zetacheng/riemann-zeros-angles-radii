@@ -1,0 +1,7 @@
+# Intermediate decision on the common level
+
+**Class I — numerical slack, on the upstream canonical eventual scales.** The logarithmic width is \(\sqrt{\log b}\), compared with a sufficient prime-existence width \(W=x^{\epsilon/6}\). The ratio is at least \(W^2\). The same unconditional theorem works in separated subintervals across the full window after fixing the other data and supplies the required congruence; the CM norm datum then comes from the two-squares theorem. The archimedean long-order cost and Theorem B's moment estimate both hold on the original window. The selector is constructed subsequently for each admissible \(D\).
+
+This decision concerns finding an eligible common level. The same-level compatibility of the automorphic spaces remains an assumption of the comparison, satisfied by the original construction. Both endpoints are sufficient within that construction. No level outside it, necessary threshold, alternate fill or two-level map is claimed. The signed change of the forward estimate was calculated to distinguish numerical sensitivity from construction dependence.
+
+Stop endpoint optimization. Tracks C and D beyond the source diagnostics are not triggered. Move to Track E and identify the arithmetic input needed in addition to a short spanning family. [Exact scale audit](prime-level-logarithmic-scale-audit.md) · [Prime existence](prime-level-existence-and-compatibility.md) · [Selected Track E](long-order-short-vector-existence.md)

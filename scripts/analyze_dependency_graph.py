@@ -134,12 +134,36 @@ def path_between(source, target, graph, names, nodes, blocked=()):
     return [nodes[i][0] for i in reversed(trail)]
 
 
+def delta_ids(ids):
+    previous = 0
+    deltas = []
+    for index in ids:
+        deltas.append(index - previous)
+        previous = index
+    return deltas
+
+
+def read_previous_raw(path):
+    data = json.loads(path.read_text())
+    if data.get("upstream") != UPSTREAM or data.get("tauCeti") != TAUCETI:
+        raise ValueError("wrong pinned artifact")
+    if "edgeIdEncoding" in data:
+        raise ValueError("expected the absolute-ID extraction artifact")
+    metadata = {key: data[key] for key in ("lean", "roots", "module", "importLevel")}
+    nodes = data["nodes"]
+    return metadata, nodes, data["modules"], {row[0]: i for i, row in enumerate(nodes)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("jsonl", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--from-raw", action="store_true",
+                        help="repack an earlier pinned raw graph written with absolute IDs")
     args = parser.parse_args()
-    metadata, nodes, modules, names = read_graph(args.jsonl)
+    metadata, nodes, modules, names = (
+        read_previous_raw(args.jsonl) if args.from_raw else read_graph(args.jsonl)
+    )
     if metadata["lean"] != "4.37.0-rc1" or tuple(metadata["roots"]) != UPSTREAM_ROOTS:
         raise ValueError(f"unexpected extraction metadata: {metadata}")
     for root in UPSTREAM_ROOTS:
@@ -159,7 +183,11 @@ def main():
            "modules": modules, "nodes": nodes, "typedEdgeCounts": counts,
            "uniqueDirectedEdges": sum(map(len, graph))}
     args.out.mkdir(parents=True, exist_ok=True)
+    # Delta coding keeps the typed, lossless JSON graph under GitHub's file limit.
+    raw["edgeIdEncoding"] = "cumulative sum from zero, independently for each typed adjacency list"
+    raw["nodes"] = [[*row[:3], *(delta_ids(ids) for ids in row[3:])] for row in nodes]
     save(args.out / "raw-dependencies.json", raw)
+    del raw["nodes"]
     classified = classify(nodes, names, graph, reverse)
     classified["rootReachability"] = {name: len(reach([names[name]], graph)) for name in UPSTREAM_ROOTS}
     save(args.out / "classified-dependencies.json", classified)

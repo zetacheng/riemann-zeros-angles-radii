@@ -229,6 +229,24 @@ def check_local(p):
     assert algebra_product(half, half, mul, -p) != half
 
 
+def check_tower_factor():
+    # This uses just the 2-primary part of the pinned modulus, without
+    # asserting that these test choices extend to admissible input data.
+    p = 13
+    for b in range(3, 9):
+        m, s = 2**b, 22 * b
+        modulus = 2 ** (s + 1)
+        assert p % m not in (1, m - 1)
+        order = 2 ** (s - 1)
+        while pow(-p, order // 2, modulus) == 1:
+            order //= 2
+        assert pow(-p, order, modulus) == 1
+        assert valuation(order, 2) >= 21 * b + 2
+        assert (order // 2) % m == 0
+        residue_degree = next(j for j in range(1, m) if pow(p, j, m) == 1)
+        assert residue_degree % 2 == 0
+
+
 if __name__ == "__main__":
     for length in (2, 4, 6, 8, 10, 12, 16, 32):
         check_orbit(length)
@@ -236,4 +254,5 @@ if __name__ == "__main__":
     check_quaternion()
     for prime in (3, 5, 7, 11):
         check_local(prime)
-    print("Exact quaternion, semilinear, reduced-norm and valuation checks passed.")
+    check_tower_factor()
+    print("Exact quaternion, semilinear, reduced-norm, valuation and tower checks passed.")

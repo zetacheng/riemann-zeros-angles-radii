@@ -1,6 +1,6 @@
 # Round 118 research decision and independent review
 
-The finite orbit construction is an exact algebraic reformulation. At arithmetic level the relevant comparison is the actual residue conjugation rule, and at the model level there is an explicit splitting-field comparison with a nonunit determinant. Rational ramification, the comparison of shift squares, and the failure of the odd relabeling on the weighted depth filtration obstruct direct identification. No general nonexistence statement about all possible weighted jet subquotients follows. Leave this route at these limits unless there is an independently specified \(p\)-adic action on the actual integral diagram, with a new valuation or colength theorem. The Prime Circle Product Sieve stays paused. v48 and S2 are unchanged.
+The finite orbit construction is an exact algebraic reformulation. There is an arithmetically specified splitting factor over \(\mathbb Q(\zeta_m)\) and an actual residue conjugation rule. At the model level there is an explicit splitting-field comparison with a nonunit determinant. Rational ramification, the comparison of shift squares, and the failure of the odd relabeling on the weighted depth filtration obstruct direct identification. No general nonexistence statement about all possible weighted jet subquotients follows. Leave this route at these limits unless there is an independently specified \(p\)-adic action on the actual integral diagram, with a new valuation or colength theorem. The Prime Circle Product Sieve stays paused. v48 and S2 are unchanged.
 
 | Gate | Status | Result |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The finite orbit construction is an exact algebraic reformulation. At arithmetic
 
 1. Check which step is the quotient identity and which is the even full-order theorem, and check basepoint versus mark orientation.
 2. Recompute the cyclotomic algebra, order congruences and two reductions at 2. Check the difference between a real form chosen in a complex block and the rational descent.
-3. Check the local presentation, the trace-zero condition, even local degree criterion for splitting, and the lattice comparison by \(\operatorname{diag}(1,t)\).
+3. Check the local presentation, the trace-zero condition, even local degree criterion for splitting, the forced splitting factor from the two-adic order bound, and the lattice comparison by \(\operatorname{diag}(1,t)\).
 4. Check absence of a Frobenius identification on the pinned chart. Verify the finite-order vanishing and the depth reversal separately, with the correct range of claims.
 5. Run `python3 scripts/round118_frobenius_quaternion.py` and the full Lean 4.19.0 build in `lean/`; inspect its `#print axioms` statements. Check paper files and historical contribution lines against the base.
 

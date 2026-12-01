@@ -24,6 +24,6 @@ The phase-square route ends at the classical additive wheel character. The relat
 3. Recheck the ordered truncation remainder with local weight \(-2\), the CRT discrepancy per pattern, and the cutoff exponent with \(A\) fixed. Check the equal-length balance example and the explicit frequency-energy reconstruction.
 4. Check that the all-power chord phase has no Liouville support claim at true endpoints, and that the interior-return version does produce the sign.
 5. From the root run the exact script with Python, and from lean/ run lake build with Lean 4.19.0. Axiom lines for the new module are explicit. For reproducibility and test scope see the files below.
-6. Verify entries 412, 416 and 419–420, and the absence of paper changes in the stacked PR. A separate v48 attribution clarification on main (ff3c060) is independent of this round. The Round 116 review was pending at baseline.
+6. Verify entries 412, 416 and 422–423, and the absence of paper changes relative to the reviewed main. A separate v48 attribution clarification on main (ff3c060) is independent of this round. The Round 116 [review](review-round116.md) was incorporated after it merged during this round; it remains separate from the pending Round 117 review.
 
 [Round 116 PR #4](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/4) · [Round 117 report](round117-prime-circle-phase-geometry.md) · [Proof](prime-circle-short-interval-estimates.md) · [Exact tests](../scripts/round117_prime_circle_phase.py) · [Contributions](../CONTRIBUTIONS_LOG.md)

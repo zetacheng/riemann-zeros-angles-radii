@@ -1,6 +1,6 @@
 # Round 117. Prime Circle Phase Geometry and Short-Interval Correlations
 
-This independent round follows Round 116 at 1dceb0a7051b806d0a8af172c0db48b5992a36b4. No independent Round 116 review or corrections were found on PR #4 at the baseline check. This round derives its identities directly and is submitted on a stacked branch for review. v48 is outside its scope. Spectral bridge S2.
+This independent round follows Round 116 at 1dceb0a7051b806d0a8af172c0db48b5992a36b4. Claude’s Round 116 [independent review](review-round116.md) was merged during this round (e80b5e6). It independently confirmed the two central identities and emphasized the classical sieve parity barrier at growing cutoffs. The final Round 117 PR is based on the reviewed main. v48 is outside its scope. Spectral bridge S2.
 
 **Exact phase identities.** For \(F=\widetilde\Psi_N,\ Q=\prod_{p\le N}p,\ B=\sum_p Q/p\), the squared phase on the supported residues is \((-1)^{\pi(N)}e(Bn/Q)\). The unit \(B\bmod Q\) gives explicit decoding. The unsquared phase additionally has the floor sign \((-1)^{\sum_p\lfloor n/p\rfloor}\). The relative phase between supported endpoints at gap \(h>0\) is the rotation \(e(hB/(2Q))\) times \((-1)^{\sum_{j=1}^{h-1}\omega_N(n+j)}\), hence measures the truncated distinct-factor parity of the midpoint for \(h=2\). [CRT and resolution](prime-circle-phase-square-crt.md) · [Phase jumps](prime-circle-phase-jump-arithmetic.md) · [Midpoint](prime-circle-midpoint-factor-parity.md)
 

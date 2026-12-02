@@ -688,3 +688,13 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 500 | Claude | Revised the v50 candidate after ChatGPT's review: [response](explorations/v50-review-response.md). | Adopted all five points after checking them. One error was Claude's own: \|det F_ℓ\|² written for the normalized matrix. Rebuilt the PDF (96 pages, clean); notes, validation, lean and the v49 archive are unchanged. Final approval and merge authorization pending. |
 | 501 | ChatGPT and Claude | ChatGPT's second review of `13d327d` and Claude's editorial corrections. | ChatGPT accepted all five corrections and requested two editorial alignments with the narrowed M3 conclusion (the Part XIII opening; Hecke relations described as a candidate in the conclusion). Claude made both and rebuilt the PDF (96 pages, clean). |
 | 502 | Zeta Cheng (author) | Authorized the merge of PR #20 and adoption of v50 as the formal version. | v50 is the baseline for Round 130. |
+
+## Round 130 — Standard datum and Hecke congruences
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 503 | Zeta Cheng (author) | Decomposition-first methodology and earlier Prime Circles and Prime Gears | Separate actual carriers and arithmetic layers before reconstruction. The digit organization of the log support keeps the earlier attribution. |
+| 504 | Claude | Proposal to investigate Hecke congruences | Proposed testing a new arithmetic input at source, as distinct from the reviewed local decompositions. |
+| 505 | ChatGPT | Programme formulation | Proposed checking domains, integral comparison, charged jet descent, logarithmic layers and determinant selection. |
+| 506 | Codex | Pinned audit, derivations and verification | Identified the actual integral supported action, separated the existing patching congruence carrier, extended the matched-layer comparison, and proved the frame-moment obstruction. Added exact controls and Lean algebraic statements. Classical CM, Hecke and congruence-module identities retain their classical attribution. |
+| 507 | Claude | Independent review handoff | Round 130 review is pending. |

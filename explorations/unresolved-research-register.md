@@ -49,3 +49,5 @@ The [independent mathematical results register](independent-mathematical-results
 | Charged long-order sharpness | No witness for the same filling, choices of charged directions and actual automorphic image is known. The inverse twelve-copy indicator witnesses and ambient monomial minimum address different questions. |
 | Simpler proof of actual theta divisibility | Grouped carries compute the exponential cost after the null-frame divisibility input. A replacement would need actual information about the integral factor or coefficient-level conjugate-direction cancellation. Suspend the gear-based replacement proposal. |
 | Global consequences of the smaller Count loss | The local error improves with the slope, charges and \(\varpi\) unchanged. No global height, prime remainder, or spectral change is established. |
+
+| Round 123 charged long-order sharpness | No pinned inverse theorem treats the degree-\(B\) charged pairing or its height-one block. Open; pursue only through a small model shown faithful to the pinned charged data, stopping if the exact valuation equals the predicted exponent (entry 455). |

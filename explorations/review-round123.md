@@ -32,10 +32,46 @@ No mathematical error found.
 
 **Recommendation.** Before another research round, either (a) define that small faithful model precisely enough to compute the valuation of \(\langle P_{\rm det},G_{\rm dir}\rangle\) exactly, with a pre-registered criterion, or (b) pause the active round cycle, integrate Rounds 116–123 into the paper (as v49, following the v48 pattern) and keep the standalone note as the preserved output. I would favour (b) unless (a) can be stated concretely first.
 
+## 3a. Supplementary review (author's request, parts A–H)
+
+**A. Local bound.**
+1. The new statement keeps every hypothesis of the pinned theorem: \(\chi_K(p)\ne1\), \(\|\varpi\|=p^{-\rho}\), `HasNormalForm`, the `IsChargeExponent` family, and the original \(i'\) and \(y\). Only the last error term changes.
+2. [S] Chain rule `norm_jet_columnDetProd_subst`, factor \(c=\|\varpi\|^Bp^{-m}\prod\|\det g\|^{\kappa}\), and `exists_newDirection_dvd` giving \(\|\pi\|^D\le\prod\|\det g\|^\kappa\): the signs reproduce the pinned conclusion.
+3. [✓] \(\#\mathrm{DirectionVar}=(\sum_{h<N}h)\cdot f\cdot N=fN\binom N2\).
+4. [✓] The pinned Legendre step `norm_jet_le_of_isHomogeneous` uses the variable count times \(1+\log_pB\); replacing the bound \(\le fN^3\) by the exact count is valid.
+5. [✓] \(v_p(\alpha!)=(\sum\alpha_i-\sum s_p(\alpha_i))/(p-1)\) with \(\sum\alpha_i=B\), and \(P_{\rm det}\) has integer coefficients, so each summand has valuation \(\ge B/(p-1)-L_{\rm det}\). Taking the maximum over the support is valid.
+6. [✓] Block bound: within a block the exponents sum to \(\kappa_{\tau,h}\), so at most \(\min(N,\kappa_{\tau,h})\) variables are nonzero, each \(\le\kappa_{\tau,h}\). At \(B=0\) all digit sums vanish (Lean `Nat.log p 0 = 0`); empty support gives a zero pairing, so the bound holds vacuously.
+7. Slope \(\gamma_p\), deductions \(D\) and the filling charge are untouched. No gauge statement is changed.
+8. **Scope.** The inequality needs only degree-\(B\) integrality of \(G_{\rm dir}\), which the pinned proof already supplies as `hG` for every nonsplit prime. Hence the improved error holds for inert **and** ramified nonsplit primes; the inert carry analysis is an alternative route to `hG`, not an ingredient of the bound. The text should say so rather than present the bound as an inert specialization.
+
+**Decision A is justified at the local `Count` interface**, as a written proof. It is not Lean-verified: only the cardinality and supporting identities are formalized.
+
+**B. Carry arithmetic.** [✓] Outer multinomial \(\Xi^r/r!\to\prod(c\lambda_t)^{m_t}/m_t!\); inner \((p^jm_t)!/\prod r_{t,\mu}!\). Only finitely many terms affect a fixed degree because every coupling has positive degree. Terms with a zero factor are dropped and get valuation \(+\infty\). Sums of terms obey only the ultrametric lower bound. \(s_p(p^jm)=s_p(m)\) because multiplying by \(p^j\) shifts digits. The margin \(\ge1/(p-1)\) for nonconstant exponential coefficients requires \(v(b_{e,\mu})\ge1\), which is the pinned directional congruence. The margin cannot pass to the full series because \(G_{\rm dir}=W'\cdot\exp(\cdots)\) and \(W'\) may have unit nonconstant coefficients: the product's degree-\(B\) coefficient is dominated by \(W'_B\). Prime Gear identities and the odd/even carry formulas [✓] (numerical check above). The text separates the author's prime-indexed circles (one coordinate per prime) from the serial repeated-prime gears.
+
+**C. Sharpness and simplification.** [W][S] No pinned inverse theorem treats the same charged degree-\(B\) pairing: `katz_divisibility_limit` is one-curve asymptotic sharpness; `LeastValuation` and `BoundAttained` give selected witnesses near the short weights (\(\le D.\mathrm{weight}+x^{42}\)); the ambient minimum is not an automorphic witness. Decision C holds: the pinned proof already uses an elementary Legendre exponential bound (`norm_coeff_subst_le_one`), and the carry accounting adds a margin that cannot be used because of \(W'\). No meaningful simplification.
+
+**D. Further improvement.**
+1–3. The determinant support forces row multiplicities summing to \(\kappa_{\tau,h}\) in each block, which gives the block bound. Finer control from cancellation inside \(P_{\rm det}\) or from the actual filling would change at most a logarithmic factor per variable.
+4–5. Propagation: the error term enters `le_divisibilityBound` and is absorbed against \(\ell_p=fa(\log b)^2/p\). With \(a=xb\), the term \(fN\binom N2(1+\log_pB)\) is negligible against \(\ell_p\) in the admissible range, as \(fN^3(\cdots)\) already was. I did not check every intervening inequality, so no global claim is made, but nothing indicates a change in any admissible parameter range; at most a constant improves.
+
+**E. Note.** [✓] As in §1; the editorial changes do not reopen the isogeny branch.
+
+**F. Verification and originality.** Verification as in §1 (663 reports, standard axioms only, no `sorryAx`; the audit script reads the raw timestamped log). Attribution: Zeta Cheng's Prime Circles and Prime Gear concepts (entries 412, 416, 450); ChatGPT's carry formulation (451); Codex's derivations and verification (452); classical Legendre, Kummer, digit-sum and mixed-radix identities; the application-specific local bound; this review (454–455). **Register class:** the local bound is an exact-count refinement of a constant in a formal proof. It is **P2** (application-specific refinement), not P3 or P4. Correctness does not establish priority.
+
+**G. Round 124.**
+1. Digit-sum optimization: **not recommended.** It can only shrink a negligible logarithmic term. Stop immediately if pursued and the improvement is below a constant factor.
+2. Global propagation: **not recommended**, for the reason in D4–5. Stop if the improved term is still dominated by \(\ell_p\) at every admissible point (expected).
+3. Residue coefficients of \(W'\): possible but speculative. It is worth a short test only if a structural reason is identified for \(W'\) to have nonunit nonconstant coefficients. Stop if a faithful model shows unit coefficients.
+4. Charged long-order sharpness: **the only informative direction**, and only after a small faithful model of \(\langle P_{\rm det},G_{\rm dir}\rangle\) is specified. Stop if the model cannot be shown faithful to the pinned charged data, or if its exact valuation equals the predicted exponent (sharp, no slack).
+
+Otherwise follow §3: pause the cycle and integrate Rounds 116–123 into the paper.
+
+**H.** All principal claims verified; the only required correction is the scope wording in A8, recorded here. Merged under the author's authorization.
+
 ## 4. Attribution
 
 Entries 450 (Zeta Cheng, Prime Gear insight), 451 (ChatGPT), 452 (Codex) are correctly separated; entry 453's "review pending" is resolved by entry 454.
 
 ## Decision
 
-Approved. Per the PR's instruction, **not merged**; merge awaits the author's explicit authorization. v48 unchanged; T3; S2.
+Approved and merged under the author's authorization (part H). Required correction: the improved error holds for all nonsplit primes via the pinned `hG`; the inert carry analysis is not needed for it. v48 unchanged; T3; S2.

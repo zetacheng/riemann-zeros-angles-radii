@@ -41,3 +41,11 @@ The [independent mathematical results register](independent-mathematical-results
 **Amendment.** The [sufficient pairing interface](charged-information-and-intrinsic-transport-cost.md) preserves the long-order block and imposes no established necessary repetition count or charged colength. The [order-membership criterion](directional-coefficients-nonmaximal-order.md) blocks descent for universal local inputs with ratios outside \(K_p\); reachability and compatible transport for the actual automorphic representatives are unproved. Suspend the broader branch pending a concrete cheaper comparison preserving the arithmetic information.
 
 | Round 122 standalone note corrections | Replace the quotient citation with a standard source for quotients of abelian schemes by finite locally free subgroups; check Silverman numbering (degree-and-sum as Cor. III.3.5); add the logarithm radii as a proposition (entry 449). |
+
+## Round 123
+
+| Question | Status and dependency |
+| --- | --- |
+| Charged long-order sharpness | No witness for the same filling, choices of charged directions and actual automorphic image is known. The inverse twelve-copy indicator witnesses and ambient monomial minimum address different questions. |
+| Simpler proof of actual theta divisibility | Grouped carries compute the exponential cost after the null-frame divisibility input. A replacement would need actual information about the integral factor or coefficient-level conjugate-direction cancellation. Suspend the gear-based replacement proposal. |
+| Global consequences of the smaller Count loss | The local error improves with the slope, charges and \(\varpi\) unchanged. No global height, prime remainder, or spectral change is established. |

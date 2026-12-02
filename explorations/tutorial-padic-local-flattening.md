@@ -1,0 +1,11 @@
+# A smaller p-adic disc and its recovery cost
+
+A magnified patch of a smooth surface looks like its tangent plane. The corresponding calculation for a formal isogeny \(q(T)=a_1T+a_2T^2+\cdots\) is to substitute \(T=\varepsilon Z\) and rescale the output. If \(v_p(\varepsilon)=r>0\), the higher coefficient in degree \(k\) gains \((k-1)r\). In p-adic geometry, positive valuation means small absolute value, so this is a precise form of local flattening.
+
+The derivative \(a_1\) itself is small for the arrows here. One can divide the output by \(a_1\) to see a unit tangent map, but that division costs \(d=v_p(a_1)\). The kernels determine the smallest radius where this works integrally. The two arrows have minimal input valuation radii \(\rho\) and \(p\rho\), with \(\rho=1/(p^2-1)\). A larger valuation radius means a smaller geometric disc. At the boundary the forward arrow sends a disc at \(\rho\) into one at \(p\rho\); the next arrow ends at \(p^2\rho\).
+
+The coefficient of \(X^jY^{k-j}\) in the failure of additivity includes \(\binom{k}{j}\). For \(k=p\) every mixed term gains a factor of \(p\). A scalar change of direction has a different term, \(c^p-c\), which need not gain any \(p\) in an extension field. This is why a successful test on \(X+Y\) alone does not settle all integral directional changes.
+
+Recovery is the key step. The \(k\)-th derivative in \(Z\) is \(\varepsilon^k\) times the \(k\)-th derivative in \(T\). In finite jets, changing coordinates multiplies the polynomial basis by a diagonal matrix. Undoing that change returns every coefficient, including the original nonlinear error. Passing to the exact formal logarithm changes the curved group law to addition on a suitable smaller disc, but still leaves the isogeny derivative to the \(k\)-th power in degree \(k\).
+
+The proof of the charged Schur estimate needs homogeneous families of directional minors, integral coupling pairings, and a common marked source submodule. A reduced additive-relation model verifies that approximation can make sense. The next missing step would identify and compare the actual quotient families, before any numerical precision or reserve argument could apply. The positive mathematics here concerns smaller discs and coordinate changes, with an exact obstruction to treating that scaling as new precision on the original lattice.

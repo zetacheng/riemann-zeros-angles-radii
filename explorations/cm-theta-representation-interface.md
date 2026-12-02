@@ -1,0 +1,21 @@
+# A complex Heisenberg interface with the pinned CM sections
+
+Use the pinned source at 5b395ffb49b628e2f373f664a8160f4fbfb7e88c. The degree-one section and its automorphy law, spaces `C.sections`, and twisted translations are in [CM/Sigma/Basic.lean, L88–116 and L672–690](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/Lib/CM/Sigma/Basic.lean#L88-L116). For the general Appell–Humbert action, see [AppellHumbertData.lean, L106, L155 and L270](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean#L106).
+
+Choose periods \(\omega_1,\omega_2\) of the pinned oriented lattice, write \(\tau_C=\omega_2/\omega_1\), \(y=\Im\tau_C>0\), \(w=z/\omega_1\) and \(g(w)=\exp(\pi w^2/(2y))\). In these coordinates the Hermitian form is \(H(\omega_1 t,\omega_1 w)=(\pi/y)\overline t w\). Let \(e(x)=\exp(2\pi i x)\) and choose half characteristics \(e(\alpha)=\chi(\omega_1)\), \(e(-\beta)=\chi(\omega_2)\). The pinned semicharacter takes signs on periods since its sigma sign is multiplied by the factor from the marked half period. For degree one, \(g(w)J_{\alpha,\beta}(\tau_C,w)\), with \(J\) the Jacobi function with variable \(w\), has the pinned multipliers. Under \(w\mapsto w+1\) the \(J\) multiplier is \(e(\alpha)\); under \(w\mapsto w+\tau_C\) it is \(e(-\tau_C/2-w-\beta)\). Combining with \(g(w+t)/g(w)\) gives precisely \(\chi(\omega_1 t)\exp(H(\omega_1t,z)+H(\omega_1t,\omega_1t)/2)\) on period generators. The pinned theta has value 1 at zero; the dimension proof below shows this representation is normalized by division by its nonzero value at zero. Real fractional translation \(t=a/N\) in the pinned twisted convention sends \(g(w)J(w)\) to \(g(w)J(w+t)\), which changes \(\beta\) by \(t\) and generally changes the multipliers.
+
+**Exact pinned one-curve map.** For \(N\ge1\), set
+\[
+ F_j(w)=\sum_{n\equiv j\bmod N}
+ e\left(\tau_C(n+N\alpha)^2/(2N)+(n+N\alpha)(w+\beta)\right).
+\]
+Over \(\mathbb C\), send \(\delta_j\) to \(g(w)^N F_j(w)\) in `C.sections N`. The two period equations for \(F_j\) are multiplication by \(e(N\alpha)\) and by \(e(-N\tau_C/2-Nw-N\beta)\). The second follows by reindexing \(n\mapsto n+N\). The series converge normally for fixed \(\tau_C\). Conversely an entire section, after division by \(g^N\) and \(e(N\alpha w)\), is entire and 1-periodic, so has a Laurent expansion in \(e(w)\) on \(\mathbb C^\times\). The second period equation determines the Fourier coefficients by a recurrence in steps of \(N\). Disjoint frequency supports show independence. This proves an isomorphism.
+
+In the convention \(U_bf(j)=f(j+b),\, V_af(j)=e(aj/N)f(j)\), the two pinned twisted translations act on coefficient functions by
+\[
+ C.\mathrm{twistedTranslate}(N,a\omega_1/N)=e(\alpha a)V_a,\qquad
+ C.\mathrm{twistedTranslate}(N,b\omega_2/N)=e(-b\beta)U_{-b}.
+\]
+For the first identity the Gaussian factors cancel and the shift in \(w\) multiplies the \(n\)-summand by \(e(a(n+N\alpha)/N)\). For the second, the remaining multiplier after removing \(g(w)^N\) is \(e(bw+b^2\tau_C/(2N))\). Completing the square changes \(n\) to \(n+b\) and leaves \(e(-b\beta)\), sending \(F_j\) to \(F_{j+b}\). The prescribed scalars remove those two characters and recover the standard Heisenberg pair. This is Decision B at the complex one-curve level (P2 application of classical theta coordinates to the actual pinned space). It depends on a period basis and phases.
+
+**First unproved interface.** A typed integral lift from this analytic basis to the finite-adelic vacuum datum is missing. Such a lift must specify the finite-adelic point and its local `integralAfter δ` memberships, a lattice under the chosen p-adic embedding, and must act on the required test family with its twists. Complex sections at degree \(N\) do not by this calculation identify the prescribed dagger Theta products or the actual integral vacuum lines. Change of period basis gives analytic theta transformations; no identity assembles those transformations with the pinned automorphic restrictions. A proposed standard gear Fourier basis change faces the quantified obstruction in [integral Fourier transport](integral-fourier-transport.md). This leaves other potential integral constructions open.

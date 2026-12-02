@@ -60,3 +60,8 @@ The [independent mathematical results register](independent-mathematical-results
 | Transfer of local precision | The inert replacement by the integral factor has a finite certified threshold. Higher residues need a new relation on the actual automorphic convolution. Suspend broader cancellation research pending such a relation. |
 
 | Round 124 M3 residue relation | Whether the prescribed integral factor of an actual standard datum satisfies a degree-\(B\) residue congruence after the charged substitution. No pinned relation found; the branch is suspended until one is proposed (entry 460). |
+
+## Round 125
+
+- **Analytic Heisenberg action to the admissible adelic datum.** The explicit complex one-curve map is established. An integral lift specifying finite-adelic points, the `integralAfter δ` conditions, a preserved lattice and equivariance with the actual chart is missing. For standard gear Fourier bases, the exact precision loss is \(k\) and residue rank is one.
+- **Charged image restriction.** The fixed-profile degree-\(B\) M3 image remains without a derived residue annihilator. An integral and equivariant source map, or a direct relation in this image, would be needed to resume the cancellation route. Any pairing gain beyond the reviewed inert error precision also needs control of the exponential contribution. No global gain, T4, T5 or spectral change follows.

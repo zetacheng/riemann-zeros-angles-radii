@@ -645,3 +645,12 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 477 | Claude | Independent review handoff. | Round 125 findings are in entry 471. Round 126 findings are in entry 478. |
 | 478 | Claude | [Independent review of Round 126](explorations/review-round126.md). | Passed, with no mathematical error. Checked the residual isometry, exact inverse and trace-projector multiplicities (numerically for nine levels), the signed Heisenberg identities and the half-turn exception (numerically), the gear-phase initial forms, the binomial wrap valuation and the abstract stable-lattice argument. Brute-force test of the functional precision criterion: 72 cases, 0 mismatches. Lean: 676 standard-axiom reports on the raw log of PR run 46917118591, no sorryAx; regression scripts pass in a separate worktree. Explained that the residual bypass adds no information in exact arithmetic. Qualified Claude's Round 125 level-dichotomy heuristic: the p-power non-integrality is specific to the standard lattice. Endorsed Decisions C/D and the suspension; PR left unmerged pending authorization. Also records merge commit `aea8300` for PR #15 (entry 473). |
 | 479 | Zeta Cheng (author) | Authorized the merge of PR #16 (Round 126). | After Claude's independent review (entry 478). |
+
+## Round 127 — Intrinsic Frobenius and minimal arithmetic residuals
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 480 | Zeta Cheng (author) | Earlier research directions preserved. | Prime Circles, cumulative Prime Gears, arithmetic via relative gear coordinates and the residual bypass proposal remain attributed to their author. This round tests their relevance to the intrinsic source rather than extending the external Fourier operator. |
+| 481 | ChatGPT | Intrinsic and target-specific research formulation. | Proposed intrinsic Frobenius residual transport, recording only lost information, restricting the supplement to the target functional, and investigating factorial compensation. Classical Frobenius, inverse series, Smith and quotient identities retain their classical attribution. |
+| 482 | Codex | Independent derivations, pinned source audit and verification. | Derived the exact first characteristic-zero parameter-residual coefficient, checked the labelled-channel scope and observation problem, and wrote the ambiguity and precision comparisons. Added exact tests and Lean algebraic verifications. |
+| 483 | Claude | Independent review handoff. | Round 126 findings remain in entry 478. Round 127 findings are pending. |

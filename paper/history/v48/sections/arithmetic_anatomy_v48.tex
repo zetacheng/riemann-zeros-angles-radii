@@ -1,0 +1,99 @@
+\input{sections/arithmetic_anatomy_figures_v48}
+\part{The Arithmetic Anatomy of the Verified Proof}\label{part:anatomy}
+\section{The arithmetic information carried by Theorems A, B and C}\label{sec:anatomy}
+
+Figure~\ref{fig:anatomy-flow} summarizes the information flow. This part reconstructs the pinned Lean proof of Alp\"oge and its TauCeti dependency \cite{AnatomyLean115,AnatomyTau115}. We fix the full admissible record \(D:\mathrm{Data}(P)\) whenever discussing an arithmetic inequality. In particular the CM field, places, levels and source spaces are fixed together. The main output is the one-sided inequality \(m\mathcal R\le fa(\log b)^5\), where \(\mathcal R\) is the signed quantity in \eqref{eq:anatomy-remainder}. The following derivations explain how the sign and residue-class weights survive the construction. They use the upstream theorems at the interfaces listed below.
+
+\anatomyFlowFigure
+
+\subsection{From factorials to CM divisibility}
+For integral \(n\ge0\), Legendre's formula gives
+\[
+ v_p(n!)=\sum_{e\ge1}\lfloor n/p^e\rfloor,\qquad
+ \log(n!)=\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor .
+\]
+The second identity follows by grouping the first by prime powers. In the verified proof this supplies a factorial baseline for derivatives of rescaled theta products. The CM formal group and the rescaling alter the baseline through the actual local logarithm and its Frobenius congruence. At split primes there is no positive partner layer. At inert primes the surviving layers are positive odd \(e\), with \(v_p(\pi_p)=1\), and \(\varpi\) has valuation \(1/(p^2-1)\). The odd rule uses the CM conjugation in the full partner congruence. Height two alone gives no place labelling or parity rule. At the ramified prime \(p=d\), all positive \(e\) occur with \(v_p(\pi_p)=1/2\) and rescaling valuation \(1/(2p-2)\). The matrix count also has a separate ramified layer-zero correction. We use \(v_p(p)=1\).
+
+Let \(K=\mathbb Q(\sqrt{-d})\), \(q_0\mid q_1\), and \(E=K(\zeta_{q_1})\). The places \(\Phi\) of the chosen CM type are indexed by \((\Z/q_1\Z)^\times\). Write \(\tau'=\mathrm{placeOfInt}(-p^e)\tau\) for the actual partner. In the inert case put \(u=\mathrm{placeOfInt}(-p)\), so \(\tau'=u^e\tau\) for odd \(e\). For an actual matrix resolution, with independent variables indexed by place and coordinate, the normalized exponent is
+\begin{equation}\label{eq:anatomy-normal}
+ c_\varpi\sum_{e,j\ge0}\lambda_{e,j}\Gamma_e^{p^j},\qquad
+ \Gamma_e=\sum_{\tau,i}z_{\tau,i}^{p^e}z_{\tau',i},\qquad
+ c_\varpi=\varpi^{p+1}/p .
+\end{equation}
+Here \(e\) ranges over the local partner set, \(j\in\mathbb N\), and \(\lambda_{e,j}\in\mathcal O_{\C_p}\), with \(\lambda_{e,0}\) units at odd inert layers. The degrees \((p^e+1)p^j\) give coefficientwise convergence. The rescaled matrix product is the exponential of \eqref{eq:anatomy-normal} times an integral factor. In the one-curve construction the displayed exponent representative is obtained by a congruence modulo \(\pi_p\) (modulo \(p\) in the inert case). The separate integral factor in the matrix theorem accounts for the error after absorption. These statements come from \texttt{exists\_exponent\_tsum} and \texttt{exists\_hasNormalForm}.
+
+\subsection{Truncation, the partner ramp and the two orders}
+At height one, the two admissible ways to cover a coupling in the congruence construction constrain either the source variable by a \(p^e\)-th root of \(\pi_p\) or the partner variable by \(\pi_p\). With source order \(y\) and partner weight \(w=\kappa_{\tau'}\), the corresponding degree-weighted costs are \(v_p(\pi_p)y/p^e\) and \(v_p(\pi_p)w\). Subtracting the smaller cost from the positive-layer factorial baseline gives \(v_p(\pi_p)(y/p^e-w)_+\). A single monomial with independent derivative capacities can occur at most \(\min(\lfloor y/p^e\rfloor,w)\) times. That integer counts multiplicity in an isolated calculation. The cover uses rescaling prices and a determinant in the derivative comparison. The matrix argument controls products of minors and shared columns, and its lower bound has collision and error terms. It gives no equality between a valuation of a particular coefficient and the residual ramp.
+
+Write \(s_p(y,\tau)\) for the sum of these normalized positive-layer ramps. The original gain is
+\[
+ g_p^{\rm real}=m\left(\sum_{\tau\in\Phi_a}s_p(a,\tau)
+                    +k\sum_{\tau\in\Phi}s_p(\kappa_\tau,\tau)\right).
+\]
+Here \(a=xb\), the small weight is \(a/x_1\), the large weight is \(b\), \(f=|\Phi|\), \(k\) is source rank and \(m\) is the number of lifts. The short-order part enters \(P_*\) in \(D_{\rm arith}=J-P_*\), where \(J\) is the archimedean jet-size sum on the short profile. The main quantity \(M_{\rm dir}=mkD_{\rm arith}\) is large and positive on the admissible record and cancels in the equal-dimensional comparison. The unequal-dimensional comparison is in \eqref{eq:anatomy-rank}.
+
+In the long order \(y=a\) the two ramp kernels are \(a(1/p^e-1/x)_+\) and \(a(1/p^e-1/x_1)_+\). In the \(a\)-place count the correction for a \(b\)-partner occurs in the class \(p^e\equiv1\bmod q_0\). The split, inert and ramified weights in \(2s_p\log p\) combine to \((1-\chi_K(p^e))\Lambda(p^e)\). For the relevant \(q\) coprime to \(d\), put \(c_q=\Re G_q(1)\), with \(G_q\) defined below. The source subtracts the main term and constant from the weighted sum:
+\begin{align}
+ R_q(y)&=\sum_{n\le y}\Lambda(n)(1-\chi_K(n))\mathbf1_{n\equiv1\bmod q}
+                    (1/n-1/y)-\frac{\log y}{\varphi(q)}-c_q,\\
+ \mathcal R&=a\left\{|\Phi_b|\,[R_{q_0}(x)-R_{q_0}(x_1)]+|\Phi_a|R_1(x_1)\right\}.
+ \label{eq:anatomy-remainder}
+\end{align}
+The second equality is the exact \texttt{totalRemainder\_eq}. It carries signed long-order information. The short-order height deficit by itself does not give a zero test.
+
+\subsection{Quotient collisions and depth-weighted marked Hecke}\label{sec:anatomy-hecke}
+For exceptional inert \(p<x_1\), with \(p\not\equiv\pm1\bmod m\), the quotient order \(o_0=\mathrm{ord}_{q_0}(-p)\) is odd and at most \(r_p=\lceil\log_p m\rceil\). In order one, multiplication by \(u\) fixes the class modulo \(q_0\). In the full place group \(m\mid\mathrm{ord}(u)\), and \(m\) is even (\texttt{IsExceptional.m\_dvd\_orderOf}). Odd steps have distinct endpoints and exchange the induced finite prime and its conjugate. This corrects the earlier identification of quotient collisions with actual fixed places. On an \(a\)-place at order one all the long-order contributions use \(x_1\), since the partner stays in \(\Phi_a\) rather than \(\Phi_b\). The unmarked collision sum is instead \(|\Phi_a|a/[p(1-p^{-2})]\) and has no cutoff.
+
+A full mark chooses one prime from each relevant pair \(\{\mathfrak l,\bar{\mathfrak l}\}\). Every odd collision edge crosses the two fibres, so each such edge has a marked endpoint. Thus \(\mathrm{collisionSum}(p,S_{\rm full})=0\). This statement is about the residual count in the estimate. The actual mixed couplings in \eqref{eq:anatomy-normal} still occur.
+
+\anatomyOrbitFigure
+\anatomyMarkFigure
+
+The source endomorphism \(H_{\mathfrak l}=p^{A_{\mathfrak l}}T_{\mathfrak l,r_p}\) uses the split double coset of \(\mathrm{diag}(\pi_{\mathfrak l}I_{r_p},I)\) on the spherical source forms. The other member of the pair carries the conjugate inverse transpose. In a free Weyl evaluation chart the sum over local neighbors uses an edge matrix with diagonal \(p^{\mathrm{depth}(\beta)}\) between basis changes, and an integral transition outside the affected letters. The deep coordinates are complementary blocks on the even and odd letters. The sum preserves source integrality. It also preserves the ramified-source subspace by commuting with the central translations above the separate level prime \(N\). Neither the sums over edges nor the depth weights act as a parity projection.
+
+For order one, the orbit on the paired \(a\)-places has even length \(n_{\rm orb}=\mathrm{ord}(u)\) and \(A_{\mathfrak l}=a n_{\rm orb}/2\). The residue field on the cycle has size \(p^{n_{\rm orb}}\). The residue-characteristic dimension count for the deep spaces gives
+\[
+ c_{\rm div}=n_{\rm orb}a\left(p^{-2r_p}+\frac{r_p^2}{kp}\right),
+ \qquad 3c_{\rm div}\le\frac{12A_{\mathfrak l}}{mp}.
+\]
+Indeed \(p^{r_p}\ge m,p\) and \(mr_p^2\le k\). The edge theorem controls \(H_{\mathfrak l}L+p^{J_c}L\) in the integral source module \(L\) by a determinant divisor \(p^{i_{\mathfrak l}}\), with \(i_{\mathfrak l}\le(12A_{\mathfrak l}/(mp)+J_c/(m^2 f))\dim_\C V\), where \(V\) is the source space. This relative colength is defined by determinant carriers for every finite tuple, including over the nondiscrete coefficient valuation ring. The bound gives no exact elementary-divisor spectrum.
+
+Fix \(Y=\prod_{\mathfrak l\in\Lambda}H_{\mathfrak l}\) in the chosen mark order. Transfer places one copy of \(Y\) into the finite datum at each of the \(m\) lifts, through the chain-prefix identity in \texttt{exists\_lift\_eq\_chain\_}\allowbreak\texttt{scaledHeckeOperator}. The neighbor factor \(p^{A_{\mathfrak l}}\) cancels its opposite factor from transfer. The surviving transfer exponent and low-column cost are paid by the marked-place surplus \(|\Phi_a\cap S_{\rm full}|a/x_1\) and the budget of the charged matrix-jet bound. This comparison uses \texttt{le\_divisibilityBound}. The costs add over stages and the gauge exponent on \(Y^m L\) is at most \(2\,\mathrm{loss}(p)-g_p^{\rm real}\). With \(J_c=\lceil2mfa/p\rceil\), the unmarked bound on \(p^{J_c}L\) gives the same target. The common module \(Y^mL+p^{J_c}L\) has relative colength exponent at most \(\mathrm{loss}(p)\dim_\C V\). It is chosen before twist and chain datum. The full-layer covering and selective carrier explain the structure of the proof. Coefficient-level control still uses the charged jet theorem and the transfer and colength theorems.
+
+\subsection{Carrying, rank and reciprocal height}
+For each \(p\) and comparison embedding \(\iota\), \texttt{exists\_colengthDvd\_gaugeLe\_compositeLift} chooses \(j\in\mathbb N\) and one local source submodule \(S_{p,\iota}\) with
+\[
+ j\le\mathrm{allowedLoss}(p)\dim_\C V,\qquad
+ \mathrm{ColengthDvd}(L,S_{p,\iota},p^j).
+\]
+For every twist of modulus prime to \(p\), every valid chain datum and every ramified source in this submodule the target gauge is at most \(p^{\mathrm{allowedLoss}(p)-g_p^{\rm real}}\). The nonexceptional and norm-prime branches have separate constructions. The rational scalar \(c_B=\prod_p p^{-g_p}\), with \(g_p=\lfloor g_p^{\rm real}-\mathrm{allowedLoss}(p)\rfloor\), converts the gauge bound to integrality. Carrying pulls a local carrier back to the ramified source and pushes it through the normalized Poincar\'e map. It uses these local modules with their own embeddings, without an assertion of one global common source lattice. At infinity \(2\log c_B\) in the squared norms cancels \(2\sum_p g_p^{\rm real}\log p\) up to the losses and integer rounding.
+
+Theorem A takes the free-level spanning family of short forms and its ramified image, which is integral at the source. For every normalized translate and every archimedean automorphism its lifted squared norm is at most \(\exp(M_{\rm dir}-T+S)\), where
+\[
+ T=m\mathcal R,\qquad S=fa(\log b)^4 .
+\]
+The actual family also has the carrying bound of \texttt{indexLe\_normalizedPoincare}. Theorem B selects enough translates of this span to give \(n\ge(1-4/b^2)d_T\) independent target vectors, where \(d_T\) is the full target dimension. The selected translates number at most \(5d_T\log(1+2b^2)/\dim(\mathrm{ramifiedSourceForms})\). This count and the local carrying allow a certificate of at most \(d_TI\), with \(I=10\log(1+2b^2)fa(\log b)^3\). Theorem B supplies rank and the count needed for index control.
+
+Theorem C uses a regular family with twists \(\theta_\iota\) depending on the comparison embedding. The paired local gauges use the same chosen twist. The rank-one inverse ratio certificate has signed budget \(6B-D_{\rm arith}\), \(B=fa(\log b)^3/(mk)\), from the common algebraic normalizing multipliers, projection, normalized CM ratios and the all-conjugate bounds. Its finite estimates apply after the prescribed selector. For the main-pair certificate the normalized norm ratio is \(R_\eta=A_\eta/A_1\), with \(A_\eta\) the conductor-normalized incomplete CM algebraic part of that pair. In the explicitly bounded selected family the common witness has the form \(H=F_{\rm flat}(1)c_0\bar c_0/\|\phi_1\|^2\), with \(c_0=t_{\rm sharp}L_{\rm twist}L\) chosen before the local tests. Then \(H/R_\eta=(A_1H)/A_\eta\). The all-conjugate bound on \(H\) applies to \(A_1H/A_1\); estimating \(A_1H\) itself requires retaining \(A_1\). The two test forms can depend on the embedding and need not coincide. The two estimates at conjugate gauges use the same local twist. In higher rank, determinant, exchange and compression estimates give a bound \(d_T(b+S-M_{\rm dir})\) for the reverse ratio family. The forward Gram bound on the \(n\) vectors contributes \(n(M_{\rm dir}-T+S)\) and \(2d_TI\) because two paired gauges are used. Completion to the full target costs \((d_T-n)C\), \(C=2x_1^2b^2+b\). At each embedding the pair of ratios with the same twist multiplies to 1. The combined multiplier in \texttt{HeightLe} for the constant family is algebraic, and the product formula on its norm forces the sum of signed bounds to be nonnegative. A negative inverse bound on its own has no such implication.
+
+With \(\delta=1-n/d_T\) the signed inequality is
+\begin{equation}\label{eq:anatomy-rank}
+ (1-\delta)T\le(2-\delta)S+b+2I+\delta(C-M_{\rm dir}).
+\end{equation}
+The sign of the residual direction term is favorable and the completion cost is separate. The admissible constants and \(\delta\le4/b^2\) yield \(\mathrm{New.star\_inequality}\), namely \(m\mathcal R\le fa(\log b)^5\).
+
+\subsection{Analytic exclusion and the size of the allowances}
+For characters \(\psi\bmod q\) write \(E_\psi(s)=L(s,\psi)\) except for the principal factor, where \(E_\psi(s)=(s-1)L(s,\psi)\). View \(\psi^K=\psi\chi_K\) as a character modulo \(qd\), and put
+\[
+ G_q(s)=\frac{\sum_{\psi\bmod q}(E'_{\psi^K}/E_{\psi^K}-E'_{\psi}/E_{\psi})(s)-1}{\varphi(q)} .
+\]
+Orthogonality and the smoothed kernel yield, initially in the pinned proof for \(\Re s>2\),
+\[
+ \int_1^\infty R_q(y)y^{-s}\,dy
+   =\frac{G_q(s)/s-\Re G_q(1)}{s-1}.
+\]
+The single kernel integrates to \(n^{-s}/(s(s-1))\) for \(\Re s>1\). The continued transform has a removable point at 1. At other points of the open right half-plane a pole records a difference of zero multiplicities, scaled by \(1/(\varphi(q)s(1-s))\) with untwisted minus twisted multiplicity. Overlaps can cancel. Dividing the terminal inequality by \(ma|\Phi_b|\) gives the upper-bound contribution \(\varphi(q_0)(\log b)^6/m\) and the two \(x_1\) terms with absolute-value bounds. The prime number theorem makes their underlying remainders \(O_P(x^{-2})\) on the selected scales, before the place-count factor \(|\Phi_a|/|\Phi_b|\le\log b\). For each fixed modulus and eligible \(d\), the arithmetic theorem is applied along data at every sufficiently large integer \(x\) with \(m\ge\sqrt{x}\), \(\log b\le2x^\epsilon\), and \(\log x_1\ge x^{\epsilon/12}\) for each fixed sufficiently small \(\epsilon>0\). This gives a one-sided eventual real bound after interpolation. Vary \(\epsilon\) with the desired exponent. The Landau step needs the real-pole sign condition. The pinned quadratic-twist nonvanishing selection, over the allowed \(d\) in the progression, supplies this condition and rules out cancellation at a proposed off-line zero in the target box. The upstream conclusion takes the appropriate moduli and passes to RH through the Dirichlet statement and functional-equation symmetry.
+
+The audits measure four margins of the existing proof. \(D_{\rm arith}/B\ge x^{397/100}\), yet the common direction term cancels and the two reciprocal comparisons are still needed. At fixed witnesses \(\delta\le1/(3x_1^2b)\) suffices at the completion interface of \eqref{eq:anatomy-rank}. It supplies no new rank construction. A fixed power of \(\log b\) in the terminal error suffices if the same eventual scale selections are available. Finally the common norm-prime level has \emph{prime-existence slack}. Its log window of width \(\sqrt{\log b}\) contains subwindows of the length needed by the prime theorem, while its relative width is of order \(1/(m\sqrt{\log b})\). The lower end absorbs the long size term and the upper end is used in error control, including carrying. The leading scale of \(\log N\) remains fixed by this balance.
+
+\input{sections/prime_circle_orbits_v48}

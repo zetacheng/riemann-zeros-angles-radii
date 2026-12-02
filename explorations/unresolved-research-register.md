@@ -95,3 +95,7 @@ The [independent mathematical results register](independent-mathematical-results
 
 - No proved fixed-chart charged-jet kernel invariance or independently established standard-datum congruence links the pinned automorphic Hecke systems to M3.
 - The second log moment depends on more than the quadratic resolution, and the retained coupling \(K-Q\) still lacks an extra charged depth bound in the original representative comparison. The \(d=230999\) computation and a numerical admitted M3 witness remain unavailable.
+
+## Round 131 — Spherical lattice correspondences and the charged observation
+
+The actual split right-coset support and two-step multiplicities are identified in the lattice model. The next unresolved input would be preservation of the full admitted-chain data and a fixed-chart or determinant-fibre comparison. Neither the scalar reverse-branch model nor spherical integrality supplies this. The second logarithmic layer and the \(d=230999\) admitted computation remain unresolved. This branch is suspended at that interface. [Round 131 decision](round131-research-decision.md)

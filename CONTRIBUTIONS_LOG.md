@@ -698,3 +698,13 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 505 | ChatGPT | Programme formulation | Proposed checking domains, integral comparison, charged jet descent, logarithmic layers and determinant selection. |
 | 506 | Codex | Pinned audit, derivations and verification | Identified the actual integral supported action, separated the existing patching congruence carrier, extended the matched-layer comparison, and proved the frame-moment obstruction. Added exact controls and Lean algebraic statements. Classical CM, Hecke and congruence-module identities retain their classical attribution. |
 | 507 | Claude | Independent review handoff | Round 130 review is pending. |
+| 508 | Zeta Cheng (author) and ChatGPT | Round 130 substitute review and merge authorization | The author authorized ChatGPT as substitute when Claude's quota was exhausted. The recorded review passed within its stated scope and PR #21 merged with explicit author authorization at e5b1046. [PR #21](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/21) |
+
+## Round 131 — Prime Gearbox Algebra
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 509 | Zeta Cheng (author) | Prime Gearbox research direction | Proposed synchronized prime rotations, multiplication as a gearbox operation, and a gearbox analogy for Hecke arithmetic. Extends the earlier Prime Circles and Prime Gears proposals. |
+| 510 | ChatGPT | Algebraic research design | Proposed affine actions, reverse-branch correspondences, lattice gearbox implementation, and comparisons to charged functional quotients. |
+| 511 | Codex | Proofs, pinned comparison and verification | Derived finite correspondence rules and the depth obstruction, identified the precise pinned right cosets with lattice states, computed two-step coefficients, and checked the limits on charged descent. Added exact controls and Lean formalizations. CRT, affine systems, lattice incidence counting and Hecke relations retain their classical attribution. |
+| 512 | Claude | Round 131 independent review handoff | Findings pending. Round 130 used the separately authorized substitute recorded in entry 508. |

@@ -25,3 +25,5 @@
 | Can any normalized transport improve the retained remainder? | The marked Hecke and global propagation tracks require the missing charged comparison and local arithmetic budgets first. T3 and S2 retained. |
 
 The [independent mathematical results register](independent-mathematical-results-register.md) preserves the established statements separately from these open problems.
+
+*Review of Round 121 (entry 442):* the remaining charged-transport question is recommended for closure unless a chart-changing map lowering the transported vanishing order at \(h=1\) is proposed; ordinary transport at the long order \(a\) exceeds the budget by order \(B^{48}\).

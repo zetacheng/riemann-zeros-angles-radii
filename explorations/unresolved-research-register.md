@@ -84,3 +84,8 @@ The [independent mathematical results register](independent-mathematical-results
 - **Higher exponent precision.** The actual depth-two uniform formal-parameter residual does not imply depth-two congruence for the pinned one-curve theta exponent. The exact \(d=7\) counterexamples leave alternate exponent decompositions open. A source-derived estimate for the logarithmic correction or a new M3 relation would be required to reopen the route.
 - **Large reviewed CM setting.** Higher \(b_i\) in the \(p=13,d=230999\) chart were not computed. That setting still lacks an independently evaluated admitted charged witness. Fixed-curve parameter coefficients alone are independent of the admitted datum.
 - **Logarithmic correction V (Claude review of Round 128).** The CM(−7) counterexample shows that the theta remainder is controlled by the logarithmic term V, not by the parameter residual. A direct exact computation of V, first for d=7 and then for d=230999 if feasible, is the most informative next test. [Review](review-round128.md)
+
+## Round 129
+
+- Higher resolved logarithmic layers do not inherit the first-layer \(\Gamma_1^p\) identity by the same argument. Their selected determinant multidegree and mixed contributions need new arithmetic input.
+- The finite-degree omission comparison applies to a fixed admitted resolution and to a different representative from \(S_W\). No improved absolute charged bound or global propagation is known. The separate \(p=13,d=230999\) setting and an actual M3 numerical witness remain uncomputed.

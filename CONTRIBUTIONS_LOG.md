@@ -667,3 +667,12 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 489 | Claude | Independent review handoff. | Round 127 findings are recorded in entry 484. Round 128 findings are in entry 490. |
 | 490 | Claude | [Independent review of Round 128](explorations/review-round128.md). | Passed with no mathematical error. Checked the derivative factorization over the nonreduced R/pR and the integral formal-group identification, and rederived the uniform p² floor. Independently reproduced the CM(−7) tables for b, y and e and the theta remainder (p=3,5,13,19) with separate exact code. All values agree, including the p=13 parameter valuations (168,4,4,4,4) and the theta remainder (12,1,2). Lean: 686 standard-axiom reports on the raw log of run 46934655636, no sorryAx; scripts pass in a separate worktree. Corrected the framing of Claude's Round 127 toy illustration: a unit b₂ is impossible in the pinned chart. Endorsed Decisions B/D and the suspension. Recommended computing the logarithmic correction V directly next. PR left unmerged pending authorization. |
 | 491 | Zeta Cheng (author) | Authorized the merge of PR #18 (Round 128). | After Claude's independent review (entry 490). |
+
+## Round 129 — Intrinsic arithmetic decomposition
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- |
+| 492 | Zeta Cheng (author) | Decomposition-first research methodology | Proposed studying each constituent and its interactions before reconstructing the complete theta–CM object. His earlier channel-based physical methodology and Prime Circles and Prime Gears are distinct prior contributions. |
+| 493 | ChatGPT | Formulation of the decomposition investigation | Proposed comparison through CM characters, involution projections, the theta-logarithmic correction and determinant selection rules. |
+| 494 | Codex | Source audit, independent derivations and verification | Extracted the exact two exponent channels, certified the exceptional residues, proved the first-layer partner and finite-degree charged comparison, and added exact experiments and Lean lemmas. |
+| 495 | Claude | Independent review handoff | Round 128 findings remain in entry 490; Round 129 review is pending. |

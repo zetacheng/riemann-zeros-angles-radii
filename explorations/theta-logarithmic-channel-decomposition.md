@@ -1,0 +1,13 @@
+# Exact inert theta-logarithmic channels
+
+Fix the pinned CM lattice, 2-torsion point \(t\), local embedding and integral parameter \(T\). Put \(q=p^2\), \(m=q-1\), \(k=p+1\), \(R=\mathcal O_{\mathbb C_p}\), \(\varpi^m=-p/b_1\) and \(Y=T(\varpi z)/\varpi\). In the inert case \(p\) is odd. Let \(L=-\log\theta\) for the normalized theta at zero, and \(L^\flat\) its degrees \(k\bmod m\). The source sets \(\Xi=-c_\varpi^{-1} L^\flat(\varpi z)\), \(c_\varpi=\varpi^k/p\).
+
+The exact identity in `CMLattice.exists_negLogTheta_frobenius_congruence` is \(qL(z)-L(pz)=pH(T(z))\) with \(H\) integral in the parameter. This \(H\) is determined by the equation because \(T\) has strict inverse, and is distinct from the admitted datum's residual factor with the same letter. In the proof of `exists_functional_equation_exponentSeries`, the character projection writes \(H^\flat(w)=\ell w^k+w^{k+m}G'(w)\), with \(G'\in R[[w^m]]\) uniquely given by that projection. Then \(V=G'(\varpi Y)\), \(\lambda=-\ell\), and, for \(n=k+im\),
+\[
+ D_n\Xi_n=\lambda[Y^k]_n-\varpi^m[Y^{k+m}V]_n,\qquad D_n=1-p^{n-2}.
+\]
+In the code the coefficient \(-1\) in the inert case is the unit \(u=-p\varpi^k/(q c_\varpi)\). This exact equality precedes the reduction modulo \(p\). Both sides outside the character support are zero. Degree two is outside the inert support, and its zero multiplier is never inverted. This argument does not prescribe the ramified degree-two coefficient.
+
+On the selected degrees the \(D_n\) are units. Define \((\Xi_{\rm FG})_n=\lambda[Y^k]_n/D_n\) and \((\Xi_{\log})_n=-\varpi^m[Y^{k+m}V]_n/D_n\). The first is integral, of order \(k\), with \(\lambda=D_k\Xi_k\). The second is in \(p z^{k+m}R[[z]]\). They share the same CM character and the same even parity. The decomposition is unique given the pinned chart, root and extraction of the leading coefficient from \(H^\flat\). A strict reparametrization recomposes \(H\) and redistributes its higher coefficients; it does not give a canonical splitting of the charged source. Replacing \(\varpi\) by \(\xi\varpi\) with \(\xi^m=1\) preserves \(Y,\Xi,V\) and the two channels by their supports. The earlier comparison \(\Xi-\lambda Y^k\) includes \((D_n^{-1}-1)\lambda[Y^k]_n\); it is different from the exact log channel.
+
+[Exponent.lean, lines 206–213 and 273–365](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/Exponent.lean#L273-L365) · [Frobenius congruence](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean#L277)

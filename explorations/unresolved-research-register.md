@@ -51,3 +51,12 @@ The [independent mathematical results register](independent-mathematical-results
 | Global consequences of the smaller Count loss | The local error improves with the slope, charges and \(\varpi\) unchanged. No global height, prime remainder, or spectral change is established. |
 
 | Round 123 charged long-order sharpness | No pinned inverse theorem treats the degree-\(B\) charged pairing or its height-one block. Open; pursue only through a small model shown faithful to the pinned charged data, stopping if the exact valuation equals the predicted exponent (entry 455). |
+
+## Round 124
+
+| Question | Status and dependency |
+| --- | --- |
+| M3 residues and long-order sharpness | The standard datum fixes the integral factor of its resolution. No theorem makes the prescribed M2 factors reachable there or gives a positive residue cancellation in the same charged pairing. |
+| Transfer of local precision | The inert replacement by the integral factor has a finite certified threshold. Higher residues need a new relation on the actual automorphic convolution. Suspend broader cancellation research pending such a relation. |
+
+| Round 124 M3 residue relation | Whether the prescribed integral factor of an actual standard datum satisfies a degree-\(B\) residue congruence after the charged substitution. No pinned relation found; the branch is suspended until one is proposed (entry 460). |

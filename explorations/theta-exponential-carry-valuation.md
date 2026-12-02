@@ -37,12 +37,12 @@ For example, on a four-cycle at \(e=1\), substitute \(X,X,-X,X\) into its four l
 
 ## Stronger local inequality at the actual Count interface
 
-Keep every hypothesis of `norm_jet_minorProd_le_of_isChargeExponent` (583), including the nonsplit prime, `HasNormalForm`, independent directional variables, all `IsChargeExponent` hypotheses, and the original filling and \(y\). The following result applies there with the original normalizations (we specialize the arithmetic discussion to inert primes). Write
+Keep every hypothesis of `norm_jet_minorProd_le_of_isChargeExponent` (583), including the nonsplit prime, `HasNormalForm`, independent directional variables, all `IsChargeExponent` hypotheses, and the original filling and \(y\). The following result holds for **all nonsplit primes** with the original normalizations, by the pinned degree-\(B\) integrality hypothesis `hG`. The preceding inert carry calculation is one way to obtain `hG`, rather than a hypothesis of the revised loss. Write
 \[
  N=\#n',\quad f=\#\Phi,\quad B=\texttt{boxes},\quad
  m_{\rm fill}=\texttt{fillingCharge},\quad
  D=\sum_{e\ {\rm permitted},\ e\le\texttt{Nat.log}\ p\ B}\sum_\tau
- \texttt{deductionTerm}(p,\kappa,N,\text{marked},\tau,u^e\tau,e).
+ \texttt{deductionTerm}(p,\kappa,N,\text{marked},\tau,\operatorname{partner}(e,\tau),e).
 \]
 Let \(P_{\rm det}=\texttt{columnDetProd}\), of homogeneous degree \(B\). Write \(S(P_{\rm det})\) for its finite monomial support. If it is empty the pairing vanishes. Otherwise define
 \[
@@ -57,7 +57,7 @@ For the same \(F,w,\varpi,y,i'\), the original minor pairing satisfies
 \]
 In particular \(L_{\rm det}\) can be replaced by \(fN\binom{N}{2}\,(1+\texttt{Nat.log}\ p\ B)\), instead of the displayed \(fN^3(1+\texttt{Nat.log}\ p\ B)\) in the pin. This is a strictly smaller uniform error for positive \(f,N\), retaining the original slope and deductions. It is a written local strengthening of the charged lemma, with the chart cardinality separately checked in Lean. It has not been inserted into the global theorem.
 
-**Proof.** By the degree-\(B\) coefficient integrality above, every summand \((P_{\rm det})_\alpha\alpha!(G_{\rm dir})_\alpha\) has valuation at least \(B/(p-1)-L_{\rm det}\), by Legendre per variable. The original chain rule (`Count.lean:603–626`) is the exact norm identity
+**Proof.** By the pinned degree-\(B\) coefficient integrality `hG` (Count.lean:617–621), every summand \((P_{\rm det})_\alpha\alpha!(G_{\rm dir})_\alpha\) has valuation at least \(B/(p-1)-L_{\rm det}\), by Legendre per variable. The original chain rule (`Count.lean:603–626`) is the exact norm identity
 \[
  \|\langle P_{\rm det},G_{\rm dir}\rangle\|=
  \|\varpi\|^B p^{-m_{\rm fill}}

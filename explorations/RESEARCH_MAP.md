@@ -271,3 +271,7 @@ The author proposed the \(SO(3)\) connection to Frobenius anticommutation and ph
 **Round 118 review (PR #6).** [Independent review](review-round118.md), entry 429. No mathematical error; Lean rebuilt in CI with standard axioms only. New observation: the exceptional tower forces a factor \(\mathbb Q(\zeta_m)\) splitting \(B_{p,\infty}\) (by lifting the exponent, \(m\mid n/2\)); the embedding needs a choice and has no specified relation to the pinned jets. Direct intertwiners are obstructed for elementary reasons (finite order versus a non-unit uniformizer; a valuation-\(1/2\) lattice change; depth reversal under relabeling). The pre-registered intertwiner criterion is triggered.
 
 **Status: paused (recommended).** Quaternion/\(SO(3)\) comparison line. Reopen only with a concrete operator on the pinned source chart compatible with the weighted edge diagram. v48 unchanged; spectral bridge S2.
+
+## Round 119. CM deformations and Frobenius valuation
+
+The geometric quaternion uniformizer cannot lift on the fixed maximal-order CM group. A framed quasi-isogeny can conjugate the CM marking, while an actual degree-\(p\) quotient changes the CM order to conductor one. The derivative valuations of the quotient and its dual and their ordinary jet determinants are explicit. No corresponding weighted theta transport or colength estimate was found. Suspend the deformation branch at this boundary. [Report](round119-frobenius-deformation-investigation.md) · [Review handoff](round119-research-decision.md)

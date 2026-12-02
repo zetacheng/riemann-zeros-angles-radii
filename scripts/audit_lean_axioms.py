@@ -5,6 +5,9 @@ from pathlib import Path
 import re
 
 
+CI_LOG_PREFIX = re.compile(
+    r"(?m)^(?:[^\t\n]*\t){0,2}\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z[ \t]?"
+)
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 LEAN_DIRECTORY = Path(__file__).resolve().parents[1] / "lean"
 BUILD_INFO = re.compile(r"(?m)^info: .*?([^/\s]+\.lean):(\d+):\d+: (.*)$")
@@ -30,7 +33,7 @@ def main():
                 raise SystemExit(f"Unrecognized directive in {path.name}:{line_number}")
     log = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", args.build_log.read_text())
     # GitHub CLI logs prefix each output line with a job, a step and an ISO timestamp.
-    log = re.sub(r"(?m)^(?:[^\t\n]*\t){0,2}\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ?", "", log)
+    log = CI_LOG_PREFIX.sub("", log)
     if re.search(r"uses 'sorry'|\bsorryAx\b", log):
         raise SystemExit("Found sorry in the build log")
     if "Build completed successfully." not in log:

@@ -24,3 +24,9 @@ python3 scripts/audit_lean_axioms.py /tmp/round122-build.log
 The full build and repository-wide audit passed with 660 reports and only standard Lean axioms. The audit also accepts the timestamp prefixes seen in downloaded GitHub CLI logs, addressing the Round 121 review.
 
 Historical entries and formal paper v48 are preserved. The charged transport and broader nonmaximal-CM route remain suspended until a concrete new carrier comparison is shown.
+
+## Post-review amendment
+
+The [intrinsic and sufficient-information audit](charged-information-and-intrinsic-transport-cost.md) separates a necessary matched-symbol valuation from charged rank and relative colength. The [nonmaximal-order coefficient audit](directional-coefficients-nonmaximal-order.md) includes the actual \(p^w\) and torsion factors, a sharp local scalar correction criterion and an obstruction for universally quantified null-frame inputs. Claude's five preservation recommendations are addressed by the standalone [note PDF](../notes/Integral_Theta_Transport_and_Jet_Filtrations.pdf), [LaTeX source](../notes/Integral_Theta_Transport_and_Jet_Filtrations.tex) and [exact examples](../scripts/nonmaximal_cm_theta_note.py). These files are separate from v48.
+
+To reproduce the note, run `python3 scripts/nonmaximal_cm_theta_note.py` and `latexmk -pdf -outdir=/tmp/round122-note notes/Integral_Theta_Transport_and_Jet_Filtrations.tex`. The axiom audit accepts local logs as well as timestamped CI logs.

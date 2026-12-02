@@ -297,3 +297,5 @@ The normalized conductor-one quotient and dual have zero scalar correction in th
 ## Round 122 — Local scaling and approximation
 
 [Round 122](round122-local-flattening-investigation.md) begins after the independently reviewed Round 121 merge. The actual degree-\(p\) arrows have sharp unit-linear scaling thresholds and exact integral strict logarithm radii at their endpoints. The additive-relation proxy admits a precise reduced map (L2), while pure scaling preserves every restored coefficient and supplies no charged precision gain (decision C, supporting E). Actual polarized endpoint tests and gauge comparison remain structurally open. T3, S2 and v48 remain in place.
+
+The Round 122 amendment verifies a narrower sufficient homogeneous pairing interface, a necessary cost per matched primitive symbol, and a field-membership obstruction on universal local null-frame inputs. Charged multiplicities and comparison with actual relative colength remain open. The broader isogeny-transport branch is suspended. The [standalone mathematical note](../notes/Integral_Theta_Transport_and_Jet_Filtrations.pdf) preserves the one-curve results independently.

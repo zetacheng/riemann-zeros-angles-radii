@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\EE}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\title{Integral Theta Transport and Jet Filtrations\\for Nonmaximal CM Elliptic Curves}
+\author{Research note from Zeta Cheng's project\\Written and verified with AI assistance}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a good-reduction normalization and a rigidified integral theta-line comparison for a degree-\(p\) quotient of an inert maximal-CM elliptic curve. The global pullback on sections has saturated image. The ordinary Taylor jet pullbacks in both directions nevertheless have strictly positive determinant valuation. We give the two costs, quantify the distinction between restriction and quotient, and include exact examples.
+\end{abstract}
+
+\section{Hypotheses and the conductor-one endpoint}
+Let \(K\) be imaginary quadratic, \(p\ge5\) inert, and \(E_0\) an elliptic curve over a number field with geometric endomorphism ring \(\OO_K\). Fix a place above \(p\) of good supersingular reduction and a nonzero \(t_0\in E_0[2]\). Work after finite extensions as needed to define all points, isogenies and coordinates. Locally let \(R\) be the ring of integers of a finite extension of \(\Q_p\), let \(\pi\) be a uniformizer, and normalize \(v(p)=1\). Write \(e_R=1/v(\pi)\). A strict parameter measures the chosen generator of the integral invariant differentials to first order. Changing such generators by units leaves slope valuations unchanged.
+
+For the numerical slope conclusions assume that the formal completion of \(E_0\) has a parameter with
+\[
+ [p](T)=pT+bT^{p^2}+\sum_{i\ge2}b_i T^{1+i(p^2-1)},
+ \qquad b_i\in R,\quad b\in R^\times.
+ \tag{1}
+\]
+For the inert maximal-CM formal module this form follows by averaging a parameter against the Teichm\"uller action. In detail, the CM endomorphisms, defined over a suitable finite extension, act on the good integral model by the N\'eron mapping property. On the connected \(p\)-divisible group their action extends to \(\OO_{K_p}\) by taking compatible actions modulo \(p^n\) on the \(p^n\)-torsion. In the corresponding formal group the finite unit group of order \(p^2-1\) acts on the tangent through the chosen embedding. The parameter
+\[
+ \frac1{p^2-1}\sum_{\zeta\in\mu_{p^2-1}}\zeta^{-1}[\zeta](T)
+\]
+has linear coefficient 1, an integral inverse, and transforms by \(\xi\) under \([\xi]\). Since \([p]\) commutes with the action, its nonzero degrees are \(1\bmod(p^2-1)\). The height-two reduction gives the unit coefficient at \(p^2\). The local formal module framework is classical \cite[Theorem~1]{LT}; see also \cite[IV, \S\S1,7 and VII, \S1]{AEC}. The subsequent proof only needs (1).
+
+Choose any line \(H\subset E_0[p]\). Its schematic closure in the finite group scheme \(\EE_0[p]\) has finite torsion-free coordinate ring over \(R\), hence is finite flat. The quotient theorem for abelian schemes by finite locally free subgroups gives a good elliptic model \(\EE_1=\EE_0/\overline H\) and a finite flat map \(f:\EE_0\to\EE_1\) \cite{MB,Stacks}. Its dual \(g\) satisfies \(gf=[p]\) and \(fg=[p]\) \cite[III.6, Theorem~6.2]{AEC}. On the special fibre each arrow is purely inseparable of degree \(p\): the first kernel is connected as a subgroup of supersingular \(p\)-torsion, and the composite has inseparable degree \(p^2\).
+
+\begin{proposition}
+The geometric endomorphism order of \(E_1\) is \(\Z+p\OO_K\).
+\end{proposition}
+\begin{proof}
+Under a complex embedding \(\Lambda_0\subset\Lambda_1\subset p^{-1}\Lambda_0\) with \([\Lambda_1:\Lambda_0]=p\), by taking the inverse image of the kernel in the complex uniformization. As \(\Lambda_0\) is homothetic to a fractional \(\OO_K\)-ideal, their common rational span is a one-dimensional \(K\)-space and a multiplier of \(\Lambda_1\) belongs to \(K\). The lattices agree at primes other than \(p\). At \(p\), trivialize \(\Lambda_0\) as \(\OO_{K_p}\) and send the chosen residue line to \(\F_p\) by a unit. The enlarged lattice becomes \(p^{-1}\Z_p+\OO_{K_p}\). Multiplication by \(p\) identifies it with the ring \(\Z_p+p\OO_{K_p}\), which is its own multiplier ring since it contains 1. Intersecting the local orders in \(K\) proves the result for every line.
+\end{proof}
+
+\smallskip\noindent
+There is a separate distinction between a special-fibre endomorphism and a characteristic-zero endomorphism of a fixed lift. Over the fraction field, a homomorphism of one-dimensional formal groups becomes scalar in the formal logarithm coordinate: an additive power series in characteristic zero is linear, by comparing mixed coefficients. Thus every endomorphism of the fixed lift commutes with its CM action. Specializing the commutation equality shows that a special-fibre operator that conjugates the nontrivial unramified CM action cannot lift as an endomorphism of this fixed formal group. The integral maps \(f,g\) considered here instead have different endpoints.
+
+\section{Strict coordinates and the integral theta lattice}
+Put \(t_1=f(t_0)\). Then \(g(t_1)=t_0\), and each section stays away from zero after reduction since it has order prime to \(p\). At either endpoint take a short good equation \(Y^2=X^3+AX+B\) and write \(e=X(t_i)\), \(s=3e^2+A\). The reduction of \(e\) is a simple root of the cubic, so \(s\) is a unit. Choose \(c^4=s\) and apply the unit change \(X\mapsto c^{-2}X\), \(Y\mapsto c^{-3}Y\). In the new coordinates \(3e^2+A=1\). This is the normalization \(\wp''(t_i)=2\) in the additive coordinate for the invariant differential. Write \(x=X(P+t_i)-e\), \(y=Y(P+t_i)-\gamma x/2\), where \(\gamma^2=12e\). Direct substitution gives
+\[
+ y^2+\gamma xy=x^3+x,\qquad
+ \Delta=\gamma^4-64\in R^\times.
+\]
+At the point \(P=0\) of this translated chart the partial derivative in \(x\) is a unit, so \(T=y\) is an integral parameter. Its additive linear coefficient is 1 since \(X'(t_i)=0\) and \(Y'(t_i)=1\). This normalization uses good reduction and the chosen \(2\)-torsion, independently of the endomorphism order.
+
+Put \(\LL_i=\OO_{\EE_i}([t_i])\). Its degree-one theta section \(\theta_i\) is the canonical divisor section, with frame at the origin given by its value there. In analytic theta coordinates the matching section is the one with value 1 in this rigidification. The integral section lattice of \(\LL_i^{\otimes n}\) has basis
+\[
+ \{x^j\theta_i^n:2j\le n\}\ \cup\
+ \{x^j y\theta_i^n:2j+3\le n\},\qquad j\ge0 .
+ \tag{2}
+\]
+Indeed the affine complement of \(t_i\) has the displayed monic Weierstrass relation, so functions there are uniquely \(A(x)+yB(x)\). At \(t_i\) the pole orders of \(x,y\) are 2 and 3 with unit leading terms, as follows in the usual parameter at infinity. The two monomial families have distinct pole orders. This gives exactly the cutoff in (2) over both the DVR and its residue field. The rank is \(n\) for \(n>0\) and one for \(n=0\).
+
+For an explicit analytic dictionary, use the lattice sigma function with \(\sigma'(0)=1\), write \(t\) for the half-period, and put \(\theta(z)=e^{-\zeta(t)z}\sigma(z+t)/\sigma(t)\) in the corresponding trivialization. The sigma addition formula and quasi-periodicity make
+\(\wp(z+t)-\wp(t)\) a constant multiple of \(\sigma(z)^2/\theta(z)^2\) \cite[\S23.2(iii) and \S23.10(i)]{DLMF}. The coefficient of \(z^2\) on each side is 1 by the unit normalization, so \(x\theta^2=\sigma^2\). The entire section \(G=y\theta^3\) clears the order-three pole. Consequently the monomials in (2) are also \(\theta^{\,n-2j-3b}(\sigma^2)^jG^b\) for \(b=0,1\) and \(2j+3b\le n\). Thus the algebraic and normalized analytic lattices are compared in explicit frames.
+
+\Needspace{7\baselineskip}
+\begin{theorem}[Rigidified pullback]
+Let \(q\) be either \(f\) or \(g\), with source \(i\), target \(j\), and dual \(\widehat q\). Let \(u\in\ker\widehat q\), including \(u=0\). After extending \(R\) so \(u\) is defined, put \(\LL_{j,u}=\OO_{\EE_j}([t_j-u])\). There is a unique rigidified isomorphism \(q^*\LL_{j,u}\simeq\LL_i^{\otimes p}\). For \(n>0\) the induced pullback of degree-\(n\) sections into the degree-\(pn\) lattice is integral and saturated, with free cokernel of rank \((p-1)n\). The scalar correction in these frames is zero for every \(n\), both arrows, and all \(H\).
+\end{theorem}
+\begin{proof}
+On the generic fibre the degree-\(p\) divisor \(q^*[t_j-u]\) is the sum of the points \(b+h\), \(h\in\ker q\), for a preimage \(b\). Their group-law sum is \([p]b=\widehat q(t_j-u)=t_i=[p]t_i\), since an odd kernel has zero sum. The degree-and-sum criterion \cite[III.3, Proposition~3.4]{AEC} gives the generic isomorphism, uniquely prescribed at the identity and hence defined over the field of the rigidified data. The point \(u\) reduces to zero since the special-fibre kernel is connected, so the canonical frames at the origin remain generators on the special fibre.
+
+A generic isomorphism gives a rational section of the Hom line with zero horizontal divisor. On the regular scheme \(\EE_i\) its divisor is a multiple of the irreducible special fibre. Dividing by that power of \(\pi\) makes both the section and its inverse regular in codimension one. Normality extends them everywhere. The generic isomorphism already has value 1 in the two generators at the origin, so that divisor multiple was zero. The integral and analytic rigidified comparisons select the same isomorphism by normalization. An arbitrary unrigidified analytic rescaling need not be by a unit.
+
+The basis argument (2) applies to the translated line by the integral translation by \(u\). Thus global sections here commute with reduction. The line comparison reduces to an isomorphism and the special-fibre arrow is dominant, so pullback of sections is injective after reduction. A maximal minor of the integral matrix is then a unit. Elimination along it splits off the image and gives the stated free cokernel. In degree zero the map on constants is the identity.
+\end{proof}
+
+\section{Asymmetric slopes and jet filtrations}
+\begin{proposition}
+Under (1), all nonzero points of \(E_0[p]\) have parameter valuation \(\rho=1/(p^2-1)\). The slopes of \(f,g\) in strict parameters have valuations
+\[
+ d_f=1/(p+1),\qquad d_g=p/(p+1),
+\]
+and the nonzero points of \(\ker g\) have valuation \(p\rho\).
+\end{proposition}
+\begin{proof}
+The first Newton segment of \([p](T)/T\) joins \((0,1)\) and \((p^2-1,0)\) by (1). Weierstrass preparation isolates the \(p^2-1\) nonzero roots in the maximal ideal. Its application to the degree-\(p\) map \(f\) writes \(f(T)=U(T)\prod_{h\in H}(T-T(h))\) for an integral unit \(U\), since the reduced map has order \(p\). This is the classical formal quotient setting \cite[\S1]{L}. Taking the linear term gives \(d_f=(p-1)\rho\); differentiating \(gf=[p]\) gives \(d_g=1-d_f\). For \(x\in E_0[p]\setminus H\) each formal difference \(x-_{\!F}h\) has parameter valuation \(\rho\). The formal subtraction law equals \((X-Y)\) times an integral series with constant 1, by vanishing on the diagonal and its linear part. Thus \(v(T(x)-T(h))=\rho\) for every \(h\). The factorization of \(f\) gives \(v(T_1(f(x)))=p\rho\), and these images exhaust the nonzero points of \(\ker g\).
+\end{proof}
+
+Write \(J_M=R[[T]]/(T^{M+1})\). In the rigidified formal frames the pullback on sections is \(A(T')\mapsto B_q(T)^n A(q(T))\) with \(B_q\) an integral unit and \(B_q(0)=1\). The same holds for the transported translated frame. The monomial matrix is triangular with diagonal \(q'(0)^j\), \(0\le j\le M\), by taking the first possible degree of each powered parameter. Therefore
+\[
+ C_q(M)=v(\det q^*|_{J_M})=d_q M(M+1)/2 .
+\]
+A scalar of valuation \(c\) adds \((M+1)c\); the cokernel length over \(R\) is \(e_R C_q(M)\) by diagonalizing the inclusion over the DVR. In divided-power bases \(T^j/j!\) on both sides an entry \((i,j)\) gains the factor \(i!/j!\), integral for \(i\ge j\), with no change at \(i=j\). The contravariant composite \(f^*g^*\) adds the two costs, giving \(M(M+1)/2\). For a smooth formal completion, on grade \(k\) the induced map is the symmetric power of the cotangent map, by substituting the linear term of each variable modulo degree \(k+1\). A product of identical arrows in matched frames thus gives the scalar \(q'(0)^k\) in degree \(k\). For a filtered square free comparison with matching graded ranks \(\mu_k\), free graded quotients, and this scalar on each block, adapted bases and block triangularity give \(d_q\sum k\mu_k\). Determining \(\mu_k\) needs information about the actual carrier.
+
+The reduction of \(q\) has order \(p\). The nonvanishing reduced columns, with \(pj\le M\), have distinct leading orders, even after multiplication by the reduced unit. Their number is \(\lfloor M/p\rfloor+1\). Thus \(r_+=M-\lfloor M/p\rfloor\) normalized elementary divisors \(s_i\) are positive and \(\sum_i s_i=C_q(M)\). At an exponent \(J\ge0\) in the value group, adding the reserve \(\pi^{e_RJ} J_M\) to the image gives index exponent \(\sum_i\min(s_i,J)\), by taking the sum of the two ideals in each diagonal summand. This sum lies between
+\[
+ \max\{\min(C_q(M),J),\,r_+\min(1/e_R,J)\}
+ \quad\text{and}\quad \min(C_q(M),Jr_+).
+\]
+For the first lower bound, if any term reaches \(J\) it suffices, and otherwise no term is truncated. The second uses the least positive normalized valuation.
+
+Global saturation and these costs refer to different lattices. If \(U\subset V\) has torsion-free cokernel, its induced image in \(V/W\) is saturated precisely when \(V/(U+W)\) is torsion-free, since this is the cokernel. For \(V=R^2\), \(U=R(1,0)\), \(W=R(1,\pi^b)\), both lines are saturated but the quotient functional \((x,y)\mapsto y-\pi^b x\) sends \(U\) onto \((\pi^b)\), of defect length \(b\). On restriction to \(V'\subset V\) saturation does persist, since \(V'/(U\cap V')\) injects into \(V/U\).
+
+\section{Exact examples and failure cases}
+At \(p=13\), take \(K=\Q(\sqrt{-7})\) and \(y^2+xy=x^3-x^2-2x-1\). This equation has \(\Delta=-343\) and \(j=-3375\), the singular modulus of discriminant \(-7\) \cite[p.~67]{Zagier}. The residue of \(-7\) is 6, a nonsquare. Counting points gives \(\#E(\F_{13})=14\), including infinity, so the reduction is supersingular by the trace-zero criterion for \(p\ge5\). The chosen two-torsion point \((2,-1)\) gives \(e=7/4\) and \(A=-35/16\) on the short equation. Thus \(s=7\), the normalized \(\gamma^4=63\), and the normalized \(\Delta=-1\). All fourteen lines are allowed. For \(n=2\) the saturated section image has rank 2 in rank 26. For \(M=15\) the jet rank is 16, the residue rank is 2, and the two determinant valuations are \(60/7\) and \(780/7\), summing to 120. At \(p=17,M=19\) under the same local hypotheses they are \(95/9\) and \(1615/9\). The companion script \texttt{scripts/nonmaximal\_cm\_theta\_note.py} reproduces these numerical checks by integer and rational arithmetic.
+
+A repeated root on the special fibre can make \(s\) a nonunit, so the proof of unit normalization needs good reduction. At degree two the sum of a cyclic kernel is its nonzero two-torsion point, so the odd-degree calculation is essential. For instance the pullback of \([0]\) under a cyclic 2-isogeny is \([0]+[h]\), which lacks the divisor class of \(2[0]\). At ordinary \(p\)-reduction a degree-\(p\) arrow with \'{e}tale special-fibre kernel can have unit slope. Finally a multiplier vanishing at the identity can make the square jet determinant zero. The scalar-free formula uses the rigidified unit multiplier.
+
+\section*{Attribution and scope}
+The finite flat quotient, divisor-class criterion, Newton polygon method and triangular lattice identities are classical. The explicit application is their combination in one normalized comparison with a conductor-one endpoint and two unequal jet costs. No claim of priority is made. Zeta Cheng directed the research and requested permanent preservation of the independent results. ChatGPT developed the comparison framework for scalar, graded, and relative costs. Codex carried out the deductions, computations, repository formal verification of triangular identities, and preparation of this note. Claude independently reviewed the underlying rounds and recommended this standalone presentation; independent review of this note is pending. The results use no zeta-function or spectral assertions.
+
+\begin{thebibliography}{9}
+\bibitem{AEC} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009.
+\bibitem{MB} L. Moret-Bailly, \emph{Pinceaux de vari\'et\'es ab\'eliennes}, Ast\'erisque 129, 1985. Reference for integral abelian schemes and finite flat isogeny quotients.
+\bibitem{LT} J. Lubin and J. Tate, \emph{Formal complex multiplication in local fields}, Ann. of Math. 81 (1965), 380--387.
+\bibitem{L} J. Lubin, \emph{Finite subgroups and isogenies of one-parameter formal Lie groups}, Ann. of Math. 85 (1967), 296--302.
+\bibitem{Stacks} The Stacks Project, Lemma 66.14.2, \href{https://stacks.math.columbia.edu/tag/07S7}{Tag 07S7}, representability of the free finite locally free quotient of a projective scheme.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/23}{Chapter 23}, Weierstrass elliptic and modular functions.
+\bibitem{Zagier} D. Zagier, \emph{Elliptic modular forms and their applications}, in \emph{The 1-2-3 of Modular Forms}, Springer, 2008, the table of CM \(j\)-values.
+\end{thebibliography}
+\end{document}

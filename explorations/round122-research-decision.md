@@ -4,6 +4,12 @@
 
 Temporary classification **L2 on the specified scaled additive-relation quotient** and L1 for the actual one-curve arrows. L3–L5 require further theorems. Theta status T3 and spectral bridge S2 stand. The Round 121 review's suspension of the broader nonmaximal-CM transport line remains in place. Preserve the coefficient thresholds, exact logarithm radii and no-free-gain result separately.
 
+## Post-review amendment
+
+The geometric identity on graded pieces fixes a necessary cost \(kd_q\) to recover a primitive degree-\(k\) symbol on a matched filtration. The actual count can be proved through a specified homogeneous coefficient or pairing interface. It does not need recovery of a full ordinary jet box, but the nonzero ambient height-one pairing cannot descend below degree \(a\). The audit establishes no charged multiplicities, number of transport repetitions, necessary relative colength, or less costly sufficient transport on the actual automorphic image. The coefficient audit quantifies conductor corrections and gives a field-descent obstruction on the universal local domain. It leaves the smaller family of automorphic representatives unresolved. [Intrinsic cost and information](charged-information-and-intrinsic-transport-cost.md) · [Directional coefficients](directional-coefficients-nonmaximal-order.md)
+
+Suspend the broader isogeny-transport branch pending a concrete comparison that preserves the long-order arithmetic information and improves the cost on the actual lattice. The independent results have a [standalone note](../notes/Integral_Theta_Transport_and_Jet_Filtrations.pdf) with [LaTeX source](../notes/Integral_Theta_Transport_and_Jet_Filtrations.tex).
+
 | Gate | Status | Evidence |
 | --- | --- | --- |
 | 1 Reviewed baseline | complete | Claude's two review commits and reviewed merge verified at 1984d2c. |

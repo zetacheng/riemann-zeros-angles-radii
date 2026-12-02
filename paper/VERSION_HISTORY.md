@@ -11,6 +11,12 @@
 
 Added Part XII, *Prime Circles, Isogeny Transport and the Local Count Interface*, from Rounds 116–124 (new file `sections/frameworks_v49.tex`, Table 21). Section 49 presents Zeta Cheng's Prime Circles framework (common-origin circles, Prime Gears, congruence vectors) as a separately identifiable line of work, with its classical equivalents, the Brun range and the parity barrier. Section 50 reduces the quaternion and isogeny-transport programme to its standalone results (normalization, zero scalar correction T3, jet costs, the intrinsic Sym^k(df) cost, sharp logarithm radii), with a pointer to the standalone note. Section 51 records the exact count at the `Count` interface, the carry and precision bounds, the alternating criterion and the M2 family, keeping the local hypotheses separate from the automorphic image (M3). The abstract, introduction, conclusion, limitations (new item xiii), author contributions (items 21–24), acknowledgement, change notes and references are updated. Earlier text is unchanged. T3 and S2 are retained; the standalone note is unchanged.
 
+**Revision after ChatGPT's review of PR #13 (2 December 2026).** The changes were requested before approval and are listed point by point in [v49-review-response](../explorations/v49-review-response.md).
+- **§49:** the correlation normalizations (common-support density, unconditional and conditional correlation) are separated, and amplitude-weighted factors are distinguished from the common-support factors that give \(2C_2\).
+- **§50:** the scope of the symmetric-power statement is narrowed; the budget excess is attributed to the repeated ordinary-jet model; the scaled-pullback criterion now includes the output scale.
+- **§51:** the stronger Round 123 \(L_{\rm det}\) with the determinant coefficient valuation is restored; the inert and nonsplit scope, the precision and alternating criteria and the M2 hypotheses are made explicit.
+- **Abstract, conclusion and limitations:** qualified to match.
+
 v48 (main source, PDF and the three `sections/*_v48.tex` files it inputs) is preserved in `history/v48/`. To rebuild it, run `pdflatex` on `history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex` from the `paper/` directory with a separate output directory; its `\input` paths resolve to the unchanged v48 section files in `paper/sections/`.
 
 ## v47 to v48

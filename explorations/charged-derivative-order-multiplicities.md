@@ -1,0 +1,13 @@
+# Derivative orders and multiplicities
+
+Let \(N_j=n_{j+1}\) and \(C_{\tau,h}=\texttt{columnCount }\tau\,h\). For \(h<N_j\) the nonzero profile is \(a\mathbf1_{\Phi_a}(\tau)\) at \(h=1\), \((\kappa_1(\tau)-\lfloor(k+t+1)/2\rfloor)_+\) at \(h=k\ne1\), and \((\Delta-t-1)_+\) at \(h>k\) with \(t+1\mid h-k\). The first case takes precedence. Each determinant term uses every directional label \((\tau,h,s)\), \(0\le s<h\), exactly \(C_{\tau,h}\) times. Each variable of that directional label occurs between zero and \(C_{\tau,h}\) times. For a fixed filling in the unsplit chart, row degree counts appearances across columns at that place. Total degree per place is \(B_{j,\tau}=\sum_{h<N_j}h C_{\tau,h}\). This counts minor-product boxes before separately carried determinant characters.
+
+Across \(m\) lifts the box count is \(\sum_{h<n_m}h C_{\tau,h}\#\{0\le j<m:h<n_{j+1}\}\) at the given place. This counts repetitions of tests, with no assertion of independence. The \(l_\tau\le\kappa_\tau+x^{42}\) bound is from inverse rank-one sharpness (`New/Derivatives/Sharpness/BoundAttained.lean:414,471`). It supplies no count of forward grades.
+
+For the ambient marked edge chart with \(L\) orbit letters, \(k\) coordinates each and degree \(a\) per letter, the tensor monomial chart has rank \(D_e=\binom{a+k-1}{k-1}^{L}\). One coordinate has first moment \(D_e a/k\) by symmetry. With \(k>1\), its occupancy \(v\in[0,a]\) has multiplicity \(\binom{a-v+k-2}{k-2}\binom{a+k-1}{k-1}^{L-1}\). With \(k=1\) its occupancy is always \(a\). If \(s\) of \(k\) coordinates are weighted at a letter, its depth generating polynomial is
+\[
+\sum_{v=0}^a\binom{v+s-1}{s-1}\binom{a-v+k-s-1}{k-s-1}X^v.
+\]
+A zero-variable factor means the coefficient of degree zero only. Multiply over letters with \(s=r_p\) or \(k-r_p\) by parity. With equally many letters of both parities the mean depth is \(La/2\); the range is contained in \([0,La]\) and attains both endpoints if each letter has both types of coordinate. In the pinned Weyl splitting `Exponents N k a × H`, the second factor repeats each monomial \(\#H\) times. Passing to the full evaluation chart repeats these coordinates across the standard classes. Neither repetition changes a per-letter average. These are ambient counts from stars and bars and the symmetry in `Depth.mul_sum_exponentOf`. They imply no isogeny determinant on the actual charged tests or the automorphic lattice.
+
+A rank and multigraded multiplicity distribution for an isogeny on the charged test quotient remain undetermined. An exact count of all fillings would not determine them, since different fillings may test the same coefficients or impose linearly dependent conditions.

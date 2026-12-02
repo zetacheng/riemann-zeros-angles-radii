@@ -15,3 +15,17 @@
 | Round 118 arithmetic quaternion action on pinned jets | Residue conjugation is visible on actual letters. Direct unweighted shift–uniformizer equivariance vanishes, and odd letter relabeling reverses the fixed-mark depth. A filtered arithmetic action on the full source and edge diagram is unresolved.  *Review (entry 429):* criterion for an integral intertwiner not met; line paused pending a concrete candidate operator. |
 | Round 119 theta transport across a degree-\(p\) quotient | The actual quotient and its dual have controlled ordinary jets, but the conductor-one intermediate group falls outside the pinned full-CM theta pullback theorem. The deformation branch is suspended pending a normalized section map and integral edge/lattice comparison.  *Review (entry 433):* this transport is the prerequisite for any continuation of the Frobenius-quaternion line.  *Supplementary review (entry 434):* not covered by the pinned theorem rather than shown to fail; maximal CM enters through the CMLattice normalizations, naive height and unit discriminant. A generalization is plausible but would yield integrality only. |
 | Round 120 weighted theta transport | Zero scalar correction resolves the ordinary normalized one-curve part of Round 119's theta transport problem. The actual independent variables, Schur degree profiles, charged subquotients and marked edge restrictions have no compatible conductor-one comparison.  *Review (entry 438):* the derivative cost is intrinsic to the vanishing-order filtration; first test whether its total over the needed orders fits allowedLoss(p). |
+
+## Round 121
+
+| Question | Status and dependency |
+| --- | --- |
+| Charged Schur transport after normalized theta pullback | Decision D. Construct the endpoint polarized theta comparison and uniform annihilator descent, with common saturated filtrations and the marked, partner and factorial data. Direct coordinatewise compatibility with arbitrary linear directional relations fails. |
+| How much of the arithmetic budget would actual transport consume? | The pinned gauge and relative colength are separate. The latter has a certified envelope below its terminal allowance; using it requires a common-family map and a new estimate. Ordinary determinants and residue rank do not determine the charged or marked operator's cost. |
+| Can any normalized transport improve the retained remainder? | The marked Hecke and global propagation tracks require the missing charged comparison and local arithmetic budgets first. T3 and S2 retained. |
+
+The [independent mathematical results register](independent-mathematical-results-register.md) preserves the established statements separately from these open problems.
+
+*Review of Round 121 (entry 442):* the remaining charged-transport question is recommended for closure unless a chart-changing map lowering the transported vanishing order at \(h=1\) is proposed; ordinary transport at the long order \(a\) exceeds the budget by order \(B^{48}\).
+
+| Round 121 directional coefficients at the conductor-one end | In analytic coordinates the isogeny commutes with linear directional changes; integrality at the conductor-one endpoint needs the pinned coefficients \(c\beta\) (after rescalings) in \(\mathbb Z_p+p\mathcal O_{K_p}\) or a bounded failure. Settles commutation only; the \(a^k\) graded cost remains (entry 443). |

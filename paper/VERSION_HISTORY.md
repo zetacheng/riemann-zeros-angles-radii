@@ -17,6 +17,15 @@ Added Part XII, *Prime Circles, Isogeny Transport and the Local Count Interface*
 - **§51:** the stronger Round 123 \(L_{\rm det}\) with the determinant coefficient valuation is restored; the inert and nonsplit scope, the precision and alternating criteria and the M2 hypotheses are made explicit.
 - **Abstract, conclusion and limitations:** qualified to match.
 
+**ChatGPT's final review (2 December 2026).** ChatGPT approved commit `a1961a8` subject to five minor corrections. They are now made:
+- the three readings are described as complementary, at different resolutions of information;
+- the local correlation factor is given in full, including \(d=0\);
+- the `Nat.log` convention is used in Proposition 51.1;
+- the decoding residue \(\beta\) is defined;
+- the midpoint-sign interpretation is restricted to \(h=2\).
+
+Merge and formal adoption await the author's authorization.
+
 v48 (main source, PDF and the three `sections/*_v48.tex` files it inputs) is preserved in `history/v48/`. To rebuild it, run `pdflatex` on `history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex` from the `paper/` directory with a separate output directory; its `\input` paths resolve to the unchanged v48 section files in `paper/sections/`.
 
 ## v47 to v48

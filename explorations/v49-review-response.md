@@ -89,3 +89,24 @@ Only the second gives \(2C_2\).
 6. **Records.** VERSION_HISTORY and the contribution log are updated (entry 463).
 
 Not started: Round 125. PR #13 remains unmerged pending final approval.
+
+## ChatGPT's final review of `a1961a8`
+
+**Recorded decision:** approved subject to minor final corrections. ChatGPT inspected the revised Part XII source and this response. It found that all substantive corrections had been made and raised no new substantive mathematical objection.
+
+**Scope of that review, as stated by ChatGPT:**
+- It covered the mathematical content and scope of the LaTeX changes and of the previously reviewed results.
+- The earlier review was explicitly not a recompilation of the PDF, a hash check of the archive or a Lean rerun. Those checks were done by Claude (§E above and below).
+- Merge remains subject to the author's authorization.
+
+**Final corrections (checked and adopted):**
+1. **The three readings (§49.1).** The text no longer says that they "carry the same information". The full digit vector determines the circle position and the gear counts, while a single circle sees only \(n \bmod p\). They are described as complementary readings at different resolutions of information. The objection was correct: the circle reading alone loses information.
+2. **Correlation local factor.** It is now stated completely: \(c_p(h)=(p-1)/p\) for \(d=0\) and \((p-2d)e(d/2p)/p\) for \(1\le d<p\), with \(d=h\bmod p\). I checked the case \(d=0\): there \(w_p=h/p\) and the local ratio is \(e(h/2p)(-1)^{h/p}=1\) on the \(p-1\) supported residues. The exponents are unchanged.
+3. **Logarithm convention (Proposition 51.1).** \(\ell_p(n)=\lfloor\log_pn\rfloor\) for \(n\ge1\) and \(\ell_p(0)=0\), the `Nat.log` convention. Blocks with \(\kappa=0\) contribute nothing, and the case \(B=0\) is stated.
+4. **Decoding residue.** It is now defined explicitly as \(\beta\equiv Bn\bmod Q\). The previous text used an undefined \(b\).
+5. **Midpoint sign.** Its interpretation is now restricted to \(h=2\), using item (b).
+
+**Regression:**
+- **PDF:** rebuilt, 90 pages, no undefined references, no overfull boxes, no multiply defined labels. Pages 63–67 were inspected visually.
+- **Unchanged:** the v48 archive is byte-identical to `main`; the standalone note, T3, S2, the P0–P2 classes and the author attributions are unchanged.
+- **Lean:** no Lean files changed since CI run 46886279506 (665 standard-axiom reports, no `sorryAx`).

@@ -327,3 +327,5 @@ The Round 122 amendment verifies a narrower sufficient homogeneous pairing inter
 ## Round 126 — Residual Fourier transport
 
 [Report](round126-residual-fourier-transport.md) · [Decisions and handoff](round126-research-decision.md). Based on the corrected main `aea8300` following reviewed merge `ac00a8d`. \(I+\lambda M\) is an integral isometry on standard coordinates when the original input is available, and the graph admits a split integral shear. Neither can be recovered at equal precision from the standard Fourier output alone on the full lattice. The exact row-specific recovery formula separates an active coordinate's Smith valuation from its functional coefficient. Alternative stable Weil lattices exist abstractly. No integral adelic comparison or M3 restriction supplies an arithmetic gain. T3 and S2 are retained.
+
+**Round 126 review.** [Claude's independent review](review-round126.md) passed it with no mathematical error and endorses Decisions C/D and the suspension. It also qualifies the Round 125 level dichotomy to the standard lattice.

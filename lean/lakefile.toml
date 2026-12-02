@@ -1,6 +1,6 @@
 name = "RiemannResearch"
 version = "0.1.0"
-defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression", "RiemannAlternativeMultiplicity", "RiemannArithmeticSlopes", "RiemannArithmeticDirac", "RiemannHeckeSpectralDecomposition", "RiemannArithmeticQuasiHermitian", "RiemannAdelicMetricRigidity", "RiemannArithmeticCapacity", "RiemannCoefficientCorrespondence", "RiemannRankSensitiveEvaluation", "RiemannCMIndependentHeight", "RiemannPairedNonvanishingCompression", "RiemannHurwitzSharpness", "RiemannPrimeCircleSelector", "RiemannCommonReturnSelector", "RiemannCMPartnerRamp", "RiemannFrobeniusGradedAlgebra", "RiemannNormalJetComparison", "RiemannMultiplicativeRankLifting", "RiemannArithmeticHeightDeficit", "RiemannStructuralBottlenecks", "RiemannPrimeLevelWindow", "RiemannLocalColength", "RiemannSelfPartnerHecke", "RiemannPrimeCircleOrbit", "RiemannPrimeCircleProduct", "RiemannPrimeCirclePhase", "RiemannFrobeniusQuaternion", "RiemannFrobeniusDeformation", "RiemannNonmaximalCMTheta", "RiemannChargedSchurCosts", "RiemannPadicLocalFlattening", "RiemannPrimeGear", "RiemannPrimeGearResidues", "RiemannGearTheta", "RiemannResidualFourier"]
+defaultTargets = ["RiemannResearch", "RiemannResolution", "RiemannLocalCost", "RiemannQuaternionE8", "RiemannCMFock", "RiemannComplexOctonion", "RiemannArithmeticCurvature", "RiemannDoubleCME8", "RiemannRallisNormComparison", "RiemannThetaUnitSharpness", "RiemannSixRowGlobalSharpness", "RiemannExteriorCompression", "RiemannAlternativeMultiplicity", "RiemannArithmeticSlopes", "RiemannArithmeticDirac", "RiemannHeckeSpectralDecomposition", "RiemannArithmeticQuasiHermitian", "RiemannAdelicMetricRigidity", "RiemannArithmeticCapacity", "RiemannCoefficientCorrespondence", "RiemannRankSensitiveEvaluation", "RiemannCMIndependentHeight", "RiemannPairedNonvanishingCompression", "RiemannHurwitzSharpness", "RiemannPrimeCircleSelector", "RiemannCommonReturnSelector", "RiemannCMPartnerRamp", "RiemannFrobeniusGradedAlgebra", "RiemannNormalJetComparison", "RiemannMultiplicativeRankLifting", "RiemannArithmeticHeightDeficit", "RiemannStructuralBottlenecks", "RiemannPrimeLevelWindow", "RiemannLocalColength", "RiemannSelfPartnerHecke", "RiemannPrimeCircleOrbit", "RiemannPrimeCircleProduct", "RiemannPrimeCirclePhase", "RiemannFrobeniusQuaternion", "RiemannFrobeniusDeformation", "RiemannNonmaximalCMTheta", "RiemannChargedSchurCosts", "RiemannPadicLocalFlattening", "RiemannPrimeGear", "RiemannPrimeGearResidues", "RiemannGearTheta", "RiemannResidualFourier", "RiemannIntrinsicFrobenius"]
 
 [[require]]
 name = "mathlib"
@@ -146,3 +146,6 @@ name = "RiemannGearTheta"
 
 [[lean_lib]]
 name = "RiemannResidualFourier"
+
+[[lean_lib]]
+name = "RiemannIntrinsicFrobenius"

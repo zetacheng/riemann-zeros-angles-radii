@@ -1,0 +1,14 @@
+# The charged functional under a coordinate change
+
+Fix \(B\). For a strict integral one-variable \(H\), composition \(C_H f=f(H)\) has finite lower unitriangular matrix \(C_{ij}=[w^i]H(w)^j\) for coefficients through degree \(B\); inverse \(C_{H^{-1}}\) is integral. In derivative coordinates the entries are \(i!C_{ij}/j!\). These are integral: expand \(H=\sum h_s w^s\) and group the \(j\) factors by multiplicities \(r_s\). The quotient \(i!/\prod r_s!(s!)^{r_s}\) counts set partitions with these block sizes, and the remaining factors are \(\prod(s!h_s)^{r_s}\). The componentwise multivariate version follows by taking products for each coordinate. These integral filtration-preserving transformations generally mix degrees.
+
+If \(x'=C_H x\) is the series in the altered convention, the exact old target row in that convention is \(w C_{H^{-1}}\). For a homogeneous coefficient row \(w_\alpha=(P_{\rm det})_\alpha\alpha!\) of total degree \(B\), its transformed entry at \(\beta\) is
+\[
+ \sum_{|\alpha|=B}(P_{\rm det})_\alpha\alpha!\,
+  [\mathbf z^\alpha]\prod_i (H_i^{-1}(z_i))^{\beta_i}.
+\]
+The top graded contribution is the original one, but lower-degree entries are generally present. For instance with \(H=z+h z^q\) and a target \(q![z^q]\), the transformed row adds \(-q!h\) at the linear coefficient. A basis change alone leaves the ideal of the whole row invariant. Its per-coordinate precision profile can change. Returning to the scaled or multi-variable chart also requires its actual linear scaling, which was not included in this strict transition calculation.
+
+The charged substitution in `Count.lean:207,367,583–625` is linear in the variables, with integral new directions from `NullFrames.lean:342–409`, specific marked and conjugate slots, and determinant and row-charge scalars. Composition with a nonlinear \(H\) generally gives a nonlinear substitution, so the pinned chain-rule theorem cannot be re-used with the same test polynomial. With the full induced test the original scalar pairing is identical. No new cost reduction, colength or permitted observation follows simply by simplifying \(g\).
+
+At fixed source chart the higher residual depends on the curve and the scaling, independently of the admitted \(f\). The pinned `Vacuum/StandardDataProducts.lean:476` identity resolution and `Vacuum/Divisibility.lean:186–211` keep the actual integral factor. M2 freedom and the prescribed M3 image remain distinct. The one-curve counterexample neither imposes a restriction on M3 nor supplies an M3 example. The local Count bound \(\gamma_pB-v_p(\pi_p)D-L_{\rm det}\) and inert replacement threshold \(b_*+1/(p-1)\) therefore retain their reviewed scopes. There is no improvement to pass through marked-prime, collision, archimedean, rank/colength or reciprocal-volume estimates.

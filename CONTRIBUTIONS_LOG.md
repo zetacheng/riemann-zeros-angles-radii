@@ -656,3 +656,12 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 483 | Claude | Independent review handoff. | Round 126 findings remain in entry 478. Round 127 findings are in entry 484. |
 | 484 | Claude | [Independent review of Round 127](explorations/review-round127.md). | Passed with no mathematical error. Checked the degree-q coefficient directly against `exists_rescale_piPrime_formalParam_eq` and `exists_scaled_formalParam`. An independent exact toy recursion (p=3, q=9) gives first error valuations (8,1,1), which confirms that the exact valuation q−1 holds only for the first coefficient. Checked the even–odd identities, ambiguity lengths, non-split example, factorial-mixing example and cited source names. Lean: 681 standard-axiom reports on the raw log of run 46932216695 (head 81c3c65), no sorryAx; scripts pass in a separate worktree. Recommended no further transport or encoding rounds at the M3 interface. Basis invariance (Round 126) and the non-circular criterion (Round 127) mean the missing residue relation must be new arithmetic input. Proposed instead v50 integration, an actual M3 falsification computation, or a source-level Hecke-congruence question. PR left unmerged pending authorization. |
 | 485 | Zeta Cheng (author) | Authorized the merge of PR #17 (Round 127). | After Claude's independent review (entry 484). |
+
+## Round 128 — Higher-order CM residual coefficients
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 486 | Zeta Cheng (author) | Prior Prime Gear and residual-connection directions preserved. | Carry arithmetic is returned to the intrinsic coefficient recursion without reassigning the author's earlier concepts. |
+| 487 | ChatGPT | Formulation of the higher-order coefficient investigation. | Proposed studying the exact recursion, Frobenius and Lubin–Tate comparisons, coordinate invariance, carries and transfer to the actual theta exponent. |
+| 488 | Codex | Pinned source audit, independent proofs, exact computations and Lean verification. | Proved the double relative Frobenius consequence over the pin's coefficient quotient and the depth-two parameter floor. Computed exact values and a depth-one one-curve theta remainder in genuine CM-\(-7\) charts. The comparison gives no M3 witness or RH gain. |
+| 489 | Claude | Independent review handoff. | Round 127 findings are recorded in entry 484. Round 128 findings are pending. |

@@ -1,0 +1,9 @@
+# The sparse normalized comparison model
+
+For \(g_{\rm sp}=pw+b_1w^q\) with a unit \(b_1\), the normalization \(\varpi^{q-1}=-p/b_1\) gives \(A_{\rm sp}=w-w^q\). The unit recursion uniquely specifies \(Y_{\rm sp}\) with integral coefficients and
+\[
+ E_{\rm sp}=Y_{\rm sp}(pz)/p-z,\qquad e_i^{\rm sp}=p^{im}y_i^{\rm sp}.
+\]
+Hence \(v_p(e_i^{\rm sp})=im+v_p(y_i^{\rm sp})\ge im\), with the convention \(+\infty\) at zero. Modulo \(p\), the unique solution in positive-degree series is \(\sum_{j\ge0}z^{q^j}\). Thus \(y_i^{\rm sp}\) is a unit exactly when \(n_i\) is a power \(q^j\), and otherwise \(v_p(y_i^{\rm sp})\ge1\) with the carry recurrence supplying further termwise bounds. For example \(v_p(y_2^{\rm sp})=2\) from \(q y_1/(1-u_2)\). At higher indices several carry terms can compete; the exact recursion, rather than a uniform equality, computes their valuations. The infinite lower Newton polygon for \(E_{\rm sp}\) is the line of slope one starting at \((q,q-1)\): all support points are above it and there are infinitely many exact contacts at \(q^j\). For a weighted Gauss valuation \(\inf_n(v_p(c_n)+sn)\) with \(s\ge0\), the sparse first point therefore gives \(q-1+qs\). The actual pinned residual has the weaker certified bound \(\min(q-1+qs,2+(2q-1)s)\).
+
+The genuine factorization gives \(a_i\in p^2R\) for \(i\ge2\), so induction on the exact coefficient recursion yields \(Y\equiv Y_{\rm sp}\pmod{p^2}\), and \(E\equiv E_{\rm sp}\pmod{p^2}\). Both strict inverses are integral, so composing their difference proves \(Y^{-1}\equiv Y_{\rm sp}^{-1}\pmod{p^2}\). This is a coefficientwise comparison of scaled parameters, with no claim that the source theta or its jet is the sparse one. Integral strict conjugation in the genuine \(d=7\) example is a separate [Lubin–Tate comparison](lubin-tate-coordinate-comparison.md).

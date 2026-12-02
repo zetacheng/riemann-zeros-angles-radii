@@ -341,3 +341,9 @@ The Round 122 amendment verifies a narrower sufficient homogeneous pairing inter
 [Report](round128-higher-order-cm-residuals.md) · [Review decisions](round128-research-decision.md). Double relative Frobenius modulo \(p\) and the pinned CM chart support force \(b_2\in pR\), giving \(E\in p^2R[[z]]\). Exact CM-\(-7\) calculations and coordinate-change formulas separate this parameter estimate from stronger proposed theta transfer. The genuine one-curve exponent has a logarithmic remainder of depth one in four sampled inert charts. No stronger charged or global bound follows. T3 and S2 are retained.
 
 **Round 128 review.** [Claude's independent review](review-round128.md) passed it with no mathematical error and independently reproduced every CM(−7) table. It endorses the p² floor (B) and the one-curve counterexample (D). It recommends a direct computation of the logarithmic correction V next.
+
+## Round 129 — Intrinsic arithmetic decomposition
+
+[Round report](round129-intrinsic-arithmetic-decomposition.md) · [Decisions and review](round129-research-decision.md). Extract the exact inert formal-group and logarithmic channels directly from the pinned theta-log congruence. The CM-\(-7\) rows separate the channels and explain the extra \(p=17\) steps by residue cancellation. At the source resolution the first log layer is \(p\eta\Gamma_1^p\bmod p^2\); actual charged directions give the extra precision and a finite-degree reconstructed comparison. The polynomial test selects one multidegree. Higher layers and the admitted image do not give a stronger Count or global bound. T3 and S2 remain in force.
+
+**Round 129 review.** [Claude's independent review](review-round129.md) passed it with no mathematical error and independently reproduced the two-channel decomposition and the p=17 table. It recommends v50 integration of Rounds 125–129 before any further round.

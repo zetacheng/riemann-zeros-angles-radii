@@ -19,6 +19,13 @@ New Part XIII, *Transport, Residuals and the Automorphic Interface*, from Rounds
 
 The abstract, introduction, conclusion, limitations (new item xiv), author contributions (items 25–27), acknowledgement, change notes and references are updated. Earlier text is unchanged; T3 and S2 are retained; the standalone note and validation outputs are unchanged. v49 (source, PDF and its four section files) is preserved in `history/v49/`.
 
+**Revision after ChatGPT's review of PR #20 (2 December 2026).** The changes are listed point by point in [v50-review-response](../explorations/v50-review-response.md):
+- normalized and unnormalized Fourier matrices are now distinguished throughout;
+- the odd-order argument no longer uses an inverse of the parity operator;
+- the functional criterion is stated with discrete value-group levels;
+- the M3 conclusion is narrowed to the methods tested;
+- the depth-one statements are limited to four of the five primes, with the exception at 17 kept.
+
 ## v48 to v49
 
 Added Part XII, *Prime Circles, Isogeny Transport and the Local Count Interface*, from Rounds 116–124 (new file `sections/frameworks_v49.tex`, Table 21). Section 49 presents Zeta Cheng's Prime Circles framework (common-origin circles, Prime Gears, congruence vectors) as a separately identifiable line of work, with its classical equivalents, the Brun range and the parity barrier. Section 50 reduces the quaternion and isogeny-transport programme to its standalone results (normalization, zero scalar correction T3, jet costs, the intrinsic Sym^k(df) cost, sharp logarithm radii), with a pointer to the standalone note. Section 51 records the exact count at the `Count` interface, the carry and precision bounds, the alternating criterion and the M2 family, keeping the local hypotheses separate from the automorphic image (M3). The abstract, introduction, conclusion, limitations (new item xiii), author contributions (items 21–24), acknowledgement, change notes and references are updated. Earlier text is unchanged. T3 and S2 are retained; the standalone note is unchanged.

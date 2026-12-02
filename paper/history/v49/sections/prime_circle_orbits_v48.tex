@@ -1,0 +1,58 @@
+\subsection{Prime Circles, Quotient Congruence and Frobenius Orbit Operators}
+\label{sec:prime-circle-orbits}
+
+\paragraph{Author-originated insight.}
+Zeta Cheng proposed interpreting the quotient congruence of Frobenius partners through his original Prime Circles framework, using a fixed relative vector connecting designated positions across modular circles \cite{AuthorPrimeCircles115}. The concept and its geometric interpretation are the author's. ChatGPT developed the distinction between residue and orbit angles, the cyclic shift, parity and Fourier-mode pairing, and the nonlinear weighted coupling below. Codex checked the mathematics and source, implemented the manuscript, and verified the finite tests and Lean model. Claude independently reviewed the arithmetic reconstruction in earlier rounds and identified the checks on base-point consistency and exponent asymmetry.
+
+\subsubsection*{Residue circles and orbit angles}
+For integers \(n\) and \(q>0\) set
+\[
+ \theta_q(n)=2\pi n/q\bmod 2\pi,\qquad \Phi_q(n)=\exp(2\pi i n/q).
+\]
+Then \(\Phi_q(n)=\Phi_q(n')\) precisely when \(n\equiv n'\bmod q\). This parametrizes the additive residue circle. The multiplicative units \(G_i=(\Z/q_i\Z)^\times\) act on themselves by multiplication. Their images on the residue circle are labels, with multiplication of the labels represented in residue coordinates by multiplication of the residue indices. For \(d_q=q_1/q_0\), reduction \(\pi\) and the degree-\(d_q\) circle map commute:
+\[
+ \Phi_{q_0}(\pi(\tau))=\Phi_{q_1}(\tau)^{d_q}.
+\]
+For order one, \(\pi(u)=1\). Figure~\ref{fig:anatomy-covering} shows the covering. Thus \(\Phi_{q_0}(u^e\tau)=\Phi_{q_0}(\tau)\), with distinct full-circle labels for the actual odd steps. The angular state difference in the product of the two circles is
+\[
+ \begin{pmatrix}0\\ 2\pi\tau(u^e-1)/q_1\end{pmatrix}\pmod{2\pi}.
+\]
+It is well defined on the torus and generally depends on \(\tau\) upstairs. The fixed structure is the transformation rule. A fixed displacement arises on the \emph{orbit circle}: if \(\tau_j=u^j\tau_0\), \(n=\mathrm{ord}(u)\), set \(\phi_j=2\pi j/n\). The relative orbit angle \(\phi_{j+e}-\phi_j=2\pi e/n\bmod 2\pi\) is independent of the starting \(j\). Changing the base point changes the angle origin. The size of the step depends on \(p\) and the level.
+
+For a chain \(q_i\mid q_j\mid q_k\), the reductions satisfy \(\pi_{ik}=\pi_{ij}\circ\pi_{jk}\) when indices denote lower and upper moduli. As the image of a unit has order dividing the unit's order, \(n_i\mid n_j\mid n_k\) for the projected orders. Taking compatible base points, the orbit index reduces modulo the lower order, and the induced circle covering raises a phase to the ratio of the orders. These are finite identities.
+
+\anatomyCoveringFigure
+
+\subsubsection*{Shift, parity and finite spectrum}
+\begin{proposition}\label{prop:anatomy-parity}
+On \(\ell^2(\Z/n\Z)\), \(Uf(j)=f(j-1)\) is unitary with \(U^n=I\). For even \(n\), \(Pf(j)=(-1)^j f(j)\) is a self-adjoint involution and
+\[
+ PU^e=(-1)^eU^eP,\qquad
+ P_+U^eP_+=P_-U^eP_-=0\quad(e\text{ odd}),\qquad P_\pm=(I\pm P)/2 .
+\]
+With \(\omega=\exp(2\pi i/n)\), \(f_k(j)=n^{-1/2}\omega^{-kj}\) gives an orthonormal eigenbasis with \(Uf_k=\omega^kf_k\) and \(Pf_k=f_{k+n/2}\).
+\end{proposition}
+\begin{proof}
+The shift permutes the point basis by \(\delta_j\mapsto\delta_{j+1}\) and preserves the counting inner product. The wrap at the end of the cycle has consistent parity because \(n\) is even. At \(j\), \(PU^ef\) and \(U^ePf\) differ by the factor \((-1)^e\), proving the first formula and the zero diagonal blocks for odd \(e\). Even \(e\) preserves each parity subspace. A geometric sum gives orthonormality of the characters, and direct substitution gives the eigenvalue and parity formulas. In particular \(PU=-UP\).
+\end{proof}
+
+Starting the orbit at \(u^r\tau_0\) replaces \(P\), expressed on the original labels, by \((-1)^rP\). To realize a fixed full mark, choose a base point inducing the chosen member of each relevant conjugate pair, so the even side is marked. In the actual order-one \(a\)-place case the pinned orbit lemma gives exactly one orbit for the two fibres of each pair. More generally the \(a\)-place orbit for an odd \(o_0\) uses step \(u^{o_0}\). If a representation uses several orbits for the same finite pair, all even orientations must induce the same chosen prime. A simultaneous global choice is possible by orienting each orbit using the chosen finite prime. Independently flipping one orbit of the same pair would not encode one full mark. The projectors \(P_\pm\) encode labels only. \(H_{\mathfrak l}\) acts on the integral automorphic source by neighbor sums and degree-dependent matrices. No intertwiner between these domains is established.
+
+\subsubsection*{The weighted nonlinear coupling}
+For each orbit \(\mathcal O\), reindex the independent variables by \(z_{\mathcal O,j,i}\). Let \(F_e\) act coordinatewise by \((F_e(z_i))_j=z_{j,i}^{p^e}\). At the inert layers the following identity uses the previously fixed shift direction.
+\begin{equation}\label{eq:anatomy-weighted}
+ \boxed{\displaystyle \Gamma_e(z)=\sum_{\mathcal O,i}F_e(z_i)^T U_{\mathcal O}^{-e}z_i .}
+\end{equation}
+Figure~\ref{fig:anatomy-weight} displays one term. Each summand pairs \(z_{j,i}^{p^e}\) with \(z_{j+e,i}\). Ordinary transpose preserves the monomial, with no complex conjugation. \(F_e\) is a polynomial map in characteristic zero and fails additivity in general. Frobenius additivity holds on reduction in characteristic \(p\). For odd \(e\) and \(z_{i,\pm}=P_\pm z_i\), \eqref{eq:anatomy-weighted} becomes
+\[
+ \sum_{\mathcal O,i}\bigl(F_e(z_{i,+})^T U_{\mathcal O}^{-e}z_{i,-}
+                     +F_e(z_{i,-})^T U_{\mathcal O}^{-e}z_{i,+}\bigr).
+\]
+The support sets for \(+\) and \(-\) are disjoint, so splitting a vector by the coordinate mask gives the formula even in characteristic zero. No actual variables are identified. Substituting \eqref{eq:anatomy-weighted} into \eqref{eq:anatomy-normal} raises the \emph{entire sum} to each \(p^j\)-th power. All characteristic-zero mixed terms, coefficient valuations and the integral factor are retained. The original derivative truncation is still in the indexed variables because this is a reindexing and a polynomial identity. Fourier diagonalization, used only to calculate the finite shift spectrum, supplies no preservation theorem for the integral jet filtration.
+
+At the first odd layer the degree-\(p+1\) exponent has unit-coefficient mixed monomials, with exponent \(p\) on one coordinate and \(1\) on another. This precludes a coordinatewise factorization in \(z_{\tau,i}^{p+1}\), even modulo \(p\). The factorization seen on a collapsed orbit identifies variables and loses the original jets. The finite spectrum in Proposition~\ref{prop:anatomy-parity} consists of roots of unity, with the algebraic pairing \(\lambda\leftrightarrow-\lambda\). It has no established connection to the Riemann-zero spectrum or to a self-adjoint realization in the original \(E_8\) programme. The bridge remains S2.
+
+\anatomyWeightFigure
+
+\subsection{Established mechanisms and remaining dependencies}
+The arithmetic reconstruction traces the signed, character-weighted long remainder through theta divisibility, carrying, rank, reciprocal height and the final product formula. Structural explanations established here include the quotient versus full-orbit distinction, the parity covering of all odd collision layers and the selective effect of the depth-weighted neighbors. The orbit-operator presentation is an exact algebraic reformulation. It supplies no substitute for the charged matrix-jet theorem, edge colength, transfer, short source span, target rank or reciprocal height theorems. The partial scalar substitution of Round~113 applies on its proved subclass and retains the jet theorem. The signed zero exclusion still needs the original analytic reduction and nonvanishing selection. The marked Hecke simplification route is closed, and the independent spectral identification remains open.

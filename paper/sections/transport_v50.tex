@@ -1,0 +1,142 @@
+\part{Transport, Residuals and the Automorphic Interface}\label{part:transport}
+
+This part records Rounds~125--129. Round~124 (Section~\ref{sec:countlocal}) had shown that the local hypotheses of the \texttt{Count} theorem do not force cancellation in the leading charged pairing, so any further gain must come from the actual automorphic image (model M3). Rounds~125--129 looked for such a gain along four lines: a Heisenberg and Fourier transport of the author's gear coordinates (Section~\ref{sec:heisenberg}), a reversible residual transport (Section~\ref{sec:residual}), intrinsic Frobenius residuals of the pinned formal parameter (Section~\ref{sec:intrinsic}), and an exact decomposition of the theta exponent tested on an actual CM curve (Section~\ref{sec:channels}). Each produced exact results and a precise obstruction. None produced a residue relation on the actual charged image, and Section~\ref{sec:m3status} states what the rounds together show about the interface.
+
+\paragraph{Attribution.} The research directions of these rounds are Zeta Cheng's. They are recorded as author-originated in the contribution log:
+\begin{itemize}[itemsep=1pt]
+\item exponential self-preservation as a starting point for automorphic reconstruction, connected to his Prime Circles and Prime Gears (entry~467, Round~125);
+\item retaining the original signal alongside the transformed component, inspired by residual neural architectures (entry~474, Round~126);
+\item the decomposition-first methodology of studying each constituent and its interactions before reconstructing the whole theta--CM object (entry~492, Round~129).
+\end{itemize}
+His earlier Prime Circles, Prime Gear and residual-bypass concepts remain attributed to him where later rounds return to them (entries~480, 486). ChatGPT formulated the mathematics (entries 468, 475, 481, 487, 493). Codex wrote the proofs, the source audits, the exact computations and the Lean code (entries 469, 476, 482, 488, 494). Claude reviewed every round independently against the pinned source, reproduced the principal computations with separate code and audited the Lean axioms (entries 471, 478, 484, 490, 496; reviews in \cite{Reviews125to129}). Correctness of a result is not evidence of priority.
+
+\section{Heisenberg and Fourier structure at the pinned level}\label{sec:heisenberg}
+
+\subsection{The pinned one-curve basis}
+Let $C$ be the pinned CM lattice with oriented periods $\omega_1,\omega_2=\omega_1\tau$, Hermitian form $H(l,z)=(\pi/A)z\bar l$, and degree-$N$ theta sections \texttt{sections}~$N$ with twisted translations \texttt{twistedTranslate}. Write the half-characteristics of the multiplier as $e(\alpha)=\chi(\omega_1)$ and $e(-\beta)=\chi(\omega_2)$, with $\alpha,\beta\in\{0,\tfrac12\}$. With $w=z/\omega_1$, $g(w)=\exp(\pi w^2/2y)$ and
+\[
+ F_j(w)=\sum_{n\equiv j\bmod N}e\!\left(\frac{\tau(n+N\alpha)^2}{2N}+(n+N\alpha)(w+\beta)\right),
+\]
+the functions $s_j=g^NF_j$ ($j\bmod N$) form a basis of the section space, and
+\begin{gather*}
+ \texttt{twistedTranslate}(N,\omega_1a/N)\,s_j=e(\alpha a)e(aj/N)\,s_j,\\
+ \texttt{twistedTranslate}(N,\omega_2b/N)\,s_j=e(-b\beta)\,s_{j+b}.
+\end{gather*}
+On coefficient functions these are $e(\alpha a)V_a$ and $e(-b\beta)U_{-b}$, the standard Heisenberg pair. This is the classical level-$N$ theta basis with its Schr\"odinger action, applied to the actual pinned space (Round~125, Decision~B; class P2). Claude checked both identities numerically against the pinned definitions on three lattices, all four half-characteristics and $N=1,2,3,5$, with relative error at most $10^{-14}$. The comparison is complex-linear and depends on a period basis. Its integral lift to the finite-adelic standard datum is not available.
+
+With $\mathcal Ff(y)=N^{-1/2}\sum_xe(-xy/N)f(x)$ (the negative sign is necessary), $\mathcal FU_a=V_a\mathcal F$, $\mathcal FV_b=U_{-b}\mathcal F$ and $\mathcal F^2=R$. For odd $N$ and $q(x)=s x^2/N$ with $2s\equiv1$, $(\mathcal FT_q)^3=gR$ with $|g|=1$. For even $M$ the discriminant module $\mathbb Z/M^2$ of $M\mathbb Z$ carries the Weil representation with $S_D=e(-1/8)\mathcal F_{M^2}$, $S_D^2=-iR$ and $(S_DT_D)^3=S_D^2$, and its Gauss scalar is $e(1/8)$. These are classical (P0).
+
+\subsection{Integral Fourier transport at level $p^k$}
+Let $N=p^k$, $\zeta$ a primitive $N$-th root of unity, $R$ the integers of a finite extension of $\mathbb Q_p(\zeta)$, and $M_N=(\zeta^{xy})_{x,y}$.
+
+\begin{proposition}[Round 125]\label{thm:fourierdivisors}
+The elementary divisors of $M_N$ over $R$ have normalized valuations $s_j=E_j/\varphi(N)$, $0\le j<N$, where $E_j=\sum_{d=1}^jp^{v_p(d)}$. The largest is $s_{N-1}=k$ and $\sum_js_j=Nk/2$. Every entry of $M_N$ reduces to $1$, so the reduction has rank one, and no scalar multiple of $M_N$ is unimodular.
+\end{proposition}
+\begin{proof}[Outline]
+In the monic Newton basis $P_j=\prod_{i<j}(X-\zeta^i)$, which is unitriangular over $\mathbb Z[\zeta]$, the evaluation matrix is lower triangular with diagonal $\prod_{d=1}^j(1-\zeta^d)$. Below the diagonal, the differences $x-i$ run over $j$ consecutive integers in $[1,N-1]$, which contain at least $\lfloor j/p^l\rfloor$ multiples of $p^l$. So every column has valuation at least that of its diagonal entry, and dividing by the diagonal leaves an $R$-unimodular matrix. Then $E_{N-1}=\sum_{l<k}p^l(p^{k-l}-p^{k-l-1})=k\varphi(N)$, and $M_N\overline M_N=NI$ gives the total. If $cM_N$ were unimodular we would need $v(c)\ge0$ and $v(c)\le-k$ at once.
+\end{proof}
+Inverting the standard transport from output known to precision $r+k$ recovers input to precision $r$, and no better uniformly. Recovering an individual label needs resolution up to $v(\zeta^a-\zeta^b)\le1/(p-1)$, which is a separate cost. The cyclotomic torsion scale $v(1-\zeta_{p^k})=1/\varphi(p^k)$ never equals the pinned height-two scale $\rho=1/(p^2-1)$, since their ratio is $(p+1)/p^{k-1}$.
+
+\paragraph{Parity.} The Frobenius parity operator of Section~\ref{sec:prime-circle-orbits} anticommutes with a place shift of even order. A gear shift $U$ of odd order $N$ cannot anticommute with a nonzero operator $P$ when $2$ is invertible: $PU^NP^{-1}=(-U)^N=-I$ contradicts $U^N=I$. So the two cannot be identified directly (Lean: \texttt{no\_odd\_shift\_anticommutation}).
+
+\paragraph{The level dichotomy.} At a level $\ell$ prime to $p$, $|\det\mathcal F_\ell|^2=\ell^\ell$ is a $p$-adic unit, so the transport is unimodular. It is integral but valuation-neutral: it preserves the lattice and cannot create a residue relation on a fixed image. At level $p^k$, on the standard lattice, the transport loses exactly $k$ (Proposition~\ref{thm:fourierdivisors}), in line with the classical fact that level-$N$ theta structures exist over $\mathbb Z[1/N]$. The supersingular reduction has infinitesimal $p$-torsion. Round~126 qualified this statement. The group generated by $\mathcal F$, the quadratic phases and the Heisenberg operators is finite: conjugation maps it to the finite group of automorphisms of the Heisenberg group, and by Schur's lemma the kernel consists of scalars of bounded order. Hence the sum of the translates of $R^N$ is a lattice $\Lambda$ on which the whole group acts integrally. It is not the standard lattice, and $R^N+\mathcal FR^N$ already has normalized length $\sum_j(k/2-s_j)_+$ over $R^N$. The obstruction is therefore to the standard Schr\"odinger action on the standard lattice. A non-standard stable lattice would still need a proven comparison with the pinned datum.
+
+\section{Residual transport and a functional precision criterion}\label{sec:residual}
+Round~126 tested the author's residual proposal. Let $A_\lambda=I+\lambda M_N$ with $\lambda\in R$. Modulo the maximal ideal, $\overline M_N=J$ is the all-ones matrix and $J^2=NJ=0$, so $\det\overline A_\lambda=1$. Hence $A_\lambda$ and $A_\lambda^{-1}$ preserve $R^N$ and every $I_hR^N$, also at $p=2$. Explicitly, $M_N^2=NP$ (with $P$ the reversal), $M_N^4=N^2I$, and
+\[
+ A_\lambda^{-1}=\frac{I-\lambda M_N+\lambda^2NP-\lambda^3NM_NP}{1-\lambda^4N^2}.
+\]
+The graph $x\mapsto(x,M_Nx)$ is likewise reversible and preserves the paired Heisenberg action. In exact arithmetic $A_\lambda x$ and $x$ carry the same information, because $A_\lambda$ is unimodular. The bypass avoids the Fourier loss only by keeping $x$, and it adds no information. In neural networks residual connections help optimization; here their analogue is an invertible shear.
+
+From the Fourier output alone the loss returns. For $q>0$, $M_N\bmod I_q$ has a nonzero kernel, so neither $A_\lambda x$ nor $(x,M_Nx)$ can be recovered from $M_Nx\bmod I_q$ on all of $R^N$. A single functional can need less.
+
+\begin{proposition}[functional precision; Round 126]\label{prop:functional}
+Let $M=LDU$ be a Smith decomposition over $R$ with $s_j=v_p(D_{jj})$, let $w$ be an integral row and $v_j=v_p((wU^{-1})_j)$. Then $wx\bmod I_h$ is determined by $Mx\bmod I_q$ for all $x\in R^N$ exactly when $q\ge h+s_j-v_j$ for every $j$ with $v_j<h$.
+\end{proposition}
+\begin{proof}[Outline]
+If $M(x-x')\in I_qR^N$, then $z=U(x-x')$ satisfies $v(z_j)\ge\max(0,q-s_j)$, and every such $z$ occurs. The ultrametric minimum of $w(x-x')=\sum_j(wU^{-1})_jz_j$ is attained at one coordinate.
+\end{proof}
+Claude tested the criterion by exhaustive enumeration over $\mathbb Z_3$ with $s=(0,1,2)$: 72 cases, no mismatch. It is the test any future charged-to-Fourier map would have to pass, using the valuations $v_j$ of the actual charged row. That row is not known. A non-central element $\xi U_aV_b$ commutes with $M_N$ exactly for the half-turn $a=b=N/2$ when $4\mid N$.
+
+\section{Intrinsic Frobenius residuals of the formal parameter}\label{sec:intrinsic}
+Rounds~127 and~128 turned from external transports to the pinned formal parameter. In the inert case ($\pi=p$, $q=p^2$, $m=q-1$) the source writes $T(pz)=g(T(z))$ with $g(w)=pw+\sum_{i\ge1}b_iw^{1+im}$ and $b_1$ a unit, normalizes $\varpi^m=-p/b_1$, $Y=T(\varpi z)/\varpi$, and proves $Y(pz)/p=Y-Y^q+\sum_{j\ge2}a_jY^{1+jm}$ with $a_j=b_j(-1/b_1)^jp^{j-1}$ (\texttt{exists\_rescale\_piPrime\_formalParam\_eq}, \texttt{exists\_scaled\_formalParam}).
+
+\begin{proposition}[Rounds 127--128]\label{prop:pfloor}
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item The series $Y-Y^q-z$ vanishes below degree $q$, and its degree-$q$ coefficient is $p^{q-1}/(1-p^{q-1})$, of valuation exactly $q-1$.
+\item The reduction of $g$ modulo $p$ lies in $(R/pR)[[w^{p^2}]]$. Hence $b_i\in pR$ unless $i\equiv1\bmod q$.
+\item Consequently $Y-Y^q-z\in p^2R[[z]]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Outline]
+(a) Compare coefficients of $z^q$: $p^{q-1}y_q=y_q-1$. (b) For a homomorphism $f$ of one-dimensional formal group laws over the characteristic-$p$ ring $R/pR$, differentiating $f(F(x,y))=G(f(x),f(y))$ in $y$ at $0$ gives $f'(x)\partial_2F(x,0)=\partial_2G(f(x),0)f'(0)$. So $f'(0)=0$ forces $f'=0$ and $f=h(x^p)$, with $h$ a homomorphism from the Frobenius twist. This uses only that integers prime to $p$ are units, not that the ring is reduced. Since $[w^p]\bar g=0$ by the support, the argument applies twice. The identification of $g$ with $[p]$ on an integral formal group law uses the smooth integral chart at the $2$-torsion point and the strict integral transition to $T$. (c) The coefficients of $Y(pz)/p-z$ are $p^{n-1}y_n$ with $n\ge q$, and each $a_j\in p^2R$.
+\end{proof}
+Beyond the first coefficient the valuations depend on the chart: an admissible strict change $w+hw^{1+2m}$ can lower the second residual to valuation $2$ (from the sparse chart) or raise it to valuation $2q$. The floor $p^2$ is sharp within that enlarged class. The degree-$q$ result and the $p^2$ floor concern the formal parameter only. The theta exponent and the integral factor are separate objects in the source.
+
+\paragraph{The non-circular criterion.} Round~127 also made precise when an extra observation can help. For an observation map $B$, a target functional $\ell_H$ is determined on the joint fibres exactly when $\ker T_Q\cap\ker B\subseteq\ker\ell_H$. The exact ambiguity is the quotient module $\ker T_Q/(\ker T_Q\cap\ker\ell_H)$ (Lean: \texttt{functionalAmbiguityEquiv}). An observation that is a function of the same data cannot change this quotient.
+
+\section{The theta exponent on an actual CM curve}\label{sec:channels}
+
+\subsection{Two exact channels}
+Let $L=-\log\theta$, let $k=p+1$, and let $L^\flat$ be its part in degrees $k\bmod m$. The source exponent is $\Xi=-c_\varpi^{-1}L^\flat(\varpi z)$ with $c_\varpi=\varpi^k/p$ (\texttt{exponentSeries}). The pinned Frobenius identity $qL(z)-L(pz)=pH(T(z))$, with $H$ integral, gives after projection $H^\flat(w)=\ell w^k+w^{k+m}G'(w)$. With $V=G'(\varpi Y)$, $\lambda=-\ell$ and $D_n=1-p^{n-2}$, one has, exactly and before any reduction,
+\begin{equation}\label{eq:twochannels}
+ D_n\Xi_n=\lambda[Y^k]_n-\varpi^m[Y^{k+m}V]_n\qquad(n=k+im).
+\end{equation}
+This splits $\Xi$ into a formal-group channel $\Xi_{\rm FG}=\lambda[Y^k]_n/D_n$ and a logarithmic channel $\Xi_{\log}\in pz^{k+m}R[[z]]$ (Round~129). The two channels have the same tame character and the same parity under elliptic negation, so character and parity projections cannot separate them. In the inert case no integral Frobenius eigensplitting is available either: for $Fe_1=e_2$, $Fe_2=-pe_1$ the projector has a coefficient of valuation $-\tfrac12$.
+
+\subsection{Exact data for the CM curve of discriminant $-7$}
+Rounds~128 and~129 computed these objects exactly on $y^2=x^3-35x-98$ ($j=-3375$, CM by $\mathcal O_{\mathbb Q(\sqrt{-7})}$), with 2-torsion point $(7,0)$. Its normalization $v^2=r+ar^2+r^3$, $a^2=63/16$, is of the pinned type. Claude reproduced every entry of Table~\ref{tab:cm7} with independent exact rational code, which solves for $b_i$ and $H^\flat$ by a different route.
+
+\begin{table}[ht]
+\centering\small
+\caption{Exact valuations for the CM curve of discriminant $-7$ (Rounds~128--129, independently reproduced). The parameter residual is $e_i=[z^{1+im}](Y-Y^q-z)$, $i=1,\dots,5$. The remainder is $(\Xi-\lambda Y^k)$ at degrees $k+im$, $i=0,1,2$. The logarithmic channel and $V$ are those of \eqref{eq:twochannels}.}\label{tab:cm7}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$p$ & $v(b_1,\dots,b_5)$ & $v(e_1,\dots,e_5)$ & $v(\Xi-\lambda Y^k)$ & $v(\Xi_{\log})$ & $v(V_0),v(V_m)$\\
+\midrule
+3 & 0,3,2,2,2 & 8,4,4,5,4 & 2,1,2 & $\infty$,1,2 & 0,2\\
+5 & 0,3,2,1,2 & 24,4,4,4,4 & 4,1,2 & $\infty$,1,2 & 0,2\\
+13 & 0,3,2,1,2 & 168,4,4,4,4 & 12,1,2 & $\infty$,1,2 & 0,2\\
+17 & 0,4,3,1,1 & 288,5,5,4,4 & 16,2,4 & $\infty$,2,4 & 1,2\\
+19 & 0,3,2,1,1 & 360,4,4,4,4 & 18,1,2 & $\infty$,1,2 & 0,2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three conclusions follow.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{A counterexample.} The parameter residual is highly divisible (at $p=13$: $168,4,4,4,4$), yet the theta remainder has depth one at $i=1$ for $p=3,5,13,19$. Its first coefficient fixes the comparison scalar modulo $p^2$, so no choice of scalar improves the whole congruence to depth two. A stronger parameter estimate does not transfer to the exponent comparison; the remainder comes from the logarithmic channel. This is a one-curve counterexample for the pinned exponent decomposition. It says nothing about other decompositions, and nothing about M3.
+\item \emph{The prime $17$.} At $p=17$, $V_0\in pR$. Equivalently, $\Xi_{n_1}\equiv\lambda k/((1-p^m)D_{n_1})\bmod p^2$ with $n_1=p(p+1)$, which holds only at $17$ among the five primes. A second cancellation, in $n_1y_1V_0+V_m$, gives valuation $4$ in the next logarithmic coefficient. If residues were random, at least one such prime among these five would occur with probability about $0.56$, so no structural explanation is suggested and none is claimed.
+\item \emph{Scope.} The curve of Round~124, $d=230999$, was not computed, and no M3 witness was evaluated.
+\end{enumerate}
+
+\subsection{Suppression of the first logarithmic layer}
+In degree $n_1$ the resolved logarithmic exponent is $p\eta\sum_jm_jL_j^{n_1}$, with $\eta=(\Xi_{\log})_{n_1}/p$, integral dagger forms $L_j$ and integer multiplicities $m_j$ from the identity resolution. The source congruence $\sum_jm_jL_j^{p+1}\equiv\Gamma_1\bmod p$, Frobenius on $(R/pR)[\mathbf z]$ and $m_j^p\equiv m_j$ give
+\[
+ p\eta\sum_jm_jL_j^{n_1}\equiv p\eta\,\Gamma_1^p\pmod{p^2}.
+\]
+After the actual charged substitution, $\Gamma_1(Z)\equiv0\bmod p$ (the pinned charge congruence in \texttt{Count.lean}, line~338), so the layer lies in $p^2$. Write $F_{\rm dir}$ for the directional product and $F_{\rm omit}=F_{\rm dir}\exp(-c_\varpi L)$. For $B<n_2=k+2m$, omitting the logarithmic channel changes the pairing by valuation at least $b_*+1+1/(p-1)$. The same bound holds for omitting the first layer alone at any $B$. This compares different representatives. It does not improve the absolute valuation of $S$ or the comparison with $S_W$ of Section~\ref{sec:countlocal}. It also reuses the partner congruence that Theorem~A already applies to the formal-group channel, and it stops at $n_2\equiv-1\bmod p$, which is not a Frobenius power.
+
+\section{Status of the automorphic interface}\label{sec:m3status}
+Rounds~124--129 approached the M3 interface with six devices: alternating residues, Heisenberg and Weil structure, residual and graph encodings, intrinsic Frobenius residuals, functional quotients, and an exact channel decomposition on an actual curve. Two results explain why none of them produced the missing relation:
+\begin{itemize}[itemsep=1pt]
+\item elementary divisors and fibre structure are invariant under unimodular change of basis (Section~\ref{sec:residual});
+\item an observation helps only when its kernel lies in that of the charged functional (Section~\ref{sec:intrinsic}).
+\end{itemize}
+For a fixed admitted datum the charged pairing $S$ is a definite number, and reparametrizing, encoding or re-representing the same data cannot change its valuation. A stronger long-order bound therefore needs new arithmetic information about the actual charged image. One example is a congruence among the Hecke coefficients of the standard datum that survives the charged substitution in degree $B$. This summarizes the evidence of these rounds. It is not a theorem that no such relation exists, and whether one exists is open. The local \texttt{Count} bound $\gamma_pB-v_p(\pi_p)D-L_{\rm det}$, the inert precision threshold $b_*+1/(p-1)$ and the long-order budget of Part~\ref{part:anatomy} are unchanged.
+
+\begin{table}[ht]
+\centering\small
+\caption{Status of the lines of Rounds~125--129 (classes as in Table~\ref{tab:frameworks}).}\label{tab:transport}
+\begin{tabular}{@{}p{3.4cm}p{4.6cm}p{1.1cm}p{4.9cm}@{}}
+\toprule
+Line & Preserved results & Class & Status and reopening condition\\
+\midrule
+Heisenberg and Fourier transport (125--126) & pinned basis, elementary divisors, parity obstruction, stable lattice & P0--P2 & suspended; an integral adelic lift or a stable lattice with a proven comparison to the pinned datum\\
+Residual transport (126) & unimodularity, exact inverse, functional criterion & P0--P1 & suspended; a charged row passing Proposition~\ref{prop:functional}\\
+Intrinsic parameter residuals (127--128) & degree-$q$ coefficient, $p^2$ floor, ambiguity quotient & P0--P2 & suspended; new information on the logarithmic correction\\
+Theta channels (128--129) & two-channel identity, CM$(-7)$ tables, counterexample, first-layer suppression & P2 & suspended; source information on higher logarithmic layers or the admitted block\\
+M3 interface (124--129) & --- & --- & open; needs new arithmetic input on the charged image\\
+\bottomrule
+\end{tabular}
+\end{table}

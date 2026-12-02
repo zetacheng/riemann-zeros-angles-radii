@@ -678,3 +678,9 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 495 | Claude | Independent review handoff | Round 128 findings remain in entry 490; Round 129 findings are in entry 496. |
 | 496 | Claude | [Independent review of Round 129](explorations/review-round129.md) | Passed with no mathematical error. Rederived the exact two-channel identity before norms. Independently recomputed H♭, V and both channels at p=3,5,13,17,19 with a separate triangular solver: the identity is exact and every table entry and residue agrees, including both p=17 cancellations. Checked the Frobenius partner congruence, the omission bound and the block structure. Lean: 692 standard-axiom reports on the raw log of PR run 46958301081, no sorryAx. Scripts: 32 pass in a separate worktree. Noted that the first-layer gain reuses the existing partner congruence, and that one exceptional prime among five is unremarkable under a random-residue heuristic (about 56%). Recommended v50 integration of Rounds 125–129 before any Round 130. PR left unmerged pending authorization. |
 | 497 | Zeta Cheng (author) | Authorized the merge of PR #19 (Round 129) and the start of v50 integration. | After Claude's independent review (entry 496). |
+
+## v50 integration — Rounds 125–129
+
+| No. | Contributor | Contribution | Details |
+| --- | --- | --- | --- |
+| 498 | Claude | Wrote the v50 review candidate (branch `v50-integration`). | New Part XIII from Rounds 125–129 and their reviews. Updated the abstract, introduction, conclusion, limitations (xiv), author contributions (25–27), acknowledgement, change notes, references and VERSION_HISTORY. Archived v49 in `paper/history/v49/`. Re-verified the p=17 row of the CM(−7) table with independent code (b, e and theta remainder). Stated the M3 conclusion as a summary of evidence, not as an impossibility theorem. Review and approval pending. |

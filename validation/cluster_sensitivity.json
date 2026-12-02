@@ -6,42 +6,42 @@
   {
    "K": 0,
    "cluster_size": 2,
-   "t_collision": -0.013041252727517355
+   "t_collision": -0.013041252728502461
   },
   {
    "K": 5,
    "cluster_size": 12,
-   "t_collision": -0.013171768579773162
+   "t_collision": -0.01317176857977322
   },
   {
    "K": 10,
    "cluster_size": 22,
-   "t_collision": -0.013181387088058452
+   "t_collision": -0.013181387152671399
   },
   {
    "K": 20,
    "cluster_size": 42,
-   "t_collision": -0.013186838891580222
+   "t_collision": -0.013186838891579504
   },
   {
    "K": 40,
    "cluster_size": 82,
-   "t_collision": -0.013189770691636803
+   "t_collision": -0.01318977145089137
   },
   {
    "K": 80,
    "cluster_size": 162,
-   "t_collision": -0.013191308444627126
+   "t_collision": -0.013191308444627773
   },
   {
    "K": 160,
    "cluster_size": 322,
-   "t_collision": -0.013192066727647063
+   "t_collision": -0.01319206672764707
   },
   {
    "K": "all",
    "cluster_size": 1200,
-   "t_collision": -0.013192543028823169
+   "t_collision": -0.01319254302882318
   }
  ],
  "tail_rate_estimate": 0.00048020366110839964,

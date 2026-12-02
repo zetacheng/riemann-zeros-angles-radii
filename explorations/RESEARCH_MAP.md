@@ -345,3 +345,5 @@ The Round 122 amendment verifies a narrower sufficient homogeneous pairing inter
 ## Round 129 — Intrinsic arithmetic decomposition
 
 [Round report](round129-intrinsic-arithmetic-decomposition.md) · [Decisions and review](round129-research-decision.md). Extract the exact inert formal-group and logarithmic channels directly from the pinned theta-log congruence. The CM-\(-7\) rows separate the channels and explain the extra \(p=17\) steps by residue cancellation. At the source resolution the first log layer is \(p\eta\Gamma_1^p\bmod p^2\); actual charged directions give the extra precision and a finite-degree reconstructed comparison. The polynomial test selects one multidegree. Higher layers and the admitted image do not give a stronger Count or global bound. T3 and S2 remain in force.
+
+**Round 129 review.** [Claude's independent review](review-round129.md) passed it with no mathematical error and independently reproduced the two-channel decomposition and the p=17 table. It recommends v50 integration of Rounds 125–129 before any further round.

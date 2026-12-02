@@ -1,0 +1,11 @@
+# Approximate annihilator descent
+
+Let \(L_i\) be integral series modules with test families \(W_i\) and \(K_i=L_i\cap\operatorname{Ann}W_i\). For an \(R\)-linear map \(Q:L_1\to L_0\), the induced map
+\[
+L_1/(K_1+I_N L_1)\longrightarrow L_0/(K_0+I_N L_0)
+\]
+exists exactly when \(Q(K_1)\subseteq K_0+I_N L_0\). This follows from the quotient universal property and \(Q(I_N L_1)\subseteq I_N L_0\). If \(Q\) is only known to have denominator loss \(D\), one instead needs an integral scaled map or sufficient extra domain precision for the domain-ideal condition. Uniform control of a family of evaluations is a separate step. For integral forms saturated as coordinate functionals, one can use the ideal in the tested quotient; mere small individual evaluations need not imply containment in its ideal multiple unless the family gives a compatible integral dual presentation. For example, \(W=\{\pi^b\operatorname{id}_R\}\) has zero annihilator and tests any input to precision \(b\), even when the input is a unit.
+
+A simple specified carrier reaches L2. In total-degree-\(M\) truncated \(R[[X,Y,Z]]\), reduce modulo \(Z-X-Y\) and \(I_N\). Substituting the same integral \(q_r\) into all variables preserves total-degree truncation and induces a map on that reduced quotient if \(N\le\delta_{q,\le M}(r)\). Conversely the relation itself forces this inequality. The calculation uses the coefficientwise binomial defect; a multiplier that acts as an invertible scalar series on the target does not change the membership test. This model covers a universal additive relation in scaled coordinates and does not identify a defining relation of a pinned Schur quotient.
+
+On the actual side, \(W_0\) is the system of paired minor and Schur tests on the original \(\mathrm{homX}\) theta data, including the transformations and marked divisibility of the pin. An appropriate \(W_1\) for the conductor-one polarized matrix endpoint is not constructed. Its degree profile, theta-lattice identification, integral annihilator and test families uniform in representative, Frobenius partner, mark and twist are missing. A reduced map constructed on independently scaled one-curve charts does not supply them. [Pinned inventory](pinned-exact-versus-approximate-compatibility.md)

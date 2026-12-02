@@ -1,0 +1,13 @@
+# Radius optimization and arithmetic accounting
+
+For an arrow with kernel radius \(h\), consider unit-linear scaling with a required relative precision \(N>0\) on all nonlinear coefficients. The exact feasible set comes from
+\[
+r\ \ge\ \sup_{k\ge2,\ a_k\ne0}\frac{N+d-v(a_k)}{k-1}, \qquad r\ge0.
+\]
+On the full ring the necessary threshold is \(r\ge h+N/(p-1)\) by degree \(p\). The proven sufficient threshold is \(r\ge h+N\). The exact optimum for \(N=0\) is \(h\). For additive errors replace \(v(a_k)\) by \(v(a_k)+\mathbf1_{k\text{ a }p\text{-power}}\) in this optimization (keep \(r\ge h\) if the map itself must be integral). For arbitrary matrix rows the degree-\(p\) scalar example in [directional defects](nonlinear-directional-defect-bounds.md) shows the necessary lower bound for a uniform relative defect estimate, without claiming that the example is a pinned direction. On any specified finite truncation take only its degrees, so an absent degree \(p\) contributes no constraint.
+
+The degree-by-degree gain from pure scaling is canceled by recovery. In particular, for the degree-\(p\) coefficient with \(v(a_p)=0\), increasing \(r\) cannot improve the precision of the corresponding restored coefficient. A bound that subtracts a worst-order recovery cost from a uniform scaled defect precision can do worse, since it treats all defect degrees as if they were the highest. That calculation cannot certify any gain beyond the exact negative control.
+
+For the exceptional nonsplit branch retain \(\ell_p=fa(\log b)^2/p\). The original full-mark gauge compares to \(2\ell_p-\mathrm{gain}\); transfer, low columns and marked surplus already enter. Relative colength for the common source is certified within \(\ell_p\dim V\) against the allowed \(2\ell_p\dim V\), but the one-place estimate \(i_\mathfrak l\le(12A_\mathfrak l/(mp)+J/(m^2f))\dim V\) is for the actual marked image with reserve. No positive **gauge** margin for a different map has been established. No additional defect is known to land in the original reserve on that carrier. These facts do not convert a normalized derivative determinant into a gauge or colength allocation. [Full prior budget audit](actual-arithmetic-loss-allocation.md)
+
+The Round 121 stress test is still valid for a full ordinary cutoff \(M=a\) repeated once per lift before reserve. The chart calculations here add no assertion that all those degrees are required on a square charged lattice. The actual optimization would need the common endpoint map, charged graded multiplicities, allowed representative weights and a proved precision comparison on original lattices.

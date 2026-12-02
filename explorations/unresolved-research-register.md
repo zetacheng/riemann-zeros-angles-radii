@@ -29,3 +29,11 @@ The [independent mathematical results register](independent-mathematical-results
 *Review of Round 121 (entry 442):* the remaining charged-transport question is recommended for closure unless a chart-changing map lowering the transported vanishing order at \(h=1\) is proposed; ordinary transport at the long order \(a\) exceeds the budget by order \(B^{48}\).
 
 | Round 121 directional coefficients at the conductor-one end | In analytic coordinates the isogeny commutes with linear directional changes; integrality at the conductor-one endpoint needs the pinned coefficients \(c\beta\) (after rescalings) in \(\mathbb Z_p+p\mathcal O_{K_p}\) or a bounded failure. Settles commutation only; the \(a^k\) graded cost remains (entry 443). |
+
+## Round 122
+
+| Question | Status and dependency |
+| --- | --- |
+| Can an approximate endpoint comparison reach the pinned charged quotients? | Missing common integral test families, their annihilator compatibility, degree and factorial profiles, and preservation of partner and marked data. A reduced additive-relation model reaches L2 only. |
+| Can rescaling improve the original gauge? | Pure coordinate scaling gives no coefficient gain upon recovery. On a new carrier the Count precision, intervening gauge losses and actual common-source colength would still need proofs. |
+| Does the alternative polarized construction give a viable map? | Additive analytic commutation is exact. General conductor-one membership of the actual directional coefficients, integral comparison, and a mechanism lowering the transported vanishing order are open. Keep the broader branch suspended. |

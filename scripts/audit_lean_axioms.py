@@ -29,6 +29,8 @@ def main():
             elif line.lstrip().startswith("#print axioms "):
                 raise SystemExit(f"Unrecognized directive in {path.name}:{line_number}")
     log = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", args.build_log.read_text())
+    # GitHub CLI logs prefix each output line with a job, a step and an ISO timestamp.
+    log = re.sub(r"(?m)^(?:[^\t\n]*\t){0,2}\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ?", "", log)
     if re.search(r"uses 'sorry'|\bsorryAx\b", log):
         raise SystemExit("Found sorry in the build log")
     if "Build completed successfully." not in log:

@@ -1,0 +1,7 @@
+# Conditional graded and marked-jet tracks
+
+**Tracks M and N were not attempted.** The preliminary checks supply a degree-\(p\) quotient for ordinary formal coordinates, and a fixed-deformation lift of \(\Pi\) is obstructed. The quotient changes the CM order. The framing change on the deformation space does not act by an endomorphism of the characteristic-zero lift. Neither candidate gives a multiplicative filtered map from the quaternion order to the actual weighted jet object. Numerical regrading alone supplies no such action.
+
+The pinned marked operator \(H_{\mathfrak l}=p^{A_{\mathfrak l}}T_{\mathfrak l,r_p}\) uses the Weyl evaluation chart, degree-dependent depth, basis changes and pairs of edge restrictions. The source lattice and ramified subspace are part of that chart. A reopening candidate must specify transport of the **theta section itself** between full-CM and conductor-one data, with coefficient-ring and uniform lattice comparisons through the mark and edge restrictions. Neither ordinary substitution determinants nor projective period equivariance give this. No new bound for marked colength, jet gauge or the long remainder follows.
+
+No associated-graded action is introduced. The earlier distinction between the division-order radical filtration and its quotient modulo \(p\) remains in force. [Preliminary decision](round119-preliminary-falsification-tests.md) · [Pinned edge data](quaternion-marked-hecke-intertwiner.md) · [Ordinary valuation transport](formal-group-isogeny-valuation-transport.md)

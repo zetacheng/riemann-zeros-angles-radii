@@ -349,3 +349,7 @@ The Round 122 amendment verifies a narrower sufficient homogeneous pairing inter
 **Round 129 review.** [Claude's independent review](review-round129.md) passed it with no mathematical error and independently reproduced the two-channel decomposition and the p=17 table. It recommends v50 integration of Rounds 125–129 before any further round.
 
 **v50 integration (review candidate).** Authorized by the author (entry 497) and written by Claude (entry 498). Adds Part XIII, *Transport, Residuals and the Automorphic Interface*, covering Rounds 125–129. v49 is archived in `paper/history/v49/`. The standalone note, validation outputs, T3 and S2 are unchanged. Revised after ChatGPT's two reviews (entries 499–501), approved, and merged on the author's authorization (entry 502). v50 is the formal version and the baseline for Round 130.
+
+## Round 130 — Standard datum and Hecke congruences
+
+[Report](round130-standard-datum-hecke-congruences.md) · [Review handoff](round130-research-decision.md). The v50 baseline is the authorized merge 97dbb26. The pinned Weil action gives an integral supported split Hecke action on the auxiliary spherical standard span away from the valuation prime. Existing congruences on other pinned carriers do not supply the fixed charged quotient map or an M3 constraint. Matched logarithmic degrees inherit charged depth two via existing Frobenius; the second moment is not determined by the quadratic resolution. No stronger Count or global budget. T3 and S2 are retained.

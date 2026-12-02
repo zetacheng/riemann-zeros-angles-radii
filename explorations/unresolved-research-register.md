@@ -90,3 +90,8 @@ The [independent mathematical results register](independent-mathematical-results
 - Higher resolved logarithmic layers do not inherit the first-layer \(\Gamma_1^p\) identity by the same argument. Their selected determinant multidegree and mixed contributions need new arithmetic input.
 - The finite-degree omission comparison applies to a fixed admitted resolution and to a different representative from \(S_W\). No improved absolute charged bound or global propagation is known. The separate \(p=13,d=230999\) setting and an actual M3 numerical witness remain uncomputed.
 - **Logarithmic correction V computed (Claude review of Round 129).** For d=7, V₀ is a unit at 3, 5, 13 and 19, and divisible once at 17, which looks like an isolated residue coincidence. V shares its character and parity with the formal-group channel, so no residue structure usable at M3 appeared. The previous review's open test is answered for this curve. [Review](review-round129.md)
+
+## Round 130
+
+- No proved fixed-chart charged-jet kernel invariance or independently established standard-datum congruence links the pinned automorphic Hecke systems to M3.
+- The second log moment depends on more than the quadratic resolution, and the retained coupling \(K-Q\) still lacks an extra charged depth bound in the original representative comparison. The \(d=230999\) computation and a numerical admitted M3 witness remain unavailable.

@@ -1,0 +1,12 @@
+# Coupling matrix and reconstruction budget
+
+| Carrier or block | Defined action and preservation | Arithmetic cost and detection |
+| --- | --- | --- |
+| Uncharged tame CM character | Scalar action on the local section series. Both exact exponent components have the same character. | Integral projection at inert \(p\), no separation of the two components. |
+| Spherical standard Weil span | Split \(T_{w,j}\) for \(\ell\ne p\) preserves the indicated lattice. | No \(p\)-denominator in the group sum. Eigencomponent projectors may cost the eigenvalue gap; no actual log-character intertwining. |
+| Global forms and patching congruence classes | Pinned actions on their respective levels. | Integral class projector uses its own hypotheses. Coupling to a fixed admitted charged test is unknown. |
+| Resolved logarithmic degree \(p^r(p^e+1)\) | Existing Frobenius and identity resolution control its reduction. | Gains one \(p\) under actual charged directions; determinant sees only its allowed multidegree after multiplying other terms. |
+| Second and other unmatched log degrees | No Hecke action on these projected coefficients established. | Depth one is the general bound used here. Extra scalar depth can be verified for specified curves. Selected-block valuation unknown in general. |
+| Charged multidegree | Projection on the ambient degree-\(B\) test is exact. | Off-block pairing is zero. Invariance on the admitted image under a prospective jet Hecke map is unknown. |
+
+This also covers nonlinear reconstruction. The fixed-representative identity is \(F_{\rm dir}=W_0\exp(c_\varpi A)\exp(c_\varpi L)\). A double-coset sum is not an algebra homomorphism, even if each term happens to act by substitution: applying a sum to a product does not create the cross terms in the product of two sums. The pin's actual equivariance is linear and takes place before assigning separate exponent channels, so no identity \(T\exp(L)=\exp(TL)\) or Hecke selection of an even product is used. Mixed products are controlled instead by formal exponential factorization and the same factorial estimates as Round 129. For the sum of matched layers truncated at \(B\), depth two after directions gives an exponential omission error of depth \(1+1/(p-1)\) before multiplying the remaining integral representative. The remaining representative is integral since it is the full Count jet times the inverse perturbation, which is integral. This is a comparison result with the factorial pairing, not a new lower bound on the retained representative.

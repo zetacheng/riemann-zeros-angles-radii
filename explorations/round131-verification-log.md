@@ -25,3 +25,7 @@ Build completed successfully.
 ```
 
 The Lean theorems cover affine composition, finite matrix products and their transpose fibres, the additive description of a multiplication fibre and the implication of observation factorization. Lattice double-coset identification and the Gaussian interval count are written proofs. The exact controls use local models rather than admitted charged data.
+
+## Isolated historical regression suite
+
+All 56 scripts passed. The suite ran scripts/round*.py plus the timestamp-prefix axiom audit regression, the reviewed standalone-note checks, and the Prime Circle product sieve regression. The experimental checks were deterministic or used their existing fixed seeds. The protected paper, note, validation and data trees have an empty diff from the authorized baseline.

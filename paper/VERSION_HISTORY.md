@@ -2,7 +2,7 @@
 
 | Version | Status and location |
 | --- | --- |
-| 49 | **Review candidate**, 2 December 2026, written by Claude at the author's authorization; pending review and approval. [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
+| 49 | **Formal version**, 2 December 2026, written by Claude at the author's authorization, approved after ChatGPT's independent review ([response](../explorations/v49-review-response.md)) and merged on the author's authorization. [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
 | 48 | Formal version, 1 December 2026, approved after independent review ([review-v48](../explorations/review-v48.md)); archived byte for byte. [Source](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.pdf) · [sections](history/v48/sections/) |
 | 47 | Historical source and compiled PDF, 30 November 2026, preserved byte for byte from baseline 4e6bb3d. [Source](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
 | Earlier | The cumulative version notes remain in the manuscript. |
@@ -24,7 +24,7 @@ Added Part XII, *Prime Circles, Isogeny Transport and the Local Count Interface*
 - the decoding residue \(\beta\) is defined;
 - the midpoint-sign interpretation is restricted to \(h=2\).
 
-Merge and formal adoption await the author's authorization.
+Approved by the author for merge on 2 December 2026.
 
 v48 (main source, PDF and the three `sections/*_v48.tex` files it inputs) is preserved in `history/v48/`. To rebuild it, run `pdflatex` on `history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex` from the `paper/` directory with a separate output directory; its `\input` paths resolve to the unchanged v48 section files in `paper/sections/`.
 

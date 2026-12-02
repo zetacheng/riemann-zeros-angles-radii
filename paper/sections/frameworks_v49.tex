@@ -1,0 +1,142 @@
+\part{Prime Circles, Isogeny Transport and the Local Count Interface}\label{part:frameworks}
+
+This part records Rounds~116--124 of the repository. They pursued three lines after the arithmetic reading of Part~\ref{part:anatomy}: the author's Prime Circles framework as an arithmetic tool in its own right (Section~\ref{sec:pcframework}); a comparison of the Frobenius orbit structure with quaternion and isogeny geometry, which ended in a set of standalone results on nonmaximal CM curves (Section~\ref{sec:isogeny}); and a return to the local \texttt{Count} interface of Theorem~A, where the question was whether the long-order charge has unused slack (Section~\ref{sec:countlocal}). None of the three simplifies the verified proof or reaches the zeros. Each ends with a stated obstruction, a set of preserved results and a condition under which it would be reopened (Table~\ref{tab:frameworks}).
+
+\paragraph{Attribution.} The following concepts are Zeta Cheng's and are recorded as author-originated insights in the contribution log: Prime Circles and Frobenius orbit geometry (entry~412, Section~\ref{sec:prime-circle-orbits}); common-origin Prime Circles and multiplicative prime detection (entry~416); the Prime Gear System, in which one full revolution of a circle advances the next by one step (entry~450); and Prime Gear Congruence Vector Arithmetic, which operates on congruent gear positions (entry~456). He also proposed relating the Frobenius anticommutation $PU=-UP$ to antipodal phase reversal and $SO(3)$ (entry~426), proposed local flattening of the charged obstruction (entry~444), and directed that every independent mathematical result be preserved whatever its relevance to the main question (entry~439). The mathematical formulations are ChatGPT's (entries 417, 422, 427, 431, 436, 440, 445, 451, 457); proofs, Lean formalisation, exact computation and source audits are Codex's (entries 418, 423, 428, 432, 437, 441, 446, 448, 452, 458); Claude proposed the deformation and nonmaximal-CM questions of Rounds~119--120 (entries 430, 435) and reviewed every round against the pinned source \cite{AnatomyLean115}, rebuilding the Lean development and auditing its axioms (entries 421, 424, 429, 433--434, 438, 442--443, 449, 454--455 and~460; reviews in \cite{Reviews116to124}). Classical results keep their original attribution. Correctness of a result is not evidence of its priority, and the absence of an identical reference is not treated as originality.
+
+\section{The Prime Circles framework}\label{sec:pcframework}
+
+\subsection{Three readings of an integer at a prime}
+Write $e(x)=\exp(2\pi ix)$. For a prime $p$ and an integer $n$ the framework uses three readings:
+\[
+ \underbrace{V_p(n)=e(n/p)-1}_{\text{circle}},\qquad
+ \underbrace{T_{p,k}(n)=\lfloor n/p^k\rfloor}_{\text{gear}},\qquad
+ \underbrace{\mathbf d_p(n)=(d_0,d_1,d_2,\dots)}_{\text{vector}},\quad d_j=\lfloor n/p^j\rfloor\bmod p .
+\]
+$V_p(n)$ is the displacement of the point $n$ on the $p$-th circle from the common origin; $T_{p,k}(n)$ counts the completed revolutions of the $k$-th gear in the serial chain; $\mathbf d_p(n)$ records the positions of all gears. For $n\ge0$ the vector determines the other two: $V_p(n)$ depends only on $d_0$, and $T_{p,k}(n)=\sum_{j\ge k}d_jp^{j-k}$. The three readings therefore carry the same information. They differ in the operations they make simple: the circle turns addition into multiplication of phases and supports finite Fourier analysis; the gear makes carries and Legendre's formula visible; the vector makes congruences and valuations visible as prefixes. The parallel circles (one coordinate per prime) and the serial gears (one prime repeated) are separate structures and are kept separate below.
+
+\subsection{Common-origin circles and the product sieve}
+Fix $N$, let $Q=Q_N=\prod_{p\le N}p$ and $k=\pi(N)$, and put $W_N(n)=\prod_{p\le N}V_p(n)$. Since $V_p(n)=0$ exactly when $p\mid n$, the product is nonzero exactly when $n$ has no prime factor up to $N$. With $N=\lfloor\sqrt n\rfloor$ this is the author's prime detector: for $n\ge2$, $W_N(n)\ne0$ if and only if $n$ is prime. Writing $r_p\in\{1,\dots,p-1\}$ for the residue of $n$ on the support,
+\[
+ V_p(n)=2\sin(\pi r_p/p)\,i\,e\!\left(\tfrac{r_p}{2p}\right),\qquad
+ F_N(n)=\frac{W_N(n)}{|W_N(n)|}=i^k e\!\left(\frac{\ell(n)}{2Q}\right),\quad \ell(n)=\sum_{p\le N}\frac Qp\,r_p .
+\]
+Round~116 (PR~\#4) and Round~117 (PR~\#5) established the following exact properties.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item \emph{Phase square and decoding.} $F_N(n)^2=(-1)^ke(Bn/Q)$ with $B=\sum_pQ/p$, a unit modulo $Q$; hence $n\equiv B^{-1}b\bmod Q$ is recovered from the phase. Distinct supported phases are at least $2\pi/Q$ apart when $2\le N$.
+\item \emph{Relative phase.} On common support, $F_N(n+2)/F_N(n)=e(B/Q)(-1)^{\omega_N(n+1)}$, where $\omega_N(m)$ is the number of primes $p\le N$ dividing $m$. In general the ratio at shift $h$ is $e(h\sum_p1/2p)$ times $(-1)$ to the number of wraps, which is $\sum_{j=1}^h\omega_N(n+j)$.
+\item \emph{Amplitude.} $\prod_{r=1}^{p-1}|1-e(r/p)|=p$, and the minimum of $\prod_p(1-\cos(2\pi r_p/p))$ on the support is $Q^{-2}(2\pi^2)^{k}e^{O(1)}$.
+\item \emph{Local densities.} The local factors of shifted correlations of the weight reproduce the Hardy--Littlewood singular series; for twins the product is $2C_2$ \cite{HardyLittlewood1923}.
+\item \emph{Correlation decay.} The full-period mean $\mathcal C_N(h)$ of the relative phase at fixed even shift $h$ satisfies $|\mathcal C_N(h)|\sim C_h(\log N)^{-2h}$, so the midpoint sign is asymptotically unbiased.
+\item \emph{A signed short-interval estimate.} For fixed even $h$ and $A\ge1$, uniformly for $2\le N\le(\log H)^A$ and all intervals of length $H$, the interval sum of the relative phase at shift $h$ equals $H\mathcal C_N(h)+O(H^{1-\eta_A})$ with $\eta_A=1/(12(A+1))$, which is $o(H|\mathcal C_N(h)|)$.
+\end{enumerate}
+Every item has a classical counterpart. The zero test is trial division and the support is Eratosthenes' wheel; (a) is the Chinese remainder theorem; the Fourier coefficients of the weight are Ramanujan sums; (b) is a truncated parity of $\omega$; (d) is the standard local computation behind the Hardy--Littlewood conjectures. The proof of (f) is Brun's pure sieve applied to a CRT product of bounded local periodic functions, and the sign plays no role in it. The same argument reaches the classical Brun range $N\le H^{c/(h\log\log H)}$ \cite{FriedlanderIwaniec2010}; it gives nothing at power-scale cutoffs or at $N=\sqrt H$, where the weight has $3^k$ Fourier modes of total mass $2^k$ and $\log Q_N\sim\sqrt H$. The relative phase $(-1)^{\omega_N}$ is exactly the kind of statistic that the parity barrier of sieve methods addresses \cite{FriedlanderIwaniec2010}, and the product representation supplies no input known to overcome it. The weight also has no effective lower bound on its support, by (c), so weighted estimates do not transfer to unweighted prime counts.
+
+\emph{Status.} The phase and sieve branch was paused by the author after Round~117 (entry~425). It is recorded as an author-originated geometric formulation with an exact reformulation of classical sieve conditions, not as a new theorem on the distribution of primes. It would be reopened by a concrete mechanism beyond the Brun range or one that bypasses the parity barrier.
+
+\subsection{Prime Gears and congruence vectors}
+In the serial gear system for one prime, a full revolution of gear $j$ advances gear $j+1$ by one step. The gear positions form the base-$p$ (more generally mixed-radix) representation, the carries are the advances, and
+\[
+ v_p(n!)=\sum_{k\ge1}T_{p,k}(n)=\frac{n-s_p(n)}{p-1},
+\]
+Legendre's formula, with $s_p$ the digit sum; Kummer's theorem counts the carries in $a+b$ as $v_p\binom{a+b}a$. Round~123 used these identities on the grouped exponential of the CM normal form (Section~\ref{sec:countlocal}); the odd and even layer counts are $\sum_{k\ge1}\lfloor n/p^{2k}\rfloor=(n-s_{p^2}(n))/(p^2-1)$ and its complement.
+
+Round~124 developed the author's congruence-vector arithmetic. The carry and borrow recurrences make $\mathbf d_p$ a bijection from $\Z/p^M$ to $M$-tuples compatible with addition and subtraction, and
+\begin{proposition}\label{prop:prefix}
+For distinct integers $a,b\ge0$ the vectors $\mathbf d_p(a)$ and $\mathbf d_p(b)$ agree in exactly their first $v_p(a-b)$ entries.
+\end{proposition}
+\begin{proof}
+Equal first $k$ digits is equivalent to $a\equiv b\bmod p^k$.
+\end{proof}
+The author's example is $12-3=9$ at $p=3$: $\mathbf d_3(12)=(0,1,1)$ and $\mathbf d_3(3)=(0,1,0)$ share the gear positions $(0,1)$, and subtracting them leaves $(0,0,1)=\mathbf d_3(9)$, one more level of divisibility. The same statement holds for digit expansions in a complete discrete valuation ring with a chosen residue section, with Frobenius acting digitwise on Teichm\"uller digits in the unramified case; these are distinct from Witt coordinates. On $\mathcal O_{\C_p}$, which has no uniformizer, the test is stated with ideals: $v(\sum_it_i)>\lambda$ exactly when the normalized residues $\overline{t_i/h}$, $v(h)=\lambda$, sum to zero. All of this is classical (class P0), and the gear presentation is P1.
+
+\emph{Scope.} The framework is preserved as a separately identifiable line of work, whose classical content (CRT, mixed radix, Legendre and Kummer, prefix congruence) is stated as such. Any continuation as an independent programme will need a concrete target statement that the framework could prove or refute; applications to other problems are not claimed here.
+
+\section{Frobenius, quaternions and isogeny transport}\label{sec:isogeny}
+Rounds~118--122 asked whether the noncommutative Frobenius structure seen on the orbit circles ($PU=-UP$, Proposition~\ref{prop:anatomy-parity}) is the shadow of an arithmetic object that could carry the long-order jets more cheaply. Throughout, $K$ is imaginary quadratic, $p\ge13$ is inert, $G$ is the height-two formal group of the maximal-CM curve at $p$ with the pinned parameter, and $\rho=1/(p^2-1)$.
+
+\subsection{Quaternions and deformations}
+On the exceptional branch of the pinned construction ($m=2^b$, $2^{22b+1}\mid q_1$, $p\not\equiv\pm1\bmod m$), lifting the exponent forces $m\mid n/2$ for the orbit length $n$, so the rational orbit algebra has a factor $M_2(\mathbb Q(\zeta_m))$, and $\mathbb Q(\zeta_m)$ splits the quaternion algebra $B_{p,\infty}$ (Round~118). No integral comparison follows: if $IU=\Pi I$ with $U^{2r}=1$ and $\Pi^2=-p$, then $I=(-p)^rI$, so $I=0$ in any $\Z_p$-module; matching $U^2$ with $\Pi^2$ needs a scalar of valuation $\tfrac12$; and the $SO(3)$ relation is the standard double cover on auxiliary representations, with no arithmetic action. The direct comparison was paused.
+
+Round~119 located the arithmetic Frobenius. Endomorphisms of the fixed characteristic-zero lift form the commutative ring $\mathcal O_{K_p}$, so $\Pi$ exists only on the special fibre and on the deformation functor. The only characteristic-zero arrows are isogenies. For a line $H\subset G[p]$ the quotient $f\colon G\to G/H$ has target endomorphism order $\Z_p+p\mathcal O_{K_p}$, the quasi-canonical lift of level one \cite{Gross1986}, and with $g\circ f=[p]$,
+\[
+ d_f=v(f'(0))=\frac1{p+1},\qquad d_g=\frac p{p+1},
+\]
+because the $p^2-1$ nonzero torsion points have valuation $\rho$ \cite{LubinTate1965}. The ratio $d_g/d_f=p$ is specific to height two and to degree $p$; it is not the coupling exponent $p^e$.
+
+\subsection{The standalone results}
+Rounds~120--122 then treated the degree-$p$ quotient as a problem about nonmaximal CM curves. The results are collected, with full hypotheses and proofs, in a reviewed standalone note \cite{NoteTheta2026}; we list them.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{Normalization.} At either endpoint, with a $2$-torsion point $t$ and a unit change by a fourth root of $\wp''(t)/2$, the curve has a model $y^2+\gamma xy=x^3+x$ with unit discriminant $\gamma^4-64$, and $y$ is a strict integral parameter. This uses good reduction, not maximal CM.
+\item \emph{Zero scalar correction (T3).} For the quotient $q$ in either direction, $q^\ast\theta_{\rm tgt}=\theta_{\rm src}^{p}\cdot u$ with $u$ an integral unit series and $u(0)=1$, for each of the $p+1$ lines separately: the degree-and-sum criterion \cite[Cor.~III.3.5]{Silverman2009} gives the generic isomorphism, the finite flat quotient exists \cite{SGA3V}, and rigidification at the origin excludes a vertical divisor. The global pullback on sections has saturated image.
+\item \emph{Jet costs.} On ordinary jets of order $\le M$ the substitution is triangular with diagonal $q'(0)^j$, so
+\[
+ C_q=d_q\frac{M(M+1)}2,\qquad C_f=\frac{M(M+1)}{2(p+1)},\quad C_g=pC_f,\quad C_f+C_g=\frac{M(M+1)}2 ,
+\]
+with $M-\lfloor M/p\rfloor$ positive elementary divisors. At $p=13$ the note's curve has $\#E(\mathbb F_{13})=14$, and $C_f=60/7$, $C_g=780/7$ at $M=15$.
+\item \emph{The cost is intrinsic.} For any homomorphism of formal groups or abelian schemes, the map induced on the graded pieces of the vanishing-order filtration is $\operatorname{gr}^k(q^\ast)=\operatorname{Sym}^k(dq)$. Degree-$k$ data are multiplied by a scalar of valuation $kd_q$, in every chart, in the analytic coordinates of the polarized construction, and dually on distribution algebras. Saturation survives restriction to subspaces but not quotients, and jet truncation is a quotient.
+\item \emph{Sharp logarithm radii.} The scaled logarithm is integral with integral inverse on the disc of radius $p^{-r}$ exactly when $r\ge h_0=\rho$ at the maximal end and $r\ge h_1=p\rho$ at the conductor-one end; below these radii a nonzero kernel point lies in the open disc. A scaled pullback $\eta^{-1}q(\varepsilon Z)$ is integral exactly when $r\ge d_q/(p-1)$. At $p=13$ the radii are $1/168$ and $13/168$.
+\end{enumerate}
+In addition, no universal fixed-chart recipe commutes with the pinned directional tests: preserving $Z-X-Y$ would force $q$ to be additive, which fails at its first nonlinear coefficient in characteristic zero.
+
+\subsection{Why the transport stops at the long order}
+The zero information of Theorem~A is carried by the long-order row $y=a$ (Part~\ref{part:anatomy}), and the charged profile has its nonzero height-one entry $a$ exactly there. Comparing the ordinary transport cost, repeated over the coordinates where it would be used, with the allowed loss $2fa(\log b)^2/p$ gives $M\le4a(\log b)^2/(mpd_q)$. The admissible scales give $m\ge x^{1/2}\ge(\log b)^{50}$, so the order $M=a$ fails for both arrows, by a factor of order $(\log b)^{48}$. By (iv) this is not an artefact of the chart: every candidate considered (polarized matrix transport, theta-group functoriality, chart changes, formal-group-law operations, distribution algebras) pays $\operatorname{Sym}^k(df)$. The isogeny-transport branch is therefore suspended. It would be reopened by a concrete chart-changing map that lowers the transported vanishing order at height one. Its standalone results (i)--(v) are preserved in \cite{NoteTheta2026}; the inputs are classical (Lubin--Tate, Gross, Gabriel, Silverman, Mumford's theta functions) and the combined comparison is an explicit application, class P1--P2.
+
+\section{The local Count interface}\label{sec:countlocal}
+Rounds~123--124 returned to Theorem~A on the maximal-CM group, without isogenies. In the pinned theorem \texttt{norm\_jet\_minorProd\_le\_of\_isChargeExponent} the divisibility is read from the degree-$B$ pairing
+\begin{equation}\label{eq:countpairing}
+ S=\langle P_{\rm det},G_{\rm dir}\rangle=\sum_\alpha(P_{\rm det})_\alpha\,\alpha!\,(G_{\rm dir})_\alpha ,\qquad G_{\rm dir}=F(\varpi\,\mathrm{directionSubst}),
+\end{equation}
+where $P_{\rm det}$ is the determinant polynomial on the directional chart, $F$ is the rescaled theta product, and $\alpha$ runs over exponents of total degree $B$. The question was whether the predicted exponent of the height-one block is attained, or whether the interface has slack.
+
+\subsection{An exact count and a carry bound}
+\begin{proposition}\label{prop:exactcount}
+The directional variable set \texttt{DirectionVar} has exactly $fN\binom N2$ elements, against the bound $fN^3$ used in the pin. Each summand of \eqref{eq:countpairing} has valuation at least $B/(p-1)-L_{\rm det}$, where $L_{\rm det}$ is the maximum of $\sum_is_p(\alpha_i)/(p-1)$ over the support of $P_{\rm det}$, and within a block of degree $\kappa$ at most $\min(N,\kappa)$ variables are nonzero.
+\end{proposition}
+The inequality needs only degree-$B$ integrality of $G_{\rm dir}$, which the pinned proof supplies at every nonsplit prime, so it holds at inert and ramified primes alike. It replaces a lower-order error term by a factor $(N-1)/(2N)<\tfrac12$ and changes no slope, no deduction and no admissible parameter range: that part of the budget has a large surplus (Part~\ref{part:anatomy}). It is a written proof; Lean formalises the cardinality and the supporting identities. Class P2.
+
+Expanding the exponential in the normal form \eqref{eq:anatomy-normal} by multinomials, the valuation of $(p^jm)!/(m!\prod_\mu r_\mu!)$ is $(-m+\sum_\mu s_p(r_\mu))/(p-1)$. Together with the pinned congruence $p\mid\Gamma_e(Z)$ (\texttt{dvd\_subst\_coupling\_directionSubst\_of\_charges}), every nonconstant coefficient of the exponential factor has valuation at least $1/(p-1)$. This recovers the pinned integrality by Legendre and Kummer arithmetic; it does not reprove the congruences, and its margin cannot pass to $G_{\rm dir}$, whose integral factor $W'$ may have unit coefficients.
+
+\subsection{Precision and the alternating criterion}
+Write $G_{\rm dir}=W'(1+E)$ with $E_0=0$, $v(E_\gamma)\ge1/(p-1)$ and $E_\gamma=0$ for $0<|\gamma|<p+1$, let $S_W$ be the pairing with $W'$ in place of $G_{\rm dir}$, and let $b_\ast$ be the minimum valuation of $(P_{\rm det})_\alpha\alpha!$. Then
+\[
+ v(S-S_W)\ge b_\ast+\frac1{p-1},
+\]
+so $v(S)=v(S_W)$ whenever $v(S_W)$ lies below this bound; above it, the residues of $W'$ and $E$ in degree $B$ are needed.
+
+Swapping two direction indices in a block of degree $\kappa$ multiplies $P_{\rm det}$ by $(-1)^\kappa$ and preserves $\alpha!$. If the corresponding coefficients of $G_{\rm dir}$ were congruent to sufficient precision, the paired terms would cancel in residue, and since $2$ is a unit the pairing would gain (the ideal-level lemma is verified in Lean). The pinned source supplies no such congruence. Its only residue relation is the Frobenius coefficient congruence, which gives $\pi_p\mid\Gamma_e(Z)$ and relates no residues of different couplings, and the null-frame matrices are chosen by divisibility and a determinant inequality, not by any equivariance.
+
+\subsection{Faithful models and the M2 family}
+Round~124 fixed, before any computation, models of increasing faithfulness to the pinned data: M0 and M1, arithmetic and determinant examples satisfying the local hypotheses; M2, an actual Theta product, resolution, null frame, directions and chain rule, with the integral factor $H$ of the normal form free in its allowed ring; and M3, the actual automorphic image, in which $H$ is prescribed by the standard level-one datum (\texttt{exists\_hasNormalForm\_jetSeries}).
+
+\begin{proposition}[the M2 family]\label{prop:m2}
+Take $p=13$, $q_0=18480$, the least prime $d\equiv9239\bmod18480$ with $d\equiv2\bmod13$, which is $d=230999$ (so $q_1=4490640$), a height-two column at a marked place $\tau_0$ and $a$ height-one columns at $\tau_1=u\tau_0$, $u=\mathrm{placeOfInt}(-13)$, so that $B=2+a$. Let $K_b=(X_{00}X_{11}+bX_{01}X_{10})T^a$, let $Q=K_b\circ L^{-1}$ for the restricted charged substitution $L$, let $m_H\ge0$ be least with $p^{m_H}Q$ integral, and set $H=(p^{m_H}Q)(\psi)$. Then
+\[
+ S=a!\,\varpi^B p^{m_H}(1-b).
+\]
+For $a=0$, $m_H=2$ and the minimum term valuation is $\lambda_{\min}=2\rho+2=169/84$. For $b=2$, $1-b$ is a unit and $v(S)=169/84$; for $b=14$, $v(S)=253/84$; for $b=1+p^r$ the gain over the term minimum is exactly $r$.
+\end{proposition}
+\begin{proof}[Outline]
+Character orthogonality over $j\bmod q_1$ gives the resolution identity, so the pinned normal-form theorem applies to the actual Theta product. Since $\Theta$ has constant term $1$ and $H$ vanishes below degree $B$, $F_B=p^{m_H}Q$ and $(G_{\rm dir})_B=\varpi^Bp^{m_H}K_b$. Both monomials of $P_{\rm det}=(X_{00}X_{11}-X_{01}X_{10})T^a$ have $\alpha!=a!$. In this model $W'$ starts in degree $B$, so $S=S_W$ exactly. The exact values at $p=13$ were computed by the round's script and checked independently.
+\end{proof}
+
+Changing $b$ changes only $H$; the profile, charges, directions and normalization are untouched. Because $H$ may be any element of its ring, the residue of the leading pairing can be prescribed at will, so the family shows exactly that the local \texttt{Count} hypotheses impose no constraint on it: alternation and the charged local hypotheses do not force a strictly positive gain. Attaining the term minimum ($b=2$) is not sharpness of the predicted bound. In M3 the factor $H$ is fixed by the standard datum through its Hecke-eigenform coefficients, and nothing in the pin constrains their degree-$B$ residues after the charged substitution. Whether the actual automorphic pairing cancels, and whether an M3 witness exists, are open; the automorphic long-order bound is not claimed sharp. The M2 family and the precision bound are class P2, the alternating criterion P0--P1.
+
+\emph{Status.} The cancellation branch is suspended. Round~124 shows that local hypotheses do not suffice to force cancellation; any additional information would have to come from the standard datum itself, and whether such a relation exists is not known. The branch would be reopened by a residue relation derived from that datum, for example a congruence among its Hecke coefficients that survives the charged substitution in degree $B$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Status of the lines of Rounds~116--124. Classes as in the repository's independent-results register: P0 classical, P1 classical in a new presentation, P2 application-specific refinement; no result is claimed in a higher class.}\label{tab:frameworks}
+\begin{tabular}{@{}p{3.2cm}p{4.3cm}p{1.2cm}p{5.2cm}@{}}
+\toprule
+Line & Preserved results & Class & Status and reopening condition\\
+\midrule
+Prime Circles product sieve and phases (116--117) & zero test, CRT decoding, relative phase, signed wheel estimate & P0--P1 & paused; a mechanism beyond the Brun range or the parity barrier\\
+Prime Gears and congruence vectors (123--124) & carry and prefix identities, residue criterion & P0--P1 & kept as an independent framework; needs a concrete target\\
+Quaternion and $SO(3)$ comparison (118) & forced splitting factor, finite-order obstruction & P1 & paused; an operator on the pinned chart compatible with the edge diagram\\
+Nonmaximal CM and isogeny transport (119--122) & (i)--(v) of Section~\ref{sec:isogeny}, note \cite{NoteTheta2026} & P1--P2 & suspended; a chart-changing map lowering the vanishing order at height one\\
+Local Count refinements (123--124) & Proposition~\ref{prop:exactcount}, precision bound, M2 family & P2 & suspended; a residue relation from the standard datum\\
+Spectral bridge & --- & --- & S2 retained\\
+\bottomrule
+\end{tabular}
+\end{table}

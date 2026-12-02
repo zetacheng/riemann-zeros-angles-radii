@@ -2,9 +2,16 @@
 
 | Version | Status and location |
 | --- | --- |
-| 48 | **Formal version**, 1 December 2026, approved after independent review ([review-v48](../explorations/review-v48.md)). [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
+| 49 | **Review candidate**, 2 December 2026, written by Claude at the author's authorization; pending review and approval. [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
+| 48 | Formal version, 1 December 2026, approved after independent review ([review-v48](../explorations/review-v48.md)); archived byte for byte. [Source](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.pdf) · [sections](history/v48/sections/) |
 | 47 | Historical source and compiled PDF, 30 November 2026, preserved byte for byte from baseline 4e6bb3d. [Source](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
 | Earlier | The cumulative version notes remain in the manuscript. |
+
+## v48 to v49
+
+Added Part XII, *Prime Circles, Isogeny Transport and the Local Count Interface*, from Rounds 116–124 (new file `sections/frameworks_v49.tex`, Table 21). Section 49 presents Zeta Cheng's Prime Circles framework (common-origin circles, Prime Gears, congruence vectors) as a separately identifiable line of work, with its classical equivalents, the Brun range and the parity barrier. Section 50 reduces the quaternion and isogeny-transport programme to its standalone results (normalization, zero scalar correction T3, jet costs, the intrinsic Sym^k(df) cost, sharp logarithm radii), with a pointer to the standalone note. Section 51 records the exact count at the `Count` interface, the carry and precision bounds, the alternating criterion and the M2 family, keeping the local hypotheses separate from the automorphic image (M3). The abstract, introduction, conclusion, limitations (new item xiii), author contributions (items 21–24), acknowledgement, change notes and references are updated. Earlier text is unchanged. T3 and S2 are retained; the standalone note is unchanged.
+
+v48 (main source, PDF and the three `sections/*_v48.tex` files it inputs) is preserved in `history/v48/`. To rebuild it, run `pdflatex` on `history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex` from the `paper/` directory with a separate output directory; its `\input` paths resolve to the unchanged v48 section files in `paper/sections/`.
 
 ## v47 to v48
 

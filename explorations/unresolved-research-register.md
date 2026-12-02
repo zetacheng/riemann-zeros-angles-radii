@@ -27,3 +27,5 @@
 The [independent mathematical results register](independent-mathematical-results-register.md) preserves the established statements separately from these open problems.
 
 *Review of Round 121 (entry 442):* the remaining charged-transport question is recommended for closure unless a chart-changing map lowering the transported vanishing order at \(h=1\) is proposed; ordinary transport at the long order \(a\) exceeds the budget by order \(B^{48}\).
+
+| Round 121 directional coefficients at the conductor-one end | In analytic coordinates the isogeny commutes with linear directional changes; integrality at the conductor-one endpoint needs the pinned coefficients \(c\beta\) (after rescalings) in \(\mathbb Z_p+p\mathcal O_{K_p}\) or a bounded failure. Settles commutation only; the \(a^k\) graded cost remains (entry 443). |

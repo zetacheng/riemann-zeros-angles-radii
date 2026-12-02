@@ -2,10 +2,31 @@
 
 | Version | Status and location |
 | --- | --- |
-| 49 | **Formal version**, 2 December 2026, written by Claude at the author's authorization, approved after ChatGPT's independent review ([response](../explorations/v49-review-response.md)) and merged on the author's authorization. [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
+| 50 | **Formal version**, 2 December 2026, written by Claude at the author's authorization (entry 497), approved after ChatGPT's two independent reviews ([response](../explorations/v50-review-response.md)) and merged on the author's authorization (entry 502). Baseline for Round 130. [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
+| 49 | Formal version, 2 December 2026, written by Claude at the author's authorization, approved after ChatGPT's independent review ([response](../explorations/v49-review-response.md)) and merged on the author's authorization; archived byte for byte. [Source](history/v49/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v49/Angles_and_Radii_of_the_Riemann_Zeros.pdf) · [sections](history/v49/sections/)
 | 48 | Formal version, 1 December 2026, approved after independent review ([review-v48](../explorations/review-v48.md)); archived byte for byte. [Source](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.pdf) · [sections](history/v48/sections/) |
 | 47 | Historical source and compiled PDF, 30 November 2026, preserved byte for byte from baseline 4e6bb3d. [Source](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
 | Earlier | The cumulative version notes remain in the manuscript. |
+
+## v49 to v50
+
+New Part XIII, *Transport, Residuals and the Automorphic Interface*, from Rounds 125–129 (new file `sections/transport_v50.tex`, Tables 22–23). It covers the following:
+- **Section 52:** the pinned one-curve Heisenberg basis, the elementary divisors of the level-p^k Fourier matrix, the parity obstruction and the level dichotomy as qualified in Round 126.
+- **Section 53:** residual transport and the functional precision criterion.
+- **Section 54:** the exact degree-q coefficient, the double Frobenius factorization and the p² floor.
+- **Section 55:** the exact two-channel theta decomposition, with the CM(−7) table (independently reproduced by Claude), the depth-one counterexample and the first-layer suppression.
+- **Section 56:** the status of the M3 interface.
+
+The abstract, introduction, conclusion, limitations (new item xiv), author contributions (items 25–27), acknowledgement, change notes and references are updated. Earlier text is unchanged; T3 and S2 are retained; the standalone note and validation outputs are unchanged. v49 (source, PDF and its four section files) is preserved in `history/v49/`.
+
+**Revision after ChatGPT's review of PR #20 (2 December 2026).** The changes are listed point by point in [v50-review-response](../explorations/v50-review-response.md):
+- normalized and unnormalized Fourier matrices are now distinguished throughout;
+- the odd-order argument no longer uses an inverse of the parity operator;
+- the functional criterion is stated with discrete value-group levels;
+- the M3 conclusion is narrowed to the methods tested;
+- the depth-one statements are limited to four of the five primes, with the exception at 17 kept.
+
+**ChatGPT's second review (2 December 2026).** ChatGPT accepted all five corrections in `13d327d` and asked for two editorial alignments with the narrowed M3 conclusion: the opening of Part XIII, and the Part XII paragraph of the conclusion, where Hecke relations are now described as a candidate direction. Both are made. The author then approved the merge.
 
 ## v48 to v49
 

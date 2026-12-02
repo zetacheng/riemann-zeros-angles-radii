@@ -1,0 +1,96 @@
+\newcommand{\anatomyCoveringFigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+ \draw[thick,blue!60!black] (0,0) circle (.92);
+ \draw[thick,blue!60!black] (5,0) circle (.92);
+ \fill[blue!70!black] (0,0.92) circle (2pt) node[above] {\(\Phi_{q_1}(\tau)\)};
+ \fill[blue!70!black] (0,-0.92) circle (2pt) node[below] {\(\Phi_{q_1}(u^e\tau)\)};
+ \fill[teal!70!black] (5,0.92) circle (2pt) node[above] {common quotient phase};
+ \draw[->,thick] (1.1,0) -- node[above] {\(z\mapsto z^{d_q}\)} (3.9,0);
+\end{tikzpicture}
+\caption{Modular circle covering. The two full-circle positions are illustrative. The equality of their images is the quotient congruence.}
+\label{fig:anatomy-covering}
+\end{figure}
+}
+
+\newcommand{\anatomyOrbitFigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.82]
+ \foreach \j in {0,...,5}{
+   \pgfmathsetmacro{\ang}{90-60*\j}
+   \pgfmathtruncatemacro{\parity}{mod(\j,2)}
+   \ifnum\parity=0
+     \node[circle,draw=blue!70!black,fill=blue!10,inner sep=3pt] (o\j) at (\ang:1.7) {\(\j\)};
+   \else
+     \node[circle,draw=orange!80!black,fill=orange!18,inner sep=3pt] (o\j) at (\ang:1.7) {\(\j\)};
+   \fi
+ }
+ \foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/0}{\draw[->] (o\a) to[bend left=12] (o\b);}
+ \node[align=left,anchor=west] at (3,0.45) {\textcolor{blue!70!black}{Even labels}\\induce \(\mathfrak l\)};
+ \node[align=left,anchor=west] at (3,-0.8) {\textcolor{orange!80!black}{Odd labels}\\induce \(\bar{\mathfrak l}\)};
+\end{tikzpicture}
+\caption{An illustrative six-position orbit. The actual orbit length is divisible by \(m\). Odd steps switch fibres.}
+\label{fig:anatomy-orbit}
+\end{figure}
+}
+
+\newcommand{\anatomyMarkFigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.48cm]
+ \node[above] at (0,2.5) {marked fibre};
+ \node[above] at (5,2.5) {conjugate fibre};
+ \foreach \y in {0,1,2}{
+   \fill[blue!70!black] (0,\y) circle (3pt);
+   \fill[orange!85!black] (5,\y) circle (3pt);
+ }
+ \foreach \a/\b in {0/0,0/1,1/2,1/1,2/0,2/2}{\draw[gray] (.12,\a)--(4.88,\b);}
+\end{tikzpicture}
+\caption{Illustrative odd-layer collision graph. Choosing one finite fibre covers every edge, independently of the number of layers.}
+\label{fig:anatomy-mark}
+\end{figure}
+}
+
+\newcommand{\anatomyFlowFigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=4mm and 4mm,
+  box/.style={draw,rounded corners,align=center,fill=blue!5,minimum height=8mm,inner sep=5pt,font=\small}]
+ \node[box] (fg) {CM formal group};
+ \node[box,right=of fg] (gain) {Labelled gain\\and signed remainder};
+ \node[box,right=of gain] (ashort) {A: shortness\\and carrying};
+ \node[box,below=of ashort] (ab) {B: retained rank};
+ \node[box,left=of ab] (vol) {C: reciprocal volume};
+ \node[box,left=of vol] (zero) {One-sided\\zero test};
+ \draw[->] (fg)--(gain);
+ \draw[->] (gain)--(ashort);
+ \draw[->] (ashort)--(ab);
+ \draw[->] (ab)--(vol);
+ \draw[->] (vol)--(zero);
+\end{tikzpicture}
+\caption{Information flow in the pinned proof. The full target comparison cancels the direction amount and retains the one-sided bound on the long remainder.}
+\label{fig:anatomy-flow}
+\end{figure}
+}
+
+\newcommand{\anatomyWeightFigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=6mm and 23mm,
+  box/.style={draw,rounded corners,minimum height=8mm,inner sep=4pt}]
+ \node[box,fill=blue!10] (s) {\(z_{j,i}\)};
+ \node[box,fill=orange!15,below=of s] (t) {\(z_{j+e,i}\)};
+ \node[box,right=of s] (power) {\(z_{j,i}^{p^e}\)};
+ \node[box,right=of t] (copy) {\(z_{j+e,i}\)};
+ \node[box,right=of power,yshift=-7mm] (out) {\(z_{j,i}^{p^e}z_{j+e,i}\)};
+ \draw[->] (s)--node[above] {\(F_e\)} (power);
+ \draw[->] (t)--node[below] {\(U^{-e}\)} (copy);
+ \draw[->] (power.east)--(out.west);
+ \draw[->] (copy.east)--(out.west);
+\end{tikzpicture}
+\caption{One term of the exact nonlinear coupling. Colors illustrate opposite parity for odd \(e\). The arrows display selection and powering, without specifying the dimension of a source representation.}
+\label{fig:anatomy-weight}
+\end{figure}
+}

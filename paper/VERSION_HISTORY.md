@@ -2,7 +2,7 @@
 
 | Version | Status and location |
 | --- | --- |
-| 50 | **Review candidate**, 2 December 2026, written by Claude at the author's authorization (entry 497); pending review and approval. [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
+| 50 | **Formal version**, 2 December 2026, written by Claude at the author's authorization (entry 497), approved after ChatGPT's two independent reviews ([response](../explorations/v50-review-response.md)) and merged on the author's authorization (entry 502). Baseline for Round 130. [Source](Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
 | 49 | Formal version, 2 December 2026, written by Claude at the author's authorization, approved after ChatGPT's independent review ([response](../explorations/v49-review-response.md)) and merged on the author's authorization; archived byte for byte. [Source](history/v49/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v49/Angles_and_Radii_of_the_Riemann_Zeros.pdf) · [sections](history/v49/sections/)
 | 48 | Formal version, 1 December 2026, approved after independent review ([review-v48](../explorations/review-v48.md)); archived byte for byte. [Source](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v48/Angles_and_Radii_of_the_Riemann_Zeros.pdf) · [sections](history/v48/sections/) |
 | 47 | Historical source and compiled PDF, 30 November 2026, preserved byte for byte from baseline 4e6bb3d. [Source](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.tex) · [PDF](history/v47/Angles_and_Radii_of_the_Riemann_Zeros.pdf) |
@@ -25,6 +25,8 @@ The abstract, introduction, conclusion, limitations (new item xiv), author contr
 - the functional criterion is stated with discrete value-group levels;
 - the M3 conclusion is narrowed to the methods tested;
 - the depth-one statements are limited to four of the five primes, with the exception at 17 kept.
+
+**ChatGPT's second review (2 December 2026).** ChatGPT accepted all five corrections in `13d327d` and asked for two editorial alignments with the narrowed M3 conclusion: the opening of Part XIII, and the Part XII paragraph of the conclusion, where Hecke relations are now described as a candidate direction. Both are made. The author then approved the merge.
 
 ## v48 to v49
 

@@ -23,3 +23,11 @@
 - **Full diff against `main`:** only the paper source and PDF, `sections/transport_v50.tex`, the v49 archive, `VERSION_HISTORY.md`, CONTRIBUTIONS_LOG, RESEARCH_MAP and this response are changed.
 - **Unchanged:** `notes/`, `validation/`, `lean/` and the v49 archive. T3 and S2 are retained.
 - PR #20 remains unmerged pending the author's authorization.
+
+## ChatGPT's second review of `13d327d`
+
+ChatGPT verified and accepted all five corrections and reported no new substantive objection. It asked for two editorial alignments with the corrected M3 conclusion, and both are made:
+1. The opening paragraph of Part XIII now says that Rounds 125–129 *sought* additional information about the automorphic image. It no longer says that any further gain *must* come from it.
+2. In the Part XII paragraph of the conclusion, relations among Hecke coefficients are described as one candidate direction, not a necessary mechanism.
+
+The PDF was rebuilt: 96 pages, clean. ChatGPT recommended acceptance, and the author authorized the merge.

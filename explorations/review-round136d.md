@@ -2,6 +2,8 @@
 
 *Reviewer: Claude (Anthropic, Claude Opus 5.5), 3 December 2026. Reviewed the merged head `2b72305` (PR #30), based on `abe93c4`. Pinned upstream: `5b395ffb49b628e2f373f664a8160f4fbfb7e88c`. The author requested this review on 3 December 2026 (entry 556). It adds a second independent review to ChatGPT's (entry 548). I followed the [review protocol](../REVIEW_PROTOCOL.md): scripts ran in a separate worktree, and only the named review files are committed.*
 
+*Revised after ChatGPT's review of PR #33 (see the end of this file).*
+
 **Verdict: confirmed.** I found no mathematical error in the Level IV argument on its stated domain. I agree with ChatGPT's review. §3 states what "Decision A" does and does not mean for the programme.
 
 ## 1. Checks of the new steps
@@ -20,15 +22,23 @@
 
 ## 2. Points I would add (no change to the verdict)
 
-1. **Dependence on the embedding.** The theorem is stated for one compatible embedding and one chosen lift. Every constant it uses is a \(p\)-adic unit, so valuations are independent of these choices. Residues are not; the inertia example shows this. Any later use of residues, rather than valuations, must fix the lift. Round 137 does this.
+1. **Dependence on the embedding.** The theorem is stated for one compatible embedding and one chosen lift. For a fixed compatible embedding, the reviewed transport preserves valuations under the chosen compatible Galois lift, and the unit corrections introduce no valuation shift. This argument does not establish that valuations are independent across arbitrary compatible embeddings. Residue-level statements must specify the embedding and the lift; the inertia example shows that residues can move under a change of lift.
 2. **Steps not formalized.** The vacuum-unit and period-unit arguments are written proofs over pinned declarations. They are short and verifiable, and they are the steps that make Level IV more than the upstream conjugation. They would be the first candidates if any 136D content were formalized against the pinned project.
 
 ## 3. What Decision A means
 
-Decision A is correct, but it is a symmetry statement. \(L\) is a semilinear automorphism of the admitted problem: it maps admitted pairs to admitted pairs and preserves every valuation, \(v_p(S_{c^\sigma}(Lf))=v_p(S_c(f))\). Equivariance of this kind cannot by itself strengthen the Count bound. At most it can combine with a return to a fixed chart to produce a constraint, and Round 137 showed that such a return fails unconditionally (shrinking-chart counterexample). The round itself says "no improved divisibility bound is claimed". The P2 classification is right. "Level IV" is the project's own scale for the strength of a transport statement. It does not measure progress toward a sharper bound or toward RH.
+Decision A is correct, but it is a symmetry statement. \(L\) is a semilinear automorphism of the admitted problem: it maps admitted pairs to admitted pairs and preserves every valuation, \(v_p(S_{c^\sigma}(Lf))=v_p(S_c(f))\). Equivariance of this kind cannot by itself strengthen the Count bound. At most it can combine with a return to a fixed chart to produce a constraint. Through its shrinking-chart counterexample, Round 137 disproved a universal fixed-chart return principle for arbitrary independently specified charts. It does not exclude restricted fixed-chart return theorems, and Round 138 later established such a return for a specific Frobenius-closed family of actual admitted observations. No such restricted return has yet produced a Count gain. The round itself says "no improved divisibility bound is claimed". The P2 classification is right. "Level IV" is the project's own scale for the strength of a transport statement. It does not measure progress toward a sharper bound or toward RH.
 
 ## 4. Decision
 
 - **Confirmed:** Round 136D's Decision A on the compatible inert domain, with the scope stated in §§2–3.
 - **Unchanged:** Level III, matched \(D^2\), T3, S2 and the existing Count bound.
 - **Merge:** this review is submitted as a separate PR and needs the author's authorization to merge.
+
+## Revision note
+
+ChatGPT reviewed the full diff of PR #33. It agreed with confirming Decision A and asked for two scope corrections, both adopted above:
+- §2.1 previously said that unit constants make valuations independent of the embedding. That was too strong: they show only that valuations are preserved for a fixed compatible embedding and lift.
+- §3 previously said that Round 137 made fixed-chart return fail unconditionally. Round 137 disproved only the universal principle, and Round 138 proved a restricted return.
+
+Decision A, the P2 classification and the reviewed Level IV theorem are unchanged.

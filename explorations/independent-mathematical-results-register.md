@@ -97,3 +97,14 @@ The standalone [Integral Theta Transport and Jet Filtrations for Nonmaximal CM E
 | R130-STD, P2 | The actual integral spherical standard Weil span is stable under supported split Hecke sums away from \(p\); the rank-one vacuum need not be an eigenvector. [Proof](hecke-stable-integral-module.md) | Source-specific application of existing Weil action, not an M3 congruence. Written proof and general Lean finite-sum closure. Independent review pending. |
 | R130-LOG, P2 | A resolved log degree \(p^r(p^e+1)\) with odd \(e\) has charged depth two. Quadratic resolutions can differ in the second resolved moment modulo \(p\). [Proof](higher-logarithmic-prime-power-channels.md) | Written application of the pinned congruence and exact Lucas residue control. No admitted numerical example or absolute gain. Independent review pending. |
 | R130-COMP, P0/P2 | In the fixed chart, \(F_{\rm omit}-W=W(\exp(c_\varpi(K-Q))-1)\). Eigenvalue gaps give an exact linear selection factor when their premises hold. [Comparison](omission-original-representative-comparison.md) · [Selection](integral-hecke-projector-costs.md) | Classical algebra with pinned application, Lean identities and exact controls. No original replacement improvement claimed. Independent review pending. |
+
+## Round 131 — Correspondence models and limits
+
+| Result | Classification and scope |
+| --- | --- |
+| Affine synchronized gears and reverse columns | P1 reformulation of classical congruence arithmetic and finite-matrix transpose. The exact fibre formulas and failure of reverse-depth descent hold independently of RH. Affine composition and finite correspondence products have Lean proofs. [Reverse branches](gearbox-reverse-branch-correspondences.md) |
+| Gaussian two-step lattice multiplicities | P0 classical lattice and Hecke counting. Written proof over an arbitrary DVR with finite residue field. Exact finite controls are separate from the written general proof. [Lattice correspondences](lattice-gearbox-correspondences.md) |
+| Pinned split right cosets as lattice states | P2 source-specific comparison of the lattice construction with the pinned transpose representatives and spherical Weil action. No novelty claim for the classical correspondence or its multiplicities, and no application to the charged quotient. [Pinned comparison](gearbox-pinned-split-hecke-comparison.md) |
+| Stable determinant-observation kernel | P1 module reformulation. The largest stable kernel is the intersection of kernels of the iterated observations. No arithmetic cost saving follows from the abstract quotient. [Determinant observation](minimal-determinant-gearbox.md) |
+
+The Round 131 attribution and independent review handoff are in the contribution log. No P3 or P4 claim is made.

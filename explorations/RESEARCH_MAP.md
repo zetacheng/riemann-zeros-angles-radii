@@ -353,3 +353,7 @@ The Round 122 amendment verifies a narrower sufficient homogeneous pairing inter
 ## Round 130 — Standard datum and Hecke congruences
 
 [Report](round130-standard-datum-hecke-congruences.md) · [Review handoff](round130-research-decision.md). The v50 baseline is the authorized merge 97dbb26. The pinned Weil action gives an integral supported split Hecke action on the auxiliary spherical standard span away from the valuation prime. Existing congruences on other pinned carriers do not supply the fixed charged quotient map or an M3 constraint. Matched logarithmic degrees inherit charged depth two via existing Frobenius; the second moment is not determined by the quadratic resolution. No stronger Count or global budget. T3 and S2 are retained.
+
+## Round 131 · Prime Gearbox Algebra
+
+Scalar gears provide CRT synchronization and branched affine correspondences, with a precise obstruction to reverse depth descent. Matrix lattice states identify the actual pinned split spherical right cosets, with Gaussian two-step multiplicities. This does not supply the admitted-chain or charged-fibre comparison. T3 and S2 remain in force. [Round 131](round131-prime-gearbox-algebra.md) · [Decision](round131-research-decision.md)

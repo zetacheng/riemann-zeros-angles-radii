@@ -791,3 +791,14 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 548 | ChatGPT | Independent mathematical review passed Round 136D's Level IV theorem on its compatible inert domain at head 2b72305. | [Review 6164342832](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/30#pullrequestreview-6164342832) |
 | 549 | Codex | Derived the source fixed-chart return and precision obstruction, the full-scalar inertia threshold, the central-Weil pair law, and the actual single-row residue saturation result. Added exact controls and Lean algebraic lemmas. | [Round 137](explorations/round137-galois-descent-report.md) |
 | 550 | Independent reviewer | Round 137 review pending. | [Handoff](explorations/round137-research-decision.md) |
+
+## Round 138 — Prime Gearbox algebra and coupled arithmetic constraints
+
+| # | Contributor | Contribution | Record |
+|---|---|---|---|
+| 551 | Zeta Cheng (author) | Prime Circles, common-clock synchronization, the Prime Gear System, the Gearbox and the question of coupled arithmetic restrictions on actual observations. | [Reconstruction](explorations/round138-gearbox-reconstruction.md) |
+| 552 | Upstream contributors and classical mathematics | Pinned vacuum product, Heisenberg, Count and Galois laws. Classical CRT, linear algebra, valuation-domain pivots and exterior identities. | [Source comparison](explorations/round138-actual-diagonal-witnesses.md) |
+| 553 | Codex | Source-admitted tensor witnesses at shared degree and profile, fixed-family Galois return, exact joint and projective falsification and Lean/control implementation. | [Round 138](explorations/round138-coupled-gearbox-report.md) |
+| 554 | Independent reviewer | Round 138 review completed by Claude (entry 555). | [Handoff](explorations/round138-research-decision.md) |
+| 555 | Claude | [Independent review of Round 138](explorations/review-round138.md). | Passed with no mathematical error found; one scope request. Checked the diagonal witness identity, admitted-frame conditions, joint-module and saturation facts (control image checked), the no-relation argument, the central-Weil detection criterion and the fixed-family Frobenius law; recomputed the label orders modulo Q=8981280. Lean: 772 standard-axiom reports on the raw log of PR run 47050120724, no sorryAx; 66 scripts pass in a separate worktree; protected files unchanged. Requested that v_p(λ) be placed relative to the Count lower bound in the same normalization, since independence is shown only above the relevant window. Recommended an independent review of Round 136D (Level IV) before v51. PR left unmerged pending authorization. |
+| 556 | Zeta Cheng (author) | Authorized the merge of PR #32 (Round 138) and requested Claude's independent review of Round 136D. | After Claude's independent review (entry 555). |

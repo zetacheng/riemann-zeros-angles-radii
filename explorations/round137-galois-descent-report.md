@@ -1,0 +1,12 @@
+# Round 137 · Galois descent and fixed-chart arithmetic constraints
+
+Authorized baseline **9a3daee48c9e8b4c493a0ac93566392a20f25aea**, upstream **5b395ffb49b628e2f373f664a8160f4fbfb7e88c**. PR #30 was reviewed at head **2b72305a81c5172439dfb99dd783fe063bb47568**, review **6164342832**, and merged with author authorization. The review certifies Level IV on the compatible inert domain and gives 740 standard-axiom-dependent and 22 axiom-free reports. The present work starts with the actual level-one automorphism and its synchronized Count chart.
+
+| Package | Outcome |
+| --- | --- |
+| A · Fixed-chart return | A source chain-rule return exists when both charts test the same original minor. An exact full-coefficient return exists for compatible integral direction changes, with a separate restriction for the retained residues. Shrinking an actual admitted chart can erase every required residue while the independently fixed target detects the datum. [Proof](round137-fixed-chart-comparison.md) |
+| B · Inertia | Same-lift residue equality is the elementary fixed-class test. For any nonidentity compatible inertia difference, there is no descent on a full scalar-stable module at a precision that detects a nonzero observation. This holds at arbitrarily small precision above its valuation. [Proof](round137-inertia-descent.md) |
+| C · Composition | The operator discrepancy is a central unitary Weil operator with a uniquely determined unit normalization. The group of admissible transport pairs acts exactly. The defect in a choice of sections is an ordinary central cocycle, distinct from the period-scale coboundary. [Proof](round137-composition-cocycle.md) |
+| D · Arithmetic | On a fixed scalar row, any detected output gives every residue at the same or greater valuation, by integral scalar multiplication in the actual image. Neither the restricted return nor central composition supplies a strict Count gain or an M3 relation on the coupled image. [Assessment](round137-arithmetic-consequences.md) |
+
+The existential nonzero positive-degree example is retained. The obstruction in A strengthens it to an example with zero constant term on actual level-one data. The full vacuum jet at \(d=230999\) has not been evaluated numerically. Controls and written source theorems are distinguished in the [verification log](round137-verification-log.md). [Decision and independent review handoff](round137-research-decision.md)

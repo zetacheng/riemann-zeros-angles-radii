@@ -1,0 +1,12 @@
+# Round 137 research decision and independent review handoff
+
+| Package | Decision | Scope |
+| --- | --- | --- |
+| A · Fixed-chart return | **B** and **D** | Exact scalar return for a common raw minor, and coefficient return for a specified integral direction comparison with the precision test. An actual shrinking chart gives a counterexample to unconditional residue return. A general unrelated-row comparison remains conditional on a source kernel or row relation. |
+| B · Inertia descent | **B** and **D** | Finite unramified and finite-precision fixed-class criteria. No uniform full scalar-stable descent at a precision detecting a nonzero result for a nonidentity compatible inertia difference. |
+| C · Composition | **A** for the transport pairs, **C** for a canonical fixed-chart group section | The pinned finite-value law determines the operator for a pair. Comparing choices gives a normalized central unitary Weil correction and its ordinary cocycle. A preferred section and its fixed-chart effect remain open. |
+| D · Arithmetic | **D** for a proper scalar residue restriction at an attained valuation, **C** for a new coupled restriction | Actual scalar multiplication fills those residue classes. No strict Count improvement or further M3 relation is established. |
+
+**P0** includes the chain-rule algebra, ideal-valued congruence tests, inertia digit estimate and cocycle manipulations. **P1** includes their precision organization and the finite controls. **P2** includes the fixed-chart comparison and shrinking counterexample on the pinned admitted domain, the arbitrarily shallow inertia obstruction on its scalar-stable observations, and the normalized central-Weil classification for the actual conjugation operators. Round 136D's source Level IV result and the upstream declarations are prior input. New source-specific deductions are written proofs. Lean formalizes supporting algebraic statements.
+
+Independent review should check the exact, pre-norm Count chain rule and the construction of the constant-zero datum; the quantifier over a fixed nonidentity inertia difference in the root argument; the finite-evaluation uniqueness and normalization of the unitary correction; and the logical scope of the single-row residue result. Check the clean-project log and all protected-file comparisons. The reviewed Level III and Level IV scopes, matched \(D^2\), T3/S2 and existing Count inequality are retained. Keep the PR open for review. Round 138 and manuscript changes remain gated.

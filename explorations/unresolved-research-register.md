@@ -131,3 +131,7 @@ The Frobenius twist on the quotient coefficient ring has no integral ring lift. 
 ## Round 136D — Restrictions after compatible inert transport
 
 The preceding level-one extension is resolved on the chosen compatible inert domain and transported Count normalization, subject to review. Still open here are an arbitrary fixed PadicPlace comparison, numerical evaluation of a full admitted pair, any return to an independently fixed destination chart, and descent to the finite cyclotomic label group at all precisions. Inertia can change nontrivial scalar observations. The CM translation multiplier need not be identified with an Artin representative for the established result; such an explicit identification was not obtained. Round 137 remains gated. [Assessment](round136d-level-iv-assessment.md)
+
+## Round 137 — Restricted return and remaining descent
+
+The common-minor return and the coefficient-return fibre criterion are proved. An arbitrary independent destination still requires a source comparison of its projected row or kernel. Independently justified unramified coefficient families that detect a nonzero fixed observation remain to be exhibited. Full scalar-stable inertia descent above an attained valuation fails. The central pair extension acts exactly, but a canonical section compatible with fixed projected observations is unproved. Single-row saturation leaves coupled M3 restrictions and numerical extraction of the full pinned vacuum jet open. [Decisions](round137-research-decision.md)

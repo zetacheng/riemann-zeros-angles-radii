@@ -135,3 +135,7 @@ The preceding level-one extension is resolved on the chosen compatible inert dom
 ## Round 137 — Restricted return and remaining descent
 
 The common-minor return and the coefficient-return fibre criterion are proved. An arbitrary independent destination still requires a source comparison of its projected row or kernel. Independently justified unramified coefficient families that detect a nonzero fixed observation remain to be exhibited. Full scalar-stable inertia descent above an attained valuation fails. The central pair extension acts exactly, but a canonical section compatible with fixed projected observations is unproved. Single-row saturation leaves coupled M3 restrictions and numerical extraction of the full pinned vacuum jet open. [Decisions](round137-research-decision.md)
+
+### Round 138 — Optimal joint arithmetic image
+
+For a specified nonproportional family at original Count precision, determine the joint image below the attained depth of the diagonal-witness construction. A new upper constraint requires a normalized minor bound or a precision syzygy on every actual generator. No numerical pinned \(d=230999\) normalized vacuum jet or determinant was extracted. Arbitrary joint Hecke kernel stability and the action of a chosen nontrivial central correction on the fixed family remain unproved. The fixed-family Frobenius theorem supplies exact unit-valued return while leaving general projective inertia descent obstructed. Direct Hecke factorization remains suspended. [Round 138 assessment](round138-m3-count-assessment.md)

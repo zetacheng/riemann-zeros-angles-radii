@@ -361,3 +361,7 @@ Scalar gears provide CRT synchronization and branched affine correspondences, wi
 ## Round 132 · Covariant Prime Gearbox
 
 The pinned lift and rational Schur matrix provide distinct covariant observations. Integral height-block changes give an exact internal Count determinant comparison. Split central paths identify spherical datum vectors, but no action with a return has been defined on their actual charged charts. [Overview](round132-covariant-prime-gearbox.md) · [Decisions](round132-research-decision.md)
+
+## Round 133 · Reverse Hecke factorization
+
+The admitted Count chart at fixed arithmetic input has internal height-block symmetries with a weighted determinant kernel. The direct identification of a raw split shear with this block group fails the Hom row test. The actual admitted scalar comparison remains undetermined; T3 and S2 are retained. [Overview](round133-reverse-hecke-factorization.md) · [Decisions](round133-research-decision.md)

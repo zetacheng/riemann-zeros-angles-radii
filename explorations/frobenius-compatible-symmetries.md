@@ -1,0 +1,9 @@
+# Frobenius-compatible block transformations
+
+Let \(Q=R/(\pi_p)\) for the pinned factor \(\pi_p\mid p\). This quotient has characteristic \(p\); the argument needs no reducedness or field property. For a pair \(i=(\tau,h)\), \(j=(u^e\tau,h')\), write \(B_{e;i,j}=\bar\beta_i^{[p^e]}\bar\beta_j^t\) over \(Q\). Entrywise Frobenius is a ring endomorphism of \(Q\). Thus
+\[
+ B'_{e;i,j}=\bar L_i^{[p^e]}B_{e;i,j}\bar L_j^t .
+\]
+With invertible blocks, \(B'=0\) iff \(B=0\), by applying the inverses (Frobenius takes matrix inverses to inverses even if Frobenius is not injective). This proves preservation of every required post-frame zero in the actual Count chart, including ramified quotient cases satisfying \(\pi_p\mid p\).
+
+A stronger optional subgroup for a specified array of pairings is the stabilizer defined by equality \(B'=B\) for the chosen pairs. The rule is a group action; hence it is a subgroup. On the required zero blocks it imposes no further restrictions. Its possible nontrivial restrictions come only from additional pairing data, such as actual values on exempt pairs or higher-precision data. The pin's requirement on an exempt pair is a charge condition, not a specified invariant value. If \(h=h'\), \(B\) is invertible and the two blocks are independent, equality determines the residue of the second action by \(\bar L_j^t=B^{-1}(\bar L_i^{[p^e]})^{-1}B\). Degenerate or rectangular \(B\) instead requires the original matrix equation. These are equations over the actual quotient, not ordinary orthogonality over a residue field. The exact controls on \(\mathbb F_p[\epsilon]/\epsilon^2\) show that determinant one and Frobenius nilpotents do not imply equality of nonzero pairings. No defined Hecke image on these blocks is available to which a stronger stabilizer test could be applied.

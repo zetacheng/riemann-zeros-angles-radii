@@ -118,3 +118,13 @@ The Round 131 attribution and independent review handoff are in the contribution
 | Central path bases in the pinned split support | P1/P2 explicit local-lattice reconstruction and application of the stabilizer criterion to the pinned spherical vectors. Written and checked on exact local models; independent of a charged chart or RH gain. [Paths](gearbox-path-independence.md) |
 
 No P3 or P4 claim is made. Attribution and review status are in the contribution log.
+
+## Round 133 — Internal symmetries and reverse diagnostics
+
+| Result | Classification and scope |
+| --- | --- |
+| Weighted block kernel and elementary generators | P0/P1 classical determinant, unit-group and local elimination consequences, with explicit multiplicity bookkeeping. Written kernel classification; character multiplication and transvection determinant are Lean verified. [Kernel](determinant-character-kernel.md) |
+| Post-frame Frobenius and exterior comparison | P2 application to the pinned Count chart. Proved for the fixed datum, with no claim of a Hecke action on the charged data. [Frobenius](frobenius-compatible-symmetries.md) · [Exterior line](exterior-determinant-line.md) |
+| Raw row comparison and anchored scalar diagnostic | P2 pinned row-type comparison, P1 general fibre and valuation diagnostic. Raw shear obstructs a direct identification, not a possible residual action on admitted data. [Central test](central-hecke-unipotent-transport.md) · [Reverse test](reverse-hecke-factorization.md) |
+
+No P3 or P4 claim is made. Attribution and review status are recorded in the contribution log.

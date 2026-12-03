@@ -718,3 +718,13 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 515 | ChatGPT | Covariant chart programme | Proposed moving observation charts, branchwise Hecke transport, return comparisons, dual determinant transport and minimal observation families. |
 | 516 | Codex | Source reconstruction, calculations and verification | Checked the two-sided source action and rational Schur identity, derived the internal height-block comparison and explicit central stabilizer paths, and added exact and Lean checks. Corrected the Round 131 delimiter typo without changing its claim. Classical covariance and stabilizer principles retain their classical attribution. |
 | 517 | Independent reviewer | Round 132 review handoff | Findings pending. |
+| 518 | Zeta Cheng (author) | Authorized Round 132 merge and Round 133 baseline | PR #23 merged at 4a6a1b7. [PR #23](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/23) |
+
+## Round 133 — Admissible Symmetry and Reverse Hecke Factorization
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 519 | Zeta Cheng (author) | Prime Gearbox and synchronization | Original direction of synchronizing arithmetic transformations and the charts that observe them. |
+| 520 | ChatGPT | Reverse determinant symmetry programme | Proposed classifying admissible determinant symmetries first and testing whether actual Hecke branches can factor through them. |
+| 521 | Codex | Source comparison, proofs and verification | Worked out the weighted internal symmetry kernel, Frobenius and exterior comparisons, original-row obstruction, and anchored scalar precision test. Added exact controls and Lean formalizations. Elementary generation, exterior algebra and character selection retain their classical attribution. |
+| 522 | Independent reviewer | Round 133 review handoff | Findings pending. |

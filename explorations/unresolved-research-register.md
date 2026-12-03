@@ -119,3 +119,7 @@ The intrinsic coefficient-linear power substitution agrees with a formal truncat
 ## Round 136 — Integral factor and charged observation
 
 The labelled normalized exponent residue comparison and quantified defect are established for inert moments. Its matched charged residue vanishes by the existing source argument. To transport the admitted determinant requires an independent observation of the integral factor and integral errors at the factorial-weighted projection, plus admitted-chart compatibility. No \(d=230999\) normalized theta coefficient computation or admitted example supplies that condition. [Readiness](round137-transport-readiness.md)
+
+## Round 136B — Transport on integral-factor observation fibres
+
+The pinned construction gives a fixed-chart coefficient observation sufficient for the factorial determinant. The next missing relation is an independently defined action carrying source-realizable factor residues to the residues read by a destination charged row, accounting for the \(q\)-power twist of its directional coefficients. The uncharged same-reference normal-form class can fail closure. No positive-rank full admitted \(d=230999\) factor and chart were evaluated. The Level IV and Round 137 gates remain in force. [Assessment](round136b-level-iv-assessment.md)

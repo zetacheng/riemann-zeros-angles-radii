@@ -128,3 +128,10 @@ No P3 or P4 claim is made. Attribution and review status are in the contribution
 | Raw row comparison and anchored scalar diagnostic | P2 pinned row-type comparison, P1 general fibre and valuation diagnostic. Raw shear obstructs a direct identification, not a possible residual action on admitted data. [Central test](central-hecke-unipotent-transport.md) · [Reverse test](reverse-hecke-factorization.md) |
 
 No P3 or P4 claim is made. Attribution and review status are recorded in the contribution log.
+
+## Round 134 — Prime and channel selectors
+
+| Result | Classification and scope |
+| --- | --- |
+| Affine prime-depth profiles, cyclic projectors and cross-prime obstructions | P0/P1 classical algebra and explicit organization on finite and profinite carriers. The principal-root and integral splitting hypotheses are recorded. Abstract Lean checks and exact controls accompany the written results. [Selector](prime-channel-dual-selector.md) |
+| Restricted ordering-response synthesis | P1/P2 exact synthesis criterion for the stated diagonal and swap alphabet. Closure modulo its response ideal proves the obstruction for all word lengths. No new arithmetic constraint or originality claim. [Synthesis](operator-selection-and-synthesis.md) |

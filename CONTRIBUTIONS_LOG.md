@@ -728,3 +728,13 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 520 | ChatGPT | Reverse determinant symmetry programme | Proposed classifying admissible determinant symmetries first and testing whether actual Hecke branches can factor through them. |
 | 521 | Codex | Source comparison, proofs and verification | Worked out the weighted internal symmetry kernel, Frobenius and exterior comparisons, original-row obstruction, and anchored scalar precision test. Added exact controls and Lean formalizations. Elementary generation, exterior algebra and character selection retain their classical attribution. |
 | 522 | Independent reviewer | Round 133 review handoff | Findings pending. |
+| 523 | Zeta Cheng (author) | Authorized Round 134 start | Confirmed the merge of PR #24 and directed the work to start from the resulting baseline 3b54db5. [PR #24](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/24) |
+
+## Round 134 — Prime Gearbox operator algebra
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 524 | Zeta Cheng (author) | Prime Gearbox and deliberately selected noncommuting operators | Directed the research toward ordering, symmetry and the algebraic behavior of arithmetic operators before seeking a further application. |
+| 525 | ChatGPT | Prime–Channel Dual Selector proposal | Proposed combining local prime responses with symmetry-channel projectors on a shared carrier. |
+| 526 | Codex | Derivations, synthesis test, exact computation and Lean verification | Classified the specified response ideal and cross-prime limitations, audited historical carriers and integral costs, and implemented exact and formal controls. CRT, Clifford and affine algebra, cyclic decompositions and elementary divisors retain their classical attribution. |
+| 527 | Independent reviewer | Round 134 review handoff | Findings pending. |

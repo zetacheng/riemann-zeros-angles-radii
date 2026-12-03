@@ -1,0 +1,11 @@
+# Exact transport by height-block changes of directions
+
+Fix all arithmetic data, charges, filling and the input series \(F\) in the Count chart. Put \(\beta_{\tau,h,k,a}=\sum_{k'}G_{\tau,h,k,k'}y_{\tau,a,k'}\). For each \((\tau,h)\), choose \(L_{\tau,h}\) integral of size \(h\times h\) and replace \(G_{\tau,h}\) by \(L_{\tau,h}G_{\tau,h}\). Then for the new variable vector \(s_{\tau,h,b}=(s_{\tau,h,k,b})_k\),
+\[
+ Z_{LG}(s)=Z_G(C_Ls),\qquad (C_Ls)_{\tau,h,b}=L_{\tau,h}^{\,t}s_{\tau,h,b}.
+\]
+Indeed \(Z_G\) sums the dot products of \(s_{\tau,h,b}\) with the columns of the direction matrix, with row factor \(c_{\tau,h,b}\) common to all \(k\). The transpose thus acts on the new variables, repeated over \(b\); nothing acts on the original \(\Phi\times X_{j+1}\times X_j\) variables. If \(G\) is then changed by a further \(K\), the variable matrices satisfy \(C_{KL}=C_L C_K\). The associated pullbacks compose in transport order.
+
+All required vanishing of the post-frame Frobenius pairings survives this change. Modulo \((\pi_p)\), the quotient has characteristic \(p\); the new pairing is a linear combination of old pairings with coefficients \(L_{\tau,h,k,k'}^{p^e}L_{u^e\tau,h',l,l'}\). Exemption and marking depend on the places and heights, which this change fixes. This argument applies to the post-frame conditions and does not claim that the original existential construction of matrices is canonical. Invertible integral \(L\) preserves the determinant cost, and no frame comparison subspace is assumed. A general change of original coordinates would need to match the \(\Phi\)-dependent Frobenius pairings, row factors and filling. Even a permutation preserving the dot form at one place need not preserve the partner pairing if applied only on that side.
+
+On the homogeneous degree-\(B\) carrier the pullback is exact, integral and invertible when the \(L\)'s are integrally invertible. It need not descend to the selected multidegree: on a two-variable block, the projection of \(s_1^2\) to degree \((1,1)\) is zero, while \(s_1\mapsto s_1+s_2\) gives projected coefficient \(2\). This is an abstract demonstration of why a projection test matters; the determinant scalar itself behaves better. [Dual determinant](dual-determinant-transport.md)

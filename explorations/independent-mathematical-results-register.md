@@ -108,3 +108,13 @@ The standalone [Integral Theta Transport and Jet Filtrations for Nonmaximal CM E
 | Stable determinant-observation kernel | P1 module reformulation. The largest stable kernel is the intersection of kernels of the iterated observations. No arithmetic cost saving follows from the abstract quotient. [Determinant observation](minimal-determinant-gearbox.md) |
 
 The Round 131 attribution and independent review handoff are in the contribution log. No P3 or P4 claim is made.
+
+## Round 132 — Covariant observations
+
+| Result | Classification and scope |
+| --- | --- |
+| Factorization through observation fibres, dual action and largest stable kernel | P0/P1 classical linear algebra in a reformulation independent of RH; appropriate abstract statements Lean verified. [Observation family](synchronized-observation-kernel.md) |
+| Pinned Count height-block change | P2 source-specific application of Frobenius pairings and the existing determinant chain rule. Written proof and exact controls, with no Hecke identification or claim of originality. [Directions](charged-null-frame-covariance.md) · [Determinant](dual-determinant-transport.md) |
+| Central path bases in the pinned split support | P1/P2 explicit local-lattice reconstruction and application of the stabilizer criterion to the pinned spherical vectors. Written and checked on exact local models; independent of a charged chart or RH gain. [Paths](gearbox-path-independence.md) |
+
+No P3 or P4 claim is made. Attribution and review status are in the contribution log.

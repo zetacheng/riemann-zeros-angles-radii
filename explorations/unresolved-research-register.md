@@ -99,3 +99,7 @@ The [independent mathematical results register](independent-mathematical-results
 ## Round 131 — Spherical lattice correspondences and the charged observation
 
 The actual split right-coset support and two-step multiplicities are identified in the lattice model. The next unresolved input would be preservation of the full admitted-chain data and a fixed-chart or determinant-fibre comparison. Neither the scalar reverse-branch model nor spherical integrality supplies this. The second logarithmic layer and the \(d=230999\) admitted computation remain unresolved. This branch is suspended at that interface. [Round 131 decision](round131-research-decision.md)
+
+## Round 132 — Charged chart and return for the split correspondence
+
+Sphericity identifies the input vectors on central paths. It supplies no action on charged frame and marking data. The internal height-block comparative identity is proved independently and no split Hecke branch has been identified with it. To reopen, exhibit a stable admitted domain, a branchwise chart assignment and its fixed return or determinant-fibre relation. No new M3 restriction or second-layer suppression is available. [Decision](round132-research-decision.md)

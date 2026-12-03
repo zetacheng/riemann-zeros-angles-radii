@@ -1,0 +1,5 @@
+# Theta and CM channels
+
+Retain \(\Xi=\Xi_{\mathrm{FG}}+\Xi_{\log}\) and the actual normalization and torsion marking. An internal height-block change acts **after** the theta series and exponent have been formed. Substitution is an algebra map on formal series, so it transports the separately substituted components and reconstructs the same substituted product by the ordinary exponential identity in characteristic zero. This comparison is exact at fixed input and common scale, without transporting the formal parameter, curve, rigidification, torsion witnesses or identity resolution to a new datum.
+
+A split branch changes the input vector of the lift. No comparison of the resulting section-product witnesses or individual exponent channels has been proved. The rational Schur identity is a statement about the full linear Schur matrix and gives neither a rule for the logarithm of a branch nor a multiplication law for the sum of branches. Thus the depth of the separate logarithmic component, its omissions and the congruence for the original integral factor keep their reviewed scopes. [Round 129 channels](theta-logarithmic-channel-decomposition.md)

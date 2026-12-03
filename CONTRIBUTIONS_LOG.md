@@ -765,3 +765,11 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 537 | Zeta Cheng (author), ChatGPT | ChatGPT supplied the independent review and Zeta Cheng authorized the Round 136 merge. The author's Prime Gearbox and synchronization proposals remain the conceptual starting point. The compensated-pair and minimal residual investigation is the subsequent ChatGPT research programme. | [PR #27](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/27) |
 | 538 | Codex | Reconstructed the pinned absorbed factor at fixed normalization. Derived the finite source coefficient recipe, charged reverse row and precision thresholds, and the same-reference variable-power obstruction. Added exact controls and Lean checks. Classical exponential and convolution identities retain classical attribution. | [Round 136B](explorations/round136b-integral-theta-cm-extension.md) |
 | 539 | Independent reviewer | Round 136B review pending. | [Assessment](explorations/round136b-level-iv-assessment.md) |
+
+## Round 136C — Frobenius-twisted chart synchronization
+
+| ID | Contributor | Contribution | Verification |
+| --- | --- | --- | --- |
+| 540 | Zeta Cheng (author) | Directed the synchronized-operator comparison from the authorized Round 136B baseline. The Prime Gearbox and chart synchronization principles retain the author's attribution. | [PR #28](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/28) |
+| 541 | Codex | Derived the scaled twisted substitution and no-lift obstruction, identified exact unramified resolution transport, and calculated the pinned determinant support obstruction and residue precision requirements. Added exact controls and Lean proofs. | [Round 136C](explorations/round136c-frobenius-chart-synchronization.md) |
+| 542 | Independent reviewer | Round 136C review pending. | [Assessment](explorations/round136c-level-iv-assessment.md) |

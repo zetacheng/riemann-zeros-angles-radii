@@ -156,3 +156,8 @@ No P3 or P4 claim is made. Attribution and review status are recorded in the con
 
 - P0/P1: exact exponential compensation, product convolution and precision kernels, organized into an observation fixed by the choice of reference. Lean verifies the algebraic compensation and reverse-row lemmas.
 - P2: source reconstruction of the fixed-reference factor and coefficient recipe, the actual factorial-weighted row with its precision gap, and the same-reference closure obstruction under the unit anchor hypothesis. No P3/P4 claim. [Decision](round136b-research-decision.md) · [Verification](round136b-verification-log.md)
+
+## Round 136C — Twisted charts and determinant support
+
+- P0/P1: substitution twists in characteristic \(p\), the quotient Frobenius obstruction, the exact mixed multinomial valuations and separate residue precision criteria.
+- P2: exact unramified transport of the pinned resolution forms and partner labels, preservation of the residue null equations, and the occupied-height-block divisibility test for the pure-power factorial determinant. The source and geometric scope is explicit. [Decision](round136c-research-decision.md) · [Verification](round136c-verification-log.md)

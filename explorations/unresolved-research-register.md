@@ -103,3 +103,7 @@ The actual split right-coset support and two-step multiplicities are identified 
 ## Round 132 — Charged chart and return for the split correspondence
 
 Sphericity identifies the input vectors on central paths. It supplies no action on charged frame and marking data. The internal height-block comparative identity is proved independently and no split Hecke branch has been identified with it. To reopen, exhibit a stable admitted domain, a branchwise chart assignment and its fixed return or determinant-fibre relation. No new M3 restriction or second-layer suppression is available. [Decision](round132-research-decision.md)
+
+## Round 133 — Residual scalar comparison for a split branch
+
+Suspend the Hecke-to-determinant branch at the common admitted domain and scalar cross-product test. The internal group, local lattice stabilizer, and typed lift comparison supply no such identity. To reopen, demonstrate an actual split branch with a nonzero admitted anchor and the needed equality or precision for the original determinant on the domain, independently of the target value. The \(d=230999\) and second-layer comparisons remain unresolved. [Reverse diagnostic](reverse-hecke-factorization.md)

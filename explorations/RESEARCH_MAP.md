@@ -377,3 +377,7 @@ The regular characteristic-p model identifies depth kernels with augmentation po
 ## Round 136 · Actual Theta–CM comparison
 
 Level III for the inert normalized exponent residue: actual resolved moments, labelled coefficient-linear substitution and sharp uniform depth-one lift. No sufficient integral observation for the determinant is known; Round 137 is gated and T3/S2 remain in force. [Overview](round136-actual-theta-cm-intertwiner.md) · [Readiness](round137-transport-readiness.md)
+
+## Round 136B · Integral factor and charged determinant compatibility
+
+A fixed normalization gives a unique integral absorbed factor with a finite source coefficient recipe. The actual charged reverse row gives a sufficient witness-independent coefficient observation at specified precision. A same-reference uncharged variable-power comparison can fail integrality. Charged transport and stability of the actual admitted domain remain open. Level III and T3/S2 are retained. [Overview](round136b-integral-theta-cm-extension.md) · [Level IV assessment](round136b-level-iv-assessment.md)

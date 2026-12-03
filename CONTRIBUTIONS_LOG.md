@@ -757,3 +757,11 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 534 | Zeta Cheng (author) | Prime Gearbox direction and arithmetic comparison mandate | Directed the investigation from the intrinsic carrier to an actual source-defined Theta–CM bridge, with charged chart transport reserved for a separate gate. |
 | 535 | Codex | Source-derived labelled exponent comparison and precision test | Identified the inert constant coefficient, derived the scaled linear and full semilinear arrows, proved a sharp uniform integral defect for the independent lift, and repaired the scope of the full-place resolution control. Implemented Lean lemmas and exact arithmetic checks. Classical Frobenius and root-sum orthogonality retain their attribution. |
 | 536 | Independent reviewer | Round 136 review handoff | Findings pending. |
+
+## Round 136B — Integral factor and charged determinant compatibility
+
+| ID | Contributor | Contribution | Verification |
+| --- | --- | --- | --- |
+| 537 | Zeta Cheng (author), ChatGPT | ChatGPT supplied the independent review and Zeta Cheng authorized the Round 136 merge. The author's Prime Gearbox and synchronization proposals remain the conceptual starting point. The compensated-pair and minimal residual investigation is the subsequent ChatGPT research programme. | [PR #27](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/27) |
+| 538 | Codex | Reconstructed the pinned absorbed factor at fixed normalization. Derived the finite source coefficient recipe, charged reverse row and precision thresholds, and the same-reference variable-power obstruction. Added exact controls and Lean checks. Classical exponential and convolution identities retain classical attribution. | [Round 136B](explorations/round136b-integral-theta-cm-extension.md) |
+| 539 | Independent reviewer | Round 136B review pending. | [Assessment](explorations/round136b-level-iv-assessment.md) |

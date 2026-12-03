@@ -151,3 +151,8 @@ No P3 or P4 claim is made. Attribution and review status are recorded in the con
 | Labelled inert exponent residue comparison | P2 source-specific application of the independently defined Frobenius substitutions and constant inert coefficient, with strict total-degree filtration and stated kernels. [Exponent map](normalized-theta-exponent-transport.md) |
 | Uniform sharpness of the natural integral moment lift | P2 source-specific comparison of two allowed resolution witnesses, giving exact depth one at an edge coefficient in at least one witness at unit scale. No obstruction to all alternative lifts is asserted. [Defect](integral-intertwiner-defect.md) |
 | Cyclotomic trace frame counterexample for the unmatched layer | P2 use of elementary orthogonality and carry-free multinomials to fulfill the full-place hypothesis. It is not a witness in any particular admitted datum's image. [Frame controls](intertwiner-kernel-and-faithfulness.md) |
+
+## Round 136B — Integral factor and determinant observation
+
+- P0/P1: exact exponential compensation, product convolution and precision kernels, organized into an observation fixed by the choice of reference. Lean verifies the algebraic compensation and reverse-row lemmas.
+- P2: source reconstruction of the fixed-reference factor and coefficient recipe, the actual factorial-weighted row with its precision gap, and the same-reference closure obstruction under the unit anchor hypothesis. No P3/P4 claim. [Decision](round136b-research-decision.md) · [Verification](round136b-verification-log.md)

@@ -1,0 +1,5 @@
+# The second logarithmic layer
+
+At \(n_2=2p^2+p-1\) there is no matched-degree identity, since \(n_2\not\equiv0\bmod p\) and \(n_2-1=p(2p+1)-2\) cannot be \(p^e\) for an inert odd \(p\). The full-place trace-frame and rotated-frame controls from Round 136 agree on the quadratic resolution and differ on a residue of \(M_{n_2}\). They satisfy the resolution hypotheses. They are not certified as two factorizations of one fixed admitted input.
+
+For two genuine witnesses of the same \(f\), any difference of exponent coefficients is compensated by the exact witness identity. At degree \(n_2\), the exponential multiplier can involve lower degrees as well as the degree-\(n_2\) difference. The product equality is an exact cancellation across the factors, not a divisibility statement for an individual coefficient in either exponent or an omission representative. The actual weighted row can see mixed contributions and gives no new annihilation of this layer. The proposed stronger uniform raw defect remains false, and the fate of the unmatched coefficient at a nontrivial admitted chart remains open.

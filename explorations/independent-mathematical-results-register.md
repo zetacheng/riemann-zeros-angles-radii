@@ -166,3 +166,8 @@ No P3 or P4 claim is made. Attribution and review status are recorded in the con
 
 - P0/P1: valuation-preserving lifts on the compatible domain, scalar coboundary for the choice of comparison scale, and semilinear residue and factorial-row transport.
 - P2: the actual level-one unit-scalar proof by finite evaluation, inert norm-one lattice period comparison, normalized charged covariance and existence of a positive-degree nonzero admitted determinant. The upstream finite-part jet and Heisenberg theorems are explicit inputs. No stronger absolute arithmetic bound is claimed. [Decision](round136d-research-decision.md) · [Verification](round136d-verification-log.md)
+
+## Round 137 — Fixed-chart, inertia and composition
+
+- P0/P1 covers homogeneous rescaling, finite-precision fibres, inertia digit estimates, residue and cocycle organization, and supporting Lean lemmas.
+- P2 covers the exact common-minor return and shrinking obstruction on actual Count data, the absence of nonzero full-scalar descent at detecting precision, normalized central Weil ambiguities of transport pairs, and scalar saturation of the fixed admitted image at attained valuations. Upstream Count and finite-part conjugation laws are prior input. The new source arguments are written proofs. [Decisions](round137-research-decision.md) · [Verification](round137-verification-log.md)

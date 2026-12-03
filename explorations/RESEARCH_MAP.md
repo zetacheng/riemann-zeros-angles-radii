@@ -389,3 +389,7 @@ Exact scaled covariance modulo \(p\) preserves the charged null equations. The a
 ## Round 136D · Degree-preserving Galois transport
 
 On the compatible inert domain the pinned finite-part conjugation preserves the level-one module. The inert period ratio is a unit, enabling exact normalized jet, residue and factorial determinant transport on the synchronized admitted chart. A genuine nonzero positive-degree test is proved existentially. Level IV on this domain is submitted for independent review, with Level III, T3/S2 and the existing Count inequality retained. [Overview](round136d-galois-theta-transport.md) · [Assessment](round136d-level-iv-assessment.md)
+
+## Round 137 · Galois descent and fixed-chart constraints
+
+The authorized Round 136D baseline certifies Level IV on the compatible inert domain. The actual Count chain rule compares independently specified charts sharing a raw minor, but shrinking a chart can hide all retained residues of an admitted datum whose fixed target test is nonzero. Any nonidentity compatible inertia difference obstructs full scalar-stable descent above an attained valuation. The actual conjugation pairs compose, and choices differ by normalized central Weil operators. Full scalar residue saturation at an attained valuation leaves coupled M3 relations open. No Count gain, change of T3/S2, or manuscript modification. [Report](round137-galois-descent-report.md) · [Decision](round137-research-decision.md)

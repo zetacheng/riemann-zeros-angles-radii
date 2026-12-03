@@ -782,3 +782,12 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 544 | Upstream contributors | Pinned simultaneous theta-product conjugation, finite-part jet and Heisenberg Galois laws, and the integral vacuum and Count constructions. | [Source audit](explorations/theta-translate-galois-transport.md) |
 | 545 | Codex | Proved level-one stability by the finite-value norm, the inert period-unit comparison, actual normalized determinant/residue transport and existence of a nonzero admitted test. Added exact controls and Lean algebraic lemmas. | [Round 136D](explorations/round136d-galois-theta-transport.md) |
 | 546 | Independent reviewer | Round 136D review pending. | [Assessment](explorations/round136d-level-iv-assessment.md) |
+
+## Round 137 — Galois descent and fixed-chart arithmetic constraints
+
+| ID | Contributor | Contribution | Verification |
+| --- | --- | --- | --- |
+| 547 | Zeta Cheng (author) | Authorized Round 137 from the merged and reviewed Round 136D result and posed the fixed-chart arithmetic restriction question. | [PR #30](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/30) |
+| 548 | ChatGPT | Independent mathematical review passed Round 136D's Level IV theorem on its compatible inert domain at head 2b72305. | [Review 6164342832](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/30#pullrequestreview-6164342832) |
+| 549 | Codex | Derived the source fixed-chart return and precision obstruction, the full-scalar inertia threshold, the central-Weil pair law, and the actual single-row residue saturation result. Added exact controls and Lean algebraic lemmas. | [Round 137](explorations/round137-galois-descent-report.md) |
+| 550 | Independent reviewer | Round 137 review pending. | [Handoff](explorations/round137-research-decision.md) |

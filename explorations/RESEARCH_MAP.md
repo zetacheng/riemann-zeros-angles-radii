@@ -357,3 +357,7 @@ The Round 122 amendment verifies a narrower sufficient homogeneous pairing inter
 ## Round 131 · Prime Gearbox Algebra
 
 Scalar gears provide CRT synchronization and branched affine correspondences, with a precise obstruction to reverse depth descent. Matrix lattice states identify the actual pinned split spherical right cosets, with Gaussian two-step multiplicities. This does not supply the admitted-chain or charged-fibre comparison. T3 and S2 remain in force. [Round 131](round131-prime-gearbox-algebra.md) · [Decision](round131-research-decision.md)
+
+## Round 132 · Covariant Prime Gearbox
+
+The pinned lift and rational Schur matrix provide distinct covariant observations. Integral height-block changes give an exact internal Count determinant comparison. Split central paths identify spherical datum vectors, but no action with a return has been defined on their actual charged charts. [Overview](round132-covariant-prime-gearbox.md) · [Decisions](round132-research-decision.md)

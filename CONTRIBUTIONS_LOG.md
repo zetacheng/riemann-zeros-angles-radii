@@ -708,3 +708,13 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 510 | ChatGPT | Algebraic research design | Proposed affine actions, reverse-branch correspondences, lattice gearbox implementation, and comparisons to charged functional quotients. |
 | 511 | Codex | Proofs, pinned comparison and verification | Derived finite correspondence rules and the depth obstruction, identified the precise pinned right cosets with lattice states, computed two-step coefficients, and checked the limits on charged descent. Added exact controls and Lean formalizations. CRT, affine systems, lattice incidence counting and Hecke relations retain their classical attribution. |
 | 512 | Claude | Round 131 independent review handoff | Findings pending. Round 130 used the separately authorized substitute recorded in entry 508. |
+| 513 | Zeta Cheng (author) and ChatGPT | Round 131 substitute review and authorization | The author authorized the ChatGPT substitute review. Its findings, including the nonblocking reverse-branch math delimiter, are recorded in PR #22. The authorized merge is a0848d8. [PR #22](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/22) |
+
+## Round 132 — Covariant Prime Gearbox
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 514 | Zeta Cheng (author) | Prime Gearbox, synchronized rotation and multiplication | Extended the synchronization principle to arithmetic data and the charts in which they are observed. |
+| 515 | ChatGPT | Covariant chart programme | Proposed moving observation charts, branchwise Hecke transport, return comparisons, dual determinant transport and minimal observation families. |
+| 516 | Codex | Source reconstruction, calculations and verification | Checked the two-sided source action and rational Schur identity, derived the internal height-block comparison and explicit central stabilizer paths, and added exact and Lean checks. Corrected the Round 131 delimiter typo without changing its claim. Classical covariance and stabilizer principles retain their classical attribution. |
+| 517 | Independent reviewer | Round 132 review handoff | Findings pending. |

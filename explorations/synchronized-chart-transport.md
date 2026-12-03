@@ -1,0 +1,7 @@
+# Which simultaneous transports are defined
+
+The pinned lift admits the chart change \((\phi,v)\mapsto(R_a\phi,vb^{-1})\) when \(f\mapsto\omega(a,b)f\). It leaves the lifted evaluation equal, by the class-integral identity. The rational Schur-matrix chart uses the exact left and right weight actions recorded in the pinned audit. Neither fact defines a transported charged chart for a general adelic Hecke branch.
+
+The actual charged polynomial does have an internal moving frame \(G\mapsto LG\) at fixed \(f\): the height-block change acts by \(A_L\) on the full degree component and by the determinant product on the scalar. It factors through the selected scalar even though the selected full multidegree does not generally descend through a mixing of the \(k\)'s. This is a separate example of observation covariance available in Count.
+
+For a proposed source action \(g\mapsto\rho(g)\), a genuine moving chart needs a specified \(g\cdot c\), with stable input domains. On the image of \(J_c\), a map exists precisely when \(J_c(f)=J_c(h)\) implies \(J_{g\cdot c}(\rho(g)f)=J_{g\cdot c}(\rho(g)h)\). Assuming these properties for \(g,h,gh\), both paths agree on image elements and yield \(A_{gh,c}=A_{g,h\cdot c}A_{h,c}\) there. Extension outside the image requires an additional choice or theorem. Pulling back the entire unknown observation by \(\rho(g)^{-1}\) can force this identity by definition; it does not show that the resulting map uses the pinned markings, sections and frames. No such definition is used as Hecke evidence.

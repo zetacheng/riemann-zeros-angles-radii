@@ -381,3 +381,7 @@ Level III for the inert normalized exponent residue: actual resolved moments, la
 ## Round 136B · Integral factor and charged determinant compatibility
 
 A fixed normalization gives a unique integral absorbed factor with a finite source coefficient recipe. The actual charged reverse row gives a sufficient witness-independent coefficient observation at specified precision. A same-reference uncharged variable-power comparison can fail integrality. Charged transport and stability of the actual admitted domain remain open. Level III and T3/S2 are retained. [Overview](round136b-integral-theta-cm-extension.md) · [Level IV assessment](round136b-level-iv-assessment.md)
+
+## Round 136C · Frobenius-twisted chart synchronization
+
+Exact scaled covariance modulo \(p\) preserves the charged null equations. The actual place-field resolutions admit unramified degree-preserving transport. The full coefficient Frobenius has no lift even modulo \(p^2\), and the variable-power dual row can vanish at the destination by the occupied block multiplicities. Integral factor transport on a level-one domain remains open. Level III, the Count bound and T3/S2 are retained. [Overview](round136c-frobenius-chart-synchronization.md) · [Assessment](round136c-level-iv-assessment.md)

@@ -1,0 +1,17 @@
+# Source chart and null-frame equations
+
+The chart in New/Derivatives/Divisibility/Count.lean, \(\operatorname{norm\_jet\_minorProd\_le\_of\_isChargeExponent}\) (line 583), starts with the Hom jet carrier and the following data.
+
+| Component | Source content | Effect of coefficient twisting |
+| --- | --- | --- |
+| Hom coordinates | \((\tau,b,a)\) with row \(b\), column \(a\), infinite place \(\tau\) | Names are fixed for a coefficient twist. A geometric action would reindex all associated labels together. |
+| Partner permutation | \(\operatorname{Parameters.partner}(s,p,e)\) multiplies by the class \(-p^e\) | Keep fixed under coefficient twisting. The unramified label relabelling by \(p^2\) commutes with it. |
+| Original directions | \(y_{\tau,a,k'}\in O\), height cutoff \(N=\#n'\) | Source permits arbitrary integral \(y\). No uniform lift of the twist on its domain. |
+| Null frames | \(g_{\tau,h}\), \(\beta_{\tau,h,k,a}=\sum_{k'}g_{\tau,h,kk'}y_{\tau,a,k'}\) | Polynomial formula mod \(p\); integral root divisibilities and determinant cost need separate preservation. |
+| Marked places and charges | Discrete marked set, \(\operatorname{IsChargeExponent}\), \(p^{w_{\tau,h,b}}\) | Hold fixed or relabel together. Integral powering changes positive charge valuations. |
+| Scale and embedding | \(\iota_p\), \(\alpha=\iota_p(c_{\rm jet}P.\mathrm{periodFactor}(s))\), \(\varpi\), \(c_\varpi\) | Freeze for the substitution identity. A geometric comparison needs independently transported normalizations. |
+| Filling and jet | \(\kappa\), Weyl filling \(i'\), variables \(s_{\tau,h,k,b}\), \(B=\operatorname{boxes}(\kappa,N)\) | Discrete data can be relabelled. No source change of filling tied to degree raising. |
+| Count bound | Coupling divisibilities and lower bound on product of determinant norms | Residue equations are preserved. Integral inequalities need a valuation-preserving automorphism or new witnesses. |
+
+Here \(\Gamma_e=\sum_{\tau,a,b} z_{\tau,b,a}^{p^e}z_{\operatorname{partner}(e,\tau),b,a}\). It has prime-ring coefficients with fixed labels. Hence
+\(\Gamma_e(Z_{\bar A^{[q]}})=C_q(\Gamma_e(Z_{\bar A}))\) by functoriality of polynomial evaluation under coefficient Frobenius. This proves preservation of vanishing and also applies to each nonexempt uncharged row-pair equation. The exact source formula for the charged coefficient matrix is \(a_{(\tau,b,a),(\tau,h,k,b)}=p^{w_{\tau,h,b}}\beta_{\tau,h,k,a}\), zero at other indices. Count's \(\operatorname{dvd\_subst\_coupling\_directionSubst\_of\_charges}\) (line 338) combines the uncharged pair congruences with the charges for exempt pairs. The source \(\operatorname{exists\_newDirection\_dvd}\) in NullFrames.lean:409 uses moduli which are \(p^e\)-th roots of \(\pi_p\) or \(\pi_p\) itself, covers constraints by congruences on \(g\), then bounds \(v_p(\prod\det(g)^\kappa)\le v_p(\pi_p)D\). Residue vanishing does not control that bound, nor the Hermitian identity resolution of the geometric input. Contrastingly a valuation-preserving automorphism commutes with these ring expressions and sends root divisibility, all conjugation-free frame equations, and the determinant inequality to equal conditions, with \(\pi_p\) replaced by its image (at inert \(p\), \(p\) is fixed). The Hermitian identity is preserved for the actual place-field automorphism commuting with conjugation. [Pinned Count source](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/Divisibility/Count.lean#L583)

@@ -1,0 +1,7 @@
+# Round 136C research decision
+
+- **Chart synchronization — C.** Exact scaled covariance modulo \(p\) and preservation of the pinned residue null equations. There is a separate **B** result on the actual unramified place-field resolution coefficients and their partner relabelling, strictly within the domain of resolutions.
+- **Integral residue transport — C.** The source and destination precision budgets are explicit. The compensated comparison and fibre test leave an action on actual factor residues open. **D** rules out lifting the full coefficient-quotient Frobenius even modulo \(p^2\).
+- **Determinant compatibility — D** for pure-power transport on a positive fixed homogeneous degree, and for a pure-power comparison into any filling with an occupied block whose multiplicity is not divisible by \(p^2\). The integral discrepancy can survive at the latter filling, and unrestricted geometric transport remains unproved.
+
+P0 covers the abstract Frobenius, multinomial and Legendre identities. P1 covers their organization as precision and fibre criteria. The applications to actual resolution labels, Count chart data and height-block determinant support are P2 source-specific results. The absolute Count bound and the existing matched and unmatched estimates are retained. Preserve Level III, T3 and S2. Independent review remains pending, and Round 137 and manuscript integration remain gated.

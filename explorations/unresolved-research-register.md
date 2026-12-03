@@ -123,3 +123,7 @@ The labelled normalized exponent residue comparison and quantified defect are es
 ## Round 136B — Transport on integral-factor observation fibres
 
 The pinned construction gives a fixed-chart coefficient observation sufficient for the factorial determinant. The next missing relation is an independently defined action carrying source-realizable factor residues to the residues read by a destination charged row, accounting for the \(q\)-power twist of its directional coefficients. The uncharged same-reference normal-form class can fail closure. No positive-rank full admitted \(d=230999\) factor and chart were evaluated. The Level IV and Round 137 gates remain in force. [Assessment](round136b-level-iv-assessment.md)
+
+## Round 136C — From CM conjugation to the level-one vacuum expansion
+
+The Frobenius twist on the quotient coefficient ring has no integral ring lift. The degree-preserving unramified action on the place field only supplies resolution transport. The smallest missing comparison is a source-supported action on the level-one vacuum presentation, including its adelic shifts, Heisenberg scalars and normalizations, or a source-derived transport for the factor coefficients retained by the destination row. The fixed-chart coefficient observation alone gives no stability or fibre comparison. Level IV and Round 137 remain gated. [Source audit](geometric-frobenius-factor-transport.md) · [Assessment](round136c-level-iv-assessment.md)

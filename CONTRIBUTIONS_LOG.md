@@ -748,3 +748,12 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 530 | ChatGPT | Prior Prime–Channel selection framework | Round 134's proposed channel and ordering programme supplies the comparison question for the intrinsic alphabet. |
 | 531 | Codex | Generation, filtration and response theorems | Proved the local minima, the characteristic-p flag comparison and sharp commutator reachability, computed the reverse filtration response, and implemented Lean and exact controls. Classical affine, unit and cyclic-group algebra retain their classical attribution. |
 | 532 | Independent reviewer | Round 135 review handoff | Findings pending. |
+| 533 | Zeta Cheng (author) and ChatGPT | Round 135 independent review and merge | The independent review passed and the author authorized the merge at 1530bcf. The suggestion about the path to ThetaProducts was checked against the upstream pin in Round 136; the file is in FormalGroup. [PR #26](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/26) |
+
+## Round 136 — Actual Theta–CM comparison
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 534 | Zeta Cheng (author) | Prime Gearbox direction and arithmetic comparison mandate | Directed the investigation from the intrinsic carrier to an actual source-defined Theta–CM bridge, with charged chart transport reserved for a separate gate. |
+| 535 | Codex | Source-derived labelled exponent comparison and precision test | Identified the inert constant coefficient, derived the scaled linear and full semilinear arrows, proved a sharp uniform integral defect for the independent lift, and repaired the scope of the full-place resolution control. Implemented Lean lemmas and exact arithmetic checks. Classical Frobenius and root-sum orthogonality retain their attribution. |
+| 536 | Independent reviewer | Round 136 review handoff | Findings pending. |

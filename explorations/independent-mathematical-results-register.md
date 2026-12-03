@@ -143,3 +143,11 @@ No P3 or P4 claim is made. Attribution and review status are recorded in the con
 | Affine minima and local homogeneous triangular algebra | P0/P1 classical affine and unit group arguments with explicit generator restrictions. [Affine minima](minimal-affine-generating-sets.md) |
 | Regular cyclic depth flag and exact depth-one completeness | P1/P2 controlled structural result over \(\mathbb F_p\), separated from the pinned charts. [Characteristic p](characteristic-p-rotation-algebra.md) |
 | Sharp commutator output ideals and reverse power formula | P2 finite-carrier synthesis and obstruction, with no originality or arithmetic-intertwiner claim. [Response](intrinsic-operator-synthesis.md) · [Reverse](minimal-operator-completion.md) |
+
+## Round 136 — Resolved Theta–CM moments
+
+| Result | Classification and scope |
+| --- | --- |
+| Labelled inert exponent residue comparison | P2 source-specific application of the independently defined Frobenius substitutions and constant inert coefficient, with strict total-degree filtration and stated kernels. [Exponent map](normalized-theta-exponent-transport.md) |
+| Uniform sharpness of the natural integral moment lift | P2 source-specific comparison of two allowed resolution witnesses, giving exact depth one at an edge coefficient in at least one witness at unit scale. No obstruction to all alternative lifts is asserted. [Defect](integral-intertwiner-defect.md) |
+| Cyclotomic trace frame counterexample for the unmatched layer | P2 use of elementary orthogonality and carry-free multinomials to fulfill the full-place hypothesis. It is not a witness in any particular admitted datum's image. [Frame controls](intertwiner-kernel-and-faithfulness.md) |

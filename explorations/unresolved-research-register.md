@@ -115,3 +115,7 @@ The finite dual selector and its synthesis criterion are available on a specifie
 ## Round 135 — Frobenius comparison beyond the formal quotient
 
 The intrinsic coefficient-linear power substitution agrees with a formal truncated height-two substitution. No source-defined map preserves the normalization, coefficients, resolved moments and marked charged data. Tame characters cannot distinguish the unmatched logarithmic degrees; the wild computation is only an intrinsic monomial effect. The direct Hecke chart route remains suspended. [Decision](round135-research-decision.md)
+
+## Round 136 — Integral factor and charged observation
+
+The labelled normalized exponent residue comparison and quantified defect are established for inert moments. Its matched charged residue vanishes by the existing source argument. To transport the admitted determinant requires an independent observation of the integral factor and integral errors at the factorial-weighted projection, plus admitted-chart compatibility. No \(d=230999\) normalized theta coefficient computation or admitted example supplies that condition. [Readiness](round137-transport-readiness.md)

@@ -1,0 +1,12 @@
+# Synchronized admitted chart
+
+Use the actual level-one module and normalized jet of the preceding theorems. Relabel all places by \(R_q\). Apply \(\sigma_p\) to every coefficient of the integral direction \(y\) and the null-frame \(g\), including root moduli if tracked. Keep the rational charge factors \(p^w\) after reindexing the integers \(w\). This yields the destination matrix \(A'\) with \(Z_{A'}^* T=T_s Z_A^*\), where \(T_s\) on direction variables is the same coefficient automorphism and the induced direction-label permutation. On each generator this substitutes the same transformed linear form. Zero constant terms make the identity valid degree by degree in power series and in any finite truncation.
+
+Read Count.lean:338,583 and NullFrames.lean:409 with the transported parameters. The full list of constraints is preserved:
+
+- The source-independent discrete data are the marked set, charges, partner maps, heights, multiplicities and fillings, carried by reindexing. The partner maps commute with \(R_q\). The exemptions and \(\mathrm{IsChargeExponent}\) therefore retain exactly the original truth values.
+- Integrality, the nonexempt pair equations, and any divisibility by \(p^e\)-th roots of \(\pi_p\) follow by applying the field automorphism to the original identities. For inert \(p\), \(\pi_p=p\) is fixed. Choice of a new canonical null frame is unnecessary.
+- Determinants of the height matrices transform by \(\sigma_p\), since the determinant is an integer polynomial. The product norm bound and all filling charges retain their values. Ordered rows and columns inside a labelled block are not changed by permutation of whole places.
+- The level-one datum and the normalized normal form are transported by their source-supported theorems. The common scale \(c'\) is integral by the period-unit argument, and the transported \(\varpi'\) has the required norm. Thus this is an actual Count chart, with the same degree \(B\) and the same Count constants.
+
+Applying inverse conjugation with the inverse label permutation transports these admissibility checks back. Repeated operations on charts use the accumulated unit scale, as specified in the composition audit. [Source charged determinant and null constraints](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/Divisibility/Count.lean#L338-L386)

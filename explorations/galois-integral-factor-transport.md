@@ -1,0 +1,9 @@
+# Witness-independent factor and corrected reference
+
+Use \(T=R_{q,*}\sigma_p\) on series. The fixed-normalization factor of Round 136B is \(U_f=G_f\exp(-c_\varpi K)\). The actual normalized jet identity implies
+\[
+  G_{Lf,c'}=T(U_f)\exp(c_{\varpi'} T(K)).
+\]
+The exponent \(T(K)\) is a normal-form reference on the destination chart: the couplings are integer polynomials and the label rotation commutes with their partner maps. Thus its coefficients are precisely the transported coefficients of the same coupling sum, its degree is unchanged, and \(T(U_f)\) is integral. Together with the actual level-one membership of \(L f\), this proves that the transported reference is admissible for Count. It gives \(U_{Lf,c',T(K)}=T(U_f)\) by uniqueness at fixed reference. The independent recipe for \(U_f\) from its source presentation gives determinant-relevant coefficients on the target by automorphism and reindexing, without evaluating a target determinant or reconstructing \(L f\)'s vacuum expansion.
+
+For an independently chosen reference \(K'\) at the same normalized jet and the same scalar \(c_{\varpi'}\) the exact correction is \(\exp(c_{\varpi'}(T(K)-K'))\). If the exponent scalars also differ, the correction is the exponential of \(c_{\varpi'}T(K)-c'_{\mathrm{ind}}K'\), provided the normalized series is first brought to the same jet scale. For the same-radius reference and compatible charged chart, each reference separately has depth at least one before multiplication by \(c_{\varpi'}\) through the cutoff, by the pinned coupling-null condition. Thus the correction and its inverse are integral there with positive-degree error depth at least \(1/(p-1)\) by the Round 136B factorial estimate. This does not assert depth one for the difference in uncharged coordinates. In the exact transport theorem the transported reference is used and no extra observation or compensation precision is lost.

@@ -111,3 +111,7 @@ Suspend the Hecke-to-determinant branch at the common admitted domain and scalar
 ## Round 134 — Arithmetic interpretation of channel selection
 
 The finite dual selector and its synthesis criterion are available on a specified product-ring module. To attach them to admitted arithmetic data would require an independent integral map from a historical orbit or other source-defined carrier, preserving the target observation. No such map is derived here. The direct Hecke factorization and second logarithmic layer remain at their reviewed stopping points. [Decisions](round134-research-decision.md)
+
+## Round 135 — Frobenius comparison beyond the formal quotient
+
+The intrinsic coefficient-linear power substitution agrees with a formal truncated height-two substitution. No source-defined map preserves the normalization, coefficients, resolved moments and marked charged data. Tame characters cannot distinguish the unmatched logarithmic degrees; the wild computation is only an intrinsic monomial effect. The direct Hecke chart route remains suspended. [Decision](round135-research-decision.md)

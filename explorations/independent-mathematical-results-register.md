@@ -135,3 +135,11 @@ No P3 or P4 claim is made. Attribution and review status are recorded in the con
 | --- | --- |
 | Affine prime-depth profiles, cyclic projectors and cross-prime obstructions | P0/P1 classical algebra and explicit organization on finite and profinite carriers. The principal-root and integral splitting hypotheses are recorded. Abstract Lean checks and exact controls accompany the written results. [Selector](prime-channel-dual-selector.md) |
 | Restricted ordering-response synthesis | P1/P2 exact synthesis criterion for the stated diagonal and swap alphabet. Closure modulo its response ideal proves the obstruction for all word lengths. No new arithmetic constraint or originality claim. [Synthesis](operator-selection-and-synthesis.md) |
+
+## Round 135 — Intrinsic finite-carrier results
+
+| Result | Classification and scope |
+| --- | --- |
+| Affine minima and local homogeneous triangular algebra | P0/P1 classical affine and unit group arguments with explicit generator restrictions. [Affine minima](minimal-affine-generating-sets.md) |
+| Regular cyclic depth flag and exact depth-one completeness | P1/P2 controlled structural result over \(\mathbb F_p\), separated from the pinned charts. [Characteristic p](characteristic-p-rotation-algebra.md) |
+| Sharp commutator output ideals and reverse power formula | P2 finite-carrier synthesis and obstruction, with no originality or arithmetic-intertwiner claim. [Response](intrinsic-operator-synthesis.md) · [Reverse](minimal-operator-completion.md) |

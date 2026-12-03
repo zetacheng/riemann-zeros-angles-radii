@@ -738,3 +738,13 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 525 | ChatGPT | Prime–Channel Dual Selector proposal | Proposed combining local prime responses with symmetry-channel projectors on a shared carrier. |
 | 526 | Codex | Derivations, synthesis test, exact computation and Lean verification | Classified the specified response ideal and cross-prime limitations, audited historical carriers and integral costs, and implemented exact and formal controls. CRT, Clifford and affine algebra, cyclic decompositions and elementary divisors retain their classical attribution. |
 | 527 | Independent reviewer | Round 134 review handoff | Findings pending. |
+| 528 | Zeta Cheng (author) and ChatGPT | Round 134 review and merge authorization | Independent review passed within its stated scope and the author authorized merge at a61a30a. [PR #25](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/25) |
+
+## Round 135 — Intrinsic Gearbox generators
+
+| Entry | Contributor | Contribution | Scope |
+| --- | --- | --- | --- |
+| 529 | Zeta Cheng (author) | Prime Gearbox and intrinsic generator investigation | Directed the research to derive operations from rotation, carry and scale before proposing any further arithmetic application. |
+| 530 | ChatGPT | Prior Prime–Channel selection framework | Round 134's proposed channel and ordering programme supplies the comparison question for the intrinsic alphabet. |
+| 531 | Codex | Generation, filtration and response theorems | Proved the local minima, the characteristic-p flag comparison and sharp commutator reachability, computed the reverse filtration response, and implemented Lean and exact controls. Classical affine, unit and cyclic-group algebra retain their classical attribution. |
+| 532 | Independent reviewer | Round 135 review handoff | Findings pending. |

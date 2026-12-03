@@ -369,3 +369,7 @@ The admitted Count chart at fixed arithmetic input has internal height-block sym
 ## Round 134 · Prime–Channel operator algebra
 
 On a finite product-ring carrier, CRT and local involution projectors coexist and cross-prime blocks vanish. A specified ordering alphabet gives an exact response-ideal synthesis criterion. Historical even place-orbit parity retains its own domain. The direct Hecke-to-admitted-chart branch remains suspended. [Overview](round134-prime-gearbox-operator-algebra.md) · [Decisions](round134-research-decision.md)
+
+## Round 135 · Intrinsic Gearbox generation
+
+The regular characteristic-p model identifies depth kernels with augmentation powers. The intrinsic affine span fills the flag algebra at depth one and has higher-depth diagonal restrictions. Intrinsic commutator reachability has an exact dyadic exception. No admitted theta map is established, and T3/S2 remain in force. [Overview](round135-intrinsic-gearbox-generators.md)

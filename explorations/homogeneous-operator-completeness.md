@@ -1,0 +1,7 @@
+# Exact homogeneous algebra
+
+Use the coefficient ring \(R_0=\mathbb Z_p\) or \(\mathbb Z/p^k\); the following identities hold over any commutative ring where \(p-1\) is a unit. The based affine matrices have bottom row \((0,1)\), so their unital generated \(R_0\)-algebra is contained in the upper triangular algebra. The intrinsic generators satisfy
+\[
+ E_{12}=\widehat R-I,\qquad E_{11}=(p-1)^{-1}(\widehat S-I),\qquad E_{22}=I-E_{11}.
+\]
+Therefore the span of affine matrices and the generated algebra both equal the full upper triangular algebra. This is a linear span, while the affine monoid retains a bottom-right entry of 1. Even the noncommuting response \([\widehat S,\widehat R]=(p-1)E_{12}\) only reaches the upper-right channel. The line \(R_0(1,0)^t\) is invariant, so \(E_{21}\) is unavailable. Allowing a swap externally gives \(E_{21}\) after compression by the diagonal projectors and generates all matrix units. A swap sends \((x,1)^t\) to \((1,x)^t\), so it does not define a map of the affine slice over these rings. This external completion is a comparison only. Over \(\mathbb Z\) before localizing, the diagonal can instead be obtained from a multiplier with unit response, e.g. \(a=2\) gives \(a-1=1\), if that operation is allowed; the two intrinsic matrices alone span diagonals with difference divisible by \(p-1\). No triangular completion statement claims full homogeneous endomorphism generation.

@@ -161,3 +161,8 @@ No P3 or P4 claim is made. Attribution and review status are recorded in the con
 
 - P0/P1: substitution twists in characteristic \(p\), the quotient Frobenius obstruction, the exact mixed multinomial valuations and separate residue precision criteria.
 - P2: exact unramified transport of the pinned resolution forms and partner labels, preservation of the residue null equations, and the occupied-height-block divisibility test for the pure-power factorial determinant. The source and geometric scope is explicit. [Decision](round136c-research-decision.md) · [Verification](round136c-verification-log.md)
+
+## Round 136D — Level-one Galois transport
+
+- P0/P1: valuation-preserving lifts on the compatible domain, scalar coboundary for the choice of comparison scale, and semilinear residue and factorial-row transport.
+- P2: the actual level-one unit-scalar proof by finite evaluation, inert norm-one lattice period comparison, normalized charged covariance and existence of a positive-degree nonzero admitted determinant. The upstream finite-part jet and Heisenberg theorems are explicit inputs. No stronger absolute arithmetic bound is claimed. [Decision](round136d-research-decision.md) · [Verification](round136d-verification-log.md)

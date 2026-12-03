@@ -773,3 +773,12 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 540 | Zeta Cheng (author) | Directed the synchronized-operator comparison from the authorized Round 136B baseline. The Prime Gearbox and chart synchronization principles retain the author's attribution. | [PR #28](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/28) |
 | 541 | Codex | Derived the scaled twisted substitution and no-lift obstruction, identified exact unramified resolution transport, and calculated the pinned determinant support obstruction and residue precision requirements. Added exact controls and Lean proofs. | [Round 136C](explorations/round136c-frobenius-chart-synchronization.md) |
 | 542 | Independent reviewer | Round 136C review pending. | [Assessment](explorations/round136c-level-iv-assessment.md) |
+
+## Round 136D — Degree-preserving Galois transport
+
+| ID | Contributor | Contribution | Verification |
+| --- | --- | --- | --- |
+| 543 | Zeta Cheng (author) | Authorized the reviewed Round 136C baseline and proposed degree-preserving synchronization of actual level-one data and their charged charts. | [PR #29](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/29) |
+| 544 | Upstream contributors | Pinned simultaneous theta-product conjugation, finite-part jet and Heisenberg Galois laws, and the integral vacuum and Count constructions. | [Source audit](explorations/theta-translate-galois-transport.md) |
+| 545 | Codex | Proved level-one stability by the finite-value norm, the inert period-unit comparison, actual normalized determinant/residue transport and existence of a nonzero admitted test. Added exact controls and Lean algebraic lemmas. | [Round 136D](explorations/round136d-galois-theta-transport.md) |
+| 546 | Independent reviewer | Round 136D review pending. | [Assessment](explorations/round136d-level-iv-assessment.md) |

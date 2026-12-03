@@ -385,3 +385,7 @@ A fixed normalization gives a unique integral absorbed factor with a finite sour
 ## Round 136C · Frobenius-twisted chart synchronization
 
 Exact scaled covariance modulo \(p\) preserves the charged null equations. The actual place-field resolutions admit unramified degree-preserving transport. The full coefficient Frobenius has no lift even modulo \(p^2\), and the variable-power dual row can vanish at the destination by the occupied block multiplicities. Integral factor transport on a level-one domain remains open. Level III, the Count bound and T3/S2 are retained. [Overview](round136c-frobenius-chart-synchronization.md) · [Assessment](round136c-level-iv-assessment.md)
+
+## Round 136D · Degree-preserving Galois transport
+
+On the compatible inert domain the pinned finite-part conjugation preserves the level-one module. The inert period ratio is a unit, enabling exact normalized jet, residue and factorial determinant transport on the synchronized admitted chart. A genuine nonzero positive-degree test is proved existentially. Level IV on this domain is submitted for independent review, with Level III, T3/S2 and the existing Count inequality retained. [Overview](round136d-galois-theta-transport.md) · [Assessment](round136d-level-iv-assessment.md)

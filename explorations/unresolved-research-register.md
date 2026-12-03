@@ -127,3 +127,7 @@ The pinned construction gives a fixed-chart coefficient observation sufficient f
 ## Round 136C — From CM conjugation to the level-one vacuum expansion
 
 The Frobenius twist on the quotient coefficient ring has no integral ring lift. The degree-preserving unramified action on the place field only supplies resolution transport. The smallest missing comparison is a source-supported action on the level-one vacuum presentation, including its adelic shifts, Heisenberg scalars and normalizations, or a source-derived transport for the factor coefficients retained by the destination row. The fixed-chart coefficient observation alone gives no stability or fibre comparison. Level IV and Round 137 remain gated. [Source audit](geometric-frobenius-factor-transport.md) · [Assessment](round136c-level-iv-assessment.md)
+
+## Round 136D — Restrictions after compatible inert transport
+
+The preceding level-one extension is resolved on the chosen compatible inert domain and transported Count normalization, subject to review. Still open here are an arbitrary fixed PadicPlace comparison, numerical evaluation of a full admitted pair, any return to an independently fixed destination chart, and descent to the finite cyclotomic label group at all precisions. Inertia can change nontrivial scalar observations. The CM translation multiplier need not be identified with an Artin representative for the established result; such an explicit identification was not obtained. Round 137 remains gated. [Assessment](round136d-level-iv-assessment.md)

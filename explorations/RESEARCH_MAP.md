@@ -373,3 +373,7 @@ On a finite product-ring carrier, CRT and local involution projectors coexist an
 ## Round 135 · Intrinsic Gearbox generation
 
 The regular characteristic-p model identifies depth kernels with augmentation powers. The intrinsic affine span fills the flag algebra at depth one and has higher-depth diagonal restrictions. Intrinsic commutator reachability has an exact dyadic exception. No admitted theta map is established, and T3/S2 remain in force. [Overview](round135-intrinsic-gearbox-generators.md)
+
+## Round 136 · Actual Theta–CM comparison
+
+Level III for the inert normalized exponent residue: actual resolved moments, labelled coefficient-linear substitution and sharp uniform depth-one lift. No sufficient integral observation for the determinant is known; Round 137 is gated and T3/S2 remain in force. [Overview](round136-actual-theta-cm-intertwiner.md) · [Readiness](round137-transport-readiness.md)

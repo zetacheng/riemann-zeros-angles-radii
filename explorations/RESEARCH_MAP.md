@@ -365,3 +365,7 @@ The pinned lift and rational Schur matrix provide distinct covariant observation
 ## Round 133 · Reverse Hecke factorization
 
 The admitted Count chart at fixed arithmetic input has internal height-block symmetries with a weighted determinant kernel. The direct identification of a raw split shear with this block group fails the Hom row test. The actual admitted scalar comparison remains undetermined; T3 and S2 are retained. [Overview](round133-reverse-hecke-factorization.md) · [Decisions](round133-research-decision.md)
+
+## Round 134 · Prime–Channel operator algebra
+
+On a finite product-ring carrier, CRT and local involution projectors coexist and cross-prime blocks vanish. A specified ordering alphabet gives an exact response-ideal synthesis criterion. Historical even place-orbit parity retains its own domain. The direct Hecke-to-admitted-chart branch remains suspended. [Overview](round134-prime-gearbox-operator-algebra.md) · [Decisions](round134-research-decision.md)

@@ -1,0 +1,13 @@
+# A bounded synthesis problem and exact obstruction
+
+Use \(R=\prod_p\mathbb Z/p^{k_p}\) and the based two-channel carrier \(M=R^2\) at odd primes, or at 2 with the ambient coordinate projections explicitly available. Choose an **ordering alphabet** consisting of \(D_i=\operatorname{diag}(1+d_i,1)\) and the switch \(T\), and permit responses obtained from commutators of words in that alphabet, integral sums and later compression to the chosen input and output channels. Left and right factors may also be allowed if they are integral. The target is a map from channel minus to plus of amplitude \(r_p\) at each prime, while vanishing on the other input channel.
+
+The obtainable amplitude ideal is exactly
+\[
+ I=(d_i)_i\subseteq R.
+\]
+Indeed in \(M_2(R/I)\) all \(D_i\) become the identity, so every pair of words commutes. Thus every response matrix lies in \(M_2(I)\), even after additional integral factors. Conversely \([D_i,T]=d_i(E_{12}-E_{21})\), so left compression by \(P_+\) is exactly \(d_i E_{12}\). Integral combinations give every amplitude in \(I\). In a local factor this is the divisibility test \(v_p(r_p)\ge\min(k_p,\min_i v_p(d_i))\) with zero represented by depth \(k_p\). Specify input \(x\) in the minus channel of depth \(s<k_p\): the possible output coordinates become the product ideal \(I_p x\), shifting the minimum depth by \(s\) up to truncation. No nonzero output with less compression is possible. This quotient proof gives necessity without inspecting long words. A nonzero ordering witness requires two letters in the ordered product, attained by \(D_i,T\) when the selected response is nonzero. Compression or coefficient combination is a separate cost.
+
+When only the unnormalized selector is accessible, the same single-entry construction has amplitude \(2d_i\). A budget of \(b\) digits for a scalar denominator can recover at most \(b\) levels of the ideal bound, because \(p^b\) times any proposed output must lie in the original ideal. At finite precision do division using certified lifts or as a precision-loss statement, since division in the finite ring is not single-valued. If the sign operator \(U\) is itself admitted *inside* the ordering alphabet, it can change the response ideal: \([U,T]=2(E_{12}-E_{21})\). At odd primes this removes the previous ideal obstruction. The theorem is for the stated operator choices, and does not infer an intrinsic arithmetic commutator from unrestricted matrix synthesis.
+
+This is an exact restricted synthesis result (Decision B, P1/P2 elementary synthesis application), not a route to an admitted-chart Hecke action. Its obstructions and reachability depend on the given ordering alphabet and allowed compression rather than defining a target matrix as a generator.

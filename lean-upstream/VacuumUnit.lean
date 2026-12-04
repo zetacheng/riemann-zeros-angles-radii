@@ -217,14 +217,14 @@ lemma eq_one_of_mul_self_eq_one {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
     (h : x * x = 1) : x = 1 := by
   rcases lt_trichotomy x 1 with hx | hx | hx
   · exfalso
-    have h1 : x * x ≤ x * 1 := mul_le_mul_left' hx.le x
+    have h1 : x * x ≤ x * 1 := by gcongr
     rw [mul_one] at h1
     have h2 := h1.trans_lt hx
     rw [h] at h2
     exact lt_irrefl _ h2
   · exact hx
   · exfalso
-    have h1 : x * 1 ≤ x * x := mul_le_mul_left' hx.le x
+    have h1 : x * 1 ≤ x * x := by gcongr
     rw [mul_one, h] at h1
     exact lt_irrefl _ (hx.trans_le h1)
 
@@ -238,6 +238,7 @@ lemma v_eq_one_of_selfConj {b : 𝔸f (P.E s)} {w : FinPlace (P.E s)} (hw : star
   rw [hmul, map_mul, h_star] at hbb
   exact eq_one_of_mul_self_eq_one hbb
 
+omit [V.IsStd] in
 /-- The scale of a jet conjugation is a unit at every self-conjugate finite place. -/
 lemma v_scale_eq_one_of_selfConj {σ : Gal(ℂ/K P)} {t : ℂ} {b : 𝔸f (E P s)}
     {L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V} (hL : IsJetConjugation V σ t b L)

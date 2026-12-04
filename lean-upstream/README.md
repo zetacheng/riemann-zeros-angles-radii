@@ -1,0 +1,28 @@
+# Upstream-compatible Lean formalization
+
+This directory is separate from `lean/`. It targets the pinned upstream
+`leanprover-community/riemann-hypothesis@5b395ffb49b628e2f373f664a8160f4fbfb7e88c`
+and its toolchain (`lean-toolchain`, `v4.37.0-rc1`). The existing Lean 4.19.0
+project in `lean/` and its CI are not affected.
+
+The plan and priorities are in
+[`explorations/upstream-lean-formalization-feasibility.md`](../explorations/upstream-lean-formalization-feasibility.md).
+
+## Two separate paths
+
+| Path | When | What it establishes |
+| --- | --- | --- |
+| **Cache-assisted development** (`cache-probe` job) | Pull requests, and manual runs without `source_build` | Restores the upstream's published compiled caches with `lake exe cache get` and compiles the probes against them. The upstream states that these caches are **not verified**, so this path is for development only and verifies nothing. |
+| **Source-build verification** (`source-build` job) | Manual runs with `source_build=true` only | Runs on a fresh runner. It runs no `cache get`, blocks the cache hosts in `/etc/hosts`, builds the import closure (upstream modules, Tau Ceti and Mathlib) from source with `pipefail`, fails on any cache activity in the log, and then compiles the probes. It records the toolchain, the pinned dependency revisions and the build duration in the job summary, and keeps the build log as an artifact. |
+
+**Status.** The source-build path has **not yet been run**, so its feasibility within the 355-minute limit of a hosted runner is untested. A successful source build, with only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`, is mandatory before a load-bearing theorem formalized here is formally accepted. It is not required for development work.
+
+## Probe result (4 December 2026)
+
+Run [47283491522](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47283491522), on a GitHub-hosted `ubuntu-latest` runner, completed in under 4 minutes:
+
+- **Cache restore:** succeeded for Mathlib (9133 files), Tau Ceti and all 803 upstream modules, and `lake build --no-build` reported nothing left to compile.
+- **`Probe.lean`:** compiles; the import closure is available.
+- **`ProbeNames.lean`:** compiles. The four pinned declarations resolve with their full signatures: `New.Parameters.exists_isJetConjugation`, `New.Parameters.IsJetConjugation.map_apply_finVec`, `New.Parameters.exists_intVacuum_ne_zero` and `New.Parameters.norm_jet_minorProd_le_of_isChargeExponent`.
+
+Two earlier runs failed on probe setup. Lean v4.37 requires input files under the package root, and one namespace was wrong. Both are fixed. Building from source without the cache has not been tested yet. It is needed for formal acceptance and can be started manually with the input `source_build`.

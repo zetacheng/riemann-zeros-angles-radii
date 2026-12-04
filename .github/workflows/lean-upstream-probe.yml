@@ -71,9 +71,13 @@ jobs:
       - name: Compile the probes
         working-directory: upstream
         run: |
-          mkdir -p ../probe-out
-          lake env lean -o ../probe-out/Probe.olean ../lean-upstream/Probe.lean
+          # Lean requires input files under the package root, so copy the probes into an
+          # untracked directory of the upstream checkout. No tracked upstream file changes.
+          mkdir -p lean-upstream-probe
+          cp ../lean-upstream/*.lean lean-upstream-probe/
+          lake env lean lean-upstream-probe/Probe.lean
           echo "### Probe.lean (import closure): passed" >> "$GITHUB_STEP_SUMMARY"
-          LEAN_PATH="$(lake env printenv LEAN_PATH):$(cd ../probe-out && pwd)" \
-            lake env lean ../lean-upstream/ProbeNames.lean
+          lake env lean lean-upstream-probe/ProbeNames.lean
           echo "### ProbeNames.lean (pinned declarations): passed" >> "$GITHUB_STEP_SUMMARY"
+          git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
+          test ! -s ../tracked-changes.txt

@@ -4,7 +4,9 @@ formalization targets use (Round 136D vacuum-unit and period-unit theorems).
 A failure here with step 1 passing means only that a name or namespace below
 needs correcting.
 -/
-import Probe
+import New.Derivatives.Vacuum.IntegralVacuum
+import New.UpperBound.Kernels.JetConjugatesAndBounds
+import New.Derivatives.Divisibility.Count
 
 #check @New.Parameters.exists_isJetConjugation
 #check @New.Parameters.IsJetConjugation.map_apply_finVec

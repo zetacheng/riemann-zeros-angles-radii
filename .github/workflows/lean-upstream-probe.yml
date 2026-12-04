@@ -1,0 +1,79 @@
+name: Lean upstream probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_build:
+        description: Build the import closure from source instead of relying on the cache
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - "lean-upstream/**"
+      - ".github/workflows/lean-upstream-probe.yml"
+
+permissions:
+  contents: read
+
+env:
+  UPSTREAM_REV: 5b395ffb49b628e2f373f664a8160f4fbfb7e88c
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the pinned upstream
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/riemann-hypothesis
+          ref: ${{ env.UPSTREAM_REV }}
+          path: upstream
+
+      - name: Confirm the toolchain matches
+        run: diff -u upstream/lean-toolchain lean-upstream/lean-toolchain
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore the upstream caches
+        id: cache
+        working-directory: upstream
+        run: |
+          start=$(date +%s)
+          set +e
+          lake exe cache get 2>&1 | tee ../cache.log
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "### Cache restore: exit $status in $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the import closure from source
+        if: ${{ inputs.source_build || steps.cache.outputs.status != '0' }}
+        working-directory: upstream
+        run: |
+          start=$(date +%s)
+          lake build New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality \
+            New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count \
+            Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg 2>&1 | tail -n 40
+          echo "### Source build of the import closure: $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compile the probes
+        working-directory: upstream
+        run: |
+          mkdir -p ../probe-out
+          lake env lean -o ../probe-out/Probe.olean ../lean-upstream/Probe.lean
+          echo "### Probe.lean (import closure): passed" >> "$GITHUB_STEP_SUMMARY"
+          LEAN_PATH="$(lake env printenv LEAN_PATH):$(cd ../probe-out && pwd)" \
+            lake env lean ../lean-upstream/ProbeNames.lean
+          echo "### ProbeNames.lean (pinned declarations): passed" >> "$GITHUB_STEP_SUMMARY"

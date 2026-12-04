@@ -30,7 +30,7 @@ lemma exists_multiplier {K : Type*} [Field K] [NumberField K] {p : ℕ} [hp : Fa
     rw [h, absNorm_bot] at hN
     exact pow_ne_zero 2 hp.out.ne_zero hN.symm
   have hPmax : P.IsMaximal := hP.isMaximal hP0
-  obtain ⟨k, 𝔠', h_ndvd, rfl⟩ := exists_eq_pow_mul_and_not_dvd h𝔠 P hPmax.ne_top
+  obtain ⟨k, 𝔠', h_ndvd, rfl⟩ := WfDvdMonoid.max_power_factor h𝔠 (prime_of_isPrime hP0 hP).irreducible
   have h𝔠' : 𝔠' ≠ ⊥ := by
     rintro rfl
     exact h𝔠 (by rw [mul_bot])
@@ -130,12 +130,6 @@ lemma complex_multiplication_theta_lattice (C : CMLattice d) (σ : Gal(ℂ/QuadF
     { area_eq := h_area
       exists_mul_mem_latticeModule := ⟨⟨𝔠.absNorm, Nat.pos_of_ne_zero hn⟩, h_multiple⟩
       taylorVia_twistedTranslate_theta := hβ }, h_lattice⟩
-
-/-- Grouping the ideals of a number field by their classes, as for its Dedekind zeta function. Let
-the fractional ideals `𝔟 c` represent each ideal class once, let `f 0 = 0`, let `S c` be the sum of
-`f (|N y| / N (𝔟 c))` over `y ∈ 𝔟 c`. Then `∑ c, S c` is the sum of `#𝓞ˣ · f (N I)` over the
-integral ideals `I`, as the maps `y ↦ (y) / 𝔟 c` together cover each nonzero one `#𝓞ˣ` times.
-
 
 end CMCopy
 

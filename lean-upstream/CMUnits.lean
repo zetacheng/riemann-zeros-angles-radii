@@ -185,7 +185,7 @@ lemma lattice_maps (C D : CMLattice d) {Ω₀ Ω : ℂˣ} (h₀ : C.latticeModul
     refine (hC _).2 ⟨y, ?_⟩
     push_cast
     field_simp
-    linear_combination (Ω₀ : ℂ) * hy'.symm
+    linear_combination hy'.symm
 
 end Lattice
 

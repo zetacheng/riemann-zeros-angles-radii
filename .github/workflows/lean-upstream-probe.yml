@@ -1,10 +1,18 @@
 name: Lean upstream probe
 
+# Two separate paths:
+#   cache-probe   Development only. Restores the upstream's published (unverified) compiled
+#                 caches and compiles the probes against them. Runs on pull requests and on
+#                 manual runs without source_build.
+#   source-build  Verification. Fresh runner, no compiled-artifact cache of any kind. The cache
+#                 hosts are blocked, and the import closure (upstream modules, Tau Ceti, Mathlib)
+#                 is compiled from source. Runs only on a manual run with source_build=true.
+
 on:
   workflow_dispatch:
     inputs:
       source_build:
-        description: Build the import closure from source instead of relying on the cache
+        description: Verification build from source, with every compiled-artifact cache disabled
         type: boolean
         default: false
   pull_request:
@@ -17,67 +25,127 @@ permissions:
 
 env:
   UPSTREAM_REV: 5b395ffb49b628e2f373f664a8160f4fbfb7e88c
+  CLOSURE: >-
+    New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
+    New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count
+    Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg
 
 jobs:
-  probe:
+  cache-probe:
+    if: ${{ github.event_name == 'pull_request' || !inputs.source_build }}
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-
       - name: Check out the pinned upstream
         uses: actions/checkout@v4
         with:
           repository: leanprover-community/riemann-hypothesis
           ref: ${{ env.UPSTREAM_REV }}
           path: upstream
-
       - name: Confirm the toolchain matches
         run: diff -u upstream/lean-toolchain lean-upstream/lean-toolchain
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
           sh elan-init.sh -y --default-toolchain none
           rm elan-init.sh
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Restore the upstream caches
-        id: cache
+      - name: Restore the upstream compiled caches (unverified; development only)
         working-directory: upstream
         run: |
+          set -o pipefail
           start=$(date +%s)
-          set +e
           lake exe cache get 2>&1 | tee ../cache.log
-          status=${PIPESTATUS[0]}
-          set -e
-          echo "status=$status" >> "$GITHUB_OUTPUT"
-          echo "### Cache restore: exit $status in $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Build the import closure from source
-        if: ${{ inputs.source_build || steps.cache.outputs.status != '0' }}
+          echo "### Cache-assisted development probe: cache restore took $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
+      - name: Compile the probes against the cache
         working-directory: upstream
         run: |
-          start=$(date +%s)
-          lake build New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality \
-            New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count \
-            Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg 2>&1 | tail -n 40
-          echo "### Source build of the import closure: $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Compile the probes
-        working-directory: upstream
-        run: |
-          # Lean requires input files under the package root, so copy the probes into an
-          # untracked directory of the upstream checkout. No tracked upstream file changes.
+          set -o pipefail
           mkdir -p lean-upstream-probe
           cp ../lean-upstream/*.lean lean-upstream-probe/
           lake env lean lean-upstream-probe/Probe.lean
-          echo "### Probe.lean (import closure): passed" >> "$GITHUB_STEP_SUMMARY"
           lake env lean lean-upstream-probe/ProbeNames.lean
-          echo "### ProbeNames.lean (pinned declarations): passed" >> "$GITHUB_STEP_SUMMARY"
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
+          echo "Probe.lean and ProbeNames.lean compile against the cache. This is not a verification." >> "$GITHUB_STEP_SUMMARY"
+
+  source-build:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.source_build }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the pinned upstream
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/riemann-hypothesis
+          ref: ${{ env.UPSTREAM_REV }}
+          path: upstream
+      - name: Confirm the toolchain matches
+        run: diff -u upstream/lean-toolchain lean-upstream/lean-toolchain
+      - name: Block every compiled-artifact cache host
+        run: |
+          for h in cache.mathlib.org mathlib4.lean-cache.cloud lakecache.blob.core.windows.net \
+                   rh-cache.taucetiproject.org cache.taucetiproject.org reservoir.lean-lang.org; do
+            echo "0.0.0.0 $h" | sudo tee -a /etc/hosts
+          done
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Record toolchain and pinned dependency revisions
+        working-directory: upstream
+        run: |
+          {
+            echo "### Source-build verification"
+            echo "- upstream: \`$UPSTREAM_REV\`"
+            echo "- toolchain: \`$(cat lean-toolchain)\`"
+            python3 -c 'import json; m=json.load(open("lake-manifest.json")); [print(f"- {p[\"name\"]}: `{p.get(\"rev\",\"?\")}`") for p in m["packages"]]'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Confirm a fresh environment
+        working-directory: upstream
+        run: |
+          test ! -e .lake
+          test ! -e "$HOME/.cache/mathlib"
+      - name: Build the import closure from source (no caches)
+        working-directory: upstream
+        run: |
+          set -o pipefail
+          start=$(date +%s)
+          lake build $CLOSURE 2>&1 | tee ../source-build.log
+          dur=$(( $(date +%s) - start ))
+          echo "- build of the import closure from source: ${dur} s" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check that nothing was fetched from a cache
+        working-directory: upstream
+        run: |
+          set -o pipefail
+          if grep -Ei 'downloading build outputs|Downloaded: [0-9]+ file|fetch-artifacts|cache get' ../source-build.log; then
+            echo "cache activity found in the source build log" >&2; exit 1
+          fi
+          test ! -d .lake/cache
+          test ! -d "$HOME/.cache/mathlib"
+          echo "- no cache activity in the log; no cache directories present" >> "$GITHUB_STEP_SUMMARY"
+      - name: Compile the probes against the source build
+        working-directory: upstream
+        run: |
+          set -o pipefail
+          mkdir -p lean-upstream-probe
+          cp ../lean-upstream/*.lean lean-upstream-probe/
+          lake env lean lean-upstream-probe/Probe.lean
+          lake env lean lean-upstream-probe/ProbeNames.lean
+          git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
+          test ! -s ../tracked-changes.txt
+          echo "- Probe.lean and ProbeNames.lean compile against the source build" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-build-log
+          path: source-build.log
+          if-no-files-found: ignore

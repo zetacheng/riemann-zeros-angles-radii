@@ -8,23 +8,14 @@ project in `lean/` and its CI are not affected.
 The plan and priorities are in
 [`explorations/upstream-lean-formalization-feasibility.md`](../explorations/upstream-lean-formalization-feasibility.md).
 
-## Probe (current stage)
+## Two separate paths
 
-The workflow `.github/workflows/lean-upstream-probe.yml` does the following:
+| Path | When | What it establishes |
+| --- | --- | --- |
+| **Cache-assisted development** (`cache-probe` job) | Pull requests, and manual runs without `source_build` | Restores the upstream's published compiled caches with `lake exe cache get` and compiles the probes against them. The upstream states that these caches are **not verified**, so this path is for development only and verifies nothing. |
+| **Source-build verification** (`source-build` job) | Manual runs with `source_build=true` only | Runs on a fresh runner. It runs no `cache get`, blocks the cache hosts in `/etc/hosts`, builds the import closure (upstream modules, Tau Ceti and Mathlib) from source with `pipefail`, fails on any cache activity in the log, and then compiles the probes. It records the toolchain, the pinned dependency revisions and the build duration in the job summary, and keeps the build log as an artifact. |
 
-1. Checks out the pinned upstream into `upstream/`.
-2. Installs the upstream toolchain with elan.
-3. Runs the upstream's `lake exe cache get`, which restores the Mathlib, Tau Ceti and project caches.
-4. Compiles `Probe.lean`, which checks the import closure, and `ProbeNames.lean`, which checks the pinned declarations. Both are compiled with `lake env lean` from inside the upstream checkout, so no upstream file is modified.
-
-A manual run can also build the import closure from source (input `source_build`).
-
-## Verification standard
-
-The upstream cache documentation states that its cached files are not verified. A
-probe or development build may use the cache. A formalization offered for formal
-acceptance must also pass a build from source without the cache, with only the
-standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
+**Status.** The source-build path has **not yet been run**, so its feasibility within the 355-minute limit of a hosted runner is untested. A successful source build, with only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`, is mandatory before a load-bearing theorem formalized here is formally accepted. It is not required for development work.
 
 ## Probe result (4 December 2026)
 

@@ -24,7 +24,8 @@ lemma exists_multiplier {K : Type*} [Field K] [NumberField K] {p : ℕ} [hp : Fa
     {𝔠 : Ideal (𝓞 K)} (h𝔠 : 𝔠 ≠ ⊥) :
     ∃ m : ℕ, ¬ p ∣ m ∧ ((m * absNorm 𝔠 : ℕ) : 𝓞 K) ∈ 𝔠 ^ 2 ∧
       ∀ a ∈ 𝔠 ^ 2, ∃ y : 𝓞 K, (m : 𝓞 K) * a = (absNorm 𝔠 : 𝓞 K) * y := by
-  set P : Ideal (𝓞 K) := span {(p : 𝓞 K)} with hP_def
+  obtain ⟨P, hP_def⟩ : ∃ P : Ideal (𝓞 K), P = span {(p : 𝓞 K)} := ⟨_, rfl⟩
+  rw [← hP_def] at hP hN
   have hP0 : P ≠ ⊥ := by
     intro h
     rw [h, absNorm_bot] at hN
@@ -61,23 +62,29 @@ lemma exists_multiplier {K : Type*} [Field K] [NumberField K] {p : ℕ} [hp : Fa
     have h0 : Ideal.Quotient.mk 𝔠' z = 0 := Ideal.Quotient.eq_zero_iff_mem.2 hz
     rw [h0, addOrderOf_zero] at hg
     exact hp.out.one_lt.ne hg
+  have h_sq : (P ^ k * 𝔠') ^ 2 = P ^ (2 * k) * 𝔠' ^ 2 := by
+    rw [mul_pow, ← pow_mul, mul_comm k 2]
+  have h_norm : absNorm (P ^ k * 𝔠') = p ^ (2 * k) * absNorm 𝔠' := by
+    rw [map_mul, map_pow, hN, ← pow_mul]
   refine ⟨absNorm 𝔠', h_coprime, ?_, fun a ha ↦ ?_⟩
-  · have hpow : ((p : 𝓞 K) ^ (2 * k)) ∈ P ^ (2 * k) :=
-      pow_mem_pow (mem_span_singleton_self _) _
+  · have hpow : ((p : 𝓞 K) ^ (2 * k)) ∈ P ^ (2 * k) := by
+      rw [hP_def]
+      exact pow_mem_pow (mem_span_singleton_self _) _
     have hm : (absNorm 𝔠' : 𝓞 K) ^ 2 ∈ 𝔠' ^ 2 := pow_mem_pow (absNorm_mem 𝔠') 2
-    have h_mem := mul_mem_mul hpow hm
-    rw [← pow_mul, mul_comm k 2, ← mul_pow] at h_mem
-    · convert h_mem using 1
-      rw [map_mul, map_pow, hN]
+    have h_val : ((absNorm 𝔠' * absNorm (P ^ k * 𝔠') : ℕ) : 𝓞 K) =
+        (p : 𝓞 K) ^ (2 * k) * (absNorm 𝔠' : 𝓞 K) ^ 2 := by
+      rw [h_norm]
       push_cast
       ring
-  · have ha' : a ∈ P ^ (2 * k) := by
-      rw [mul_pow, ← pow_mul, mul_comm k 2] at ha
+    rw [h_sq, h_val]
+    exact mul_mem_mul hpow hm
+  · rw [h_sq] at ha
+    have ha' : a ∈ span {(p : 𝓞 K) ^ (2 * k)} := by
+      rw [← span_singleton_pow, ← hP_def]
       exact mul_le_right ha
-    rw [hP_def, span_singleton_pow, mem_span_singleton'] at ha'
-    obtain ⟨y, rfl⟩ := ha'
+    obtain ⟨y, hy⟩ := mem_span_singleton'.1 ha'
     refine ⟨y, ?_⟩
-    rw [map_mul, map_pow, hN]
+    rw [← hy, h_norm]
     push_cast
     ring
 

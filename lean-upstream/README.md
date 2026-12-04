@@ -25,3 +25,13 @@ The upstream cache documentation states that its cached files are not verified. 
 probe or development build may use the cache. A formalization offered for formal
 acceptance must also pass a build from source without the cache, with only the
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`.
+
+## Probe result (4 December 2026)
+
+Run [47283491522](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47283491522), on a GitHub-hosted `ubuntu-latest` runner, completed in under 4 minutes:
+
+- **Cache restore:** succeeded for Mathlib (9133 files), Tau Ceti and all 803 upstream modules, and `lake build --no-build` reported nothing left to compile.
+- **`Probe.lean`:** compiles; the import closure is available.
+- **`ProbeNames.lean`:** compiles. The four pinned declarations resolve with their full signatures: `New.Parameters.exists_isJetConjugation`, `New.Parameters.IsJetConjugation.map_apply_finVec`, `New.Parameters.exists_intVacuum_ne_zero` and `New.Parameters.norm_jet_minorProd_le_of_isChargeExponent`.
+
+Two earlier runs failed on probe setup. Lean v4.37 requires input files under the package root, and one namespace was wrong. Both are fixed. Building from source without the cache has not been tested yet. It is needed for formal acceptance and can be started manually with the input `source_build`.

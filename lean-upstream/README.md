@@ -26,3 +26,9 @@ Run [47283491522](https://github.com/zetacheng/riemann-zeros-angles-radii/action
 - **`ProbeNames.lean`:** compiles. The four pinned declarations resolve with their full signatures: `New.Parameters.exists_isJetConjugation`, `New.Parameters.IsJetConjugation.map_apply_finVec`, `New.Parameters.exists_intVacuum_ne_zero` and `New.Parameters.norm_jet_minorProd_le_of_isChargeExponent`.
 
 Two earlier runs failed on probe setup. Lean v4.37 requires input files under the package root, and one namespace was wrong. Both are fixed. Building from source without the cache has not been tested yet. It is needed for formal acceptance and can be started manually with the input `source_build`.
+
+## Formalized results (development path)
+
+| File | Theorem | Status |
+| --- | --- | --- |
+| `VacuumUnit.lean` | `LeanUpstream.VacuumUnit.norm_vacuumRatio_eq_one`: Round 136D vacuum-unit theorem, `‖ιₚ(σ(v) c / v)‖ = 1` for `L vacElem = c • ω(u) vacElem`, with `v = vacuumScale ^ rank` | Compiles against the cache with standard axioms only (run [47363094212](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47363094212)). Hypotheses taken as inputs: `σ` is an isometry for `‖ιₚ ·‖`, and `scalarFin n u` is integral above `p`. Deriving these from the inert and compatible-embedding conditions is still to be done. Not formally accepted until the source build passes. |

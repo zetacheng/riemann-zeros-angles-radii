@@ -75,14 +75,14 @@ lemma standardData_le_span :
   rintro _ ⟨x, -, rfl⟩
   exact ⟨x, rfl⟩
 
-variable [V.IsStd]
-
 /-- The integral vacuum is standard data of level one. -/
 lemma intVacuum_mem_standardData : intVacuum V ∈ standardData (p := p) V (1 : 𝓞 P.K) := by
   have h := finHeisenbergOp_intVacuum_mem_standardData (V := V) (p := p) (δ := (1 : 𝓞 P.K))
     (x := 0) (zero_mem _)
   rw [V.finHeisenbergOp_eq_rho_of_dotProduct_self_eq_zero (y := 0) (by simp)] at h
   simpa [finVec_zero] using h
+
+variable [V.IsStd]
 
 /-- **Round 136D vacuum-unit theorem.** -/
 theorem norm_vacuumRatio_eq_one {σ : Gal(ℂ/K P)} {t : ℂ} {b : 𝔸f (E P s)}

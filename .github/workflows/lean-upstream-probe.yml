@@ -28,7 +28,7 @@ env:
   CLOSURE: >-
     New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
     New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count
-    Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg Lib.Weil.Construction.FourierInversion
+    Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg Lib.Weil.Construction.FourierInversion Lib.CM.Integrality.IsogenyIntegrality
 
 jobs:
   cache-probe:
@@ -70,6 +70,7 @@ jobs:
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
           lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
+          lake env lean lean-upstream-probe/PeriodUnit.lean 2>&1 | tee -a ../formal.log
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
@@ -142,6 +143,7 @@ jobs:
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
           lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
+          lake env lean lean-upstream-probe/PeriodUnit.lean 2>&1 | tee -a ../formal.log
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt

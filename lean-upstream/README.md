@@ -52,3 +52,8 @@ Two earlier runs failed on probe setup. Lean v4.37 requires input files under th
 - `exists_norm_vacuumRatio_eq_one_of_inert`: if every finite place of `K` above `p` is self-conjugate (true for `p` inert or ramified in `K`), and `σ` is compatible with an isometric `τ` on `ℂ_p`, then there is a jet conjugation with scale `finAdeleIncl K E β` and `c ≠ 0`, `u` with `‖ιₚ(σ(v) c / v)‖ = 1`. This removes the unit hypothesis on `b`. The remaining input is the compatible isometric `τ`.
 
 Status: compiles against the cache with standard axioms only (run [47439160667](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439160667)). Source build pending.
+## Period-unit theorem, stage A (development path)
+`PeriodUnit.lean`, namespace `LeanUpstream.PeriodUnit`:
+- `norm_period_ratio_eq_one`: if multiplication by `m Ω/Ω₀` maps the lattice of `C` into that of `D`, multiplication by `m' Ω₀/Ω` maps it back, and `m`, `m'` are units for `‖ιₚ ·‖`, then `‖ιₚ(Ω/Ω₀)‖ = 1`. The proof uses the pinned `CMLattice.norm_le_one_of_mapsTo_lattice`.
+- `norm_scale_ratio_eq_one`: with `C = cmCurve`, `Ω₀ = cmPeriod` and `σ` an isometry for `‖ιₚ ·‖`, the scale correction `t/J = (σ(PF)/Ω · areaScale) / jetScale` satisfies `‖ιₚ(t/J)‖ = 1`. This `t` has the same form as the scale constructed in the pinned `exists_isJetConjugate_translates`.
+Status: compiles against the cache with standard axioms only (run [47443975909](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47443975909)). Source build pending. Stage B, which derives the two lattice maps from the pinned CM construction (`Λ_D = w𝔠²`, `Ω = w N(𝔠)`) at an inert `p`, is not done.

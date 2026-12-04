@@ -54,6 +54,7 @@ lemma exists_multiplier {K : Type*} [Field K] [NumberField K] {p : ℕ} [hp : Fa
         addOrderOf_nsmul_eq_zero]
     have hz : z ∈ 𝔠' := by
       obtain ⟨i, hi, j, hj, hij⟩ := Submodule.mem_sup.1 (hcop ▸ Submodule.mem_top : (1 : 𝓞 K) ∈ 𝔠' ⊔ P)
+      rw [hP_def] at hj
       obtain ⟨r, rfl⟩ := mem_span_singleton'.1 hj
       have : z = z * i + r * ((p : 𝓞 K) * z) := by
         linear_combination (-z) * hij
@@ -81,7 +82,7 @@ lemma exists_multiplier {K : Type*} [Field K] [NumberField K] {p : ℕ} [hp : Fa
   · rw [h_sq] at ha
     have ha' : a ∈ span {(p : 𝓞 K) ^ (2 * k)} := by
       rw [← span_singleton_pow, ← hP_def]
-      exact mul_le_right ha
+      exact Ideal.mul_le_right (I := P ^ (2 * k)) (J := 𝔠' ^ 2) ha
     obtain ⟨y, hy⟩ := mem_span_singleton'.1 ha'
     refine ⟨y, ?_⟩
     rw [← hy, h_norm]

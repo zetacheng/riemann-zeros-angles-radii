@@ -11,4 +11,4 @@ import New.Derivatives.Divisibility.Count
 #check @New.Parameters.exists_isJetConjugation
 #check @New.Parameters.IsJetConjugation.map_apply_finVec
 #check @New.Parameters.exists_intVacuum_ne_zero
-#check @New.norm_jet_minorProd_le_of_isChargeExponent
+#check @New.Parameters.norm_jet_minorProd_le_of_isChargeExponent

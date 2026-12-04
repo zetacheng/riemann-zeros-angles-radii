@@ -31,5 +31,5 @@ Every submission is assigned to the highest tier that applies. The tier is state
 How the tiers are applied:
 
 - **Promotion to Tier 2.** A Tier 1 result that a later round starts to rely on is promoted to Tier 2. It then needs the second review before that later round can be accepted. An example is Round 136D, whose Level IV theorem Rounds 137–138 build on; it received its second review in PR #33.
-- **Disagreement.** Where the two reviewers disagree, the submission stays unmerged until the disagreement is resolved or the author decides.
+- **Disagreement.** Where the two reviewers disagree, the submission stays unmerged until the disagreement is resolved or the author decides. The author's final decision settles whether to merge. It is not a substitute for mathematical proof and does not waive an unresolved mathematical error. A finding of error stays recorded as open until a corrected argument has been reviewed.
 - **Formalization.** For formalization requirements, see the upstream-compatible Lean plan in `explorations/upstream-lean-formalization-feasibility.md`. The existing Lean 4.19.0 research environment and verified historical results are not modified.

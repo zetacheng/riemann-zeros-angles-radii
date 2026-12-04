@@ -25,7 +25,7 @@ import Lib.Weil.Construction.FourierInversion
 
 namespace LeanUpstream.VacuumUnit
 
-open New New.Parameters New.Space Submodule Fintype NumberField
+open New New.Parameters New.Space Submodule Fintype NumberField Matrix
 
 variable {P : New.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
   {V : Space (P.E s) n ε} {p : ℕ} [Fact p.Prime] [PadicPlace p]
@@ -203,6 +203,128 @@ theorem norm_vacuumRatio_eq_one {σ : Gal(ℂ/K P)} {t : ℂ} {b : 𝔸f (E P s)
       _ = MI * ‖ιₚ lam‖ := by rw [← hMeq, mul_comm]
   exact (mul_left_cancel₀ hMI_pos.ne' h1).symm
 
+/-! ## Deriving the integrality and isometry inputs
+
+`exists_vacElem_eq_smul_omega_integral` produces `c, u` with `ω(u)` integral above `p` from the
+condition that the scale `b` is a unit at every place above `p`, using the same decomposition
+`b = u a` as the pinned `ScalesTranslations.exists_map_schrodingerOp`.
+`v_scale_eq_one_of_selfConj` gives that condition at every self-conjugate place.
+`exists_norm_vacuumRatio_eq_one` replaces the isometry input by a compatible local automorphism
+`τ` of `ℂ_p` that is isometric, `ιₚ ∘ σ = τ ∘ ιₚ` (the compatible pair of the domain audit). -/
+
+/-- In a linearly ordered commutative group with zero, `x * x = 1` forces `x = 1`. -/
+lemma eq_one_of_mul_self_eq_one {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {x : Γ}
+    (h : x * x = 1) : x = 1 := by
+  rcases lt_trichotomy x 1 with hx | hx | hx
+  · exfalso
+    have h1 : x * x ≤ x * 1 := mul_le_mul_left' hx.le x
+    rw [mul_one] at h1
+    have h2 := h1.trans_lt hx
+    rw [h] at h2
+    exact lt_irrefl _ h2
+  · exact hx
+  · exfalso
+    have h1 : x * 1 ≤ x * x := mul_le_mul_left' hx.le x
+    rw [mul_one, h] at h1
+    exact lt_irrefl _ (hx.trans_le h1)
+
+/-- At a self-conjugate finite place, if `b b̄` is a unit then so is `b`. -/
+lemma v_eq_one_of_selfConj {b : 𝔸f (P.E s)} {w : FinPlace (P.E s)} (hw : star w = w)
+    (hbb : Valued.v ((b * star b) w) = 1) : Valued.v (b w) = 1 := by
+  have h_star : Valued.v ((star b) w) = Valued.v (b w) := by
+    rw [finAdele_star_apply, v_conjLoc]
+    rw [hw]
+  have hmul : (b * star b) w = b w * (star b) w := rfl
+  rw [hmul, map_mul, h_star] at hbb
+  exact eq_one_of_mul_self_eq_one hbb
+
+/-- The scale of a jet conjugation is a unit at every self-conjugate finite place. -/
+lemma v_scale_eq_one_of_selfConj {σ : Gal(ℂ/K P)} {t : ℂ} {b : 𝔸f (E P s)}
+    {L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V} (hL : IsJetConjugation V σ t b L)
+    {w : FinPlace (P.E s)} (hw : star w = w) : Valued.v (b w) = 1 :=
+  v_eq_one_of_selfConj hw
+    (v_eq_one_of_map_selfDualAddChar hL.scalesTranslations.map_selfDualAddChar w)
+
+/-- If the scale `b` is a unit at every place above `p`, then `L vacElem = c • ω(u) vacElem` with
+`c ≠ 0` and `ω(u)` integral above `p`. -/
+theorem exists_vacElem_eq_smul_omega_integral {σ : Gal(ℂ/K P)} {t : ℂ} {b : 𝔸f (E P s)}
+    {L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V} (hL : IsJetConjugation V σ t b L)
+    (hb : ∀ w : FinPlace (P.E s), (p : 𝓞 (P.E s)) ∈ w.asIdeal → Valued.v (b w) = 1) :
+    ∃ c ≠ (0 : ℂ), ∃ u : unitary (𝔸f (P.E s)),
+      L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem ∧ scalarFin n u ∈ integralAbove n p := by
+  have hS := hL.scalesTranslations
+  obtain ⟨u, a, hba, -⟩ := hS.exists_eq_unitary_mul_unit (R := ∅) disjoint_bot_left
+  subst hba
+  obtain ⟨c, hc⟩ := hS.omega_inv_comp.exists_map_vacElem_of_unit
+  have hc' : V.ω (1, (scalarFin n u)⁻¹) (L V.vacElem) = c • V.vacElem := hc
+  have h_vac : L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem := by
+    have h := congrArg (V.ω (1, scalarFin n u)) hc'
+    rw [map_smul, ← ContinuousLinearMap.mul_apply, ← map_mul, Prod.mk_mul_mk, one_mul,
+      mul_inv_cancel, Prod.mk_one_one, map_one, ContinuousLinearMap.one_apply] at h
+    exact h
+  refine ⟨c, fun h0 ↦ ?_, u, h_vac, ?_⟩
+  · have h_zero : V.vacElem = 0 :=
+      hL.eq_zero_of_map_eq_zero vacElem_mem_finitePart (by rw [h_vac, h0, zero_smul])
+    simpa [h_zero] using V.dataInner_vacElem_vacElem
+  -- `u = b a⁻¹` is a unit above `p`, and so is `u⁻¹`.
+  have hv : ∀ w : FinPlace (P.E s), (p : 𝓞 (P.E s)) ∈ w.asIdeal →
+      Valued.v (u.val w) = 1 := by
+    intro w hw
+    have h1 := hb w hw
+    have hmul : (u.val * a.val.val) w = u.val w * a.val.val w := rfl
+    rw [hmul, map_mul, isUnit_Ô.1 a.isUnit w, mul_one] at h1
+    exact h1
+  have hv' : ∀ w : FinPlace (P.E s), (p : 𝓞 (P.E s)) ∈ w.asIdeal →
+      Valued.v ((u⁻¹ : unitary (𝔸f (P.E s))).val w) = 1 := by
+    intro w hw
+    have h1 : ((u * u⁻¹ : unitary (𝔸f (P.E s))) : 𝔸f (P.E s)) = 1 := by
+      rw [mul_inv_cancel]; rfl
+    have h2 : u.val w * (u⁻¹ : unitary (𝔸f (P.E s))).val w = 1 :=
+      congrArg (fun x : 𝔸f (P.E s) ↦ x w) h1
+    have h3 := congrArg Valued.v h2
+    rw [map_mul, hv w hw, one_mul, map_one] at h3
+    exact h3
+  have hdiag : ∀ (ν : unitary (𝔸f (P.E s))) (w : FinPlace (P.E s)),
+      ((scalarFin n ν).atPlace w).val = diagonal fun _ : n ↦ ν.val w :=
+    fun _ _ ↦ diagonal_map rfl
+  have h_entry : ∀ (ν : unitary (𝔸f (P.E s))) (w : FinPlace (P.E s)),
+      Valued.v (ν.val w) = 1 → ∀ i j : n,
+        ((scalarFin n ν).atPlace w).val i j ∈ (LocInt w).toSubring := by
+    intro ν w hνw i j
+    rw [hdiag, diagonal_apply]
+    split_ifs
+    · exact (IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 hνw.le
+    · exact zero_mem _
+  refine mem_localLevel.2 fun w hw ↦ mem_intGL.2 ⟨h_entry u w (hv w hw), fun i j ↦ ?_⟩
+  rw [← map_inv, ← map_inv]
+  exact h_entry u⁻¹ w (hv' w hw) i j
+
+/-- **Vacuum-unit theorem from the compatible pair.** If the scale `b` is a unit above `p`, and
+`σ` is compatible with an isometric automorphism `τ` of `ℂ_p` through `ιₚ`, then there are `c ≠ 0`
+and `u` with `L vacElem = c • ω(u) vacElem` and `‖ιₚ (σ(v) c / v)‖ = 1`. -/
+theorem exists_norm_vacuumRatio_eq_one {σ : Gal(ℂ/K P)} {t : ℂ} {b : 𝔸f (E P s)}
+    {L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V} (hL : IsJetConjugation V σ t b L)
+    (τ : ℂ_[p] →+* ℂ_[p]) (hτ_norm : ∀ x, ‖τ x‖ = ‖x‖) (hτ : ∀ z : ℂ, ιₚ (σ z) = τ (ιₚ z))
+    (hb : ∀ w : FinPlace (P.E s), (p : 𝓞 (P.E s)) ∈ w.asIdeal → Valued.v (b w) = 1) :
+    ∃ c ≠ (0 : ℂ), ∃ u : unitary (𝔸f (P.E s)),
+      L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem ∧
+      ‖ιₚ (σ (P.vacuumScale s ^ card n) * c / P.vacuumScale s ^ card n)‖ = 1 := by
+  obtain ⟨c, hc0, u, hc, hu⟩ := exists_vacElem_eq_smul_omega_integral (p := p) hL hb
+  exact ⟨c, hc0, u, hc, norm_vacuumRatio_eq_one hL (fun z ↦ by rw [hτ, hτ_norm]) hc hu⟩
+
+/-- The same when every finite place above `p` is self-conjugate: the unit condition on `b` then
+follows from the pinned Galois law of `selfDualAddChar`. -/
+theorem exists_norm_vacuumRatio_eq_one_of_selfConj {σ : Gal(ℂ/K P)} {t : ℂ} {b : 𝔸f (E P s)}
+    {L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V} (hL : IsJetConjugation V σ t b L)
+    (τ : ℂ_[p] →+* ℂ_[p]) (hτ_norm : ∀ x, ‖τ x‖ = ‖x‖) (hτ : ∀ z : ℂ, ιₚ (σ z) = τ (ιₚ z))
+    (hp : ∀ w : FinPlace (P.E s), (p : 𝓞 (P.E s)) ∈ w.asIdeal → star w = w) :
+    ∃ c ≠ (0 : ℂ), ∃ u : unitary (𝔸f (P.E s)),
+      L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem ∧
+      ‖ιₚ (σ (P.vacuumScale s ^ card n) * c / P.vacuumScale s ^ card n)‖ = 1 :=
+  exists_norm_vacuumRatio_eq_one hL τ hτ_norm hτ fun w hw ↦ v_scale_eq_one_of_selfConj hL (hp w hw)
+
 end LeanUpstream.VacuumUnit
 
 #print axioms LeanUpstream.VacuumUnit.norm_vacuumRatio_eq_one
+#print axioms LeanUpstream.VacuumUnit.exists_norm_vacuumRatio_eq_one
+#print axioms LeanUpstream.VacuumUnit.exists_norm_vacuumRatio_eq_one_of_selfConj

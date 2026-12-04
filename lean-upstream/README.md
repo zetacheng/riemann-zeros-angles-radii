@@ -26,3 +26,17 @@ Run [47283491522](https://github.com/zetacheng/riemann-zeros-angles-radii/action
 - **`ProbeNames.lean`:** compiles. The four pinned declarations resolve with their full signatures: `New.Parameters.exists_isJetConjugation`, `New.Parameters.IsJetConjugation.map_apply_finVec`, `New.Parameters.exists_intVacuum_ne_zero` and `New.Parameters.norm_jet_minorProd_le_of_isChargeExponent`.
 
 Two earlier runs failed on probe setup. Lean v4.37 requires input files under the package root, and one namespace was wrong. Both are fixed. Building from source without the cache has not been tested yet. It is needed for formal acceptance and can be started manually with the input `source_build`.
+
+## Formalized results (development path)
+
+| File | Theorem | Status |
+| --- | --- | --- |
+| `VacuumUnit.lean` | `LeanUpstream.VacuumUnit.norm_vacuumRatio_eq_one`: Round 136D vacuum-unit theorem, `‖ιₚ(σ(v) c / v)‖ = 1` for `L vacElem = c • ω(u) vacElem`, with `v = vacuumScale ^ rank`, given that `σ` is an isometry for `‖ιₚ ·‖` and `scalarFin n u` is integral above `p` | Compiles against the cache with standard axioms only. |
+| `VacuumUnit.lean` | `exists_vacElem_eq_smul_omega_integral`, `exists_norm_vacuumRatio_eq_one`: the two inputs derived. The integrality of `ω(u)` follows from the scale `b` being a unit at every place above `p`, using the same decomposition `b = u a` as the pinned `exists_map_schrodingerOp`; the isometry follows from a compatible isometric automorphism `τ` of `ℂ_p` with `ιₚ ∘ σ = τ ∘ ιₚ` | Compiles against the cache with standard axioms only (run [47373051603](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47373051603)). |
+| `VacuumUnit.lean` | `exists_norm_vacuumRatio_eq_one_of_selfConj`: the unit condition on `b` derived from the pinned `selfDualAddChar` law when every place of `E` above `p` is self-conjugate | Same run. |
+
+**Remaining input.** In the source construction `b = finAdeleIncl β` comes from an adele of `K`, so `b` is a unit above an inert `p` even when the places of `E` above `p` are not self-conjugate. That origin appears only inside the proof of the pinned `exists_isJetConjugate_translates`; the exported statements of it and of `exists_isJetConjugation` do not record it. So for a general inert `p` the unit condition on `b` stays a hypothesis here. None of these results is formally accepted until the source build passes on the final file.
+
+**Source build, first run.** Run [47371130411](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47371130411) on commit `1e2ccec`: cold build of the import closure with the cache hosts blocked, 16584 jobs in 1 h 37 min, no cache activity in the log. `norm_vacuumRatio_eq_one` compiles with axioms `propext`, `Classical.choice` and `Quot.sound` only, with no `sorry`. That commit does not yet contain the derived theorems; a second source build on the final file covers them.
+
+**Source build, second run.** Run [47406999694](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47406999694) on commit `ad18922` (the final file): cold build with the cache hosts blocked, 16584 jobs in 1 h 53 min, no cache activity. `norm_vacuumRatio_eq_one`, `exists_norm_vacuumRatio_eq_one` and `exists_norm_vacuumRatio_eq_one_of_selfConj` compile with `propext`, `Classical.choice` and `Quot.sound` only, with no `sorry`. This meets the source-build requirement for these theorems. Their statements still need an independent review before acceptance.

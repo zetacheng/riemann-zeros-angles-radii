@@ -28,7 +28,7 @@ env:
   CLOSURE: >-
     New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
     New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count
-    Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg
+    Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg Lib.Weil.Construction.FourierInversion
 
 jobs:
   cache-probe:
@@ -69,9 +69,11 @@ jobs:
           cp ../lean-upstream/*.lean lean-upstream-probe/
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
+          lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
+          if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
-          echo "Probe.lean and ProbeNames.lean compile against the cache. This is not a verification." >> "$GITHUB_STEP_SUMMARY"
+          echo "Probe.lean, ProbeNames.lean and VacuumUnit.lean compile against the cache. This is not a verification." >> "$GITHUB_STEP_SUMMARY"
 
   source-build:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.source_build }}
@@ -106,7 +108,7 @@ jobs:
             echo "### Source-build verification"
             echo "- upstream: \`$UPSTREAM_REV\`"
             echo "- toolchain: \`$(cat lean-toolchain)\`"
-            python3 -c 'import json; m=json.load(open("lake-manifest.json")); [print(f"- {p[\"name\"]}: `{p.get(\"rev\",\"?\")}`") for p in m["packages"]]'
+            python3 -c 'import json; m=json.load(open("lake-manifest.json")); print("\n".join("- %s: %s" % (q["name"], q.get("rev", "?")) for q in m["packages"]))'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Confirm a fresh environment
         working-directory: upstream
@@ -139,9 +141,11 @@ jobs:
           cp ../lean-upstream/*.lean lean-upstream-probe/
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
+          lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
+          if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
-          echo "- Probe.lean and ProbeNames.lean compile against the source build" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Probe.lean, ProbeNames.lean and VacuumUnit.lean compile against the source build" >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the build log
         if: always()
         uses: actions/upload-artifact@v4

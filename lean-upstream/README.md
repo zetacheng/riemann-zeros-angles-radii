@@ -42,3 +42,12 @@ Two earlier runs failed on probe setup. Lean v4.37 requires input files under th
 **Source build, second run.** Run [47406999694](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47406999694) on commit `ad18922` (the final file): cold build with the cache hosts blocked, 16584 jobs in 1 h 53 min, no cache activity. `norm_vacuumRatio_eq_one`, `exists_norm_vacuumRatio_eq_one` and `exists_norm_vacuumRatio_eq_one_of_selfConj` compile with `propext`, `Classical.choice` and `Quot.sound` only, with no `sorry`. This meets the source-build requirement for these theorems.
 
 **Acceptance.** After the independent statement review (ChatGPT: PASS, restricted domain) and author authorization, PR #37 was merged into `main` as `f81aa3a`. The accepted scope is the restricted domain: the vacuum-unit theorem with `b` assumed to be a unit above `p` (or every place above `p` self-conjugate) and a compatible isometric `τ`. The general inert case, which needs the `K`-adelic origin of `b`, is not yet formalized.
+
+## Period-unit theorem, stage A (development path)
+
+`PeriodUnit.lean`, namespace `LeanUpstream.PeriodUnit`:
+
+- `norm_period_ratio_eq_one`: if multiplication by `m Ω/Ω₀` maps the lattice of `C` into that of `D`, multiplication by `m' Ω₀/Ω` maps it back, and `m`, `m'` are units for `‖ιₚ ·‖`, then `‖ιₚ(Ω/Ω₀)‖ = 1`. The proof uses the pinned `CMLattice.norm_le_one_of_mapsTo_lattice`.
+- `norm_scale_ratio_eq_one`: with `C = cmCurve`, `Ω₀ = cmPeriod` and `σ` an isometry for `‖ιₚ ·‖`, the scale correction `t/J = (σ(PF)/Ω · areaScale) / jetScale` satisfies `‖ιₚ(t/J)‖ = 1`. This `t` has the same form as the scale constructed in the pinned `exists_isJetConjugate_translates`.
+
+Status: compiles against the cache with standard axioms only (run [47443975909](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47443975909)). Source build pending. Stage B, which derives the two lattice maps from the pinned CM construction (`Λ_D = w𝔠²`, `Ω = w N(𝔠)`) at an inert `p`, is not done.

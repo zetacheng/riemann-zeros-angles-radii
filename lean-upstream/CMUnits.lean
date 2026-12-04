@@ -82,7 +82,7 @@ lemma exists_multiplier {K : Type*} [Field K] [NumberField K] {p : ℕ} [hp : Fa
   · rw [h_sq] at ha
     have ha' : a ∈ span {(p : 𝓞 K) ^ (2 * k)} := by
       rw [← span_singleton_pow, ← hP_def]
-      exact Ideal.mul_le_right (I := P ^ (2 * k)) (J := 𝔠' ^ 2) ha
+      exact Ideal.mul_le_right (I := 𝔠' ^ 2) (J := P ^ (2 * k)) (by rwa [mul_comm])
     obtain ⟨y, hy⟩ := mem_span_singleton'.1 ha'
     refine ⟨y, ?_⟩
     rw [← hy, h_norm]

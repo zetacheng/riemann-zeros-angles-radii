@@ -346,11 +346,11 @@ inert or ramified `p`) the scale is a unit, which removes the unit hypothesis on
 namespace LeanUpstream.VacuumUnitInert
 
 open New New.Parameters New.Space Submodule NumberField Real NeZero CMLattice MvPowerSeries
-  Notation Pointwise LinearMap Function Subtype New.stdLattice New.WeilData LeanUpstream.VacuumUnit
+  Pointwise LinearMap Function Subtype New.stdLattice New.WeilData LeanUpstream.VacuumUnit
 
 section Copied
 
-open Fintype Finset Set
+open Fintype Finset Set Set.Notation
 
 /-- Copy of the pinned `New.Parameters.exists_isJetConjugate_translates`, recording that the
 scale is the image of a finite adele of `K`. -/

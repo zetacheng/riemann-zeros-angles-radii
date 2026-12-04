@@ -69,9 +69,11 @@ jobs:
           cp ../lean-upstream/*.lean lean-upstream-probe/
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
+          lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
+          if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
-          echo "Probe.lean and ProbeNames.lean compile against the cache. This is not a verification." >> "$GITHUB_STEP_SUMMARY"
+          echo "Probe.lean, ProbeNames.lean and VacuumUnit.lean compile against the cache. This is not a verification." >> "$GITHUB_STEP_SUMMARY"
 
   source-build:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.source_build }}
@@ -139,9 +141,11 @@ jobs:
           cp ../lean-upstream/*.lean lean-upstream-probe/
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
+          lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
+          if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
-          echo "- Probe.lean and ProbeNames.lean compile against the source build" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Probe.lean, ProbeNames.lean and VacuumUnit.lean compile against the source build" >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the build log
         if: always()
         uses: actions/upload-artifact@v4

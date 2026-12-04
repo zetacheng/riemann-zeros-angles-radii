@@ -22,6 +22,15 @@ import New.Derivatives.Vacuum.JetIntegrality
 import New.UpperBound.Kernels.JetConjugatesAndBounds
 import Lib.Weil.DualPair.GaloisLaw
 import Lib.Weil.Construction.FourierInversion
+import New.Derivatives.Vacuum.IntegralVacuum
+import New.Derivatives.Vacuum.ShortVectors
+import Lib.CM.ChowlaSelberg
+import Lib.CM.FiniteLattices
+import Lib.Adelic.Adeles.StrongApproximation
+import Lib.Adelic.Unitary.RationalPoints
+import Lib.Weil.Construction.CanonicalTheta
+import Lib.Weil.CompactLift.ThetaKernelDefs
+import New.UpperBound.Seesaw.AdmissibleCombinations
 
 namespace LeanUpstream.VacuumUnit
 
@@ -326,6 +335,178 @@ theorem exists_norm_vacuumRatio_eq_one_of_selfConj {σ : Gal(ℂ/K P)} {t : ℂ}
 
 end LeanUpstream.VacuumUnit
 
+/-! ## The general inert case: the `K`-adelic origin of the scale
+
+The pinned `exists_isJetConjugate_translates` and `exists_isJetConjugation` construct the scale as
+`finAdeleIncl K E (β σ)` for a finite adele `β σ` of `K`, but their statements do not record this.
+The two declarations below repeat the pinned proofs verbatim with the statements strengthened to
+record it. Then at a place of `E` above `p` whose restriction to `K` is self-conjugate (as for an
+inert or ramified `p`) the scale is a unit, which removes the unit hypothesis on `b`. -/
+
+namespace LeanUpstream.VacuumUnitInert
+
+open New New.Parameters New.Space Submodule NumberField Real NeZero CMLattice MvPowerSeries
+  Notation Pointwise LinearMap Function Subtype New.stdLattice New.WeilData LeanUpstream.VacuumUnit
+
+section Copied
+
+open Fintype Finset Set
+
+/-- Copy of the pinned `New.Parameters.exists_isJetConjugate_translates`, recording that the
+scale is the image of a finite adele of `K`. -/
+lemma exists_isJetConjugate_translates_incl (P : Parameters) (s : ℕ) :
+    ∃ β : Gal(ℂ/K P) → 𝔸f P.K,
+    ∀ {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (P.E s) n ε) [V.IsStd],
+      ∃ F ∈ V.finitePart, V.θ F = 1 ∧
+        V.finitePart ≤ span ℂ (Set.range fun x : n → 𝔸f (P.E s) ↦ V.ϱ (finVec x) F) ∧
+        ∀ σ : Gal(ℂ/K P), ∃ t : ℂ, ∃ F' ∈ V.finitePart, ‖t‖ ^ 2 = (P.bigOmega s)⁻¹ ∧
+          ∀ x : n → 𝔸f (P.E s), IsJetConjugate σ (placePerm s σ) (P.jetScale s) t
+            (V.ϱ (finVec x) F) (V.ϱ (finVec (finAdeleIncl P.K (P.E s) (β σ) • x)) F') := by
+  -- Complex multiplication gives, for each `σ`, a number `Ω σ` with a multiple `Ω σ * e` in the
+  -- conjugate lattice and an adele `β σ`: for `x'` in a neighbourhood `U σ x` of `β σ * x`, `σ`
+  -- maps the Taylor series of `θ` translated by `x cmPeriod` to that of its conjugate translated by
+  -- `x' * Ω σ`. The vectors `F`, `F'` are the theta products for the two lattices.
+  let C (σ : Gal(ℂ/K P)) : CMLattice P.d := P.cmCurve.galConjugate σ
+  choose Ω β' h_cm using fun σ ↦ complex_multiplication_theta P.cmCurve σ latticeModule_cmCurve
+  choose U hU h_translate using fun σ ↦ (h_cm σ).taylorVia_twistedTranslate_theta
+  refine ⟨β', fun {n _ _ ε} V _ ↦ ?_⟩
+  obtain ⟨F, hF⟩ : ∃ F : 𝒮 V, IsThetaProduct V P.cmCurve P.cmPeriod 1 F :=
+    exists_isThetaProduct_cmCurve V
+  refine ⟨F, hF.mem_finitePart, hF.theta_eq_one, ?_, fun σ ↦ ?_⟩
+  · -- The vacuum is a combination of translates of `F`, and so are its translates.
+    obtain ⟨c, hc_ne, Γ, _, a, b, -, hc⟩ := hF.exists_smul_vacElem_eq_sum
+    exact finitePart_le_span_translates hc_ne hc
+  obtain ⟨e, he⟩ := (h_cm σ).exists_mul_mem_latticeModule
+  obtain ⟨F', hF'⟩ : ∃ F' : 𝒮 V, IsThetaProduct V (C σ) (Ω σ) e F' :=
+    exists_isThetaProduct V he (h_cm σ).area_eq
+  let B : 𝔸f (P.E s) := finAdeleIncl P.K (P.E s) (β' σ)
+  let t : ℂ := σ (P.periodFactor s) / Ω σ * P.areaScale
+  refine ⟨t, F', hF'.mem_finitePart,
+    P.norm_gal_periodFactor_div_mul_areaScale_sq s (h_cm σ).area_eq, fun y ↦ ?_⟩
+  -- Both sides are locally constant in `y` and the rational points are dense, so let `y` be a
+  -- rational point `γ`.
+  have h_lc : IsLocallyConstant
+      fun y : n → 𝔸f (P.E s) ↦ (V.ϱ (finVec y) F, V.ϱ (finVec (B • y)) F') :=
+    (isLocallyConstant_rho_finVec hF.mem_finitePart).prodMk
+      ((isLocallyConstant_rho_finVec hF'.mem_finitePart).comp_continuous (continuous_const_smul B))
+  refine denseRange_finiteImage.induction_on y
+    ⟨h_lc {f | ¬IsJetConjugate σ (placePerm s σ) (P.jetScale s) t f.1 f.2}⟩ fun γ ↦ ?_
+  -- Take `x₀ ∈ K` so near to `β σ` that translating `F'` by `B γ` or by `x₀ γ` is the same, and
+  -- that `x₀ * x` lies in `U σ x` for each coordinate `x` of `γ`.
+  obtain ⟨x₀, h_rational, h_coord⟩ : ∃ x₀ : P.K,
+      V.ϱ (finVec (B • finiteImage γ)) F' = V.ϱ (finVec (finiteImage (x₀ • γ))) F' ∧
+      ∀ (k : Fin (P.q₁ s)) (i : n), ↑(x₀ * P.zetaCoord s k (γ i)) ∈ U σ (P.zetaCoord s k (γ i)) :=
+    exists_rational_translate_eq hF'.mem_finitePart (hU σ) γ
+  -- Both translates are now rational, and their factors correspond by complex multiplication.
+  suffices IsJetConjugate σ (placePerm s σ) (P.jetScale s) t (V.ϱ (finVec (finiteImage γ)) F)
+    (V.ϱ (finVec (finiteImage (x₀ • γ))) F') by rwa [h_rational]
+  refine hF.isJetConjugate_of_map_taylorAtZero_eq hF' fun k j ↦ ?_
+  rw [zetaCoordThetaTranslate, zetaCoordThetaTranslate, Pi.smul_apply, zetaCoord_smul]
+  exact h_translate σ _ _ (h_coord k j)
+
+
+/-- Copy of the pinned `New.Parameters.exists_isJetConjugation`, recording that the scale is the
+image `finAdeleIncl K E β` of a finite adele `β` of `K`. -/
+theorem exists_isJetConjugation_incl {P : Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε) [hV : V.IsStd]
+    (σ : Gal(ℂ/K P)) :
+    ∃ (t : ℂ) (β : 𝔸f (K P)) (L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V),
+      IsJetConjugation V σ t (finAdeleIncl (K P) (E P s) β) L := by
+  obtain rfl : ε = 1 := hV.signs_eq_one
+  -- `exists_isJetConjugate_translates` gives `F`, whose translates span `V.finitePart`, an adele
+  -- `B σ` and `F'` such that `ϱ x F` and `ϱ (finAdeleIncl P.K (P.E s) (β σ) • x) F'` have conjugate jets. The map `L` sends
+  -- `f ∈ V.finitePart` to the vector whose jets are the conjugates of those of `f`.
+  obtain ⟨β, hB⟩ := exists_isJetConjugate_translates_incl P s
+  obtain ⟨F, -, -, h_span, hσ⟩ := hB V
+  obtain ⟨t, F', hF', ht, hJ⟩ := hσ σ
+  let renamedJet : V.finitePart →ₗ[ℂ] MvPowerSeries (P.Φ s × n) ℂ := domRestrict
+    ((rename ((placePerm s σ).symm.prodCongr (.refl n))).toLinearMap ∘ₗ V.jetSeries t) V.finitePart
+  let conjJet : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] MvPowerSeries (P.Φ s × n) ℂ :=
+    { toFun := fun f ↦ MvPowerSeries.map σ (V.jetSeries (P.jetScale s) f)
+      map_add' := by simp, map_smul' := by simp [smul_eq_C_mul] }
+  let L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] V.finitePart := renamedJet.leftInverse ∘ₛₗ conjJet
+  -- A vector of `V.finitePart` is determined by its jets, since `t ≠ 0`.
+  have h_inj : ker renamedJet = ⊥ := ker_eq_bot'.2 fun f hf ↦ Subtype.ext <|
+    eq_zero_of_jetSeries_eq_zero f.property (fun h ↦ by simpa [h, bigOmega_pos.ne'] using ht.symm)
+      ((renameEquiv ..).map_eq_zero_iff.1 hf)
+  have hL (x : n → 𝔸f (E P s)) : L (V.ϱ (finVec x) F) = V.ϱ (finVec (finAdeleIncl P.K (P.E s) (β σ) • x)) F' := by
+    have h_jet : conjJet (V.ϱ (finVec x) F) =
+        renamedJet ⟨_, rho_finVec_mem_finitePart (finAdeleIncl P.K (P.E s) (β σ) • x) hF'⟩ := by
+      simpa [conjJet, renamedJet, IsJetConjugate] using hJ x
+    simp [L, h_jet, leftInverse_apply_of_inj h_inj]
+  -- The law for `selfDualAddChar` comes from the generator in rank one.
+  obtain ⟨F₁, hF₁, hθ, -, hσ₁⟩ := hB (stdSpace _ Unit)
+  obtain ⟨_, _, hF₁', -, hJ₁⟩ := hσ₁ σ
+  have hχ := map_selfDualAddChar_of_isJetConjugate hF₁ hF₁' (fun h ↦ by simp [h] at hθ)
+    jetScale_ne_zero hJ₁
+  -- The next two laws hold on translates of `F`, hence on their span.
+  refine ⟨t, β σ, V.finitePart.subtype ∘ₛₗ L, ht,
+    { map_selfDualAddChar := hχ, map_mem := fun _ ↦ (L _).property, map_rho := ?_ }, ?_⟩
+  · intro f hf
+    refine Submodule.span_induction ?_ (by simp) (by simp +contextual) (by simp +contextual)
+      (h_span hf)
+    rintro _ ⟨w, rfl⟩ x
+    simp [hL, hχ, rho_finVec_rho_finVec, mul_left_comm stdLattice.half, mul_assoc]
+  · intro f hf
+    refine Submodule.span_induction ?_ (by simp [IsJetConjugate])
+      (by simp +contextual [IsJetConjugate])
+      (by simp +contextual [IsJetConjugate, smul_eq_C_mul]) (h_span hf)
+    rintro _ ⟨w, rfl⟩
+    simpa [hL] using hJ w
+
+end Copied
+
+/-- In a linearly ordered commutative group with zero, `x ^ e = 1` with `e ≠ 0` forces `x = 1`. -/
+lemma eq_one_of_pow_eq_one {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {x : Γ} {e : ℕ}
+    (he : e ≠ 0) (h : x ^ e = 1) : x = 1 :=
+  le_antisymm ((pow_le_one_iff he).1 h.le) ((one_le_pow_iff he).1 h.ge)
+
+/-- At a finite place `w` of `E` whose restriction `u` to `K` is self-conjugate, the image of a
+finite adele `β` of `K` is a unit as soon as `incl β · (incl β)‾` is. -/
+lemma v_finAdeleIncl_eq_one {P : New.Parameters} {s : ℕ} {β : 𝔸f (K P)} {w : FinPlace (P.E s)}
+    (hu : star (w.comap (algebraMap (K P) (P.E s))) = w.comap (algebraMap (K P) (P.E s)))
+    (hbb : Valued.v ((finAdeleIncl (K P) (P.E s) β * star (finAdeleIncl (K P) (P.E s) β)) w) = 1) :
+    Valued.v (finAdeleIncl (K P) (P.E s) β w) = 1 := by
+  obtain ⟨e, he, h_pow⟩ := exists_v_locMap_eq_pow (f := algebraMap (K P) (P.E s)) (w := w) rfl
+  simp only [finAdeleIncl] at hbb ⊢
+  rw [← adeleMap_star, ← map_mul, adeleMap_apply (f := algebraMap (K P) (P.E s)) rfl, h_pow] at hbb
+  rw [adeleMap_apply (f := algebraMap (K P) (P.E s)) rfl, h_pow]
+  have hbb' := eq_one_of_pow_eq_one he hbb
+  have hmul : (β * star β) (w.comap (algebraMap (K P) (P.E s))) =
+      β (w.comap (algebraMap (K P) (P.E s))) * (star β) (w.comap (algebraMap (K P) (P.E s))) := rfl
+  rw [hmul, map_mul, finAdele_star_apply, v_conjLoc, hu] at hbb'
+  rw [eq_one_of_mul_self_eq_one hbb', one_pow]
+
+/-- A place of `E` above `p` restricts to a place of `K` above `p`. -/
+lemma natCast_mem_comap {P : New.Parameters} {s : ℕ} {p : ℕ} {w : FinPlace (P.E s)}
+    (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal) :
+    (p : 𝓞 (K P)) ∈ (w.comap (algebraMap (K P) (P.E s))).asIdeal := by
+  change (algebraMap (𝓞 (K P)) (𝓞 (P.E s)) (p : 𝓞 (K P))) ∈ w.asIdeal
+  rwa [map_natCast]
+
+/-- **Vacuum-unit theorem, general inert case.** Let every finite place of `K` above `p` be
+self-conjugate (true for `p` inert or ramified in `K`), and let `σ` be compatible through `ιₚ` with
+an isometric automorphism `τ` of `ℂ_p`. Then there is a jet conjugation `L` with scale
+`finAdeleIncl K E β`, and `c ≠ 0`, `u` with `L vacElem = c • ω(u) vacElem` and
+`‖ιₚ (σ(v) c / v)‖ = 1`, where `v = vacuumScale ^ rank`. -/
+theorem exists_norm_vacuumRatio_eq_one_of_inert {P : New.Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (P.E s) n ε) [V.IsStd]
+    (σ : Gal(ℂ/K P)) {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    (τ : ℂ_[p] →+* ℂ_[p]) (hτ_norm : ∀ x, ‖τ x‖ = ‖x‖) (hτ : ∀ z : ℂ, ιₚ (σ z) = τ (ιₚ z))
+    (hpK : ∀ u : FinPlace (K P), (p : 𝓞 (K P)) ∈ u.asIdeal → star u = u) :
+    ∃ (t : ℂ) (β : 𝔸f (K P)) (L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V),
+      IsJetConjugation V σ t (finAdeleIncl (K P) (E P s) β) L ∧
+      ∃ c ≠ (0 : ℂ), ∃ u : unitary (𝔸f (P.E s)),
+        L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem ∧
+        ‖ιₚ (σ (P.vacuumScale s ^ Fintype.card n) * c / P.vacuumScale s ^ Fintype.card n)‖ = 1 := by
+  obtain ⟨t, β, L, hL⟩ := exists_isJetConjugation_incl V σ
+  refine ⟨t, β, L, hL, exists_norm_vacuumRatio_eq_one hL τ hτ_norm hτ fun w hw ↦ ?_⟩
+  exact v_finAdeleIncl_eq_one (hpK _ (natCast_mem_comap hw))
+    (v_eq_one_of_map_selfDualAddChar hL.scalesTranslations.map_selfDualAddChar w)
+
+end LeanUpstream.VacuumUnitInert
+
 #print axioms LeanUpstream.VacuumUnit.norm_vacuumRatio_eq_one
 #print axioms LeanUpstream.VacuumUnit.exists_norm_vacuumRatio_eq_one
 #print axioms LeanUpstream.VacuumUnit.exists_norm_vacuumRatio_eq_one_of_selfConj
+#print axioms LeanUpstream.VacuumUnitInert.exists_norm_vacuumRatio_eq_one_of_inert

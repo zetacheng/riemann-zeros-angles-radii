@@ -43,3 +43,20 @@ First review: ChatGPT, Conditional PASS (GitHub review #6189377861).
 ## Recommendation
 
 Keep PR #36 unmerged until the author authorizes it. If merged, record Round 139 as Tier 2 with the tensor-law formalization gate open. The upstream tensor-law formalization follows the Round 136D vacuum-unit and period-unit formalizations in lean-upstream.
+
+## Final dependency review after rebase (Claude)
+
+Reviewed head: `b8f254a` on `research/round139-joint-image`. It is based on the authorized `a940933`, which includes PR #44.
+
+**Verdict: PASS.** The tensor-law gate that held my earlier Conditional PASS is discharged by PR #44. The rebased integration introduces no change to the mathematics I reviewed.
+
+- **What changed since my review.** Since `efa69ab` (my earlier review), only exploration text, the register, the map, the log and the new acceptance record changed. `lean/`, `scripts/` and the Count-normalization note are unchanged. The edits to the joint-image, coefficient-minor, arithmetic-report and decision notes replace the "written tensor law / open gate" wording with references to the accepted PR #44 declarations. They are accurate.
+- **CI.** I ran the branch's `scripts/audit_lean_axioms.py` on the raw log of the Lean formalization run for `b8f254a`. It reports 776 axiom reports passed, standard axioms only, and 0 occurrences of `sorryAx`.
+- **Chart applicability.** I checked the acceptance record's audit of `hminor`, `hdegree` and `hframe` for the two height-one fillings (`β | α` and `α | β` columns labelled 0 and 1, `y_{·,·,0} = 1`, `g_{τ,1} = [1]`).
+  - Each height-one column contributes its single entry, so the minor products are `z^{pairExponent(β,α)}` and `z^{pairExponent(α,β)}`.
+  - The box count is `|α| + |β|`, and the occupied frames are the 1×1 identities.
+  - The argument that every required monomial occurs among the chosen tableau basis is correct: the basis elements are themselves monomials, and they span all degree-`t_τ` monomials.
+- **One clarification for the record.** The acceptance record argues that one prescribed `ϖ` serves both charts by reading the proof of `exists_hasNormalForm_jetSeries`, not its statement. For the image identity `k⁻¹M = span_R{(b_f a_g, a_f b_g)}` this is not needed, because `actual_normalized_charged_box` holds for every nonzero `ϖ`. The choice `v_p(ϖ) = ρ` matters only for the Count comparison, where it enters `v_p(k) = B + ρB`. I recommend stating this separation, so that the decomposition does not appear to depend on an internal property of an upstream proof.
+- **Ideal decomposition and Count scope.** These are unchanged from my earlier review and correct. The literal uniform Count box cannot be saturated on these charts. No new Count bound, M3 relation or Level IV upgrade follows.
+
+Remaining open, as recorded: `𝔡 ⊊ J₁?`, its optimal cut, and the actual CM minors. PR #36 can be merged on the author's authorization.

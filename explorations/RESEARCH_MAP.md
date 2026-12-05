@@ -401,3 +401,7 @@ The authorized Round 136D baseline certifies Level IV on the compatible inert do
 **Round 138 review.** [Claude's independent review](review-round138.md) passed it with one scope request: place the attained depth v_p(λ) relative to the Count lower bound. It also recommends an independent review of Round 136D before v51.
 
 **Round 136D second review.** [Claude's post-merge review](review-round136d.md) confirms the Level IV theorem on the compatible inert domain. It notes that the theorem is a valuation-preserving symmetry and supplies no Count gain on its own.
+
+### Round 139A — Source-level signed tensor dependency
+
+[Source correspondence](round139a-tensor-law-formalization.md) and [formalization PR](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/44). The two-row upstream implementation uses the actual Weil box product, the pinned level-one signed-generator span and the factorial-weighted raw observation. It addresses the dependency of [Round 139](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/36). The PR records compilation and review status.

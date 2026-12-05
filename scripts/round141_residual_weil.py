@@ -29,7 +29,7 @@ def labels(d, s, p):
     # A cyclotomic-insensitive index q*e_1 is seen by the full torus.
     assert q < order and (p + mirror) % q == 0
     print(d, s, p, q, len(orbit(-p, Q0)), h,
-          "self" if self_conj else "paired", k, order.bit_length(), "gap=1")
+          "self" if self_conj else "paired", k, order.bit_length(), f"character_gap=1 minor_gap_in=[{p-2}/{p-1},1]")
 
 
 def finite_field_controls():

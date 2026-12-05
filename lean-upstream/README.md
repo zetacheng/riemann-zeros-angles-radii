@@ -43,6 +43,16 @@ Two earlier runs failed on probe setup. Lean v4.37 requires input files under th
 
 **Acceptance.** After the independent statement review (ChatGPT: PASS, restricted domain) and author authorization, PR #37 was merged into `main` as `f81aa3a`. The accepted scope is the restricted domain: the vacuum-unit theorem with `b` assumed to be a unit above `p` (or every place above `p` self-conjugate) and a compatible isometric `τ`. The general inert case, which needs the `K`-adelic origin of `b`, is not yet formalized.
 
+## General inert case (development path)
+
+`VacuumUnit.lean`, namespace `LeanUpstream.VacuumUnitInert`:
+
+- `exists_isJetConjugate_translates_incl` and `exists_isJetConjugation_incl` repeat the pinned `New.Parameters.exists_isJetConjugate_translates` and `New.Parameters.exists_isJetConjugation` verbatim. Only the statements change: they now record that the scale is `finAdeleIncl K E β` for a finite adele `β` of `K`. The proof diff against the pin consists only of the renamings this needs.
+- `v_finAdeleIncl_eq_one`: at a place `w` of `E` whose restriction to `K` is self-conjugate, `incl β` is a unit when `incl β · (incl β)‾` is. The proof goes through `adeleMap_apply`, `exists_v_locMap_eq_pow` and `v_conjLoc`.
+- `exists_norm_vacuumRatio_eq_one_of_inert`: if every finite place of `K` above `p` is self-conjugate (true for `p` inert or ramified in `K`), and `σ` is compatible with an isometric `τ` on `ℂ_p`, then there is a jet conjugation with scale `finAdeleIncl K E β` and `c ≠ 0`, `u` with `‖ιₚ(σ(v) c / v)‖ = 1`. This removes the unit hypothesis on `b`. The remaining input is the compatible isometric `τ`.
+
+Status: compiles against the cache with standard axioms only (run [47439160667](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439160667)). Source build passed: run [47439886084](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439886084) on commit `d0f96ce` (the `VacuumUnit.lean` of this branch is unchanged since), 16584 jobs in 2 h 46 min, cache hosts blocked, no cache activity; all four theorems use the standard axioms only, with no `sorry`.
+
 ## Period-unit theorem, stage A (development path)
 
 `PeriodUnit.lean`, namespace `LeanUpstream.PeriodUnit`:
@@ -51,9 +61,3 @@ Two earlier runs failed on probe setup. Lean v4.37 requires input files under th
 - `norm_scale_ratio_eq_one`: with `C = cmCurve`, `Ω₀ = cmPeriod` and `σ` an isometry for `‖ιₚ ·‖`, the scale correction `t/J = (σ(PF)/Ω · areaScale) / jetScale` satisfies `‖ιₚ(t/J)‖ = 1`. This `t` has the same form as the scale constructed in the pinned `exists_isJetConjugate_translates`.
 
 Status: compiles against the cache with standard axioms only (run [47443975909](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47443975909)). Source build passed: run [47444671595](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47444671595) on commit `16d2654`, 16584 jobs in 1 h 51 min, cache hosts blocked, no cache activity; both theorems use the standard axioms only, with no `sorry`. Stage B, which derives the two lattice maps from the pinned CM construction (`Λ_D = w𝔠²`, `Ω = w N(𝔠)`) at an inert `p`, is not done.
-## General inert case (development path)
-`VacuumUnit.lean`, namespace `LeanUpstream.VacuumUnitInert`:
-- `exists_isJetConjugate_translates_incl` and `exists_isJetConjugation_incl` repeat the pinned `New.Parameters.exists_isJetConjugate_translates` and `New.Parameters.exists_isJetConjugation` verbatim. Only the statements change: they now record that the scale is `finAdeleIncl K E β` for a finite adele `β` of `K`. The proof diff against the pin consists only of the renamings this needs.
-- `v_finAdeleIncl_eq_one`: at a place `w` of `E` whose restriction to `K` is self-conjugate, `incl β` is a unit when `incl β · (incl β)‾` is. The proof goes through `adeleMap_apply`, `exists_v_locMap_eq_pow` and `v_conjLoc`.
-- `exists_norm_vacuumRatio_eq_one_of_inert`: if every finite place of `K` above `p` is self-conjugate (true for `p` inert or ramified in `K`), and `σ` is compatible with an isometric `τ` on `ℂ_p`, then there is a jet conjugation with scale `finAdeleIncl K E β` and `c ≠ 0`, `u` with `‖ιₚ(σ(v) c / v)‖ = 1`. This removes the unit hypothesis on `b`. The remaining input is the compatible isometric `τ`.
-Status: compiles against the cache with standard axioms only (run [47439160667](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439160667)). Source build passed: run [47439886084](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439886084) on commit `d0f96ce` (the `VacuumUnit.lean` of this branch is unchanged since), 16584 jobs in 2 h 46 min, cache hosts blocked, no cache activity; all four theorems use the standard axioms only, with no `sorry`.

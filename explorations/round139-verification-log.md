@@ -46,6 +46,8 @@ For the local clean build, a fresh detached worktree linked only the external Le
     (cd lean && test ! -e .lake/build && PATH=/workspace/.riemann-lean-4.19.0/bin:$PATH lake build) > logs/lean.log 2>&1
     python scripts/audit_lean_axioms.py logs/lean.log
 
+The build exited zero with `Build completed successfully.` The audit matched every directive and accepted **776 reports**, of which 754 use standard axioms and 22 are axiom-free. No unauthorized axioms or `sorryAx` were found. The GitHub [PR build](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47518427064/job/145669086958) and [push build](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47518423474/job/145669075090) succeeded on integration commit `e842b71ab9eff988a38a0c8cc87a276e4e57dddd`. The subsequent verification record is documentation only.
+
 The same regression manifest as Round 139 was enumerated and run in the isolated worktree with `PYTHONPATH=/tmp/round123-python` for python-flint. All **67 scripts passed** (66 historical and the Round 139 test). The tracked tree was clean after the executions.
 
     printf '%s\n' scripts/round*.py scripts/nonmaximal_cm_theta_note.py scripts/test_audit_lean_axioms.py scripts/prime_circle_product_sieve.py > logs/regressions.list
@@ -61,4 +63,4 @@ The final diff against the authorized base comprises the following 15 files. The
 - Integration record: `explorations/round139-final-acceptance-record.md`.
 - Original code: `lean/RiemannJointImage.lean`, `lean/lakefile.toml`, `scripts/round139_joint_image.py`.
 
-GitHub CI for the submitted head and the full clean-build outcome are recorded on [PR #36](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/36).
+GitHub's run and job metadata for the accepted cold build were rechecked against the reviewed commit. This workspace could not download the original artifact, so the raw log counts above use both independent reviews and the successful workflow checks. The submitted head and its CI are recorded on [PR #36](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/36).

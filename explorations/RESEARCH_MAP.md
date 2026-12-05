@@ -405,3 +405,7 @@ The authorized Round 136D baseline certifies Level IV on the compatible inert do
 ### Round 139A — Source-level signed tensor dependency
 
 [Source correspondence](round139a-tensor-law-formalization.md) and [formalization PR](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/44). The two-row upstream implementation uses the actual Weil box product, the pinned level-one signed-generator span and the factorial-weighted raw observation. It addresses the dependency of [Round 139](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/36). The PR records compilation and review status.
+
+### Round 139 — Optimal joint image and cost of independence
+
+[Report](round139-joint-arithmetic-report.md) and [review handoff](round139-research-decision.md). For the fixed all-marked height-one family, the pinned raw Count threshold and the charged witness differ by a precisely accounted scale and charge factor. Existing monomial jet integrality already excludes saturation of the literal uniform Count box. The written two-row source reduction identifies the symmetric scalar product ideal and antisymmetric rank-one minor ideal. The actual optimal minor cut after the known factors is unresolved. No new M3 relation or Count improvement is submitted. The two initial Tier 2 Conditional PASS reviews are historical. PR #44 now supplies the accepted tensor law, and the final Round 139 review is pending. [Integration and chart audit](round139-final-acceptance-record.md)

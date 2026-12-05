@@ -27,7 +27,7 @@ At \(p\nmid dq_1\) inert in \(K\), fix the place of \(E\) given by the compatibl
 | Relative cyclotomic inversion \(\sigma_{-1}\) | Requires \(-1\in H\). It fixes \(K\). |
 | Relative cyclotomic \(p\)-power gear \(\sigma_p\) | Requires \(p\in H\), equivalently \(\operatorname{ord}_{q_1}(p)\) odd. |
 | Relative arithmetic Frobenius \(\sigma_{p^2}\) | Always available via the compatible lift. Use \(\bar x\mapsto\bar x^{p^2}\) on the full residue field for an arithmetic Frobenius lift. |
-| Odd collision gear \(\sigma_{-p^e}\) | Requires \(-p^e\in H\), equivalently \(-p\in H\) since \(e-1\) is even. This is equivalent to \(-1\) being an odd power of \(p\bmod q_1\). |
+| Odd collision gear \(\sigma_{-p^e}\) | Requires \(-p^e\in H\), equivalently \(-p\in H\) since \(e-1\) is even. This holds exactly when \(o_1=\operatorname{ord}_{q_1}(-p)\) is odd, since \(p^2=(-p)^2\). Equivalently \(-1\) is an odd power of \(p\bmod q_1\). |
 
 Actual complex conjugation \(c\) reverses the embedding of \(K\). Absolute \(\mathrm{Frob}_p\) acts on \(\sqrt{-d}\) by sign and on roots of unity by \(p\). On \(E\), \(c\circ\mathrm{Frob}_p^e=\sigma_{-p^e}\) for odd \(e\). This identity in the global Galois group does not give a factorization by two fixed-place operations. Relative cyclotomic inversion is distinct from \(c\). [Corrected mirror picture](prime-gearbox-collision-gear.md#2a-the-mirror-picture)
 

@@ -44,6 +44,7 @@ def pinned_rows(d, s, primes):
         o0, o1 = len(gear0), len(gear1)
         mirror = p_orbit.get(-1 % q1)
         odd_mirror = mirror is not None and mirror % 2 == 1
+        assert odd_mirror == (o1 % 2 == 1)
         assert ((-p) % q1 in relative) == odd_mirror
         for e in (1, 3, 5, o0 if o0 % 2 else 1):
             assert ((-pow(p, e, q1)) % q1 in relative) == odd_mirror
@@ -51,6 +52,7 @@ def pinned_rows(d, s, primes):
         step_order = o1 // gcd(o1, o0) if label is not None else None
         if label is not None:
             assert label % Q0 == 1 and len(orbit(label, q1)) == step_order
+            assert (step_order % 2 == 1) == (label in relative)
         radius = Fraction(1, p*p - 1) if symbol == -1 else "-"
         print(p, symbol, radius, o0, o1, len(relative), label, step_order,
               relative.get(label), -1 % q1 in relative, p % q1 in relative)

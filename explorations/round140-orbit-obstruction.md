@@ -4,6 +4,8 @@
 
 Set \(g=-p\bmod q_1\) and \(o_i=\operatorname{ord}_{q_i}(-p)\). In the inert domain of the accepted collision theorem with \(S=\varnothing\) a first collision has \(o_0\) odd and exponent \(e=o_0\). The operation at that step on full labels is multiplication by \(g^{o_0}\), of order \(o_1/o_0\) since \(o_0\mid o_1\). The intermediate full labels stay in the same coset of the kernel of reduction to \(q_0\). Closure of a label under a single collision step would require \(o_1=o_0\). When \(o_1\) is even there is no odd exponent closing the full label, and when \(o_1\) is odd the first full return at an odd exponent is \(o_1\). These full-label tests concern \(E\), independently of the test \(-p\in\langle p^2\rangle\) for a compatible local lift. [Accepted collision criterion](prime-gearbox-collision-gear.md) · [Exact full-label and decomposition-group tests](round140-actual-coefficient-tests.md)
 
+Since the relative decomposition subgroup is \(\langle g^2\rangle\), an odd collision step belongs to it exactly when \(o_1\) is odd. At a reduced collision \(o_0\) is odd, so this is also equivalent to odd order of the full step \(g^{o_0}\). Thus the compatibility test uses the parity of the full order, while the collision test uses the parity of the reduced order.
+
 ## Weighted semilinear iteration
 
 Write a chain of actual compatible lifts and selected transport pairs as \(L_j\), with normalized residue weights \(u_j\) and the same residue automorphism \(\theta\). The coefficient after \(j\) steps belongs to the input \(L_{j-1}\cdots L_0 f\) and the rotated index. If \(r_{j+1}=u_j\theta(r_j)\), then induction, using multiplicativity of \(\theta\), gives

@@ -86,15 +86,15 @@ private lemma finVec_join (x y : Unit → 𝔸f E) :
 
 /-- Product of two actual signed generators, with no scalar correction. -/
 theorem box_signed (x y : Unit → 𝔸f E) :
-    box P s (Line.finHeisenbergOp x (intVacuum Line)) (Line.finHeisenbergOp y (intVacuum Line)) =
-      Plane.finHeisenbergOp (join P s x y) (intVacuum Plane) := by
+    box P s ((Line).finHeisenbergOp x (intVacuum Line)) ((Line).finHeisenbergOp y (intVacuum Line)) =
+      (Plane).finHeisenbergOp (join P s x y) (intVacuum Plane) := by
   simp only [finHeisenbergOp, ContinuousLinearMap.smul_apply, map_smul, smul_smul]
   rw [semichar_join]
   congr 1
-  change Space.boxProd (V := Plane) rowSigns (Line.ϱ (finVec x) (intVacuum Line))
-      (Line.ϱ (finVec y) (intVacuum Line)) = _
+  change Space.boxProd (V := Plane) rowSigns ((Line).ϱ (finVec x) (intVacuum Line))
+      ((Line).ϱ (finVec y) (intVacuum Line)) = _
   rw [boxProd_rho, ← finVec_join]
-  change Plane.ϱ _ (box P s (intVacuum Line) (intVacuum Line)) = _
+  change (Plane).ϱ _ (box P s (intVacuum Line) (intVacuum Line)) = _
   rw [box_intVacuum]
 
 section Integral
@@ -156,13 +156,13 @@ theorem box_mem (f g : 𝒮 Line) (hf : f ∈ L₁) (hg : g ∈ L₁) : box P s 
     exact ⟨x, hx, y, hy, rfl⟩
   | zero_left => simp
   | zero_right => simp
-  | add_left x y z hx hy hz hxz hyz => simpa using L₂.add_mem hxz hyz
-  | add_right x y z hx hy hz hxy hxz => simpa using L₂.add_mem hxy hxz
+  | add_left x y z hx hy hz hxz hyz => simpa using (L₂).add_mem hxz hyz
+  | add_right x y z hx hy hz hxy hxz => simpa using (L₂).add_mem hxy hxz
   | smul_left r x y hx hy hxy =>
     simpa only [Subring.smul_def, map_smul, ContinuousLinearMap.smul_apply] using
-      L₂.smul_mem r hxy
+      (L₂).smul_mem r hxy
   | smul_right r x y hx hy hxy =>
-    simpa only [Subring.smul_def, map_smul] using L₂.smul_mem r hxy
+    simpa only [Subring.smul_def, map_smul] using (L₂).smul_mem r hxy
 
 set_option maxHeartbeats 1600000 in
 /-- Integral span equality, not just a spanning statement over the fraction field. -/
@@ -180,7 +180,7 @@ theorem span_admitted_products :
 end Integral
 
 private lemma theta_box (f g : 𝒮 Line) :
-    Plane.θ (box P s f g) = Line.θ f * Line.θ g := by
+    (Plane).θ (box P s f g) = (Line).θ f * (Line).θ g := by
   exact Space.theta_boxProd (V := Plane) rowSigns (by
     ext i j : 1
     cases i <;> cases j <;> simp [stdSpace, Matrix.submatrix_apply, Matrix.one_apply]) f g

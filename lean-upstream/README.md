@@ -52,11 +52,16 @@ Two earlier runs failed on probe setup. Lean v4.37 requires input files under th
 - `exists_norm_vacuumRatio_eq_one_of_inert`: if every finite place of `K` above `p` is self-conjugate (true for `p` inert or ramified in `K`), and `σ` is compatible with an isometric `τ` on `ℂ_p`, then there is a jet conjugation with scale `finAdeleIncl K E β` and `c ≠ 0`, `u` with `‖ιₚ(σ(v) c / v)‖ = 1`. This removes the unit hypothesis on `b`. The remaining input is the compatible isometric `τ`.
 
 Status: compiles against the cache with standard axioms only (run [47439160667](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439160667)). Source build pending.
+
 ## Period-unit theorem, stage A (development path)
+
 `PeriodUnit.lean`, namespace `LeanUpstream.PeriodUnit`:
+
 - `norm_period_ratio_eq_one`: if multiplication by `m Ω/Ω₀` maps the lattice of `C` into that of `D`, multiplication by `m' Ω₀/Ω` maps it back, and `m`, `m'` are units for `‖ιₚ ·‖`, then `‖ιₚ(Ω/Ω₀)‖ = 1`. The proof uses the pinned `CMLattice.norm_le_one_of_mapsTo_lattice`.
 - `norm_scale_ratio_eq_one`: with `C = cmCurve`, `Ω₀ = cmPeriod` and `σ` an isometry for `‖ιₚ ·‖`, the scale correction `t/J = (σ(PF)/Ω · areaScale) / jetScale` satisfies `‖ιₚ(t/J)‖ = 1`. This `t` has the same form as the scale constructed in the pinned `exists_isJetConjugate_translates`.
+
 Status: compiles against the cache with standard axioms only (run [47443975909](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47443975909)). Source build pending. Stage B, which derives the two lattice maps from the pinned CM construction (`Λ_D = w𝔠²`, `Ω = w N(𝔠)`) at an inert `p`, is not done.
+
 ## Joint unit theorem and period-unit stage B (development path)
 
 `CMUnits.lean`, module `LeanUpstream.CMUnits`. It imports `LeanUpstream.VacuumUnit` and `LeanUpstream.PeriodUnit`; the workflow compiles the formal files in the order `FORMAL_ORDER` to `.olean` files outside the tracked upstream tree.
@@ -67,4 +72,3 @@ Status: compiles against the cache with standard axioms only (run [47443975909](
 - `exists_joint_units`: at a prime `p` inert in `K` (the hypothesis is that `(p)` is prime in `𝓞_K`, together with self-conjugacy of the places of `K` above `p`), one jet conjugation satisfies both `‖ιₚ(t/J)‖ = 1` and `‖ιₚ(σ(v) c / v)‖ = 1`. The only analytic input is a compatible isometric `τ` on `ℂ_p`.
 
 Status: compiles against the cache with standard axioms only (run [47450758769](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47450758769)). Source build passed: run [47452060666](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47452060666) on commit `7484c56`, 16584 jobs in 1 h 50 min, cache hosts blocked, no cache activity. The formal files were compiled in order to `.olean` files, and every theorem of `VacuumUnit`, `PeriodUnit` and `CMUnits` uses the standard axioms only, with no `sorry`. The self-conjugacy hypothesis follows mathematically from `(p)` being prime, but that derivation is not formalized, so both hypotheses are stated.
-Status: compiles against the cache with standard axioms only (run [47439160667](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439160667)). Source build passed: run [47439886084](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47439886084) on commit `d0f96ce` (the `VacuumUnit.lean` of this branch is unchanged since), 16584 jobs in 2 h 46 min, cache hosts blocked, no cache activity; all four theorems use the standard axioms only, with no `sorry`.

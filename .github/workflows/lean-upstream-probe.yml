@@ -78,8 +78,8 @@ jobs:
             lake env bash -c 'LEAN_PATH="$LEAN_PATH:$PWD/lean-upstream-probe/.build" lean -R lean-upstream-probe -o "lean-upstream-probe/.build/LeanUpstream/'"$m"'.olean" "lean-upstream-probe/LeanUpstream/'"$m"'.lean"' 2>&1 | tee -a ../formal.log
           done
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
-          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log |
-            tee -a "$GITHUB_STEP_SUMMARY"
+          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log 2>&1 |
+            tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
           echo "Probes and all FORMAL_ORDER modules compile against the development cache." >> "$GITHUB_STEP_SUMMARY"
@@ -102,6 +102,12 @@ jobs:
               for i in range(0, len(errors), 3):
                   body = "\n\n".join(errors[i:i+3])[:3800]
                   print("::error title=TensorLaw::" + body.replace("%", "%25").replace("\n", "%0A"))
+              if not errors:
+                  for name in ("formal.log", "tensor-audit.log", "tracked-changes.txt"):
+                      path = Path(name)
+                      if path.exists():
+                          body = path.read_text()[-3500:]
+                          print("::error title=" + name + "::" + body.replace("%", "%25").replace("\n", "%0A"))
           PYTHON
 
   source-build:
@@ -178,8 +184,8 @@ jobs:
             lake env bash -c 'LEAN_PATH="$LEAN_PATH:$PWD/lean-upstream-probe/.build" lean -R lean-upstream-probe -o "lean-upstream-probe/.build/LeanUpstream/'"$m"'.olean" "lean-upstream-probe/LeanUpstream/'"$m"'.lean"' 2>&1 | tee -a ../formal.log
           done
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
-          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log |
-            tee -a "$GITHUB_STEP_SUMMARY"
+          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log 2>&1 |
+            tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
           echo "- Probes and all FORMAL_ORDER modules compile against the source build" >> "$GITHUB_STEP_SUMMARY"
@@ -191,5 +197,6 @@ jobs:
           path: |
             source-build.log
             formal.log
+            tensor-audit.log
             tracked-changes.txt
           if-no-files-found: ignore

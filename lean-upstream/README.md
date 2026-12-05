@@ -58,7 +58,7 @@ In each case the diff against the pin consists only of the renamings and additio
 - `isCollision_iff_of_inert`: `IsCollision p S τ e ↔ (e odd ∧ o₀ ∣ e ∧ τ ∈ aPlaces \ S ∧ −p^e τ ∉ S)`. The forward direction is the upstream `IsCollision.ne_and_odd_and_dvd`; the converse uses the upstream `placeOfInt_mul_mem_aPlaces_iff`.
 - `isCollision_empty_of_inert` and `exists_isCollision_empty_iff_of_inert`: with nothing removed, every odd multiple of `o₀` is a collision at every a-place, and a collision exists exactly when `o₀` is odd.
 
-Status: compiles against the cache with standard axioms only (run [47527166311](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47527166311)). Source build pending.
+Status: compiles against the cache with standard axioms only (run [47527166311](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47527166311)). Source build passed: run [47527628648](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47527628648) on commit `44ec3fb`, 16852 jobs in 2 h 08 min, cache hosts blocked, no cache activity. All 35 axiom reports (13 earlier, 19 `TensorLaw`, 3 `GearCollision`) list the standard axioms only, with no `sorry`.
 
 ## Not yet formalized
 

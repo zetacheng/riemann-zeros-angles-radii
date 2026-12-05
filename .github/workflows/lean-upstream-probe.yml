@@ -25,7 +25,7 @@ permissions:
 
 env:
   UPSTREAM_REV: 5b395ffb49b628e2f373f664a8160f4fbfb7e88c
-  FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits TensorLaw GearCollision
+  FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits TensorLaw GearCollision GearResidue
   CLOSURE: >-
     New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
     New.Derivatives.Vacuum.Divisibility New.UpperBound.Divisibility.JetExponent

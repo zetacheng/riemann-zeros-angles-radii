@@ -26,6 +26,27 @@ For a nonempty `S`, the odd multiples of an odd `o₀` are only **candidate** ex
 
 Upstream states the forward direction as `IsCollision.ne_and_odd_and_dvd`: `e` is odd and divisible by `o₀ p`.
 
+## 2a. The mirror picture
+
+The gear `−p^e` is itself a Galois element. On `E = K(ζ_{q₁})`, `σ_a : ζ ↦ ζ^a` for `a ∈ (ℤ/q₁)ˣ`. Complex conjugation is `σ_{−1}`, and the Frobenius at `p` is `σ_p`. For odd `e`,
+
+```
+σ_{−p^e} = σ_{−1} ∘ σ_p^e      (complex conjugation after e Frobenius steps).
+```
+
+If the teeth are placed at the points `ζ^a` of the unit circle, complex conjugation is the up–down reflection `ζ^a ↦ ζ^{−a}`. Call `−τ = σ_{−1}τ` the **mirror tooth** of `τ`. In the multiplicative picture of the Gearbox, `−1` is one more gear position: the half turn when the group is cyclic, and it commutes with every gear. It is not a reversal of direction; reversing the Frobenius gear would be `σ_{p⁻¹}`.
+
+The collision condition `−p^e ≡ 1 (mod q₀)` is the same as `p^e ≡ −1 (mod q₀)`, so
+
+> **a collision is a Frobenius orbit that reaches the mirror tooth of its starting point after an odd number of steps**, on the tooth circle `(ℤ/q₀)ˣ`.
+
+Write `e₁` for the first step at which the Frobenius orbit of `1` reaches `−1` mod `q₀`, if it ever does. When `e₁` exists, `ord(p mod q₀) = 2e₁`. For inert `p` with `S = ∅`:
+- if the orbit never reaches the mirror tooth, there is no collision;
+- if it first reaches it at an even step `e₁`, there is still no collision, because `p^e ≡ −1` holds exactly for the odd multiples of `e₁`, and those are all even;
+- if `e₁` is odd, the collisions are exactly the odd multiples of `e₁`, and `e₁ = o₀ = ord(−p mod q₀)`.
+
+For `q₀ = 18480`, the eight primes of §4 all reach the mirror tooth at an odd step. For `p = 10559`, `e₁ = 3` and `ord(p) = 6`. For the other seven, `e₁ = 15` and `ord(p) = 30`. In each case `e₁ = o₀`. For almost every other prime, the large even part of `q₀` means that the Frobenius orbit either never meets the mirror tooth or meets it only at an even step.
+
 ## 3. What a collision costs in the lower bound
 
 `JetExponent.le_divisibilityBound` bounds the divisibility kept at stage `j` from below:
@@ -55,7 +76,7 @@ In gear language, the large even part of `q₀` makes almost every prime gear re
 | Gearbox | Upstream | Status |
 |---|---|---|
 | gear `−p` on the circle `(ℤ/q₁)ˣ`, reduced to the tooth circle `(ℤ/q₀)ˣ` | `Parameters.partner`, `Data.placeOfInt`, `placeClass` | definitions |
-| collision outside `S` = an odd-step return to the identity tooth, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p` inert; no collisions at `p = d` or at split `p`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
+| collision outside `S` = an odd-step return to the identity tooth, equivalently the Frobenius orbit reaching the mirror tooth `−τ` at an odd step, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p` inert; no collisions at `p = d` or at split `p`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
 | deduction for a collision in the lower bound | `Data.collisionSum`, `le_divisibilityBound` | upstream; a term of an estimate, not an exact loss |
 | exceptional prime = inert `p` with `p ≢ ±1 (mod m)` and a small odd return time `o₀ ≤ ⌈log_p m⌉` | `Data.IsExceptional`, then marked Hecke operators | upstream |
 

@@ -1,6 +1,7 @@
 /- Coefficient extraction from the pinned rank-one jet conjugation, at one fixed Taylor scale. -/
 import New.UpperBound.Kernels.JetConjugatesAndBounds
 import New.Derivatives.FormalGroup.Resolution
+import Lib.Weil.MixedModel.ThetaInvariance
 
 namespace LeanUpstream.GearResidue
 
@@ -42,7 +43,29 @@ theorem weightedCoeff_mul_scale {σ : Gal(ℂ/K P)} {J r : ℂ} {f g : 𝒮 Line
   rw [hc]
   ring
 
+/-- The finite component of a rational Weil action on a raw derivative. A real Fock
+eigenvalue enters inversely in the finite action, by rational theta invariance. -/
+theorem weightedCoeff_rat_finite (J : ℂ) (f : 𝒮 Line) (ν : X →₀ ℕ)
+    (γ : U (stdSpace (P.E s) Unit).J) (χ : ℂ)
+    (hχ : Fock.realWeil (Fock.blockU ((stdSpace (P.E s) Unit).ratEmbed γ).1)
+       (Fock.polyVector (realSigns (P.E s) 1) (MvPolynomial.monomial ν 1)) =
+       χ • Fock.polyVector (realSigns (P.E s) 1) (MvPolynomial.monomial ν 1)) :
+    χ * weightedCoeff P s J ((stdSpace (P.E s) Unit).ω
+      (1, ((stdSpace (P.E s) Unit).ratEmbed γ).2) f) ν = weightedCoeff P s J f ν := by
+  let V := stdSpace (P.E s) Unit
+  let v := Fock.polyVector (realSigns (P.E s) 1) (MvPolynomial.monomial ν (1 : ℂ))
+  have h := V.theta_omega_ratEmbed γ (V.integrated v f)
+  rw [omega_integrated, show Fock.realWeil (Fock.blockU (V.ratEmbed γ).1) v = χ • v from hχ] at h
+  simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul] at h
+  have hw (g : 𝒮 V) : weightedCoeff P s J g ν = J ^ ν.degree * V.θ (V.integrated v g) := by
+    have hfact : (ν.prod fun _ n => (n.factorial : ℂ)) ≠ 0 := by
+      exact Finset.prod_ne_zero_iff.2 fun _ _ => Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    simp only [weightedCoeff, coeff_apply, jetSeries_apply, smul_eq_mul]
+    field_simp
+  rw [hw, hw, mul_left_comm χ, h]
+
 end
 end LeanUpstream.GearResidue
 
 #print axioms LeanUpstream.GearResidue.weightedCoeff_mul_scale
+#print axioms LeanUpstream.GearResidue.weightedCoeff_rat_finite

@@ -201,12 +201,21 @@ theorem jetPairing_box (f g : 𝒮 Line) (Q R : MvPolynomial X ℂ) (a : ℂ) :
       ext i
       simp [Function.comp_def]
     exact congrArg (fun H : MvPolynomial X ℂ →ₐ[ℂ] MvPolynomial Y ℂ => H U) h
-  simp only [jet_jetSeries_eq_theta, map_mul, MvPolynomial.aeval_rename, hrename]
-  rw [← theta_box P s]
-  congr 1
-  unfold box
-  rw [boxProd_integrated, Fock.realBoxProd_polyVector]
-  rfl
+  let q := MvPolynomial.aeval (fun i : X => a • (MvPolynomial.X i : MvPolynomial X ℂ)) Q
+  let r := MvPolynomial.aeval (fun i : X => a • (MvPolynomial.X i : MvPolynomial X ℂ)) R
+  let fq := (Line).integrated (Fock.polyVector (realSigns E 1) q) f
+  let gr := (Line).integrated (Fock.polyVector (realSigns E 1) r) g
+  let qr := q.rename (copyEmbedding (0 : Fin 2)) * r.rename (copyEmbedding (1 : Fin 2))
+  have hbox :
+      box P s fq gr = (Plane).integrated (Fock.polyVector (realSigns E 1) qr) (box P s f g) := by
+    dsimp only [fq, gr, qr, box]
+    rw [boxProd_integrated, Fock.realBoxProd_polyVector] <;> rfl
+  calc
+    _ = (Plane).θ ((Plane).integrated (Fock.polyVector (realSigns E 1) qr) (box P s f g)) := by
+      simp only [jet_jetSeries_eq_theta, map_mul, MvPolynomial.aeval_rename, hrename, qr, q, r]
+    _ = (Plane).θ (box P s fq gr) := congrArg (fun v => (Plane).θ v) hbox.symm
+    _ = (Line).θ fq * (Line).θ gr := theta_box P s fq gr
+    _ = _ := by simp only [jet_jetSeries_eq_theta, fq, gr, q, r]
 
 /-- The exponent with rows α and β. The first and second rows retain their places. -/
 def pairExponent (α β : X →₀ ℕ) : Y →₀ ℕ :=
@@ -386,14 +395,19 @@ theorem charged_chart_monomial (ν : Y →₀ ℕ) {κ : InfinitePlace E → ℕ
   congr 1
   rw [← hdegree]
   have hprod :
-      ∀ τ (h : Fin 2), (∏ j : Fin (κ τ h),
+      ∀ τ (h : Fin (Fintype.card (Fin 2))), (∏ j : Fin (κ τ h),
         ((g τ h).det * ∏ b : Fin h, ((p : ℂ_[p]) * ϖ))) =
           ((p : ℂ_[p]) * ϖ) ^ (h * κ τ h) := by
     intro τ h
     by_cases hh : κ τ h = 0
     · simp [hh]
-    · simp [hframe τ h hh, ← pow_mul]
-  simp only [hprod, Finset.prod_pow_eq_pow_sum, boxes, Fin.sum_univ_eq_sum_range]
+    · have hdet : (g τ h).det = 1 := hframe τ ⟨h, by simpa using h.isLt⟩ hh
+      simp [hdet, ← pow_mul]
+  have hsum (τ : InfinitePlace E) :
+      (∑ h : Fin (Fintype.card (Fin 2)), (h : ℕ) * κ τ h) =
+        ∑ h ∈ Finset.range 2, h * κ τ h := by
+    rw [Fin.sum_univ_eq_sum_range, Fintype.card_fin]
+  simp only [hprod, Finset.prod_pow_eq_pow_sum, hsum, boxes]
 
 /-- The actual charged jet result for one direction of the swap. Dividing by the common scalar
 recovers exactly the product of the two embedded rank-one factorial-weighted derivatives. -/

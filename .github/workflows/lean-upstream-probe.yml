@@ -92,12 +92,16 @@ jobs:
           log = Path("formal.log")
           if log.exists():
               lines = log.read_text().splitlines()
+              errors = []
               for i, line in enumerate(lines):
                   if ": error:" in line and "TensorLaw.lean" in line:
                       end = next((j for j in range(i + 1, len(lines))
                                   if "TensorLaw.lean:" in lines[j]), len(lines))
                       body = "\n".join(lines[i:min(end, i+35)])
-                      print("::error title=TensorLaw::" + body.replace("%", "%25").replace("\n", "%0A"))
+                      errors.append(body)
+              if errors:
+                  body = "\n\n".join(errors)
+                  print("::error title=TensorLaw::" + body.replace("%", "%25").replace("\n", "%0A"))
           PYTHON
 
   source-build:

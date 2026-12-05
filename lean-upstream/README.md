@@ -57,3 +57,13 @@ Status: compiles against the cache with standard axioms only (run [47439160667](
 - `norm_period_ratio_eq_one`: if multiplication by `m Ω/Ω₀` maps the lattice of `C` into that of `D`, multiplication by `m' Ω₀/Ω` maps it back, and `m`, `m'` are units for `‖ιₚ ·‖`, then `‖ιₚ(Ω/Ω₀)‖ = 1`. The proof uses the pinned `CMLattice.norm_le_one_of_mapsTo_lattice`.
 - `norm_scale_ratio_eq_one`: with `C = cmCurve`, `Ω₀ = cmPeriod` and `σ` an isometry for `‖ιₚ ·‖`, the scale correction `t/J = (σ(PF)/Ω · areaScale) / jetScale` satisfies `‖ιₚ(t/J)‖ = 1`. This `t` has the same form as the scale constructed in the pinned `exists_isJetConjugate_translates`.
 Status: compiles against the cache with standard axioms only (run [47443975909](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47443975909)). Source build pending. Stage B, which derives the two lattice maps from the pinned CM construction (`Λ_D = w𝔠²`, `Ω = w N(𝔠)`) at an inert `p`, is not done.
+## Joint unit theorem and period-unit stage B (development path)
+
+`CMUnits.lean`, module `LeanUpstream.CMUnits`. It imports `LeanUpstream.VacuumUnit` and `LeanUpstream.PeriodUnit`; the workflow compiles the formal files in the order `FORMAL_ORDER` to `.olean` files outside the tracked upstream tree.
+
+- `exists_multiplier`: write `𝔠 = (p)ᵏ 𝔠'` with `(p) ∤ 𝔠'`. Then `m = N(𝔠')` is prime to `p` (an element of additive order `p` in `𝓞_K/𝔠'` would lie in `𝔠'` because `𝔠' + (p) = 𝓞_K`), `m N(𝔠) ∈ 𝔠²`, and `m 𝔠² ⊆ N(𝔠) 𝓞_K`.
+- `complex_multiplication_theta_lattice`, `exists_isJetConjugate_translates_cm` and `exists_isJetConjugation_cm` copy the pinned proofs verbatim. Only the statements are strengthened, to record `𝔠`, `Ω`, `Λ_D = {Ω a / N(𝔠) : a ∈ 𝔠²}`, `t = σ(PF)/Ω · areaScale` and `b = finAdeleIncl K E β`.
+- `lattice_maps`: derives the two lattice maps that stage A assumed, with multiplier `m`.
+- `exists_joint_units`: at a prime `p` inert in `K` (the hypothesis is that `(p)` is prime in `𝓞_K`, together with self-conjugacy of the places of `K` above `p`), one jet conjugation satisfies both `‖ιₚ(t/J)‖ = 1` and `‖ιₚ(σ(v) c / v)‖ = 1`. The only analytic input is a compatible isometric `τ` on `ℂ_p`.
+
+Status: compiles against the cache with standard axioms only (run [47450758769](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47450758769)). Source build pending. The self-conjugacy hypothesis follows mathematically from `(p)` being prime, but that derivation is not formalized, so both hypotheses are stated.

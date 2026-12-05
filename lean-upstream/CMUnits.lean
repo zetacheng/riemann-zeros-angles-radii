@@ -3,7 +3,19 @@ Round 136D: stage B of the period-unit theorem and the joint statement with the 
 theorem, formalized against the pinned upstream
 leanprover-community/riemann-hypothesis@5b395ffb49b628e2f373f664a8160f4fbfb7e88c.
 
-Work in progress.
+Main result: `exists_joint_units`. At a prime `p` inert in `K`, one jet conjugation `L` (scale `t`,
+translation scale `finAdeleIncl K E β`) satisfies both `‖ιₚ (t / jetScale)‖ = 1` and the
+vacuum-unit statement `‖ιₚ (σ(v) c / v)‖ = 1`, given a compatible isometric `τ` on `ℂ_p`.
+
+* `exists_multiplier`: for `𝔠 = (p)ᵏ 𝔠'` with `(p) ∤ 𝔠'`, the integer `m = N(𝔠')` is prime to `p`,
+  `m N(𝔠) ∈ 𝔠²` and `m 𝔠² ⊆ N(𝔠) 𝓞_K`.
+* `complex_multiplication_theta_lattice`, `exists_isJetConjugate_translates_cm`,
+  `exists_isJetConjugation_cm`: verbatim copies of the pinned proofs of
+  `CMLattice.complex_multiplication_theta`, `exists_isJetConjugate_translates` and
+  `exists_isJetConjugation`. Only the statements change: they record the ideal `𝔠`, the period `Ω`,
+  the description `Λ_D = {Ω a / N(𝔠) : a ∈ 𝔠²}`, the formula `t = σ(PF) / Ω * areaScale`, and
+  `b = finAdeleIncl K E β`.
+* `lattice_maps`: the two lattice maps that stage A assumed, with multiplier `m`.
 -/
 import LeanUpstream.VacuumUnit
 import LeanUpstream.PeriodUnit
@@ -46,7 +58,7 @@ lemma exists_multiplier {K : Type*} [Field K] [NumberField K] {p : ℕ} [hp : Fa
     have h_ne : absNorm 𝔠' ≠ 0 := by rwa [Ne, absNorm_eq_zero_iff]
     have h_card : Nat.card (𝓞 K ⧸ 𝔠') = absNorm 𝔠' := by
       rw [absNorm_apply, Submodule.cardQuot_apply]
-    haveI : Finite (𝓞 K ⧸ 𝔠') := Nat.finite_of_card_ne_zero (h_card ▸ h_ne)
+    have : Finite (𝓞 K ⧸ 𝔠') := Nat.finite_of_card_ne_zero (h_card ▸ h_ne)
     obtain ⟨g, hg⟩ := exists_prime_addOrderOf_dvd_card' p (h_card ▸ hdvd)
     obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective g
     have hpz : (p : 𝓞 K) * z ∈ 𝔠' := by

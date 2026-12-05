@@ -121,8 +121,8 @@ theorem join_admitted (x y : Unit → 𝔸f E) :
     · simpa only [join_left] using hx u w hw
     · simpa only [join_right] using hy u w hw
 
-/-- Both directions on the actual generator sets. -/
 set_option maxHeartbeats 1600000 in
+/-- Both directions on the actual generator sets. -/
 theorem generators_two :
     generators P s (p := p) (Fin 2 × Unit) =
       Set.image2 (fun f g => box P s f g) (generators P s (p := p) Unit) (generators P s (p := p) Unit) := by
@@ -132,7 +132,10 @@ theorem generators_two :
     let x : Unit → 𝔸f E := fun u => z (0, u)
     let y : Unit → 𝔸f E := fun u => z (1, u)
     have h : join P s x y = z := join_split P s z
-    have hi := (join_admitted P s (p := p) x y).1 (h.symm ▸ hz)
+    have hz' : join P s x y ∈ integralAfter (1 : 𝓞 P.K) (fun w => ↑p ∈ w.asIdeal) := by
+      rw [h]
+      exact hz
+    have hi := (join_admitted P s (p := p) x y).1 hz'
     exact ⟨_, ⟨x, hi.1, rfl⟩, _, ⟨y, hi.2, rfl⟩, (box_signed P s x y).trans (by rw [h])⟩
   · rintro ⟨f, ⟨x, hx, rfl⟩, g, ⟨y, hy, rfl⟩, rfl⟩
     exact ⟨join P s x y, (join_admitted P s (p := p) x y).2 ⟨hx, hy⟩, (box_signed P s x y).symm⟩
@@ -140,8 +143,8 @@ theorem generators_two :
 local notation "L₁" => standardData (p := p) Line 1
 local notation "L₂" => standardData (p := p) Plane 1
 
-/-- The same box product of admitted vectors lies in the admitted lattice. -/
 set_option maxHeartbeats 1600000 in
+/-- The same box product of admitted vectors lies in the admitted lattice. -/
 theorem box_mem (f g : 𝒮 Line) (hf : f ∈ L₁) (hg : g ∈ L₁) : box P s f g ∈ L₂ := by
   change f ∈ Submodule.span embValRing (generators P s (p := p) Unit) at hf
   change g ∈ Submodule.span embValRing (generators P s (p := p) Unit) at hg
@@ -161,8 +164,8 @@ theorem box_mem (f g : 𝒮 Line) (hf : f ∈ L₁) (hg : g ∈ L₁) : box P s 
   | smul_right r x y hx hy hxy =>
     simpa only [Subring.smul_def, map_smul] using L₂.smul_mem r hxy
 
-/-- Integral span equality, not just a spanning statement over the fraction field. -/
 set_option maxHeartbeats 1600000 in
+/-- Integral span equality, not just a spanning statement over the fraction field. -/
 theorem span_admitted_products :
     Submodule.span embValRing (Set.image2 (fun f g => box P s f g) (L₁ : Set (𝒮 Line)) (L₁ : Set (𝒮 Line))) = L₂ := by
   apply le_antisymm
@@ -187,7 +190,18 @@ theorem jetPairing_box (f g : 𝒮 Line) (Q R : MvPolynomial X ℂ) (a : ℂ) :
     jetPairing (Q.rename (copyEmbedding (0 : Fin 2)) * R.rename (copyEmbedding (1 : Fin 2)))
       (New.Space.jetSeries Plane a (box P s f g)) =
     jetPairing Q (New.Space.jetSeries Line a f) * jetPairing R (New.Space.jetSeries Line a g) := by
-  simp only [jet_jetSeries_eq_theta, map_mul, MvPolynomial.aeval_rename]
+  have hrename (b : Fin 2) (U : MvPolynomial X ℂ) :
+      MvPolynomial.aeval ((fun i : Y => a • MvPolynomial.X i) ∘ copyEmbedding b) U =
+        MvPolynomial.rename (copyEmbedding b)
+          (MvPolynomial.aeval (fun i : X => a • MvPolynomial.X i) U) := by
+    have h :
+        MvPolynomial.aeval ((fun i : Y => a • MvPolynomial.X i) ∘ copyEmbedding b) =
+          (MvPolynomial.rename (R := ℂ) (copyEmbedding b)).comp
+            (MvPolynomial.aeval (fun i : X => a • MvPolynomial.X i)) := by
+      ext i
+      simp [Function.comp_def]
+    exact congrArg (fun H : MvPolynomial X ℂ →ₐ[ℂ] MvPolynomial Y ℂ => H U) h
+  simp only [jet_jetSeries_eq_theta, map_mul, MvPolynomial.aeval_rename, hrename]
   rw [← theta_box P s]
   congr 1
   unfold box
@@ -251,7 +265,7 @@ theorem jetSeries_box (f g : 𝒮 Line) (a : ℂ) :
         (MvPowerSeries.rename (copyEmbedding (0 : Fin 2)) (New.Space.jetSeries Line a f) *
          MvPowerSeries.rename (copyEmbedding (1 : Fin 2)) (New.Space.jetSeries Line a g)) =
        MvPowerSeries.coeff (α 0) (New.Space.jetSeries Line a f) * MvPowerSeries.coeff (α 1) (New.Space.jetSeries Line a g) := by
-    simpa only [Fin.prod_univ_two] using hprod
+    simpa only [pairExponent, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] using hprod
   rw [hprod']
   ring
 
@@ -275,8 +289,8 @@ section Observation
 
 variable {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
-/-- Both integral inclusions for the actual raw joint image, before embedding its values in Cp. -/
 set_option maxHeartbeats 1600000 in
+/-- Both integral inclusions for the actual raw joint image, before embedding its values in Cp. -/
 theorem rawObservation_image (α β : X →₀ ℕ) :
     (standardData (p := p) Plane 1).map ((rawObservation P s α β).restrictScalars embValRing) =
       Submodule.span embValRing
@@ -361,15 +375,17 @@ theorem charged_chart_monomial (ν : Y →₀ ℕ) {κ : InfinitePlace E → ℕ
     (hframe : ∀ τ (h : Fin 2), κ τ h ≠ 0 → (g τ h).det = 1) :
     jetPairing (columnDetProd ℂ_[p] i)
       ((MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) F)).subst fun x =>
-        linearSeries (directionSubst (N := 2) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
+        linearSeries (directionSubst (N := Fintype.card (Fin 2)) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
           (newDirection g y) x)) =
       ((p : ℂ_[p]) * ϖ) ^ ν.degree *
         ιₚ (jetPairing (MvPolynomial.monomial ν 1) (New.Space.jetSeries Plane (P.jetScale s) F)) := by
   classical
-  rw [jet_columnDetProd_subst, hminor, map_jetPairing]
+  rw [jet_columnDetProd_subst i (fun _ _ _ => (p : ℂ_[p]) * ϖ) g y _,
+    hminor, map_jetPairing]
   simp only [MvPolynomial.map_monomial, map_one]
   congr 1
   rw [← hdegree]
+  simp only [Fintype.card_fin]
   have hprod :
       ∀ τ (h : Fin 2), (∏ j : Fin (κ τ h),
         ((g τ h).det * ∏ b : Fin h, ((p : ℂ_[p]) * ϖ))) =
@@ -390,7 +406,7 @@ theorem normalized_charged_box (α β : X →₀ ℕ) {κ : InfinitePlace E → 
     (hframe : ∀ τ (h : Fin 2), κ τ h ≠ 0 → (g τ h).det = 1) :
     jetPairing (columnDetProd ℂ_[p] i)
       ((MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) (box P s f f'))).subst fun x =>
-        linearSeries (directionSubst (N := 2) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
+        linearSeries (directionSubst (N := Fintype.card (Fin 2)) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
           (newDirection g y) x)) / (((p : ℂ_[p]) * ϖ) ^ (α.degree + β.degree)) =
       ιₚ (derivative P s α f) * ιₚ (derivative P s β f') := by
   rw [charged_chart_monomial P s _ i g y ϖ _ hminor (by rwa [degree_pair]) hframe,
@@ -403,9 +419,9 @@ This is an equality of substitution series before taking any norm. -/
 theorem charged_substitution_uniform
     (g : InfinitePlace E → ∀ h : ℕ, Matrix (Fin h) (Fin h) (valRingCp p))
     (y : InfinitePlace E → Unit → ℕ → valRingCp p) (ϖ : ℂ_[p]) (x : Y) :
-    ϖ • seriesToCp (linearSeries (directionSubst (N := 2)
+    ϖ • seriesToCp (linearSeries (directionSubst (N := Fintype.card (Fin 2))
       (fun _ _ _ => (p : valRingCp p)) (newDirection g y) x)) =
-      linearSeries (directionSubst (N := 2) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
+      linearSeries (directionSubst (N := Fintype.card (Fin 2)) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
         (newDirection (fun τ h => (valRingCp p).subtype.mapMatrix (g τ h))
           (fun τ a k => (y τ a k : ℂ_[p]))) x) := by
   simp only [linearSeries, map_sum, seriesToCp_smul, MvPowerSeries.map_X, Finset.smul_sum,
@@ -426,7 +442,7 @@ theorem actual_normalized_charged_box (α β : X →₀ ℕ) {κ : InfinitePlace
     (hframe : ∀ τ (h : Fin 2), κ τ h ≠ 0 → (g τ h).det = 1) :
     jetPairing (columnDetProd ℂ_[p] i)
       ((MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) (box P s f f'))).subst fun x =>
-        ϖ • seriesToCp (linearSeries (directionSubst (N := 2)
+        ϖ • seriesToCp (linearSeries (directionSubst (N := Fintype.card (Fin 2))
           (fun _ _ _ => (p : valRingCp p)) (newDirection g y) x))) /
       (((p : ℂ_[p]) * ϖ) ^ (α.degree + β.degree)) =
       ιₚ (derivative P s α f) * ιₚ (derivative P s β f') := by

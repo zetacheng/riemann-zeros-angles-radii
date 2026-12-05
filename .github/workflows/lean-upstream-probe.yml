@@ -99,8 +99,8 @@ jobs:
                                   if "TensorLaw.lean:" in lines[j]), len(lines))
                       body = "\n".join(lines[i:min(end, i+35)])
                       errors.append(body)
-              if errors:
-                  body = "\n\n".join(errors)
+              for i in range(0, len(errors), 3):
+                  body = "\n\n".join(errors[i:i+3])[:3800]
                   print("::error title=TensorLaw::" + body.replace("%", "%25").replace("\n", "%0A"))
           PYTHON
 

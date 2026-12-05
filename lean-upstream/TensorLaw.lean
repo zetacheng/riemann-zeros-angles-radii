@@ -96,7 +96,7 @@ theorem box_signed (x y : Unit → 𝔸f E) :
     rw [boxProd_rho, ← finVec_join]
     exact congrArg (fun v => (Plane).ϱ (finVec (join P s x y)) v) (box_intVacuum P s)
   simp only [finHeisenbergOp, ContinuousLinearMap.smul_apply, map_smul, smul_smul, semichar_join]
-  rw [hρ]
+  rw [hρ, mul_comm (stdLattice.semichar y) (stdLattice.semichar x)]
 
 section Integral
 

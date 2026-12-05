@@ -406,7 +406,10 @@ theorem charged_chart_monomial (ν : Y →₀ ℕ) {κ : InfinitePlace E → ℕ
   have hsum (τ : InfinitePlace E) :
       (∑ h : Fin (Fintype.card (Fin 2)), (h : ℕ) * κ τ h) =
         ∑ h ∈ Finset.range 2, h * κ τ h := by
-    rw [Fin.sum_univ_eq_sum_range, Fintype.card_fin]
+    calc
+      _ = ∑ h ∈ Finset.range (Fintype.card (Fin 2)), h * κ τ h :=
+        Fin.sum_univ_eq_sum_range (fun h : ℕ => h * κ τ h) _
+      _ = _ := by rw [Fintype.card_fin]
   simp only [hprod, Finset.prod_pow_eq_pow_sum, hsum, boxes]
 
 /-- The actual charged jet result for one direction of the swap. Dividing by the common scalar

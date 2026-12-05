@@ -1,4 +1,4 @@
-/-! The actual level-one signed-generator tensor law for two rows at the upstream pin. -/
+/- The actual level-one signed-generator tensor law for two rows at the upstream pin. -/
 import Lib.Weil.Construction.CanonicalTheta
 import New.Derivatives.Vacuum.Divisibility
 import New.Derivatives.Divisibility.Count
@@ -172,7 +172,7 @@ end Integral
 private lemma theta_box (f g : 𝒮 V₁) :
     V₂.θ (box P s f g) = V₁.θ f * V₁.θ g := by
   apply V₂.theta_boxProd rowSigns _ f g
-  ext i j
+  ext i j : 1
   cases i <;> cases j <;> simp [stdSpace, Subsingleton.elim (α := Unit)]
 
 /-- Factorization of the actual jet functional along a disjoint product of row polynomials. -/
@@ -347,6 +347,43 @@ theorem normalized_charged_box (α β : X →₀ ℕ) {κ : InfinitePlace E → 
   have hp : (p : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 Fact.out.ne_zero
   exact mul_div_cancel_left₀ _ (pow_ne_zero _ (mul_ne_zero hp hϖ))
 
+/-- The integral chart in Count with all exponents one, after scalar embedding and radius.
+This is an equality of substitution series before taking any norm. -/
+theorem charged_substitution_uniform
+    (g : InfinitePlace E → ∀ h : ℕ, Matrix (Fin h) (Fin h) (valRingCp p))
+    (y : InfinitePlace E → Unit → ℕ → valRingCp p) (ϖ : ℂ_[p]) (x : Y) :
+    ϖ • seriesToCp (linearSeries (directionSubst (N := 2)
+      (fun _ _ _ => (p : valRingCp p)) (newDirection g y) x)) =
+      linearSeries (directionSubst (N := 2) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
+        (newDirection (fun τ h => (valRingCp p).subtype.mapMatrix (g τ h))
+          (fun τ a k => (y τ a k : ℂ_[p]))) x) := by
+  simp only [linearSeries, map_sum, seriesToCp_smul, MvPowerSeries.map_X, Finset.smul_sum,
+    smul_smul]
+  refine Finset.sum_congr rfl fun u _ => congrArg (fun z => z • MvPowerSeries.X u) ?_
+  simp only [directionSubst, Matrix.of_apply]
+  split_ifs <;> simp [newDirection, dotProduct, mul_assoc, mul_left_comm]
+
+/-- Compatibility with the literal integral direction substitution in Count.
+Use this theorem with (β, α) and (α, β) for the two independently fixed fillings. -/
+theorem actual_normalized_charged_box (α β : X →₀ ℕ) {κ : InfinitePlace E → ℕ → ℕ}
+    (i : WeylIndex (Fin 2) κ)
+    (g : InfinitePlace E → ∀ h : ℕ, Matrix (Fin h) (Fin h) (valRingCp p))
+    (y : InfinitePlace E → Unit → ℕ → valRingCp p) {ϖ : ℂ_[p]} (hϖ : ϖ ≠ 0) (f f' : 𝒮 V₁)
+    (hminor : minorProd i (fun τ a k => (y τ a k : ℂ_[p])) =
+      MvPolynomial.monomial (pairExponent P s α β) 1)
+    (hdegree : boxes κ 2 = α.degree + β.degree)
+    (hframe : ∀ τ (h : Fin 2), κ τ h ≠ 0 → (g τ h).det = 1) :
+    jetPairing (columnDetProd ℂ_[p] i)
+      (((V₂.jetSeries (P.jetScale s) (box P s f f')).map ιₚ).subst fun x =>
+        ϖ • seriesToCp (linearSeries (directionSubst (N := 2)
+          (fun _ _ _ => (p : valRingCp p)) (newDirection g y) x))) /
+      (((p : ℂ_[p]) * ϖ) ^ (α.degree + β.degree)) =
+      ιₚ (derivative P s α f) * ιₚ (derivative P s β f') := by
+  simp only [charged_substitution_uniform P s]
+  apply normalized_charged_box P s α β i _ _ hϖ f f' hminor hdegree
+  intro τ h hh
+  rw [← RingHom.map_det, hframe τ h hh, map_one]
+
 end Observation
 
 
@@ -368,3 +405,5 @@ end LeanUpstream.TensorLaw
 #print axioms LeanUpstream.TensorLaw.derivative_eq_factorial_coeff
 #print axioms LeanUpstream.TensorLaw.charged_chart_monomial
 #print axioms LeanUpstream.TensorLaw.normalized_charged_box
+#print axioms LeanUpstream.TensorLaw.charged_substitution_uniform
+#print axioms LeanUpstream.TensorLaw.actual_normalized_charged_box

@@ -78,9 +78,11 @@ jobs:
             lake env bash -c 'LEAN_PATH="$LEAN_PATH:$PWD/lean-upstream-probe/.build" lean -R lean-upstream-probe -o "lean-upstream-probe/.build/LeanUpstream/'"$m"'.olean" "lean-upstream-probe/LeanUpstream/'"$m"'.lean"' 2>&1 | tee -a ../formal.log
           done
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
+          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log |
+            tee -a "$GITHUB_STEP_SUMMARY"
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
-          echo "Probe.lean, ProbeNames.lean and VacuumUnit.lean compile against the cache. This is not a verification." >> "$GITHUB_STEP_SUMMARY"
+          echo "Probes and all FORMAL_ORDER modules compile against the development cache." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize TensorLaw compiler diagnostics
         if: failure()
@@ -172,13 +174,18 @@ jobs:
             lake env bash -c 'LEAN_PATH="$LEAN_PATH:$PWD/lean-upstream-probe/.build" lean -R lean-upstream-probe -o "lean-upstream-probe/.build/LeanUpstream/'"$m"'.olean" "lean-upstream-probe/LeanUpstream/'"$m"'.lean"' 2>&1 | tee -a ../formal.log
           done
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
+          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log |
+            tee -a "$GITHUB_STEP_SUMMARY"
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
-          echo "- Probe.lean, ProbeNames.lean and VacuumUnit.lean compile against the source build" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Probes and all FORMAL_ORDER modules compile against the source build" >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: source-build-log
-          path: source-build.log
+          path: |
+            source-build.log
+            formal.log
+            tracked-changes.txt
           if-no-files-found: ignore

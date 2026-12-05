@@ -28,6 +28,7 @@ env:
   FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits TensorLaw
   CLOSURE: >-
     New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
+    New.Derivatives.Vacuum.Divisibility
     New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count
     Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg Lib.Weil.Construction.FourierInversion Lib.CM.Integrality.IsogenyIntegrality New.Derivatives.Sharpness.BoundAttained
 
@@ -172,13 +173,24 @@ jobs:
         working-directory: upstream
         run: |
           set -o pipefail
+          annotate_failure() {
+            for log in ../formal.log ../tensor-audit.log; do
+              if [[ -s "$log" ]]; then
+                body=$(tail -c 3000 "$log")
+                body=${body//%/%25}
+                body=${body//$'\n'/%0A}
+                echo "::error title=${log##*/}::$body"
+              fi
+            done
+          }
+          trap annotate_failure ERR
           mkdir -p lean-upstream-probe/LeanUpstream lean-upstream-probe/.build/LeanUpstream
           cp ../lean-upstream/Probe.lean ../lean-upstream/ProbeNames.lean lean-upstream-probe/
-          lake env lean lean-upstream-probe/Probe.lean
-          lake env lean lean-upstream-probe/ProbeNames.lean
+          : > ../formal.log
+          lake env lean lean-upstream-probe/Probe.lean 2>&1 | tee -a ../formal.log
+          lake env lean lean-upstream-probe/ProbeNames.lean 2>&1 | tee -a ../formal.log
           # Formal files are compiled in order to .olean files, so that later files can import
           # earlier ones as `LeanUpstream.<Name>`. Nothing is written into the tracked upstream tree.
-          : > ../formal.log
           for m in $FORMAL_ORDER; do
             cp "../lean-upstream/$m.lean" lean-upstream-probe/LeanUpstream/
             lake env bash -c 'LEAN_PATH="$LEAN_PATH:$PWD/lean-upstream-probe/.build" lean -R lean-upstream-probe -o "lean-upstream-probe/.build/LeanUpstream/'"$m"'.olean" "lean-upstream-probe/LeanUpstream/'"$m"'.lean"' 2>&1 | tee -a ../formal.log

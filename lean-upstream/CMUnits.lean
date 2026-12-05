@@ -363,6 +363,46 @@ theorem exists_joint_units {P : New.Parameters} {s : ℕ} {n : Type} [Fintype n]
 
 end Joint
 
+section Inert
+
+open New.Parameters New.Space NumberField
+
+/-- If `(p)` is a prime ideal of `𝓞 K`, every finite place of `K` above `p` is self-conjugate:
+both it and its conjugate contain the maximal ideal `(p)`, so both equal it. -/
+lemma star_eq_of_isPrime_span {P : New.Parameters} {p : ℕ} (hp0 : p ≠ 0)
+    (hp : (Ideal.span {(p : 𝓞 (K P))}).IsPrime) {u : FinPlace (K P)}
+    (hu : (p : 𝓞 (K P)) ∈ u.asIdeal) : star u = u := by
+  have hP0 : Ideal.span {(p : 𝓞 (K P))} ≠ ⊥ := by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact_mod_cast hp0
+  have hmax := hp.isMaximal hP0
+  have h1 : Ideal.span {(p : 𝓞 (K P))} = u.asIdeal :=
+    hmax.eq_of_le u.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).2 hu)
+  have hu' : (p : 𝓞 (K P)) ∈ (star u).asIdeal := by
+    rw [mem_star_place, star_natCast]
+    exact hu
+  have h2 : Ideal.span {(p : 𝓞 (K P))} = (star u).asIdeal :=
+    hmax.eq_of_le (star u).isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).2 hu')
+  exact IsDedekindDomain.HeightOneSpectrum.ext (h2.symm.trans h1)
+
+/-- **Round 136D joint unit theorem, inert form.** The same as `exists_joint_units`, with the
+self-conjugacy of the places of `K` above `p` derived from `(p)` being prime in `𝓞 K`. -/
+theorem exists_joint_units_of_inert {P : New.Parameters} {s : ℕ} {n : Type} [Fintype n]
+    [DecidableEq n] {ε : n → ℤˣ} (V : Space (P.E s) n ε) [V.IsStd] (σ : Gal(ℂ/K P))
+    {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    (τ : ℂ_[p] →+* ℂ_[p]) (hτ_norm : ∀ x, ‖τ x‖ = ‖x‖) (hτ : ∀ z : ℂ, ιₚ (σ z) = τ (ιₚ z))
+    (hp : (Ideal.span {(p : 𝓞 (K P))}).IsPrime) :
+    ∃ (t : ℂ) (β : 𝔸f (K P)) (L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V),
+      IsJetConjugation V σ t (finAdeleIncl (K P) (E P s) β) L ∧
+      ‖ιₚ (t / P.jetScale s)‖ = 1 ∧
+      ∃ c ≠ (0 : ℂ), ∃ u : unitary (𝔸f (P.E s)),
+        L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem ∧
+        ‖ιₚ (σ (P.vacuumScale s ^ Fintype.card n) * c / P.vacuumScale s ^ Fintype.card n)‖ = 1 :=
+  exists_joint_units V σ τ hτ_norm hτ hp fun _ hu ↦
+    star_eq_of_isPrime_span (Fact.out : p.Prime).ne_zero hp hu
+
+end Inert
+
 end LeanUpstream.CMUnits
 
 #print axioms LeanUpstream.CMUnits.exists_multiplier
@@ -370,3 +410,5 @@ end LeanUpstream.CMUnits
 #print axioms LeanUpstream.CMUnits.complex_multiplication_theta_lattice
 #print axioms LeanUpstream.CMUnits.lattice_maps
 #print axioms LeanUpstream.CMUnits.exists_joint_units
+#print axioms LeanUpstream.CMUnits.star_eq_of_isPrime_span
+#print axioms LeanUpstream.CMUnits.exists_joint_units_of_inert

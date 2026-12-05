@@ -37,7 +37,7 @@ theorem weightedCoeff_mul_scale {σ : Gal(ℂ/K P)} {J r : ℂ} {f g : 𝒮 Line
     Finsupp.prod, Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_apply] at hc
   simp only [weightedCoeff, pullIndex, Finsupp.prod_embDomain, map_mul, map_finsuppProd,
     map_natCast]
-  change r ^ ν.degree * (_ * _) = _ * σ (coeff (ν.embDomain e) (New.Space.jetSeries Line J f))
+  change r ^ ν.degree * (_ * _) = _ * (σ : ℂ →+* ℂ) (coeff (ν.embDomain e) (New.Space.jetSeries Line J f))
   rw [hc]
   ring
 

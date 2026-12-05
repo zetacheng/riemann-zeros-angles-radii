@@ -149,3 +149,7 @@ On the fixed swapped two-row family, identify the two normalized rank-one deriva
 ### Round 140 — Fixed-input residue relation
 
 Several inert collision labels leave the selected p-adic place at full modulus. Compatible labels transport the two coefficient ideals and the minor ideal, but the normalized residue-line criterion still needs a relation on the same admitted input. A rational Weil operator gives equality for separated characters, with actual parity-separated examples. Test the fixed Round 139 indices for separation, and in the same-character sector determine the two projection cuts and certified low-degree signed-vacuum translate coefficients, including the required finite expansion weights and translated theta derivatives. The exact orbit tests supply no numeric CM minor, and smaller (d=46199) and (d=9239) controls pass local parameters only. [Coefficient tests and stopping point](round140-actual-coefficient-tests.md)
+
+### Round 141 — Fixed outputs inside a degenerate character class
+
+The rational torus criterion and its sharp character-ideal bound specify the residual sectors. Same-character pairs with nonzero minors exist in the actual local family. The remaining obstruction is a comparison of the two fixed derivative sequences on the signed-vacuum basis at the projection cuts. The original Round 139 pair is still unresolved. Integral Heisenberg density on finite inputs provides neither such a comparison nor an induced fixed-output automorphism. [Actual degenerate pairs and extraction boundary](round141-actual-degenerate-pairs.md)

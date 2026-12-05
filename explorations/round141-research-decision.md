@@ -1,0 +1,16 @@
+# Round 141 · Decisions and review handoff
+
+This is a stacked submission. PR #49 remains unmerged at its corrected revision and awaits final review and author authorization. Round 141 uses its cold-verified coefficient identities and the revised written specialization. The authorized main baseline remains `43d534b806d60061ce32a2a2d018250e8d40b29c`, with the upstream pin `5b395ffb49b628e2f373f664a8160f4fbfb7e88c`.
+
+| Task | Decision | Result |
+|---|---|---|
+| 0. Round 140 reviews | C | Both reviews addressed on PR #49. Its source is byte-identical to the cold-tested source. Final review and authorization remain external. |
+| A. Full residual classification | C | Necessary and sufficient local orbit exponent congruences. Global norm-one units realize the complete independent product of local residue factors. |
+| B. Heisenberg separation | D | Pinned phase and conjugation give an integral eigenvalue action on signed orbit vectors. Interpolation on inputs does not give two eigenvalues on fixed coefficient rows. |
+| C. Integral operator algebra | C | Actual free signed orbit, integral finite-input density and residual simplicity. The implication to fixed-output rank fails. |
+| D. Character gap | C | Exact character-difference ideal \(R\) or \(p^{1+\min v_p(\beta_\tau-\alpha_\tau)}R\) for distinct indices, with the claimed cut bound and no assumption of attained projections. |
+| E. Actual degenerate pairs | C | Existence of independent nonzero rows in one residual sector, and exact label and depth tests for separately specified candidate indices. Numerical values and the original fixed pair remain open. |
+| F. Genuine strictness | D | Neither fixed-output strictness nor equality in a degenerate sector is proved. The exact missing input is a row comparison or unit normalized minor on the actual generator sequences. |
+| G. Lean | C | Generic linear-map ideal inclusion and coordinate projection, and pinned signed-vacuum eigenvalue. The full local classification, density and gap calculation remain written results. |
+
+The research tier is 2. Both reviewers should independently check the conjugate representative rule \(\tau\mapsto-p\tau\), global realization via Hilbert 90 and weak approximation, the trace-zero Frobenius calculation, and the distinction between integral input density and prescribed output rank. The parity construction and rational character specialization in Round 140 remain written dependencies. The Count bound, M3, Level IV and v50 stay at their established scope.

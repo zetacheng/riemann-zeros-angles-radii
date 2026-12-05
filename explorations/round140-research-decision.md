@@ -1,0 +1,14 @@
+# Round 140 · Research decision and independent review
+
+| Task | Decision | Verified scope |
+|---|---|---|
+| A. Coefficient action | B | Actual rank-one covariance with the inverse period ratio at a **fixed** jet scale. Isometric lift exists on the full relative decomposition subgroup. Several inert collision gears fail this test. |
+| B. Residue bridge | B | The actual coefficient, product and minor ideals transport under compatible lifts. Projection-normalized residue rank is preserved. An independent common line or a sharp minor cut on the actual generators is missing. |
+| C. Orbit and monodromy | C | Full-label return and weighted semilinear composition do not impose a same-input residue equation. Even a fixed-vector equation can have full residue-field span. |
+| D. Actual computation | D | Exact admissibility and full orbits computed for the pinned local family and smaller local parameters. Actual vacuum weight and translated theta derivative sums, projection minima and minor valuations remain unavailable. |
+| E. Falsification | C | Generic rank-deficiency inference fails. A same-input nontrivial Frobenius graph on the entire actual scalar-stable family is obstructed. No actual theta residue counterexample to strictness was established. |
+| F. Lean | B | Source-level coefficient extraction addresses the fixed-scale identity. The residue, local decomposition subgroup, and orbit conclusions are written proofs. Workflow and its verification status are separate from the mathematics. |
+
+The verdict concerns the proposed collision bridge. The actual comparison \(\mathfrak d\subsetneq AB_1\) remains open. In particular the accepted Round 139 decomposition is preserved, as are the existing Count bound, the Round 136D Level IV scope, M3 status, and v50. The Tier 2 handoff covers the actual coefficient and ideal transport and its limitations. ChatGPT and Claude should independently check the label direction, the full-modulus decomposition subgroup, the fixed-scale period ratio, the residue normalization at the two minima, and the distinction between rank preservation and rank deficiency. Verify source compilation and the exact arithmetic tables separately. Any stronger arithmetic claim would need a certified all-generator relation or actual witnesses at the projection depths. [Verification](round140-verification-log.md)
+
+Attribution follows the prior records. Prime Gearbox conceptual framework is the author's. Claude's collision-gear note and source equivalence are accepted dependencies. Local Frobenius, fixed-field norm equations and semilinear matrix composition are classical. Codex derived the source specialization, the compatible-lift obstruction for these cases and the explicit computation. The argument gives neither an exact collision loss nor an application of the rank-12 bound-attainment theorem to the rank-one minor.

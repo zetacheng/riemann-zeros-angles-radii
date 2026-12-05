@@ -95,6 +95,23 @@ def finite_field_control():
     print("F9 controls: 81 pairs, 9 fixed graph points, rank-two minor, scalar and twisted-unit tests")
 
 
+def separated_projection_control():
+    """Check integral splitting at unequal depths in Z/81, as an algebra control."""
+    modulus = 81
+    inv_two = pow(2, -1, modulus)
+    box = {(3*a, 9*b) for a in range(27) for b in range(9)}
+    span = {(3*(x + y) % modulus, 9*(x - y) % modulus)
+            for x in range(modulus) for y in range(modulus)}
+    assert span == box
+    for a, b in box:
+        flipped = a, -b % modulus
+        even = tuple((x + y)*inv_two % modulus for x, y in zip((a, b), flipped))
+        odd = tuple((x - y)*inv_two % modulus for x, y in zip((a, b), flipped))
+        assert even == (a, 0) and odd == (0, b)
+    assert ((3, 0) in span and (0, 9) in span)
+    print(f"Parity projection control: {len(box)} pairs at unequal coordinate depths")
+
+
 def main():
     base = pinned_rows(230999, 1, PRIMES)
     assert all(base[p][0] == -1 and base[p][1] % 2 == 0 for p in (13, 17, 19))
@@ -108,6 +125,7 @@ def main():
     assert first == 46199
     pinned_rows(9239, 0, (479,))
     finite_field_control()
+    separated_projection_control()
 
 
 if __name__ == "__main__":

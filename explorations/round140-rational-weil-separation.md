@@ -16,6 +16,13 @@ After multiplying by \(J^{|\nu|}\) and embedding, \(a_\nu(T_\eta f)=\lambda_\nu 
 
 ## Separated characters fill the scalar product box
 
+Even before dividing by a character difference, the actual minor \(D(f,g)=a_f b_g-a_g b_f\) satisfies
+\[
+D(f,T_\eta g)-\lambda_\alpha D(f,g)
+=(\lambda_\beta-\lambda_\alpha)a_f b_g.
+\]
+Hence \((\lambda_\beta-\lambda_\alpha)J_1\subseteq\mathfrak d\subseteq J_1\). If the difference is nonzero this places an upper bound \(v_p(\lambda_\beta-\lambda_\alpha)\) on the gap between the two valuation infima. It does not supply a strict lower bound on that gap.
+
 If \(\lambda_\alpha-\lambda_\beta\in R^\times\), then \((T_\eta-\lambda_\beta I)/(\lambda_\alpha-\lambda_\beta)\) is an actual integral endomorphism of \(L_1\). On the two tested coordinates its action is exactly \((a_f,b_f)\mapsto(a_f,0)\). Subtracting from identity gives the other coordinate projection. The rank-one observation image is then \(A\times B_1\). Taking any two projected columns yields every product \(ab\), \(a\in A,\ b\in B_1\), as a minor. The reverse inclusion is universal, so \(\mathfrak d=AB_1\). This argument requires no principal ideals, attained minima, or numerical coefficients. In Round 139's two-row chart construction the normalized image is therefore the full **coordinatewise** box \(J_1^2\) for any such pair. This does not assert \(J_1=R\) or saturation of the larger uniform Count box.
 
 For nonzero projection ideals the common normalized threshold is now the sum of their infima. Products of elements arbitrarily close to the two infima prove the upper side of this cut, and the ultrametric inequality on finite sums proves its lower side. The product ideal includes the infimum value exactly when both projection ideals attain their infima: a finite sum of strictly higher-valuation products cannot reach it. This is a relative independence result and leaves the absolute projection valuations uncomputed.

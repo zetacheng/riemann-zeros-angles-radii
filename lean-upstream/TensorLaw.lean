@@ -84,6 +84,7 @@ private lemma finVec_join (x y : Unit → 𝔸f E) :
   | inr u => change finVec (join P s x y) (1, u) = finVec y u
              simp [finVec, join_right]
 
+set_option maxHeartbeats 4000000 in
 /-- Product of two actual signed generators, with no scalar correction. -/
 theorem box_signed (x y : Unit → 𝔸f E) :
     box P s ((Line).finHeisenbergOp x (intVacuum Line)) ((Line).finHeisenbergOp y (intVacuum Line)) =
@@ -95,7 +96,7 @@ theorem box_signed (x y : Unit → 𝔸f E) :
     rw [boxProd_rho, ← finVec_join]
     exact congrArg (fun v => (Plane).ϱ (finVec (join P s x y)) v) (box_intVacuum P s)
   simp only [finHeisenbergOp, ContinuousLinearMap.smul_apply, map_smul, smul_smul, semichar_join]
-  exact congrArg (fun v : 𝒮 Plane => (stdLattice.semichar x * stdLattice.semichar y) • v) hρ
+  rw [hρ]
 
 section Integral
 

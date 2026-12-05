@@ -1,5 +1,6 @@
 /- The actual level-one signed-generator tensor law for two rows at the upstream pin. -/
 import Lib.Weil.Construction.CanonicalTheta
+import Lib.Weil.Construction.ThetaJets
 import New.Derivatives.Vacuum.Divisibility
 import New.Derivatives.Divisibility.Count
 import New.Derivatives.Sharpness.BoundAttained
@@ -121,6 +122,7 @@ theorem join_admitted (x y : Unit → 𝔸f E) :
     · simpa only [join_right] using hy u w hw
 
 /-- Both directions on the actual generator sets. -/
+set_option maxHeartbeats 1600000 in
 theorem generators_two :
     generators P s (p := p) (Fin 2 × Unit) =
       Set.image2 (fun f g => box P s f g) (generators P s (p := p) Unit) (generators P s (p := p) Unit) := by
@@ -139,6 +141,7 @@ local notation "L₁" => standardData (p := p) Line 1
 local notation "L₂" => standardData (p := p) Plane 1
 
 /-- The same box product of admitted vectors lies in the admitted lattice. -/
+set_option maxHeartbeats 1600000 in
 theorem box_mem (f g : 𝒮 Line) (hf : f ∈ L₁) (hg : g ∈ L₁) : box P s f g ∈ L₂ := by
   change f ∈ Submodule.span embValRing (generators P s (p := p) Unit) at hf
   change g ∈ Submodule.span embValRing (generators P s (p := p) Unit) at hg
@@ -159,6 +162,7 @@ theorem box_mem (f g : 𝒮 Line) (hf : f ∈ L₁) (hg : g ∈ L₁) : box P s 
     simpa only [Subring.smul_def, map_smul] using L₂.smul_mem r hxy
 
 /-- Integral span equality, not just a spanning statement over the fraction field. -/
+set_option maxHeartbeats 1600000 in
 theorem span_admitted_products :
     Submodule.span embValRing (Set.image2 (fun f g => box P s f g) (L₁ : Set (𝒮 Line)) (L₁ : Set (𝒮 Line))) = L₂ := by
   apply le_antisymm
@@ -181,8 +185,8 @@ private lemma theta_box (f g : 𝒮 Line) :
 /-- Factorization of the actual jet functional along a disjoint product of row polynomials. -/
 theorem jetPairing_box (f g : 𝒮 Line) (Q R : MvPolynomial X ℂ) (a : ℂ) :
     jetPairing (Q.rename (copyEmbedding (0 : Fin 2)) * R.rename (copyEmbedding (1 : Fin 2)))
-      (Plane.jetSeries a (box P s f g)) =
-    jetPairing Q (Line.jetSeries a f) * jetPairing R (Line.jetSeries a g) := by
+      (New.Space.jetSeries Plane a (box P s f g)) =
+    jetPairing Q (New.Space.jetSeries Line a f) * jetPairing R (New.Space.jetSeries Line a g) := by
   simp only [jet_jetSeries_eq_theta, map_mul, MvPolynomial.aeval_rename]
   rw [← theta_box P s]
   congr 1
@@ -215,18 +219,19 @@ private lemma factorialWeight_ne_zero {ι : Type} (ν : ι →₀ ℕ) : factori
 /-- Factorial-weighted raw monomial derivatives, in the exact source jet convention. -/
 theorem rawPair_box (f g : 𝒮 Line) (α β : X →₀ ℕ) (a : ℂ) :
     jetPairing (MvPolynomial.monomial (pairExponent P s α β) 1)
-      (Plane.jetSeries a (box P s f g)) =
-    jetPairing (MvPolynomial.monomial α 1) (Line.jetSeries a f) *
-      jetPairing (MvPolynomial.monomial β 1) (Line.jetSeries a g) := by
+      (New.Space.jetSeries Plane a (box P s f g)) =
+    jetPairing (MvPolynomial.monomial α 1) (New.Space.jetSeries Line a f) *
+      jetPairing (MvPolynomial.monomial β 1) (New.Space.jetSeries Line a g) := by
   rw [← pairMonomial, jetPairing_box]
 
 /-- The full actual jet series factors in the two disjoint sets of variables. -/
 theorem jetSeries_box (f g : 𝒮 Line) (a : ℂ) :
-    Plane.jetSeries a (box P s f g) =
-      MvPowerSeries.rename (copyEmbedding (0 : Fin 2)) (Line.jetSeries a f) *
-      MvPowerSeries.rename (copyEmbedding (1 : Fin 2)) (Line.jetSeries a g) := by
+    New.Space.jetSeries Plane a (box P s f g) =
+      MvPowerSeries.rename (copyEmbedding (0 : Fin 2)) (New.Space.jetSeries Line a f) *
+      MvPowerSeries.rename (copyEmbedding (1 : Fin 2)) (New.Space.jetSeries Line a g) := by
   classical
-  ext ν
+  apply MvPowerSeries.ext
+  intro ν
   let α : Fin 2 → X →₀ ℕ := fun b =>
     Finsupp.equivFunOnFinite.symm (fun x : X => ν (x.1, b, x.2))
   have hν : pairExponent P s (α 0) (α 1) = ν := by
@@ -238,28 +243,28 @@ theorem jetSeries_box (f g : 𝒮 Line) (a : ℂ) :
     (factorialWeight (α 0) * _) * (factorialWeight (α 1) * _) at hpair
   rw [← hν]
   have hprod := coeff_prod_rename_copyEmbedding (![α 0, α 1])
-    (![Line.jetSeries a f, Line.jetSeries a g])
+    (![New.Space.jetSeries Line a f, New.Space.jetSeries Line a g])
   apply mul_left_cancel₀ (factorialWeight_ne_zero (pairExponent P s (α 0) (α 1)))
   rw [hpair, factorialWeight_pair]
   have hprod' :
       MvPowerSeries.coeff (pairExponent P s (α 0) (α 1))
-        (MvPowerSeries.rename (copyEmbedding (0 : Fin 2)) (Line.jetSeries a f) *
-         MvPowerSeries.rename (copyEmbedding (1 : Fin 2)) (Line.jetSeries a g)) =
-       MvPowerSeries.coeff (α 0) (Line.jetSeries a f) * MvPowerSeries.coeff (α 1) (Line.jetSeries a g) := by
+        (MvPowerSeries.rename (copyEmbedding (0 : Fin 2)) (New.Space.jetSeries Line a f) *
+         MvPowerSeries.rename (copyEmbedding (1 : Fin 2)) (New.Space.jetSeries Line a g)) =
+       MvPowerSeries.coeff (α 0) (New.Space.jetSeries Line a f) * MvPowerSeries.coeff (α 1) (New.Space.jetSeries Line a g) := by
     simpa only [Fin.prod_univ_two] using hprod
   rw [hprod']
   ring
 
 /-- The raw derivative for one of the two fixed rank-one coefficient indices, at the pinned J. -/
 def derivative (α : X →₀ ℕ) : 𝒮 Line →ₗ[ℂ] ℂ :=
-  jetPairing (MvPolynomial.monomial α 1) ∘ₗ Line.jetSeries (P.jetScale s)
+  jetPairing (MvPolynomial.monomial α 1) ∘ₗ New.Space.jetSeries Line (P.jetScale s)
 
 /-- The uncharged, factorial-weighted swapped rows at the pinned J. -/
 def rawObservation (α β : X →₀ ℕ) : 𝒮 Plane →ₗ[ℂ] ℂ × ℂ :=
   (jetPairing (MvPolynomial.monomial (pairExponent P s β α) 1) ∘ₗ
-    Plane.jetSeries (P.jetScale s)).prod
+    New.Space.jetSeries Plane (P.jetScale s)).prod
   (jetPairing (MvPolynomial.monomial (pairExponent P s α β) 1) ∘ₗ
-    Plane.jetSeries (P.jetScale s))
+    New.Space.jetSeries Plane (P.jetScale s))
 
 theorem rawObservation_box (α β : X →₀ ℕ) (f g : 𝒮 Line) :
     rawObservation P s α β (box P s f g) =
@@ -271,6 +276,7 @@ section Observation
 variable {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
 /-- Both integral inclusions for the actual raw joint image, before embedding its values in Cp. -/
+set_option maxHeartbeats 1600000 in
 theorem rawObservation_image (α β : X →₀ ℕ) :
     (standardData (p := p) Plane 1).map ((rawObservation P s α β).restrictScalars embValRing) =
       Submodule.span embValRing
@@ -292,9 +298,9 @@ theorem rawObservation_image (α β : X →₀ ℕ) :
 theorem derivative_eq_factorial_coeff (α : X →₀ ℕ) (f : 𝒮 Line) :
     ιₚ (derivative P s α f) =
       (α.prod fun _ n => (n.factorial : ℂ_[p])) *
-        MvPowerSeries.coeff α (MvPowerSeries.map ιₚ (Line.jetSeries (P.jetScale s) f)) := by
+        MvPowerSeries.coeff α (MvPowerSeries.map ιₚ (New.Space.jetSeries Line (P.jetScale s) f)) := by
   rw [show derivative P s α f =
-    jetPairing (MvPolynomial.monomial α 1) (Line.jetSeries (P.jetScale s) f) from rfl, map_jetPairing]
+    jetPairing (MvPolynomial.monomial α 1) (New.Space.jetSeries Line (P.jetScale s) f) from rfl, map_jetPairing]
   simp
 
 /-- The raw rank-one derivatives in the span theorem are integral at inert primes.
@@ -309,12 +315,35 @@ theorem derivative_integral (hp : ¬p ∣ P.d) (α : X →₀ ℕ) (f : 𝒮 Lin
 
 /-- The pinned jet product is compatible with the chosen embedding into Cp. -/
 theorem jetSeries_box_embedded (f g : 𝒮 Line) :
-    MvPowerSeries.map ιₚ (Plane.jetSeries (P.jetScale s) (box P s f g)) =
+    MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) (box P s f g)) =
       MvPowerSeries.rename (copyEmbedding (0 : Fin 2))
-        (MvPowerSeries.map ιₚ (Line.jetSeries (P.jetScale s) f)) *
+        (MvPowerSeries.map ιₚ (New.Space.jetSeries Line (P.jetScale s) f)) *
       MvPowerSeries.rename (copyEmbedding (1 : Fin 2))
-        (MvPowerSeries.map ιₚ (Line.jetSeries (P.jetScale s) g)) := by
+        (MvPowerSeries.map ιₚ (New.Space.jetSeries Line (P.jetScale s) g)) := by
   rw [jetSeries_box, map_mul, MvPowerSeries.rename_map, MvPowerSeries.rename_map]
+
+private lemma rescale_uniform_rename {U W R : Type*} [CommRing R]
+    (e : U ↪ W) (r : R) (F : MvPowerSeries U R) :
+    MvPowerSeries.rescale (fun _ => r) (MvPowerSeries.rename e F) =
+      MvPowerSeries.rename e (MvPowerSeries.rescale (fun _ => r) F) := by
+  apply MvPowerSeries.ext
+  intro ν
+  by_cases h : ν ∈ Set.range (Finsupp.mapDomain e)
+  · obtain ⟨μ, rfl⟩ := h
+    simp only [← Finsupp.embDomain_eq_mapDomain, MvPowerSeries.coeff_rescale,
+      MvPowerSeries.coeff_embDomain_rename, Finsupp.prod_embDomain]
+  · rw [MvPowerSeries.coeff_rescale, MvPowerSeries.coeff_rename_eq_zero _ _ h, mul_zero,
+      MvPowerSeries.coeff_rename_eq_zero _ _ h]
+
+/-- Full normalized series product, including the same radius on each of the disjoint rows. -/
+theorem normalized_series_box (f g : 𝒮 Line) (ϖ : ℂ_[p]) :
+    MvPowerSeries.rescale (fun _ => ϖ)
+      (MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) (box P s f g))) =
+      MvPowerSeries.rename (copyEmbedding (0 : Fin 2))
+        (MvPowerSeries.rescale (fun _ => ϖ) (MvPowerSeries.map ιₚ (New.Space.jetSeries Line (P.jetScale s) f))) *
+      MvPowerSeries.rename (copyEmbedding (1 : Fin 2))
+        (MvPowerSeries.rescale (fun _ => ϖ) (MvPowerSeries.map ιₚ (New.Space.jetSeries Line (P.jetScale s) g))) := by
+  rw [jetSeries_box_embedded, map_mul, rescale_uniform_rename, rescale_uniform_rename]
 
 private lemma degree_pair (α β : X →₀ ℕ) :
     (pairExponent P s α β).degree = α.degree + β.degree := by
@@ -331,11 +360,11 @@ theorem charged_chart_monomial (ν : Y →₀ ℕ) {κ : InfinitePlace E → ℕ
     (hdegree : boxes κ 2 = ν.degree)
     (hframe : ∀ τ (h : Fin 2), κ τ h ≠ 0 → (g τ h).det = 1) :
     jetPairing (columnDetProd ℂ_[p] i)
-      ((MvPowerSeries.map ιₚ (Plane.jetSeries (P.jetScale s) F)).subst fun x =>
+      ((MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) F)).subst fun x =>
         linearSeries (directionSubst (N := 2) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
           (newDirection g y) x)) =
       ((p : ℂ_[p]) * ϖ) ^ ν.degree *
-        ιₚ (jetPairing (MvPolynomial.monomial ν 1) (Plane.jetSeries (P.jetScale s) F)) := by
+        ιₚ (jetPairing (MvPolynomial.monomial ν 1) (New.Space.jetSeries Plane (P.jetScale s) F)) := by
   classical
   rw [jet_columnDetProd_subst, hminor, map_jetPairing]
   simp only [MvPolynomial.map_monomial, map_one]
@@ -360,7 +389,7 @@ theorem normalized_charged_box (α β : X →₀ ℕ) {κ : InfinitePlace E → 
     (hdegree : boxes κ 2 = α.degree + β.degree)
     (hframe : ∀ τ (h : Fin 2), κ τ h ≠ 0 → (g τ h).det = 1) :
     jetPairing (columnDetProd ℂ_[p] i)
-      ((MvPowerSeries.map ιₚ (Plane.jetSeries (P.jetScale s) (box P s f f'))).subst fun x =>
+      ((MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) (box P s f f'))).subst fun x =>
         linearSeries (directionSubst (N := 2) (fun _ _ _ => (p : ℂ_[p]) * ϖ)
           (newDirection g y) x)) / (((p : ℂ_[p]) * ϖ) ^ (α.degree + β.degree)) =
       ιₚ (derivative P s α f) * ιₚ (derivative P s β f') := by
@@ -396,7 +425,7 @@ theorem actual_normalized_charged_box (α β : X →₀ ℕ) {κ : InfinitePlace
     (hdegree : boxes κ 2 = α.degree + β.degree)
     (hframe : ∀ τ (h : Fin 2), κ τ h ≠ 0 → (g τ h).det = 1) :
     jetPairing (columnDetProd ℂ_[p] i)
-      ((MvPowerSeries.map ιₚ (Plane.jetSeries (P.jetScale s) (box P s f f'))).subst fun x =>
+      ((MvPowerSeries.map ιₚ (New.Space.jetSeries Plane (P.jetScale s) (box P s f f'))).subst fun x =>
         ϖ • seriesToCp (linearSeries (directionSubst (N := 2)
           (fun _ _ _ => (p : valRingCp p)) (newDirection g y) x))) /
       (((p : ℂ_[p]) * ϖ) ^ (α.degree + β.degree)) =
@@ -427,6 +456,7 @@ end LeanUpstream.TensorLaw
 #print axioms LeanUpstream.TensorLaw.derivative_eq_factorial_coeff
 #print axioms LeanUpstream.TensorLaw.derivative_integral
 #print axioms LeanUpstream.TensorLaw.jetSeries_box_embedded
+#print axioms LeanUpstream.TensorLaw.normalized_series_box
 #print axioms LeanUpstream.TensorLaw.charged_chart_monomial
 #print axioms LeanUpstream.TensorLaw.normalized_charged_box
 #print axioms LeanUpstream.TensorLaw.charged_substitution_uniform

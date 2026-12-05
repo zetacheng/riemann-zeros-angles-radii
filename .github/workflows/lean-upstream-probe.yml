@@ -25,6 +25,7 @@ permissions:
 
 env:
   UPSTREAM_REV: 5b395ffb49b628e2f373f664a8160f4fbfb7e88c
+  FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits
   CLOSURE: >-
     New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
     New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count
@@ -65,12 +66,17 @@ jobs:
         working-directory: upstream
         run: |
           set -o pipefail
-          mkdir -p lean-upstream-probe
-          cp ../lean-upstream/*.lean lean-upstream-probe/
+          mkdir -p lean-upstream-probe/LeanUpstream lean-upstream-probe/.build/LeanUpstream
+          cp ../lean-upstream/Probe.lean ../lean-upstream/ProbeNames.lean lean-upstream-probe/
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
-          lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
-          lake env lean lean-upstream-probe/PeriodUnit.lean 2>&1 | tee -a ../formal.log
+          # Formal files are compiled in order to .olean files, so that later files can import
+          # earlier ones as `LeanUpstream.<Name>`. Nothing is written into the tracked upstream tree.
+          : > ../formal.log
+          for m in $FORMAL_ORDER; do
+            cp "../lean-upstream/$m.lean" lean-upstream-probe/LeanUpstream/
+            lake env bash -c 'LEAN_PATH="$LEAN_PATH:$PWD/lean-upstream-probe/.build" lean -R lean-upstream-probe -o "lean-upstream-probe/.build/LeanUpstream/'"$m"'.olean" "lean-upstream-probe/LeanUpstream/'"$m"'.lean"' 2>&1 | tee -a ../formal.log
+          done
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
@@ -138,12 +144,17 @@ jobs:
         working-directory: upstream
         run: |
           set -o pipefail
-          mkdir -p lean-upstream-probe
-          cp ../lean-upstream/*.lean lean-upstream-probe/
+          mkdir -p lean-upstream-probe/LeanUpstream lean-upstream-probe/.build/LeanUpstream
+          cp ../lean-upstream/Probe.lean ../lean-upstream/ProbeNames.lean lean-upstream-probe/
           lake env lean lean-upstream-probe/Probe.lean
           lake env lean lean-upstream-probe/ProbeNames.lean
-          lake env lean lean-upstream-probe/VacuumUnit.lean 2>&1 | tee ../formal.log
-          lake env lean lean-upstream-probe/PeriodUnit.lean 2>&1 | tee -a ../formal.log
+          # Formal files are compiled in order to .olean files, so that later files can import
+          # earlier ones as `LeanUpstream.<Name>`. Nothing is written into the tracked upstream tree.
+          : > ../formal.log
+          for m in $FORMAL_ORDER; do
+            cp "../lean-upstream/$m.lean" lean-upstream-probe/LeanUpstream/
+            lake env bash -c 'LEAN_PATH="$LEAN_PATH:$PWD/lean-upstream-probe/.build" lean -R lean-upstream-probe -o "lean-upstream-probe/.build/LeanUpstream/'"$m"'.olean" "lean-upstream-probe/LeanUpstream/'"$m"'.lean"' 2>&1 | tee -a ../formal.log
+          done
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt

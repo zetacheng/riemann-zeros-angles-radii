@@ -94,7 +94,7 @@ jobs:
               lines = log.read_text().splitlines()
               errors = []
               for i, line in enumerate(lines):
-                  if ": error:" in line and "TensorLaw.lean" in line:
+                  if ": error" in line and "TensorLaw.lean" in line:
                       end = next((j for j in range(i + 1, len(lines))
                                   if "TensorLaw.lean:" in lines[j]), len(lines))
                       body = "\n".join(lines[i:min(end, i+35)])

@@ -427,7 +427,7 @@ theorem normalized_charged_box (α β : X →₀ ℕ) {κ : InfinitePlace E → 
       ιₚ (derivative P s α f) * ιₚ (derivative P s β f') := by
   rw [charged_chart_monomial P s _ i g y ϖ _ hminor (by rwa [degree_pair]) hframe,
       degree_pair, rawPair_box, map_mul]
-  have hp : (p : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 Fact.out.ne_zero
+  have hp : (p : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   exact mul_div_cancel_left₀ _ (pow_ne_zero _ (mul_ne_zero hp hϖ))
 
 /-- The integral chart in Count with all exponents one, after scalar embedding and radius.

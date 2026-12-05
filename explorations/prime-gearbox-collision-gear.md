@@ -26,6 +26,35 @@ For a nonempty `S`, the odd multiples of an odd `o₀` are only **candidate** ex
 
 Upstream states the forward direction as `IsCollision.ne_and_odd_and_dvd`: `e` is odd and divisible by `o₀ p`.
 
+## 2a. The mirror picture
+
+Throughout this section `p` is inert in `K = ℚ(√−d)`, `p ∤ q₀ d`, so `p` is unramified in `E`, and `S = ∅`. For general `S`, see §2.
+
+**Relative Galois elements.** `Gal(E/K) ≅ (ℤ/q₁)ˣ` by `σ_a : ζ ↦ ζ^a`, and each `σ_a` fixes `√−d`.
+- `σ_{−1}` is the **relative cyclotomic inversion**. It is not complex conjugation. Complex conjugation `c ∈ Gal(E/ℚ)` agrees with `σ_{−1}` on `ζ`, but sends `√−d` to `−√−d`.
+- `σ_p` is the **cyclotomic `p`-power gear**. It is not the Frobenius of `(p)` in `E/K`. Since `p` is inert, `O_K/(p) ≅ 𝔽_{p²}`, and the relative Frobenius is `σ_{p²} : ζ ↦ ζ^{p²}`.
+
+**Why `e` must be odd.** Let `Frob_p ∈ Gal(E/ℚ)` be the absolute Frobenius. `E/ℚ` is abelian and `p` is unramified, so it is well defined. It sends `ζ ↦ ζ^p` and, because `p` is inert, `√−d ↦ −√−d`. Then
+
+```
+c ∘ Frob_p^e :   ζ ↦ ζ^{−p^e},    √−d ↦ (−1)^{e+1} √−d .
+```
+
+So `c ∘ Frob_p^e` lies in `Gal(E/K)` exactly when `e` is odd, and then it equals the gear `σ_{−p^e}`. This explains the upstream choice `I_p = {odd e > 0}` for inert `p`: the odd exponents are exactly those for which "complex conjugation after `e` absolute Frobenius steps" is a relative automorphism, that is, a gear on the places.
+
+**The mirror.** Call `−τ = σ_{−1}τ` the mirror tooth of `τ`. In cyclotomic coordinates it is the reflection `ζ^a ↦ ζ^{−a}`, which is where complex conjugation acts as a mirror. The Gearbox diagram is a cyclic diagram of group elements, not of the angles of the roots. In it, `−1` is one more gear position: the half turn when the group is cyclic, and it commutes with every gear. It is not a reversal of direction; reversing the `p`-power gear would be `σ_{p⁻¹}`.
+
+The collision condition `−p^e ≡ 1 (mod q₀)` is the same as `p^e ≡ −1 (mod q₀)`, so
+
+> **a collision is an orbit of the cyclotomic `p`-power gear that reaches the mirror tooth of its starting point after an odd number of steps**, on the tooth circle `(ℤ/q₀)ˣ`.
+
+Write `e₁` for the first step at which the orbit of `1` under the `p`-power gear reaches `−1` mod `q₀`, if it ever does. When `e₁` exists, `ord(p mod q₀) = 2e₁`. With `p` inert, `p ∤ q₀` and `S = ∅`:
+- if the orbit never reaches the mirror tooth, there is no collision;
+- if it first reaches it at an even step `e₁`, there is still no collision, because `p^e ≡ −1` holds exactly for the odd multiples of `e₁`, and those are all even;
+- if `e₁` is odd, the collisions are exactly the odd multiples of `e₁`, and `e₁ = o₀ = ord(−p mod q₀)`.
+
+For `q₀ = 18480`, the eight primes of §4 all reach the mirror tooth at an odd step. For `p = 10559`, `e₁ = 3` and `ord(p) = 6`. For the other seven, `e₁ = 15` and `ord(p) = 30`. In each case `e₁ = o₀`. These counts come before the inertness filter.
+
 ## 3. What a collision costs in the lower bound
 
 `JetExponent.le_divisibilityBound` bounds the divisibility kept at stage `j` from below:
@@ -55,7 +84,7 @@ In gear language, the large even part of `q₀` makes almost every prime gear re
 | Gearbox | Upstream | Status |
 |---|---|---|
 | gear `−p` on the circle `(ℤ/q₁)ˣ`, reduced to the tooth circle `(ℤ/q₀)ˣ` | `Parameters.partner`, `Data.placeOfInt`, `placeClass` | definitions |
-| collision outside `S` = an odd-step return to the identity tooth, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p` inert; no collisions at `p = d` or at split `p`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
+| collision outside `S` = an odd-step return to the identity tooth, equivalently the orbit of the cyclotomic `p`-power gear reaching the mirror tooth `−τ` at an odd step, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p` inert; no collisions at `p = d` or at split `p`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
 | deduction for a collision in the lower bound | `Data.collisionSum`, `le_divisibilityBound` | upstream; a term of an estimate, not an exact loss |
 | exceptional prime = inert `p` with `p ≢ ±1 (mod m)` and a small odd return time `o₀ ≤ ⌈log_p m⌉` | `Data.IsExceptional`, then marked Hecke operators | upstream |
 

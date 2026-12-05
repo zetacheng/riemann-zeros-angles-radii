@@ -60,7 +60,7 @@ Status: compiles against the cache with standard axioms only (run [47439160667](
 - `norm_period_ratio_eq_one`: if multiplication by `m Ω/Ω₀` maps the lattice of `C` into that of `D`, multiplication by `m' Ω₀/Ω` maps it back, and `m`, `m'` are units for `‖ιₚ ·‖`, then `‖ιₚ(Ω/Ω₀)‖ = 1`. The proof uses the pinned `CMLattice.norm_le_one_of_mapsTo_lattice`.
 - `norm_scale_ratio_eq_one`: with `C = cmCurve`, `Ω₀ = cmPeriod` and `σ` an isometry for `‖ιₚ ·‖`, the scale correction `t/J = (σ(PF)/Ω · areaScale) / jetScale` satisfies `‖ιₚ(t/J)‖ = 1`. This `t` has the same form as the scale constructed in the pinned `exists_isJetConjugate_translates`.
 
-Status: compiles against the cache with standard axioms only (run [47443975909](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47443975909)). Source build pending. Stage B, which derives the two lattice maps from the pinned CM construction (`Λ_D = w𝔠²`, `Ω = w N(𝔠)`) at an inert `p`, is not done.
+Status: compiles against the cache with standard axioms only (run [47443975909](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47443975909)). Source build passed: run [47444671595](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47444671595) on commit `16d2654`, 16584 jobs in 1 h 51 min, cache hosts blocked, no cache activity; both theorems use the standard axioms only, with no `sorry`. Stage B, which derives the two lattice maps from the pinned CM construction (`Λ_D = w𝔠²`, `Ω = w N(𝔠)`) at an inert `p`, is not done.
 
 ## Joint unit theorem and period-unit stage B (development path)
 

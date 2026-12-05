@@ -88,14 +88,14 @@ private lemma finVec_join (x y : Unit → 𝔸f E) :
 theorem box_signed (x y : Unit → 𝔸f E) :
     box P s ((Line).finHeisenbergOp x (intVacuum Line)) ((Line).finHeisenbergOp y (intVacuum Line)) =
       (Plane).finHeisenbergOp (join P s x y) (intVacuum Plane) := by
-  simp only [finHeisenbergOp, ContinuousLinearMap.smul_apply, map_smul, smul_smul]
-  rw [semichar_join]
-  congr 1
-  change Space.boxProd (V := Plane) rowSigns ((Line).ϱ (finVec x) (intVacuum Line))
-      ((Line).ϱ (finVec y) (intVacuum Line)) = _
-  rw [boxProd_rho, ← finVec_join]
-  change (Plane).ϱ _ (box P s (intVacuum Line) (intVacuum Line)) = _
-  rw [box_intVacuum]
+  have hρ :
+      box P s ((Line).ϱ (finVec x) (intVacuum Line)) ((Line).ϱ (finVec y) (intVacuum Line)) =
+        (Plane).ϱ (finVec (join P s x y)) (intVacuum Plane) := by
+    unfold box
+    rw [boxProd_rho, ← finVec_join]
+    exact congrArg (fun v => (Plane).ϱ (finVec (join P s x y)) v) (box_intVacuum P s)
+  simp only [finHeisenbergOp, ContinuousLinearMap.smul_apply, map_smul, smul_smul, semichar_join]
+  exact congrArg (fun v : 𝒮 Plane => (stdLattice.semichar x * stdLattice.semichar y) • v) hρ
 
 section Integral
 
@@ -159,10 +159,13 @@ theorem box_mem (f g : 𝒮 Line) (hf : f ∈ L₁) (hg : g ∈ L₁) : box P s 
   | add_left x y z hx hy hz hxz hyz => simpa using (L₂).add_mem hxz hyz
   | add_right x y z hx hy hz hxy hxz => simpa using (L₂).add_mem hxy hxz
   | smul_left r x y hx hy hxy =>
-    simpa only [Subring.smul_def, map_smul, ContinuousLinearMap.smul_apply] using
-      (L₂).smul_mem r hxy
+    change box P s ((r : ℂ) • x) y ∈ L₂
+    rw [map_smul, ContinuousLinearMap.smul_apply]
+    exact (L₂).smul_mem r hxy
   | smul_right r x y hx hy hxy =>
-    simpa only [Subring.smul_def, map_smul] using (L₂).smul_mem r hxy
+    change box P s x ((r : ℂ) • y) ∈ L₂
+    rw [map_smul]
+    exact (L₂).smul_mem r hxy
 
 set_option maxHeartbeats 1600000 in
 /-- Integral span equality, not just a spanning statement over the fraction field. -/

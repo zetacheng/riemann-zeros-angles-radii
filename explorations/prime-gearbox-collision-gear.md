@@ -18,7 +18,11 @@ A collision outside a removed set `S` (`Data.IsCollision p S τ e`) is a pair `(
 
 Hence `IsCollision p S τ e` holds exactly when `e ∈ I_p`, `−p^e ≡ 1 (mod q₀)`, `τ ∈ aPlaces \ S`, and `−p^e τ ∉ S`. For `S = ∅` (as in `mul_collisionSum_le_loss`) the last condition is empty, and whether the gear collides does not depend on `τ`. It is the single question whether the gear `−p` comes back to the identity tooth of the small circle `(ℤ/q₀)ˣ` after an odd number of steps. Writing `o₀ = ord(−p mod q₀)` (`Data.o₀`), and using that `e` is odd so that `−p^e = (−p)^e`:
 
-> for `S = ∅`, collisions at `p` exist ⇔ `o₀` is odd, and then they occur exactly at the odd multiples `e` of `o₀`, at every a-place. For general `S`, the same `e` occur, at those a-places `τ ∉ S` with `−p^e τ ∉ S`.
+> Let `p` be **inert** (`χ_K(p) = −1`, so `I_p` is the set of odd positive `e`), with `p ∤ q₀`, and let `S = ∅`. Then collisions at `p` exist ⇔ `o₀` is odd, and they occur exactly at the odd multiples `e` of `o₀`, at every a-place.
+
+The inertness hypothesis is needed. For `p = d`, `I_p` is the set of all positive `e`, and collisions occur at every positive multiple of `o₀`, whatever its parity. For split `p`, `I_p` is empty and there are no collisions.
+
+For a nonempty `S`, the odd multiples of an odd `o₀` are only **candidate** exponents. A collision at such `e` needs an a-place `τ ∉ S` with `−p^e τ ∉ S`. If `S` contains every a-place, for example, there is no collision at all.
 
 Upstream states the forward direction as `IsCollision.ne_and_odd_and_dvd`: `e` is odd and divisible by `o₀ p`.
 
@@ -53,6 +57,6 @@ In gear language, the large even part of `q₀` makes almost every prime gear re
 | gear `−p` on the circle `(ℤ/q₁)ˣ`, reduced to the tooth circle `(ℤ/q₀)ˣ` | `Parameters.partner`, `Data.placeOfInt`, `placeClass` | definitions |
 | collision outside `S` = an odd-step return to the identity tooth, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p ∤ q₀`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
 | deduction for a collision in the lower bound | `Data.collisionSum`, `le_divisibilityBound` | upstream; a term of an estimate, not an exact loss |
-| exceptional prime = small odd return time | `Data.IsExceptional`, then marked Hecke operators | upstream |
+| exceptional prime = inert `p` with `p ≢ ±1 (mod m)` and a small odd return time `o₀ ≤ ⌈log_p m⌉` | `Data.IsExceptional`, then marked Hecke operators | upstream |
 
 The next step is to formalize the converse in `lean-upstream`. For an inert `p ∤ q₀`, every odd multiple `e` of an odd `o₀` gives `IsCollision p S τ e` at every a-place `τ ∉ S` with `−p^e τ ∉ S`, and in particular at every a-place when `S = ∅`. Together with the upstream forward lemma, that makes this row of the dictionary machine-checked.

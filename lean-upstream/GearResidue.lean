@@ -61,7 +61,7 @@ theorem weightedCoeff_rat_finite (J : ℂ) (f : 𝒮 Line) (ν : X →₀ ℕ)
     have hfact : (ν.prod fun _ n => (n.factorial : ℂ)) ≠ 0 := by
       exact Finset.prod_ne_zero_iff.2 fun _ _ => Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
     simp only [weightedCoeff, coeff_apply, jetSeries_apply, smul_eq_mul]
-    field_simp
+    field_simp <;> rfl
   rw [hw, hw, mul_left_comm χ, h]
 
 end

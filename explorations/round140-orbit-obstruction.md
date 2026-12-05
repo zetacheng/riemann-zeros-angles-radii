@@ -6,6 +6,8 @@ Set \(g=-p\bmod q_1\) and \(o_i=\operatorname{ord}_{q_i}(-p)\). In the inert dom
 
 Since the relative decomposition subgroup is \(\langle g^2\rangle\), an odd collision step belongs to it exactly when \(o_1\) is odd. At a reduced collision \(o_0\) is odd, so this is also equivalent to odd order of the full step \(g^{o_0}\). Thus the compatibility test uses the parity of the full order, while the collision test uses the parity of the reduced order.
 
+For odd \(o_1\), the step \(g^e\) equals \((p^2)^j\) with \(2j\equiv e\pmod{o_1}\). The arithmetic lift therefore allows an explicit test of label return versus coefficient return. For \(p=479,d=230999\), choose \(j=615\) and take 81 steps. The product lift acts on the full residue field by \(x\mapsto x^{p^{99630}}\), since \(2\cdot615\cdot81=99630\). It fixes the cyclotomic residue labels and acts nontrivially on the full algebraic residue field. At \(p=10559,d=46199\), the corresponding exponent is \(2\cdot123\cdot81=19926\). These computations concern the chosen positive powers of arithmetic Frobenius. The finite label data alone do not specify those lifts.
+
 ## Weighted semilinear iteration
 
 Write a chain of actual compatible lifts and selected transport pairs as \(L_j\), with normalized residue weights \(u_j\) and the same residue automorphism \(\theta\). The coefficient after \(j\) steps belongs to the input \(L_{j-1}\cdots L_0 f\) and the rotated index. If \(r_{j+1}=u_j\theta(r_j)\), then induction, using multiplicativity of \(\theta\), gives

@@ -23,7 +23,7 @@ Tests run from a detached, isolated worktree. The only addition to the test tree
     cd ..
     python scripts/audit_lean_axioms.py logs/lean.log
 
-Toolchain Lean 4.19.0 at `6caaee842e94` and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The final build and audit outcome is tracked in the PR verification evidence.
+Toolchain Lean 4.19.0 at `6caaee842e94` and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The clean build exited zero. The complete audit passed 776 expected reports, including 754 using standard axioms and 22 axiom-free, with no `sorryAx` or unauthorized axioms.
 
     export PYTHONPATH=/tmp/round123-python
     printf '%s\n' scripts/round*.py scripts/nonmaximal_cm_theta_note.py scripts/test_audit_lean_axioms.py scripts/prime_circle_product_sieve.py scripts/prime_gearbox_collision_gear.py > logs/regressions.list
@@ -31,7 +31,7 @@ Toolchain Lean 4.19.0 at `6caaee842e94` and Mathlib `c44e0c8ee63ca166450922a373c
 
 All **69** tests passed (67 from the original Round 139 manifest, the accepted collision test and the new Round 140 test). The isolated tracked tree remained clean. The new script verified 13 parameter rows, a complete scan of the required discriminant progression through the first admissible inert \(10559\) case, and the exact finite-field tests over 81 pairs and nine fixed graph points. The finite-field tests are generic falsification controls. They compute no theta coefficient.
 
-The upstream Lean toolchain is `v4.37.0-rc1`. It uses the original manifest at the pin, including Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and Tau Ceti `2a9233e5be32675476ae438bef6f6dd4ba93eb64`. The new source theorem is `LeanUpstream.GearResidue.weightedCoeff_mul_scale`, deriving the fixed-scale weighted coefficient from `IsJetConjugate`. It is not a formalization of the residue rank test on the actual jets. The unchanged closure covers the direct imports. The audit script now checks each of the TensorLaw and GearResidue report sets and retains the same standard-axiom allow-list. Exact test inputs covered expected, missing, duplicate and nonstandard reports in both namespaces. The development and fresh-run evidence, including any limitations, is recorded against the candidate in the PR.
+The upstream Lean toolchain is `v4.37.0-rc1`. It uses the original manifest at the pin, including Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and Tau Ceti `2a9233e5be32675476ae438bef6f6dd4ba93eb64`. The new source theorem is `LeanUpstream.GearResidue.weightedCoeff_mul_scale`, deriving the fixed-scale weighted coefficient from `IsJetConjugate`. It is not a formalization of the residue rank test on the actual jets. The unchanged closure covers the direct imports. The audit script now checks each of the TensorLaw and GearResidue report sets and retains the same standard-axiom allow-list. Exact test inputs covered expected, missing, duplicate and nonstandard reports in both namespaces. [Development run](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47562398105/job/145806433974) passed. The [fresh source run](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47562748947/job/145807579620) is bound to `686c4f15a8dbdd934d64238d9920bc4e32329cfa`. Subsequent documentation changes leave its source, workflow and toolchain inputs identical. Its outcome is tracked on [PR #49](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/49).
 
 ## Change scope
 

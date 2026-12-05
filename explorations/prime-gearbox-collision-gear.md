@@ -4,23 +4,25 @@ Date: 5 December 2026. Source: the pinned upstream `5b395ffb…`. Upstream names
 
 ## 1. The gear
 
-The infinite places of `E = K(ζ_{q₁})` form the group `Gal(E/K) = (ℤ/q₁)ˣ` (`Parameters.partner`, docstring). An inert prime `p` acts on this circle of places by the gear `τ ↦ −p^e τ`, the partner map `Parameters.partner P s p e`, for exponents `e` in `I_p = positivePartnerExponents`. For inert `p` these are the odd positive `e`.
+The infinite places of `E = K(ζ_{q₁})` form the group `Gal(E/K) = (ℤ/q₁)ˣ` (`Parameters.partner`, docstring). A prime `p` acts on this circle of places by the gear `τ ↦ placeOfInt(−p^e) · τ`, the partner map `Parameters.partner P s p e`, for exponents `e` in `I_p = positivePartnerExponents`. For inert `p` these are the odd positive `e`.
+
+**Coprimality.** `placeOfInt j` is the class of `j` when `j` is a unit mod `q₁`, and the identity place otherwise. Since `q₁ = q₀ · 3^{…} · 2^s` (`towerDeg`) and `2, 3 | q₀`, a prime `p` is prime to `q₁` exactly when it is prime to `q₀`. Below, `p ∤ q₀` is assumed. For `p | q₀` the gear is the identity, `o₀ = 1`, and every `e ∈ I_p` meets the condition below.
 
 The a-places are the places `≡ 1 mod q₀` (`Data.aPlaces`). They form the kernel of the reduction homomorphism `placeClass : (ℤ/q₁)ˣ → (ℤ/q₀)ˣ`, which is a `MonoidHom` in `FieldsAndPlaces`.
 
 ## 2. When the gear collides
 
-A collision (`Data.IsCollision`) is a pair `(τ, e)` with `e ∈ I_p` such that `τ` and `−p^e τ` are both a-places. Since the a-places form the kernel of a homomorphism:
+A collision outside a removed set `S` (`Data.IsCollision p S τ e`) is a pair `(τ, e)` with `e ∈ I_p` such that `τ` and `−p^e τ` both lie in `aPlaces \ S`. Since the a-places form the kernel of a homomorphism:
 
 > `τ` and `−p^e τ` are both a-places ⇔ `τ` is an a-place and `−p^e ≡ 1 (mod q₀)`.
 
-So whether the gear collides does not depend on `τ`. It is the single question whether the gear `−p` comes back to the identity tooth of the small circle `(ℤ/q₀)ˣ` after an odd number of steps. Writing `o₀ = ord(−p mod q₀)` (`Data.o₀`), and using that `e` is odd so that `−p^e = (−p)^e`:
+Hence `IsCollision p S τ e` holds exactly when `e ∈ I_p`, `−p^e ≡ 1 (mod q₀)`, `τ ∈ aPlaces \ S`, and `−p^e τ ∉ S`. For `S = ∅` (as in `mul_collisionSum_le_loss`) the last condition is empty, and whether the gear collides does not depend on `τ`. It is the single question whether the gear `−p` comes back to the identity tooth of the small circle `(ℤ/q₀)ˣ` after an odd number of steps. Writing `o₀ = ord(−p mod q₀)` (`Data.o₀`), and using that `e` is odd so that `−p^e = (−p)^e`:
 
-> collisions at `p` exist ⇔ `o₀` is odd, and then they occur exactly at the odd multiples `e` of `o₀`, at every a-place.
+> for `S = ∅`, collisions at `p` exist ⇔ `o₀` is odd, and then they occur exactly at the odd multiples `e` of `o₀`, at every a-place. For general `S`, the same `e` occur, at those a-places `τ ∉ S` with `−p^e τ ∉ S`.
 
 Upstream states the forward direction as `IsCollision.ne_and_odd_and_dvd`: `e` is odd and divisible by `o₀ p`.
 
-## 3. What a collision costs
+## 3. What a collision costs in the lower bound
 
 `JetExponent.le_divisibilityBound` bounds the divisibility kept at stage `j` from below:
 
@@ -29,10 +31,10 @@ divisibilityBound ≥ gain/m − collisionSum + (marked-place term) − error,
 collisionSum = ∑_τ ∑_e [collision] · a / p^e.
 ```
 
-So each collision removes `a/p^e` from the divisibility that the prime sums ask for. By the gear picture, the loss is `(#a-places) · ∑_{e odd, o₀ | e} a/p^e`, of size about `#a-places · a / p^{o₀}`.
+So the lower bound deducts `a/p^e` for each collision outside `S`. This is a term of an estimate, not a proved exact loss of divisibility. By the gear picture with `S = ∅`, the deduction is `(#a-places) · ∑_{e odd, o₀ | e} a/p^e`, of size about `#a-places · a / p^{o₀}`.
 
-- When `o₀` is odd and large, the loss is negligible: `mul_collisionSum_le_loss` absorbs it for every non-exceptional prime.
-- When `o₀` is odd and small (`o₀ ≤ ⌈log_p m⌉`, together with `p ≢ ±1 mod m` and `p` inert), the prime is **exceptional** (`Data.IsExceptional`). The loss is then too large to absorb, and the proof switches to the marked Hecke operators (`MarkOperator`, `HeckeEdges`, `LocalDivisibility`), as `GUIDE.md` describes.
+- When the prime is not exceptional, `mul_collisionSum_le_loss` absorbs the deduction into the allowed loss.
+- When `o₀` is odd and small (`o₀ ≤ ⌈log_p m⌉`, together with `p ≢ ±1 mod m` and `p` inert), the prime is **exceptional** (`Data.IsExceptional`). The deduction is then not absorbed by that lemma, and the proof uses the marked Hecke operators (`MarkOperator`, `HeckeEdges`, `LocalDivisibility`), as `GUIDE.md` describes.
 
 ## 4. Why `q₀` is a multiple of 18480 = 2⁴·3·5·7·11
 
@@ -42,15 +44,15 @@ An element of `(ℤ/q₀)ˣ` has odd order only if its image is trivial in every
 |---|---|---|---|
 | 2257 | 8 (479, 5519, 10559, 10799, 12239, 14159, 17519, 18959) | 3 (once), 15 (seven times) | yes |
 
-In gear language, the large even part of `q₀` makes almost every prime gear return to the identity tooth only after an even number of steps. Even steps cost nothing, because `I_p` uses odd `e`. The few primes that can collide do so only after 3 or 15 steps, where the cost `a/p^{o₀}` is tiny. The exception is `o₀ = 1`, which means `p ≡ −1 (mod q₀)` and costs `a/p` at every a-place. The divisibility of `q₀` by 18480 forces the colliding primes into these narrow classes. I have not checked whether the upstream authors chose 18480 for this reason; the arithmetic is what the script verifies.
+In gear language, the large even part of `q₀` makes almost every prime gear return to the identity tooth only after an even number of steps. Even steps add no collision term, because `I_p` uses odd `e`. In this range the few primes that can collide do so only after 3 or 15 steps, where the deduction `a/p^{o₀}` is tiny. The exception is `o₀ = 1`, which means `p ≡ −1 (mod q₀)` and gives the deduction `a/p` at every a-place outside `S`. The divisibility of `q₀` by 18480 forces the colliding primes into these narrow classes. I have not checked whether the upstream authors chose 18480 for this reason; the arithmetic is what the script verifies.
 
 ## 5. Dictionary row
 
 | Gearbox | Upstream | Status |
 |---|---|---|
 | gear `−p` on the circle `(ℤ/q₁)ˣ`, reduced to the tooth circle `(ℤ/q₀)ˣ` | `Parameters.partner`, `Data.placeOfInt`, `placeClass` | definitions |
-| collision = an odd-step return to the identity tooth | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
-| cost of a collision | `Data.collisionSum`, `le_divisibilityBound` | upstream |
+| collision outside `S` = an odd-step return to the identity tooth, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p ∤ q₀`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
+| deduction for a collision in the lower bound | `Data.collisionSum`, `le_divisibilityBound` | upstream; a term of an estimate, not an exact loss |
 | exceptional prime = small odd return time | `Data.IsExceptional`, then marked Hecke operators | upstream |
 
-The next step is to formalize the converse in `lean-upstream`: every odd multiple `e` of an odd `o₀` gives a collision at every a-place. Together with the upstream forward lemma, that makes this row of the dictionary machine-checked.
+The next step is to formalize the converse in `lean-upstream`. For an inert `p ∤ q₀`, every odd multiple `e` of an odd `o₀` gives `IsCollision p S τ e` at every a-place `τ ∉ S` with `−p^e τ ∉ S`, and in particular at every a-place when `S = ∅`. Together with the upstream forward lemma, that makes this row of the dictionary machine-checked.

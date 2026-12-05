@@ -36,7 +36,7 @@ The gain is the exponent of `p` that the composite lift is asked to be divisible
 | **Divisibility attained** (lower-bound branch) | `Derivatives/Sharpness/BoundAttained` (`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`: some coefficient has valuation at most `S_p + v(t)`) → `OneLift/HeckeValues/TwistedValueHeights` | The forced divisibility is not exceeded. |
 | **Galois conjugates of jets** | `UpperBound/Kernels/JetConjugatesAndBounds` (`exists_isJetConjugation`) → `OneLift/HeckeValues/CharacterLift` | Conjugate lifts are multiples of each other, used for the heights of Hecke values. |
 
-So the mechanism that turns primes into geometry is that the `p`-adic valuation of derivatives of CM theta series is the local prime sum `S_p`: at least `S_p` by the Count argument, and at most `S_p` by sharpness.
+So the prime sums enter through `p`-adic divisibility of derivatives of CM theta series. The upper-bound branch proves a **lower bound**: the composite lift is divisible to at least the gain, minus explicit losses (`le_divisibilityBound`). `BoundAttained` is a separate **existence** statement for a specific family: for the rank-12 indicator data, at weights in a stated range and with the factor `vacuumScale ^ 12` and `∏ l!`, some Taylor coefficient of degree `l` has valuation at most `S_p + v(t)`. It is not a universal equality between theta-coefficient valuations and `S_p`.
 
 ## 3. Where Rounds 124–139 sit
 
@@ -51,7 +51,7 @@ So the mechanism that turns primes into geometry is that the `p`-adic valuation 
 Two consequences:
 
 1. All of our formal results sit in the jet-divisibility layer, two or three steps below Theorem A. None sits on the analytic side: second moment, Bessel functions, exchange identity, congruences or Selmer groups.
-2. `BoundAttained` shows that the divisibility the proof uses is sharp: some coefficient attains `S_p` up to a controlled `v(t)`. Up to the error terms of both statements, a strict improvement of `Count` on the coefficients that `BoundAttained` reaches would contradict sharpness. So any M3 gain could only concern other families or refined data, not the forced divisibility itself. This matches the direction of Round 139, where the literal Count box lies below the jet-integrality bound.
+2. `BoundAttained` limits how far divisibility can be pushed on its own family: rank-12 indicator data, its weights and normalization. A strict Count improvement would conflict with it only if both applied to the same family, normalization, degrees and error terms. This has not been checked, and the Round 138–139 families (rank one and two, Count charts) are not that family. So `BoundAttained` does **not** by itself exclude an M3 direction. It is a constraint to compare against case by case.
 
 ## 4. What the Prime Gearbox can explain
 
@@ -63,15 +63,16 @@ The dictionary is exact at the level of relations. Each line names the upstream 
 | scaling gear `M_a` | `ω(1, scalarFin u)` | — |
 | `M_a U_b = U_{ab} M_a` | `omega_finHeisenbergOp` | used in `VacuumUnit.lean` |
 | Galois gear ratio `b` | `IsJetConjugation.map_apply_finVec`: `σ(f(x)) = (Lf)(b x)` | PRs #37, #39 |
-| meshing two gears into a two-row gear | `box_signed`: `U_x ⊠ U_y = U_{join x y}` | PR #44 |
+| meshing two gears into a two-row gear | `box_signed`: `(U_x I) ⊠ (U_y I) = U_{join x y} I` for the integral vacuum `I`, that is, signed Heisenberg generators applied to the vacuum, not an identity of arbitrary operators | PR #44 |
 | CRT synchronization over primes | the gain and gauge are computed one prime `p` at a time, `LocalDivisibility` | Rounds 131, 134 |
-| **multiplicative gear `τ ↦ −p^e τ` on `(ℤ/q₁)ˣ`** | the partner `−p^e τ` of a place (`Parameters.partner`), the coupling series `Γ_e = ∑ z_{τ,c}^{p^e} z_{−p^e τ, c}` in `Count`, and the collisions `(τ, e)` with `τ` and `−p^e τ` both a-places in `JetExponent` | not yet developed |
+| **multiplicative gear `τ ↦ −p^e τ` on `(ℤ/q₁)ˣ`** | the partner `−p^e τ` of a place (`Parameters.partner`; `placeOfInt` gives the class of `−p^e` when it is a unit mod `q₁`, and the identity otherwise), the coupling series `Γ_e = ∑ z_{τ,c}^{p^e} z_{−p^e τ, c}` in `Count`, and the collisions `IsCollision p S τ e` in `JetExponent`, which need `τ` and `−p^e τ` in `aPlaces \ S` | developed in [the collision-gear note](prime-gearbox-collision-gear.md) |
 
-The last row is the most promising one for explanation. The infinite places of `E` are read in `(ℤ/q₁)ˣ`, and the prime `p` acts on them by multiplication by `−p^e`. Divisibility is lost exactly at collisions, that is, when the gear `−p^e` carries an a-place to an a-place. This is a finite, drawable gear action, and it is the combinatorial input that decides how much of the gain `S_p` the composite lift keeps. The b-places of `GUIDE.md` are chosen sparse (after Behrend): for primes `ℓ ≤ kt` and `0 < i < j < l₀`, no `σ`, `±ℓ^i σ` and `±ℓ^j σ` all lie among them. In gear language, no orbit of these gears meets the b-places three times.
+The last row is the most promising one for explanation. The infinite places of `E` are read in `(ℤ/q₁)ˣ`, and a prime `p` prime to `q₁` acts on them by multiplication by `−p^e`. The lower bound `le_divisibilityBound` deducts `a/p^e` for each collision outside the removed set `S`, that is, each time the gear `−p^e` carries an a-place outside `S` to an a-place outside `S`. This deduction belongs to a lower-bound estimate. It is not shown to be the exact loss of divisibility. Still, it is a finite, drawable gear action, and it is the combinatorial input of that estimate. The b-places of `GUIDE.md` are chosen sparse (after Behrend): for primes `ℓ ≤ kt` and `0 < i < j < l₀`, no `σ`, `±ℓ^i σ` and `±ℓ^j σ` all lie among them, modulo the part of `q₁` prime to `ℓ`. In gear language, for those primes, exponents and signs, no orbit of the gears `±ℓ^i` meets the b-places three times in that pattern.
 
 What the Gearbox does not explain:
 - the analytic layers: the second moment, Bessel functions, the exchange identity, congruences and Selmer groups;
 - the valuation depth itself. A finite gear model shows which places collide, not how much `p`-adic valuation each box gains (`γ_p`). That gain is the content of the Count argument (Legendre's bound after a linear substitution).
+- exact valuations. The gear describes terms of lower bounds (`le_divisibilityBound`) and the existence statement of `BoundAttained`, not exact valuations of individual coefficients.
 
 ## 5. Suggested next steps
 

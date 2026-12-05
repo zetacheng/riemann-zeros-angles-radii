@@ -791,6 +791,11 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 548 | ChatGPT | Independent mathematical review passed Round 136D's Level IV theorem on its compatible inert domain at head 2b72305. | [Review 6164342832](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/30#pullrequestreview-6164342832) |
 | 549 | Codex | Derived the source fixed-chart return and precision obstruction, the full-scalar inertia threshold, the central-Weil pair law, and the actual single-row residue saturation result. Added exact controls and Lean algebraic lemmas. | [Round 137](explorations/round137-galois-descent-report.md) |
 | 550 | Independent reviewer | Round 137 review pending. | [Handoff](explorations/round137-research-decision.md) |
+
+## Round 138 — Prime Gearbox algebra and coupled arithmetic constraints
+
+| # | Contributor | Contribution | Record |
+|---|---|---|---|
 | 551 | Zeta Cheng (author) | Prime Circles, common-clock synchronization, the Prime Gear System, the Gearbox and the question of coupled arithmetic restrictions on actual observations. | [Reconstruction](explorations/round138-gearbox-reconstruction.md) |
 | 552 | Upstream contributors and classical mathematics | Pinned vacuum product, Heisenberg, Count and Galois laws. Classical CRT, linear algebra, valuation-domain pivots and exterior identities. | [Source comparison](explorations/round138-actual-diagonal-witnesses.md) |
 | 553 | Codex | Source-admitted tensor witnesses at shared degree and profile, fixed-family Galois return, exact joint and projective falsification and Lean/control implementation. | [Round 138](explorations/round138-coupled-gearbox-report.md) |
@@ -819,3 +824,15 @@ The foundational Prime Circles geometry and common-origin product remain attribu
 | 576 | Codex | Rebased PR #36 onto the authorized PR #44 merge, integrated the source tensor-law dependency, and audited the two fixed height-one charts and common normalization. | Tier 2 final review pending. [Round 139B acceptance record](explorations/round139-final-acceptance-record.md) |
 | 577 | Claude | Final dependency review of the rebased Round 139 (PR #36, b8f254a): PASS. The tensor-law gate is discharged by PR #44; 776 standard-axiom reports, no sorryAx; the chart audit (hminor, hdegree, hframe) is correct; the image identity holds for every nonzero ϖ, so the common-ϖ argument matters only for the Count comparison. | 𝔡 ⊊ J₁ stays open. Merge requires author authorization. |
 | 580 | Claude | [Dependency map of the original proof](explorations/original-proof-dependency-map.md): the spine from `riemannHypothesis` to Theorems A–C, the role of p-adic jet divisibility as the place where prime sums enter (Count ≥ gain, sharpness ≤ S_p, Galois conjugates), where Rounds 124–139 sit, and an exact Prime Gearbox dictionary. Identifies the collision gear τ ↦ −p^e τ on (ℤ/q₁)ˣ as the most promising explanatory link. | Documentation and analysis only; no result changed. Requested by the author as the first step of using the Gearbox to explain the original proof. |
+
+
+## Round 139 — Optimal joint arithmetic image
+
+| Contributor | Contribution | Record |
+|---|---|---|
+| Zeta Cheng (author) | Original Prime Circles, Prime Gear System and Prime Gearbox. Posed the cost-of-independence question and the source formalization gate. | [Gearbox assessment](explorations/round139-gearbox-coupling.md) |
+| Claude | Round 138 normalization scope request and separate upstream-compatible probe work. | [Round 138 review](explorations/review-round138.md) |
+| Upstream contributors and classical mathematics | Pinned Count chain rule, derivative integrality, normalized vacuum and tensor interfaces. Classical digit sums, pivots and swap projections. | [Source audit](explorations/round139-count-normalization.md) |
+| Codex | Common-scale cost decomposition, exact two-row minor-ideal reduction on the written tensor law, integral pivot optimization and verification. | [Round 139](explorations/round139-joint-arithmetic-report.md) |
+| ChatGPT | First Tier 2 review: Conditional PASS (GitHub review #6189377861). Requested a radius-factor normalization note relating Rounds 138 and 139. | [Handoff](explorations/round139-research-decision.md) |
+| Claude | [Second independent Tier 2 review](explorations/review-round139.md): Conditional PASS, no mathematical error found. Checked the swap decomposition, symmetric ideal = J_1, box criterion, Count normalization against pinned jet integrality, and pivot/residue test; independent brute-force span check (80 families, p=3,5, seed 7, 0 mismatches). Lean: 776 standard-axiom reports on the raw log of PR run 47284120189, no sorryAx; 67 scripts pass in a separate worktree; protected files unchanged. Tensor-law upstream formalization gate remains open. PR left unmerged pending authorization. | [Review](explorations/review-round139.md) |

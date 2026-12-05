@@ -1,0 +1,75 @@
+# Round 139B · Final acceptance record for review
+
+## Branch and accepted dependency
+
+[PR #36](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/36) entered integration at `4117586b2d6bd21eb3bfaf5ebdec0bbfe6ba45b6`, including Claude's review of mathematical candidate `307545ebc2ae2a3285db992fcd2c0e0d5e9f7a52`. The authorized base is `a940933e1d7afe685619d6a16e0e9081a313da1c`. The replayed review head before integration documentation is `efa69abc897d7afc176a43529104fe946d828c6f`. Conflicts were confined to the contribution log, research map and unresolved register. Both sets of entries were retained, including the accepted numbered entries through 575 and the original PR #36 review records. Integration entry 576 follows those entries. [Original ChatGPT review](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/36#pullrequestreview-6189377861) · [Original Claude review](review-round139.md)
+
+[PR #44](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/44) was independently reviewed at `eb95d808d64597259e427bd8a9028b847e0eb16e` and merged into the authorized base from `e8c12ce575806143963bd6a7560c76393f6a50ff`. [ChatGPT PASS](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/44#pullrequestreview-6202829394) · [Claude PASS](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/44#pullrequestreview-6202838154) · [Claude's detailed review](review-round139a.md)
+
+The actual signed-generator tensor law, integral product spanning, raw observation image and charged normalization adapter have been source-level formalized and accepted through PR #44. Applying the adapter to the fixed Round 139 height-one fillings uses the written verification below of `hminor`, `hdegree` and `hframe`, for independent review. The symmetric and antisymmetric ideal decomposition remains an independently reviewed written proof. No new Count bound, M3 theorem, Level IV upgrade or RH result is claimed.
+
+## Fixed-chart applicability
+
+Use the two-row specialization of the [Round 138 construction](round138-actual-diagonal-witnesses.md#a-shared-degree-and-place-profile), with the single original column `Unit`. Work on the reviewed compatible odd inert domain with the same \(P,s,p\), \(E=P.E(s)\), level-one parameter \(1\), standard positive spaces and the fixed embedding. Let \(\tau\) range over infinite places of \(E\). Write \(\alpha_\tau,\beta_\tau\) for the exponents on the singleton column, and number the two rows 0 and 1 as in `TensorLaw.rows`. Fix distinct \(\alpha,\beta\) selected by the Round 138 independent rank-one jets and put
+\[
+t_\tau=\alpha_\tau+\beta_\tau,\qquad
+\kappa_{\tau,1}=t_\tau,\quad \kappa_{\tau,h}=0\ (h\ne1),\qquad B=\sum_\tau t_\tau .
+\]
+Use \(y_{\tau,*,0}=1\), \(y_{\tau,*,j}=0\) for \(j>0\), \(g_{\tau,1}=[1]\), \(g_{\tau,h}=pI_h\) for \(h\ge2\), and the unique empty frame at height zero.
+
+At each place every height-one tableau polynomial is a monomial of degree \(t_\tau\) in the two entries of the single column, with coefficient one. Arbitrary assignments to the \(t_\tau\) columns realize every such monomial, including the empty product if \(t_\tau=0\). The chosen basis spans the polynomials of all fillings by `isTableauBasis_epsilon.mem_span`. A monomial missing from that set would have coefficient zero in every linear combination of its members. Thus the chosen basis includes each required monomial. Select its index at every place for each chart. This gives actual `WeylIndex` elements. [Basis definitions](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/Lib/GLn/SchurModule/Basic.lean#L128-L207) · [Existence of the chosen basis](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/Lib/GLn/SchurModule/SchurMatrix.lean#L146-L164)
+
+| Chart | Chosen filling at \(\tau\) | `hminor` | `hdegree` | `hframe` |
+|---|---|---|---|---|
+| \(c_1\) | \(\beta_\tau\) columns labelled 0 and \(\alpha_\tau\) labelled 1 | A column labelled \(r\) has the single minor entry \(y_{\tau,*,0}z_{\tau,r,*}=z_{\tau,r,*}\). The product is \(\prod_\tau z_{\tau,0,*}^{\beta_\tau}z_{\tau,1,*}^{\alpha_\tau}=z^{\operatorname{pairExponent}(\beta,\alpha)}\). | Height one contributes \(t_\tau\) at each place, giving \(\lvert\beta\rvert+\lvert\alpha\rvert\). | Occupied frames are precisely \((\tau,1)\) with \(t_\tau>0\). Each is \([1]\), of determinant one. |
+| \(c_2\) | \(\alpha_\tau\) columns labelled 0 and \(\beta_\tau\) labelled 1 | Each column again contributes its single entry \(z_{\tau,r,*}\). The product is \(\prod_\tau z_{\tau,0,*}^{\alpha_\tau}z_{\tau,1,*}^{\beta_\tau}=z^{\operatorname{pairExponent}(\alpha,\beta)}\). | Height one contributes \(t_\tau\) at each place, giving \(\lvert\alpha\rvert+\lvert\beta\rvert\). | Occupied frames are precisely \((\tau,1)\) with \(t_\tau>0\). Each is \([1]\), of determinant one. |
+
+Here `minorProd` and `boxes` range over \(h<2\), and height zero has no columns. Both charts mark every place, use the source partner \(P.\mathrm{partner}(s,p,e)\), and have charge exponent one at every place, height and row. `IsChargeExponent` holds since its first candidate exponent is one, and `fillingCharge` counts one per box. Every height-one source is exempt. Height zero has no direction, and higher source directions are divisible by \(p\) by the explicit frames. Their \(p^e\)-powers are divisible by \(\pi_p\mid p\), so the required pairings are divisible by \(\pi_p\). Each deduction is zero because no unmarked height-one column and no higher column contribute. The occupied determinant norm product is one and meets the required bound at \(D=0\). These checks use the explicit frames and allow upstream to choose other witnesses in its existence proof. [Minor and chain rule](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/Divisibility/Count.lean#L110-L254) · [Exempt pairs and deduction](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/Divisibility/NullFrames.lean#L85-L101)
+
+The common pre-scale is \(c=1\) and the Taylor scale is \(J=P.\mathrm{jetScale}(s)\ne0\). At \(c=1\), `exists_hasNormalForm_jetSeries` applies to each admitted rank-two input. Its proof chooses the radius from \(P,s,p\) prior to the input-dependent resolution. Hence the same prescribed \(\varpi\) works for the two charts over the module, with \(v_p(\varpi)=\rho=1/(p^2-1)\) and \(\varpi\ne0\). The prime is non-split and prime to \(d,q_1\) on the stated domain. The nonzero coefficients for the witnesses come from independence at \(J\ne0\), and distinct indices imply \(B>0\). Thus \(k=(p\varpi)^B\ne0\). The structural checks of the table use only exponents, directions and fillings, irrespective of the input. [Pinned level-one normal form](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/Vacuum/Divisibility.lean#L176-L212)
+
+## Exact normalization
+
+Set \(f_\mu^0=[z^\mu]\iota_*\mathrm{jetSeries}(J)f\), the embedded Taylor coefficient before the radius. The coefficients in the displayed Round 138 witness satisfy \(f_\mu^{138}=\varpi^{|\mu|}f_\mu^0\) by uniform rescaling. The scale \(J=\mathrm{periodFactor}\,\mathrm{areaScale}/\mathrm{cmPeriod}\) is already in \(f_\mu^0\). The rank-one integral vacuum has scalar `vacuumScale` and rank two uses its square. The joining law multiplies the signed semicharacters exactly. These factors are included in the raw coefficient law. A unit hypothesis on the absolute vacuum scale is unnecessary.
+
+The factorial-weighted raw tests are \(a_f=\alpha!f_\alpha^0\), \(b_f=\beta!f_\beta^0\). Each factorial occurs once through the pairing. The radius contributes \(\varpi^B\), the filling charges \(p^B\), and the occupied frames \(1\). The two applications of `actual_normalized_charged_box` therefore give
+\[
+k^{-1}\mathcal G(f\boxtimes g)=(b_fa_g,a_fb_g),\qquad k=(p\varpi)^B.
+\]
+The original \(m\)-row expression \(p^B\beta!(\alpha!)^{m-1}g_\beta^{138}(f_\alpha^{138})^{m-1}\) is \((p\varpi)^B b_g a_f^{m-1}\) in raw derivative units. In the two-row case the integral pivot yields \(a_fb_g=a_fb_{f'}-a_{f'}b_f\). [Count normalization](round139-count-normalization.md)
+
+`embValRing` is the comap of the pinned valuation by \(\iota_p\). By injectivity and its defining inequality \(\|\iota_p(x)\|\le1\), its image is exactly \(R=K\cap\mathcal O_{\mathbf C_p}\), \(K=\iota_p(\mathbf C)\). The integral direction chart takes values in `valRingCp p`. Remove \(k\) in \(\mathbf C_p\) before applying the \(R\)-module equality, so no hypothesis \(\varpi\in K\) is required. [Pinned valuation subring](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/Lib/General/Algebra/AdicCompletion.lean#L90-L104)
+
+## Proof dependencies
+
+| Step used by Round 139 | Accepted declaration in `LeanUpstream.TensorLaw` or written proof |
+|---|---|
+| Actual Weil product on the two rows, independent of presentations | `box` |
+| Integral vacuum product and exact signed phases | `box_intVacuum`, `box_signed` |
+| Coordinatewise admission and exhaustive generator equality | `join_admitted`, `generators_two` |
+| Admission of products and both integral span inclusions | `box_mem`, `span_admitted_products` |
+| Pairings of product polynomials and monomials | `jetPairing_box`, `rawPair_box` |
+| Jet product in disjoint variables with common scale, embedding and radius | `jetSeries_box`, `jetSeries_box_embedded`, `normalized_series_box` |
+| Exact factorial convention and raw derivative integrality | `derivative_eq_factorial_coeff`, `derivative_integral` |
+| Swapped coordinates on a product and both inclusions of the integral raw image | `rawObservation_box`, `rawObservation_image` |
+| Pre-norm scalar, division, and literal integral Count substitution | `charged_chart_monomial`, `normalized_charged_box`, `charged_substitution_uniform`, `actual_normalized_charged_box` |
+| The selected height-one fillings satisfy `hminor`, `hdegree` and `hframe` | Written chart audit above |
+| Ideal decomposition, valuation cut, residue rank and Count comparison | Independently reviewed [written joint-image proof](round139-joint-image.md) and [Count audit](round139-count-normalization.md). Lean 4.19.0 `RiemannJointImage` formalizes generic pivot and projector lemmas. |
+
+The pre-norm chain rule identifies the two normalized charged maps with the embedded raw maps on the full rank-two module. `span_admitted_products` gives \(L_2=\operatorname{span}_R\{f\boxtimes g:f,g\in L_1\}\). Transporting `rawObservation_image` by the scalar embedding gives both inclusions of \(k^{-1}M=\operatorname{span}_R\{(b_fa_g,a_fb_g):f,g\in L_1\}\).
+
+Swapping factors gives the coordinate swap. Averaging gives two integral projectors because \(p\) is odd and \(2\) is a unit. The antisymmetric coefficients generate \(\mathfrak d=(a_fb_g-a_gb_f)_{f,g}\), since the sign and the factor \(2\) are units. Every symmetric coefficient lies in \(J_1=AB_1\), the product of the projection ideals. Conversely \(ab,a'b'\) are symmetric coefficients. For cross-products \(ab',a'b\) of different valuations their sum has the smaller valuation, so its principal ideal contains both. When both are nonzero of equal valuation \(w\), \((ab)(a'b')=(ab')(a'b)\) forces one diagonal product to have valuation at most \(w\), and its principal ideal contains both cross-products. Zero cross-products give no additional generator. Thus \(k^{-1}M=J_1(1,1)\oplus\mathfrak d(1,-1)\) over the valuation ring, without any discrete valuation or finite generation premise.
+
+A smaller-valuation nonzero pivot gives \(a'/a\in R\) and \(b_g=D_0/a\) after subtraction, so the two-row witness cost in normalized units is \(v_p(D_0)\). Expanding combinations into integral sums of generator minors cannot lower their infimum. An axis test gives \(I_t^2\subseteq k^{-1}M\) exactly when \(I_t\subseteq\mathfrak d\). If the infimum is a value, containment at the endpoint requires that value in the ideal. If it is not a value, the closed and strict valuation balls at the cut coincide. Closure uses density for the compatible embedding through the algebraic closure of \(\mathbf Q_p\). Equal finite precisions reduce both split ideals, and unequal ones require the two original coordinate congruences. The residue-rank test uses attained generators of both projection ideals and recognizes equality by a unit normalized minor. Scalar residue saturation at attained depths gives no joint saturation by itself.
+
+The existing Count threshold in raw units is \(\gamma_p B-B-L_{\rm det}\), since \(m_{\rm fill}=B\) and \(D=0\). In charged units add \(v_p(k)=B+\rho B\), obtaining \(B/(p-1)-L_{\rm det}\). Raw monomial integrality already gives \(v_p(S_i)\ge v_p(k)\): the derivative estimate at \(dJ\) transfers to \(J\) since \(p\nmid d\). This coordinate bound excludes saturation of the literal uniform Count box on these charts. It yields no new coupled inequality.
+
+## Verification and review boundary
+
+The successful [cold workflow](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47492079209/job/145586866208) is bound to `eb95d808d64597259e427bd8a9028b847e0eb16e`. GitHub records success for the fresh closure build, cache checks and formal compilation. Both independent reviews checked the raw evidence. It records 16,850 source-build jobs, 19 TensorLaw and 30 total formal-module axiom reports, only `propext`, `Classical.choice` and `Quot.sound`, and no `sorryAx`. The entire `lean-upstream/` tree and probe workflow match the authorized base. The executed probe inputs match the cold-tested head. The upstream pin is `5b395ffb49b628e2f373f664a8160f4fbfb7e88c`, Lean is `v4.37.0-rc1`, Mathlib is `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and Tau Ceti is `2a9233e5be32675476ae438bef6f6dd4ba93eb64`. The accepted cold evidence applies to the unchanged inputs. [Pinned command and dependency details](round139a-tensor-law-formalization.md#pinned-inputs-for-verification)
+
+[Rebased verification log](round139-verification-log.md#round-139b-integration-verification) records Lean 4.19.0, regression and protected-file checks. GitHub CI for the final documentation head is tracked on PR #36.
+
+The [Round 139 decisions](round139-research-decision.md) stand. The strict comparison \(\mathfrak d\subsetneq J_1\), its optimal cut and actual numerical CM minors at \(d=230999\) remain unresolved. Level III, reviewed Level IV, matched \(D^2\), T3/S2, the existing Count inequality and the Round 137–138 results are preserved. Direct Hecke factorization stays suspended.
+
+Tier 2 reviewers should independently confirm the fillings and chart hypotheses, radius and factorial convention, the two integral image inclusions and split-ideal argument, and the precision and Count scopes. Independent final PASS from both ChatGPT and Claude and explicit author authorization remain required before merge.

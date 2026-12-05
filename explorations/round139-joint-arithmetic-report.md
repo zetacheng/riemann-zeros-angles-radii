@@ -4,7 +4,7 @@ Round 139 starts from authorized main `a86c00ce2fa485778ea01fe670a2c2d7e168df58`
 
 For the Round 138 all-marked height-one rows, the literal Count threshold, in charged units, is \(B/(p-1)-L_{\rm det}\). The pinned monomial jet-integrality theorem already forces \(v_p(S_i)\ge B+B/(p^2-1)\), strictly above that threshold. The gap arises before comparing different rows. There can therefore be no saturation of the *literal* box implied by the uniform Count estimate, even for one coordinate. The arithmetic question is whether an additional restriction survives after this existing common factor and the best coordinatewise image are taken into account.
 
-For two distinct swapped observations on the reviewed written tensor law, the normalized actual image is
+For the two fixed swapped observations using the accepted source-level tensor law, the normalized actual image is
 \[
  J_1(1,1)\oplus\mathfrak d(1,-1),
 \]
@@ -19,4 +19,4 @@ The ideal computation does not decide whether \(\mathfrak d\subsetneq J_1\) for 
 - [Decisions and independent review handoff](round139-research-decision.md)
 - [Verification](round139-verification-log.md)
 
-The joint-image reduction is a written proof using the pinned tensor law. Its source-level Lean formalization is an acceptance gate still open. The included Lean 4.19.0 module verifies the generic pivot and split pieces. The two layers of review and verification are recorded separately.
+PR #44 supplies the source-level tensor and raw image theorems. The two chart applications and ideal reduction are written proofs. The Lean 4.19.0 module verifies generic pivot and split pieces. [Final acceptance record for review](round139-final-acceptance-record.md)

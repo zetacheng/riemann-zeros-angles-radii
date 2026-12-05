@@ -33,3 +33,32 @@ Git protected-path comparisons were empty against the authorized merge and v50 m
 
     git diff --exit-code a86c00ce2fa485778ea01fe670a2c2d7e168df58 -- data notes paper validation
     git diff --exit-code 97dbb26 -- data notes paper validation
+
+
+## Round 139B integration verification
+
+The original PR #36 head was `4117586b2d6bd21eb3bfaf5ebdec0bbfe6ba45b6`. Rebase replay head `efa69abc897d7afc176a43529104fe946d828c6f` is based on `a940933e1d7afe685619d6a16e0e9081a313da1c`. The verification worktree was created at `67ea91fcaa251db3ccfc28d02be262715b1b0dca` during the rebase. The rebased and integration trees have identical `lean/` and `scripts/` contents, verified by an empty scoped diff. All subsequent integration changes are documentation.
+
+For the local clean build, a fresh detached worktree linked only the external Lean dependency directory, with no project `.lake/build`. Runtime Lean is 4.19.0 at `6caaee842e94`, and the checked-out Mathlib dependency is `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Commands from the isolated root:
+
+    mkdir -p lean/.lake
+    ln -s /workspace/riemann-zeros-angles-radii/lean/.lake/packages lean/.lake/packages
+    (cd lean && test ! -e .lake/build && PATH=/workspace/.riemann-lean-4.19.0/bin:$PATH lake build) > logs/lean.log 2>&1
+    python scripts/audit_lean_axioms.py logs/lean.log
+
+The same regression manifest as Round 139 was enumerated and run in the isolated worktree with `PYTHONPATH=/tmp/round123-python` for python-flint. All **67 scripts passed** (66 historical and the Round 139 test). The tracked tree was clean after the executions.
+
+    printf '%s\n' scripts/round*.py scripts/nonmaximal_cm_theta_note.py scripts/test_audit_lean_axioms.py scripts/prime_circle_product_sieve.py > logs/regressions.list
+    xargs -P 8 -I SCRIPT bash -c 'name=$(basename "$1"); if python "$1" > "logs/$name.log" 2>&1; then printf "PASS %s\n" "$name"; else printf "FAIL %s\n" "$name"; exit 1; fi' _ SCRIPT < logs/regressions.list > logs/regressions.log
+
+SHA-256 manifests from the committed Git blobs matched for **75** protected files in `paper/`, `notes/`, `validation/` and `data/` against both the authorized base and v50 merge `97dbb26`. The **10** files in `lean-upstream/` and the probe workflow matched the authorized base and the cold-tested tree. All **176** files in `lean/`, `scripts/` and Claude's Round 139 review matched the original PR head. The pinned upstream checkout had no tracked modifications. The [acceptance record](round139-final-acceptance-record.md#verification-and-review-boundary) explains reuse of the accepted [upstream cold build](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47492079209/job/145586866208).
+
+The final diff against the authorized base comprises the following 15 files. The research and review inputs in the original PR are included in the inventory.
+
+- Registers: `CONTRIBUTIONS_LOG.md`, `explorations/RESEARCH_MAP.md`, `explorations/unresolved-research-register.md`.
+- Original review: `explorations/review-round139.md`.
+- Round 139 reports: `explorations/round139-coefficient-minors.md`, `explorations/round139-count-normalization.md`, `explorations/round139-gearbox-coupling.md`, `explorations/round139-joint-arithmetic-report.md`, `explorations/round139-joint-image.md`, `explorations/round139-research-decision.md` and this log.
+- Integration record: `explorations/round139-final-acceptance-record.md`.
+- Original code: `lean/RiemannJointImage.lean`, `lean/lakefile.toml`, `scripts/round139_joint_image.py`.
+
+GitHub CI for the submitted head and the full clean-build outcome are recorded on [PR #36](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/36).

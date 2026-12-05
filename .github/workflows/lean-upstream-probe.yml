@@ -25,11 +25,11 @@ permissions:
 
 env:
   UPSTREAM_REV: 5b395ffb49b628e2f373f664a8160f4fbfb7e88c
-  FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits
+  FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits TensorLaw
   CLOSURE: >-
     New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
     New.UpperBound.Kernels.JetConjugatesAndBounds New.Derivatives.Divisibility.Count
-    Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg Lib.Weil.Construction.FourierInversion Lib.CM.Integrality.IsogenyIntegrality
+    Lib.Weil.DualPair.GaloisLaw Lib.CM.ChowlaSelberg Lib.Weil.Construction.FourierInversion Lib.CM.Integrality.IsogenyIntegrality New.Derivatives.Sharpness.BoundAttained
 
 jobs:
   cache-probe:
@@ -81,6 +81,22 @@ jobs:
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
           echo "Probe.lean, ProbeNames.lean and VacuumUnit.lean compile against the cache. This is not a verification." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summarize TensorLaw compiler diagnostics
+        if: failure()
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          log = Path("formal.log")
+          if log.exists():
+              lines = log.read_text().splitlines()
+              for i, line in enumerate(lines):
+                  if ": error:" in line and "TensorLaw.lean" in line:
+                      end = next((j for j in range(i + 1, len(lines))
+                                  if "TensorLaw.lean:" in lines[j]), len(lines))
+                      body = "\n".join(lines[i:min(end, i+35)])
+                      print("::error title=TensorLaw::" + body.replace("%", "%25").replace("\n", "%0A"))
+          PYTHON
 
   source-build:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.source_build }}

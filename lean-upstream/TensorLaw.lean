@@ -191,13 +191,13 @@ theorem jetPairing_box (f g : 𝒮 Line) (Q R : MvPolynomial X ℂ) (a : ℂ) :
       (New.Space.jetSeries Plane a (box P s f g)) =
     jetPairing Q (New.Space.jetSeries Line a f) * jetPairing R (New.Space.jetSeries Line a g) := by
   have hrename (b : Fin 2) (U : MvPolynomial X ℂ) :
-      MvPolynomial.aeval ((fun i : Y => a • MvPolynomial.X i) ∘ copyEmbedding b) U =
+      MvPolynomial.aeval ((fun i : Y => a • (MvPolynomial.X i : MvPolynomial Y ℂ)) ∘ copyEmbedding b) U =
         MvPolynomial.rename (copyEmbedding b)
-          (MvPolynomial.aeval (fun i : X => a • MvPolynomial.X i) U) := by
+          (MvPolynomial.aeval (fun i : X => a • (MvPolynomial.X i : MvPolynomial X ℂ)) U) := by
     have h :
-        MvPolynomial.aeval ((fun i : Y => a • MvPolynomial.X i) ∘ copyEmbedding b) =
+        MvPolynomial.aeval ((fun i : Y => a • (MvPolynomial.X i : MvPolynomial Y ℂ)) ∘ copyEmbedding b) =
           (MvPolynomial.rename (R := ℂ) (copyEmbedding b)).comp
-            (MvPolynomial.aeval (fun i : X => a • MvPolynomial.X i)) := by
+            (MvPolynomial.aeval (fun i : X => a • (MvPolynomial.X i : MvPolynomial X ℂ))) := by
       ext i
       simp [Function.comp_def]
     exact congrArg (fun H : MvPolynomial X ℂ →ₐ[ℂ] MvPolynomial Y ℂ => H U) h
@@ -385,7 +385,6 @@ theorem charged_chart_monomial (ν : Y →₀ ℕ) {κ : InfinitePlace E → ℕ
   simp only [MvPolynomial.map_monomial, map_one]
   congr 1
   rw [← hdegree]
-  simp only [Fintype.card_fin]
   have hprod :
       ∀ τ (h : Fin 2), (∏ j : Fin (κ τ h),
         ((g τ h).det * ∏ b : Fin h, ((p : ℂ_[p]) * ϖ))) =
@@ -394,7 +393,7 @@ theorem charged_chart_monomial (ν : Y →₀ ℕ) {κ : InfinitePlace E → ℕ
     by_cases hh : κ τ h = 0
     · simp [hh]
     · simp [hframe τ h hh, ← pow_mul]
-  simp only [hprod, ← Finset.prod_pow_eq_pow_sum, boxes, Fin.sum_univ_eq_sum_range]
+  simp only [hprod, Finset.prod_pow_eq_pow_sum, boxes, Fin.sum_univ_eq_sum_range]
 
 /-- The actual charged jet result for one direction of the swap. Dividing by the common scalar
 recovers exactly the product of the two embedded rank-one factorial-weighted derivatives. -/

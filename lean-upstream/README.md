@@ -52,6 +52,14 @@ In each case the diff against the pin consists only of the renamings and additio
 - `CMUnits.lean`: stage B and the joint theorem. `exists_multiplier` writes `𝔠 = (p)ᵏ 𝔠'` with `(p) ∤ 𝔠'` and takes `m = N(𝔠')`. Then `p ∤ m`, because an element of additive order `p` in `𝓞_K/𝔠'` would lie in `𝔠'`, as `𝔠' + (p) = 𝓞_K`. Also `m N(𝔠) ∈ 𝔠²` and `m 𝔠² ⊆ N(𝔠) 𝓞_K`. `lattice_maps` derives the lattice maps from the description `Λ_D = {Ω a / N(𝔠) : a ∈ 𝔠²}` of the conjugate lattice.
 - `Probe.lean`, `ProbeNames.lean`: the original availability probes.
 
+## Prime Gearbox: collision gear (development path)
+
+`GearCollision.lean`, module `LeanUpstream.GearCollision`. For an inert prime `p` (`χ_K(p) = −1`) with `o₀ = ord(−p mod q₀)`:
+- `isCollision_iff_of_inert`: `IsCollision p S τ e ↔ (e odd ∧ o₀ ∣ e ∧ τ ∈ aPlaces \ S ∧ −p^e τ ∉ S)`. The forward direction is the upstream `IsCollision.ne_and_odd_and_dvd`; the converse uses the upstream `placeOfInt_mul_mem_aPlaces_iff`.
+- `isCollision_empty_of_inert` and `exists_isCollision_empty_iff_of_inert`: with nothing removed, every odd multiple of `o₀` is a collision at every a-place, and a collision exists exactly when `o₀` is odd.
+
+Status: compiles against the cache with standard axioms only (run [47527166311](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47527166311)). Source build pending.
+
 ## Not yet formalized
 
 - The Round 138 signed-generator tensor law, which Codex is writing. It is the acceptance gate for Round 139 (PR #36).

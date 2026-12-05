@@ -20,7 +20,7 @@ Hence `IsCollision p S τ e` holds exactly when `e ∈ I_p`, `−p^e ≡ 1 (mod 
 
 > Let `p` be **inert** (`χ_K(p) = −1`, so `I_p` is the set of odd positive `e`), with `p ∤ q₀`, and let `S = ∅`. Then collisions at `p` exist ⇔ `o₀` is odd, and they occur exactly at the odd multiples `e` of `o₀`, at every a-place.
 
-The inertness hypothesis is needed. For `p = d`, `I_p` is the set of all positive `e`, and collisions occur at every positive multiple of `o₀`, whatever its parity. For split `p`, `I_p` is empty and there are no collisions.
+The inertness hypothesis is needed. For `p = d` (ramified), `I_p` is the set of all positive `e`, but this does not produce collisions. The upstream lemma `IsCollision.ne_and_odd_and_dvd` proves that every collision has `p ≠ d`, `e` odd and `o₀ ∣ e`, so there is no collision at `p = d` for any `e` or `S`. For even `e` the gear criterion would not apply anyway, since `(−p)^e = p^e ≠ −p^e`. For split `p`, `I_p` is empty and there are no collisions.
 
 For a nonempty `S`, the odd multiples of an odd `o₀` are only **candidate** exponents. A collision at such `e` needs an a-place `τ ∉ S` with `−p^e τ ∉ S`. If `S` contains every a-place, for example, there is no collision at all.
 
@@ -55,7 +55,7 @@ In gear language, the large even part of `q₀` makes almost every prime gear re
 | Gearbox | Upstream | Status |
 |---|---|---|
 | gear `−p` on the circle `(ℤ/q₁)ˣ`, reduced to the tooth circle `(ℤ/q₀)ˣ` | `Parameters.partner`, `Data.placeOfInt`, `placeClass` | definitions |
-| collision outside `S` = an odd-step return to the identity tooth, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p ∤ q₀`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
+| collision outside `S` = an odd-step return to the identity tooth, at an a-place `τ ∉ S` with `−p^e τ ∉ S` (`p` inert; no collisions at `p = d` or at split `p`) | `Data.IsCollision`, `IsCollision.ne_and_odd_and_dvd`, `Data.o₀` | upstream lemma (forward direction); converse by the kernel argument above |
 | deduction for a collision in the lower bound | `Data.collisionSum`, `le_divisibilityBound` | upstream; a term of an estimate, not an exact loss |
 | exceptional prime = inert `p` with `p ≢ ±1 (mod m)` and a small odd return time `o₀ ≤ ⌈log_p m⌉` | `Data.IsExceptional`, then marked Hecke operators | upstream |
 

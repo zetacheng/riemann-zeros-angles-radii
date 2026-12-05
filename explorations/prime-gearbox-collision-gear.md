@@ -89,3 +89,7 @@ In gear language, the large even part of `q₀` makes almost every prime gear re
 | exceptional prime = inert `p` with `p ≢ ±1 (mod m)` and a small odd return time `o₀ ≤ ⌈log_p m⌉` | `Data.IsExceptional`, then marked Hecke operators | upstream |
 
 The next step is to formalize the converse in `lean-upstream`. For an inert `p ∤ q₀`, every odd multiple `e` of an odd `o₀` gives `IsCollision p S τ e` at every a-place `τ ∉ S` with `−p^e τ ∉ S`, and in particular at every a-place when `S = ∅`. Together with the upstream forward lemma, that makes this row of the dictionary machine-checked.
+
+### Reduced collision and full local compatibility
+
+For inert \(p\nmid q_1d\), put \(o_1=\operatorname{ord}_{q_1}(-p)\). The reduced tooth test uses \(o_0\mid e\) for odd \(e\). A fixed-place lift of the full label instead requires \((-p)^e\in\langle p^2\rangle=\langle(-p)^2\rangle\) modulo \(q_1\), equivalent to \(o_1\) odd. Full label return requires \(o_1\mid e\). [Rank-one comparison](round140-gear-residue-covariance.md)

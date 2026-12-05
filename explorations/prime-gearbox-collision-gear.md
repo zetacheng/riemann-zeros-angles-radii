@@ -36,7 +36,7 @@ So each collision removes `a/p^e` from the divisibility that the prime sums ask 
 
 ## 4. Why `q₀` is a multiple of 18480 = 2⁴·3·5·7·11
 
-An element of `(ℤ/q₀)ˣ` has odd order only if its image is trivial in every 2-group factor. Those factors are `(ℤ/16)ˣ`, `(ℤ/3)ˣ` and `(ℤ/5)ˣ`. So `o₀` can be odd only if `p ≡ −1 (mod 240)`. Modulo 7 and 11, `−p` must also lie in the subgroups of order 3 and 5. For `q₀ = 18480` the script finds:
+An element of `(ℤ/q₀)ˣ` has odd order only if its image is trivial in every 2-group factor. Those factors are `(ℤ/16)ˣ`, `(ℤ/3)ˣ` and `(ℤ/5)ˣ`. So `o₀` can be odd only if `p ≡ −1 (mod 240)`. Modulo 7 and 11, `−p` must also lie in the subgroups of order 3 and 5. For `q₀ = 18480` the script finds the following. These counts ignore inertness (`χ_K(p) = −1`), which depends on `d`; inertness only removes further primes.
 
 | primes `p < 20000` prime to `q₀` | with `o₀` odd | odd orders seen | all `≡ −1 mod 240` |
 |---|---|---|---|

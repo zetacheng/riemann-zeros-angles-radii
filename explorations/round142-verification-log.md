@@ -28,3 +28,10 @@ The upstream checkout is clean at 5b395ffb49b628e2f373f664a8160f4fbfb7e88c. The 
     git diff --check fd197e1ec996f213c9fb9efb9f802e20ce3bb519..HEAD
 
 SHA-256 comparison of all tracked blobs under paper/, notes/, validation/ and data/ matched all 75 files against both the starting main and v50 merge 97dbb26. Logs of build, tests and CI are recorded below after completion. [Accepted Round 141 cold-log review](review-round141.md#final-review-at-5c5561b-claude)
+
+## Completed results
+
+- The clean build completed successfully with 6,782 jobs. The complete audit passed 786 reports, including 764 with standard axioms and 22 axiom-free declarations. No sorryAx or unauthorized axioms were found. The Lean and workflow inputs of all submitted commits match 68f8b023655e0215583735434dc395d0b9283fb7.
+- All 72 isolated regressions passed at 1d7e28d1158a76651590eba930fc80710cd9379a. The only later script change adds the short-order coordinate-cap tests to the Round 142 script. The complete updated script passed again separately at f4790a20a07bdca7399d155f3efac4820a8ac0cc. It reported all 12 additional coordinate-cap tests and the same certified local settings and bounds.
+- The authorized v50 SHA for the protected comparison is 97dbb26645e1efc9b0e21d93f0eafce30d9b5e22. No protected path or digest changed. The pinned inputs still match the accepted upstream cold run.
+- GitHub Lean CI passed at the mathematical head f4790a20a07bdca7399d155f3efac4820a8ac0cc. Later edits record evidence and research-map status. [Mathematical-head CI](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47662968585/job/146124462177) · [PR checks](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/53/checks)

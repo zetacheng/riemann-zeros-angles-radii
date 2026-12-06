@@ -1,14 +1,26 @@
-"""T1 step 2, small-weight model of the universal matrix K (exact arithmetic in Q(varpi), varpi^(q-1) = -p).
+"""T1 step 2: exact small-weight models of the universal matrix K (PR #56; depends on the conditional
+framework of PR #55).
 
-Model: Hom space with n = 1, n' = 2: variables x_b = z_{tau,b}, y_b = z_{g tau,b} (b = 1, 2), o > 2,
-profile k*(p, 1) on (tau, g tau), k < p so only the e = 1, j = 0 coupling H = x1^p y1 + x2^p y2 enters.
-Rows: monomials mu (Schur entries of Sym^{kp} (x) Sym^k, monomial normalisation).
-K[mu, nu] = mu! * varpi^{-|mu|} * [z^{mu-nu}] exp(c' H),   c' = varpi^{p+1}/p  (lambda = xi = 1).
-Reports sorted row minima vs elementary-divisor valuations (Smith by least-valuation pivots).
-Optional gauge weight: variables with b = 2 scaled by p^w (row scaling d^mu)."""
+Model (exact for the stated choices only):
+  * Hom space with n = 1, n' = 2; variables x_b = z_{tau,b}, y_b = z_{g tau,b} (b = 1, 2); two places tau, g tau.
+  * Profile k*(p, 1) on (tau, g tau), single-row (Sym) weights; rows = monomials mu of that profile.
+  * K[mu, nu] = mu! * varpi^{-|mu|} * [z^{mu-nu}] exp(c' C),  C = sum_{j : (p+1)p^j <= k(p+1)} H^{p^j},
+    H = x1^p y1 + x2^p y2 with characteristic-zero powers (H^p is present when k = p),
+    c' = lambda * varpi^{p+1} / p with varpi^{p^2-1} = -p (exact arithmetic in Q(varpi)).
+  * Support isolation on S = {tau, g tau}: needs o = ord(-p) > 2 (no reverse e=1 edge, no e=1 loop) AND
+    k(p+1) < p^3 + 1 (no e >= 3 edge or loop fits the profile). The tested profiles have k <= p, which satisfies both;
+    o > 2 alone is NOT sufficient for arbitrary k.
+  * Units: lambda = xi = 1 in the main table (exact for that choice only). A few other rational p-adic units
+    lambda are also run as exploratory evidence; no unit-independence is claimed.
+Outputs per case: dimensions, fraction-field rank, absolute row minima, absolute elementary divisors with
+multiplicities, relative determinant gain, layered rank r_K(t) = #{i : s_i < t}, and the costs
+C_K(h) = sum (h - s_i)_+, C_row(h) = sum (h - m_i)_+, Delta C(h) = C_row - C_K at all breakpoints.
+These are model quantities, not source-lattice colengths.
+"""
 from fractions import Fraction as Fr
 from math import factorial
-import itertools, sys
+import itertools
+from collections import Counter
 
 def vrat(x, p):
     if x == 0: return None
@@ -95,7 +107,7 @@ def elem_divisors(M):
 def exp_coeffs(p, k):
     """[z^d] exp(c' * sum_j H^{p^j}) for d up to profile (kp, kp | k, k); H = x1^p y1 + x2^p y2 (char-0 powers).
     Monomials as tuples (a1, a2, g1, g2)."""
-    cp = F.varpi_pow(p + 1).scale(Fr(1, p))
+    cp = F.varpi_pow(p + 1).scale(Fr(1, p)).scale(Fr(LAMBDA[0]))
     cap = (k*p, k*p, k, k)
     def mul(A, B):
         R = {}
@@ -158,19 +170,96 @@ def build(p, k, w=0, norm="monomial"):
 def rowmins(K):
     return sorted(min(x.val() for x in row if not x.iszero()) for row in K)
 
+LAMBDA = [Fr(1)]
+
+def det(M):
+    """Exact determinant over Q(varpi) by Gaussian elimination (independent of the pivot-valuation routine)."""
+    M = [row[:] for row in M]; n = len(M); d = F.const(1)
+    for c in range(n):
+        r = next((r for r in range(c, n) if not M[r][c].iszero()), None)
+        if r is None: return F.const(0)
+        if r != c: M[c], M[r] = M[r], M[c]; d = d.scale(Fr(-1))
+        d = d*M[c][c]; inv = M[c][c].inv()
+        for r2 in range(c + 1, n):
+            if not M[r2][c].iszero():
+                f = M[r2][c]*inv
+                M[r2] = [a - f*b for a, b in zip(M[r2], M[c])]
+    return d
+
+def det_ideal_val(K, k_size, limit=None):
+    """v(I_k) = min valuation of k x k minors (exhaustive; used only for small controls)."""
+    best = None
+    R, C = len(K), len(K[0])
+    for rs in itertools.combinations(range(R), k_size):
+        for cs in itertools.combinations(range(C), k_size):
+            dd = det([[K[i][j] for j in cs] for i in rs])
+            if not dd.iszero():
+                v = dd.val(); best = v if best is None or v < best else best
+    return best
+
+def costs(vals, h):
+    return sum(max(Fr(0), h - v) for v in vals)
+
+def report(p, k, w, norm, lam=Fr(1), control=False):
+    LAMBDA[0] = lam
+    K, rows, cols = build(p, k, w, norm)
+    s = elem_divisors(K)
+    assert all(s[i] <= s[i + 1] for i in range(len(s) - 1)), "pivot valuations must be nondecreasing"
+    m = rowmins(K)
+    assert len(s) == len(rows) == len(m), "full row rank and matching lengths"
+    eps = 1 - Fr(1, p - 1)
+    gain = sum(s) - sum(m)
+    out = {"p": p, "k": k, "w": w, "norm": norm, "lambda": lam, "dims": (len(rows), len(cols)),
+           "rank": len(s), "rowmins": m, "eldiv": s, "gain_eps": gain/eps}
+    if control:
+        # independent determinantal-ideal controls: v(I_1) = s_1, v(I_2) = s_1 + s_2, v(I_top) = sum s
+        assert det_ideal_val(K, 1) == s[0]
+        assert det_ideal_val(K, 2) == s[0] + s[1]
+        top = det_ideal_val(K, len(rows))
+        assert top == sum(s), (top, sum(s))
+        out["controls"] = "v(I_1), v(I_2), v(I_top) match"
+    return out
+
+def fmt_mult(vals):
+    c = Counter(vals); return ", ".join(f"{v} (x{c[v]})" for v in sorted(c))
+
+def print_case(o):
+    print(f"\n== p={o['p']} k={o['k']} gauge w={o['w']} norm={o['norm']} lambda={o['lambda']}: "
+          f"dims {o['dims'][0]}x{o['dims'][1]}, rank {o['rank']}, gain = {o['gain_eps']} eps")
+    if "controls" in o: print("   controls:", o["controls"])
+    print("   row minima m_i  :", fmt_mult(o["rowmins"]))
+    print("   elem. divisors s_i:", fmt_mult(o["eldiv"]))
+    s, m = o["eldiv"], o["rowmins"]
+    bps = sorted(set(s) | set(m))
+    print("   r_K(t) = #{s_i < t}: value just above each breakpoint:", ", ".join(f"t>{b}: {sum(1 for x in s if x <= b)}" for b in sorted(set(s))))
+    print("   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)")
+    for h in bps + [bps[-1] + 1]:
+        ck, cr = costs(s, h), costs(m, h)
+        print(f"     {str(h):>6} | {str(ck):>7} | {str(cr):>7} | {str(cr - ck)}")
+    print(f"   C_K(0) = {costs(s, 0)}, C_row(0) = {costs(m, 0)}  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)")
+
 if __name__ == "__main__":
-    cases = [(3,1,0,"monomial"),(3,2,0,"monomial"),(3,2,1,"monomial"),(3,2,0,"divided"),(3,3,0,"monomial"),(3,3,1,"monomial"),(3,3,0,"divided"),(5,1,0,"monomial"),(5,2,0,"monomial"),(5,2,1,"monomial"),(5,2,0,"divided")]
+    EXPECTED = {(3, 1): 1, (3, 2): 9, (3, 3): 32, (5, 1): 1, (5, 2): 13}
     results = {}
-    for p, k, w, norm in cases:
-        K, rows, cols = build(p, k, w, norm)
-        s = elem_divisors(K)
-        m = rowmins(K)
-        gain = sum(si - mi for si, mi in zip(sorted(s), m))
-        eps = 1 - Fr(1, p - 1)
-        print(f"p={p} k={k} w={w} {norm}: rows={len(rows)} cols={len(cols)} rank={len(s)} gain={gain} = {gain/eps} eps", flush=True)
-        results[(p, k, w, norm)] = gain/eps
-    expected = {1: 1}
-    assert all(results[(p, 1, 0, "monomial")] == 1 for p in (3, 5))          # Round 141 consistency
-    for (p, k, w, norm), g in results.items():                                 # row-scaling invariance
-        assert g == results[(p, k, 0, "monomial")]
-    print("All checks passed.")
+    for (p, k), g in EXPECTED.items():
+        for w, norm in ((0, "monomial"), (1, "monomial"), (0, "divided")):
+            o = report(p, k, w, norm, control=(k == 1 and w == 0 and norm == "monomial"))
+            results[(p, k, w, norm)] = o
+            assert o["gain_eps"] == g, (p, k, w, norm, o["gain_eps"])
+            print_case(o)
+    # diagonal row scaling preserves the relative gain but not the absolute costs
+    for (p, k) in EXPECTED:
+        a, b = results[(p, k, 0, "monomial")], results[(p, k, 1, "monomial")]
+        assert a["gain_eps"] == b["gain_eps"]
+        hs = sorted(set(a["eldiv"]) | set(b["eldiv"]))
+        diff = [h for h in hs if costs(a["eldiv"], h) != costs(b["eldiv"], h)]
+        assert diff, "expected the absolute cost to change under the gauge row scaling"
+    print("\nRow scaling (gauge w=1): relative gain unchanged, absolute costs C_K(h) changed at some h in every case.")
+    # exploratory: other units lambda (no unit-independence claimed)
+    print("\nExploratory unit check (lambda != 1):")
+    for lam in (Fr(2), Fr(7, 4)):
+        for (p, k) in ((3, 1), (3, 2), (5, 2)):
+            if vrat(lam, p) != 0: continue
+            o = report(p, k, 0, "monomial", lam=lam)
+            print(f"   p={p} k={k} lambda={lam}: gain = {o['gain_eps']} eps; elem. divisors {fmt_mult(o['eldiv'])}")
+    print("\nAll checks passed.")

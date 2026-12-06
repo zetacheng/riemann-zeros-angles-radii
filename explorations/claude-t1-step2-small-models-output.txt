@@ -1,0 +1,265 @@
+
+== p=3 k=1 gauge w=0 norm=monomial lambda=1: dims 8x9, rank 8, gain = 1 eps
+   controls: v(I_1), v(I_2), v(I_top) match
+   row minima m_i  : -1/2 (x4), 0 (x2), 1/2 (x2)
+   elem. divisors s_i: -1/2 (x4), 0 (x1), 1/2 (x3)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-1/2: 4, t>0: 5, t>1/2: 8
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -1/2 |       0 |       0 | 0
+          0 |       2 |       2 | 0
+        1/2 |     9/2 |       5 | 1/2
+        3/2 |    25/2 |      13 | 1/2
+   C_K(0) = 2, C_row(0) = 2  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=1 gauge w=1 norm=monomial lambda=1: dims 8x9, rank 8, gain = 1 eps
+   row minima m_i  : 0 (x1), 1/2 (x1), 3/2 (x3), 5/2 (x1), 7/2 (x1), 4 (x1)
+   elem. divisors s_i: 0 (x1), 1/2 (x1), 3/2 (x3), 5/2 (x1), 7/2 (x1), 9/2 (x1)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>0: 1, t>1/2: 2, t>3/2: 5, t>5/2: 6, t>7/2: 7, t>9/2: 8
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+          0 |       0 |       0 | 0
+        1/2 |     1/2 |     1/2 | 0
+        3/2 |     5/2 |     5/2 | 0
+        5/2 |    15/2 |    15/2 | 0
+        7/2 |    27/2 |    27/2 | 0
+          4 |      17 |      17 | 0
+        9/2 |    41/2 |      21 | 1/2
+       11/2 |    57/2 |      29 | 1/2
+   C_K(0) = 0, C_row(0) = 0  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=1 gauge w=0 norm=divided lambda=1: dims 8x9, rank 8, gain = 1 eps
+   row minima m_i  : -3/2 (x4), 0 (x2), 1/2 (x2)
+   elem. divisors s_i: -3/2 (x4), 0 (x1), 1/2 (x3)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-3/2: 4, t>0: 5, t>1/2: 8
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -3/2 |       0 |       0 | 0
+          0 |       6 |       6 | 0
+        1/2 |    17/2 |       9 | 1/2
+        3/2 |    33/2 |      17 | 1/2
+   C_K(0) = 6, C_row(0) = 6  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=2 gauge w=0 norm=monomial lambda=1: dims 21x30, rank 21, gain = 9 eps
+   row minima m_i  : -1/2 (x8), 0 (x7), 1/2 (x4), 1 (x2)
+   elem. divisors s_i: -1/2 (x4), 0 (x9), 1/2 (x3), 1 (x5)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-1/2: 4, t>0: 13, t>1/2: 16, t>1: 21
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -1/2 |       0 |       0 | 0
+          0 |       2 |       4 | 2
+        1/2 |    17/2 |    23/2 | 3
+          1 |    33/2 |      21 | 9/2
+          2 |    75/2 |      42 | 9/2
+   C_K(0) = 2, C_row(0) = 4  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=2 gauge w=1 norm=monomial lambda=1: dims 21x30, rank 21, gain = 9 eps
+   row minima m_i  : 0 (x1), 1/2 (x1), 3/2 (x3), 5/2 (x1), 3 (x2), 7/2 (x1), 4 (x3), 9/2 (x1), 5 (x1), 11/2 (x3), 13/2 (x1), 7 (x1), 15/2 (x1), 8 (x1)
+   elem. divisors s_i: 0 (x1), 1/2 (x1), 3/2 (x3), 5/2 (x1), 3 (x2), 7/2 (x1), 4 (x2), 9/2 (x1), 5 (x2), 6 (x3), 7 (x2), 8 (x1), 9 (x1)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>0: 1, t>1/2: 2, t>3/2: 5, t>5/2: 6, t>3: 8, t>7/2: 9, t>4: 11, t>9/2: 12, t>5: 14, t>6: 17, t>7: 19, t>8: 20, t>9: 21
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+          0 |       0 |       0 | 0
+        1/2 |     1/2 |     1/2 | 0
+        3/2 |     5/2 |     5/2 | 0
+        5/2 |    15/2 |    15/2 | 0
+          3 |    21/2 |    21/2 | 0
+        7/2 |    29/2 |    29/2 | 0
+          4 |      19 |      19 | 0
+        9/2 |    49/2 |      25 | 1/2
+          5 |    61/2 |    63/2 | 1
+       11/2 |    75/2 |    77/2 | 1
+          6 |    89/2 |      47 | 5/2
+       13/2 |      53 |   111/2 | 5/2
+          7 |   123/2 |   129/2 | 3
+       15/2 |      71 |      74 | 3
+          8 |   161/2 |      84 | 7/2
+          9 |   201/2 |     105 | 9/2
+         10 |   243/2 |     126 | 9/2
+   C_K(0) = 0, C_row(0) = 0  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=2 gauge w=0 norm=divided lambda=1: dims 21x30, rank 21, gain = 9 eps
+   row minima m_i  : -3/2 (x8), -1 (x4), 0 (x3), 1/2 (x4), 1 (x2)
+   elem. divisors s_i: -3/2 (x4), -1 (x8), 0 (x1), 1/2 (x3), 1 (x5)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-3/2: 4, t>-1: 12, t>0: 13, t>1/2: 16, t>1: 21
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -3/2 |       0 |       0 | 0
+         -1 |       2 |       4 | 2
+          0 |      14 |      16 | 2
+        1/2 |    41/2 |    47/2 | 3
+          1 |    57/2 |      33 | 9/2
+          2 |    99/2 |      54 | 9/2
+   C_K(0) = 14, C_row(0) = 16  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=3 gauge w=0 norm=monomial lambda=1: dims 40x70, rank 40, gain = 32 eps
+   row minima m_i  : -1/2 (x8), 0 (x6), 1/2 (x6), 1 (x6), 3/2 (x8), 2 (x4), 7/2 (x2)
+   elem. divisors s_i: -1/2 (x4), 0 (x9), 1/2 (x3), 3/2 (x12), 2 (x5), 5/2 (x4), 7/2 (x3)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-1/2: 4, t>0: 13, t>1/2: 16, t>3/2: 28, t>2: 33, t>5/2: 37, t>7/2: 40
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -1/2 |       0 |       0 | 0
+          0 |       2 |       4 | 2
+        1/2 |    17/2 |      11 | 5/2
+          1 |    33/2 |      21 | 9/2
+        3/2 |    49/2 |      34 | 19/2
+          2 |    77/2 |      51 | 25/2
+        5/2 |      55 |      70 | 15
+        7/2 |      92 |     108 | 16
+        9/2 |     132 |     148 | 16
+   C_K(0) = 2, C_row(0) = 4  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=3 gauge w=1 norm=monomial lambda=1: dims 40x70, rank 40, gain = 32 eps
+   row minima m_i  : 1 (x1), 3/2 (x2), 5/2 (x3), 3 (x1), 4 (x3), 9/2 (x2), 5 (x1), 11/2 (x4), 6 (x1), 13/2 (x3), 15/2 (x1), 8 (x5), 17/2 (x2), 9 (x2), 19/2 (x2), 21/2 (x2), 23/2 (x1), 12 (x1), 25/2 (x2), 13 (x1)
+   elem. divisors s_i: 1 (x1), 3/2 (x2), 5/2 (x3), 3 (x1), 4 (x2), 9/2 (x2), 5 (x2), 11/2 (x1), 6 (x4), 13/2 (x2), 7 (x1), 8 (x2), 17/2 (x4), 9 (x1), 19/2 (x4), 21/2 (x1), 23/2 (x2), 25/2 (x3), 27/2 (x1), 31/2 (x1)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>1: 1, t>3/2: 3, t>5/2: 6, t>3: 7, t>4: 9, t>9/2: 11, t>5: 13, t>11/2: 14, t>6: 18, t>13/2: 20, t>7: 21, t>8: 23, t>17/2: 27, t>9: 28, t>19/2: 32, t>21/2: 33, t>23/2: 35, t>25/2: 38, t>27/2: 39, t>31/2: 40
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+          1 |       0 |       0 | 0
+        3/2 |     1/2 |     1/2 | 0
+        5/2 |     7/2 |     7/2 | 0
+          3 |    13/2 |    13/2 | 0
+          4 |    27/2 |    27/2 | 0
+        9/2 |      18 |    37/2 | 1/2
+          5 |    47/2 |    49/2 | 1
+       11/2 |      30 |      31 | 1
+          6 |      37 |    79/2 | 5/2
+       13/2 |      46 |    97/2 | 5/2
+          7 |      56 |      59 | 3
+       15/2 |   133/2 |   139/2 | 3
+          8 |      77 |   161/2 | 7/2
+       17/2 |   177/2 |      94 | 11/2
+          9 |     102 |   217/2 | 13/2
+       19/2 |     116 |     124 | 8
+       21/2 |     148 |     157 | 9
+       23/2 |     181 |     192 | 11
+         12 |   397/2 |     210 | 23/2
+       25/2 |     216 |   457/2 | 25/2
+         13 |     235 |     248 | 13
+       27/2 |     254 |     268 | 14
+       31/2 |     332 |     348 | 16
+       33/2 |     372 |     388 | 16
+   C_K(0) = 0, C_row(0) = 0  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=3 k=3 gauge w=0 norm=divided lambda=1: dims 40x70, rank 40, gain = 32 eps
+   row minima m_i  : -7/2 (x8), -3 (x4), -2 (x2), -3/2 (x6), -1 (x4), -1/2 (x4), 1/2 (x4), 1 (x6), 7/2 (x2)
+   elem. divisors s_i: -7/2 (x4), -3 (x8), -2 (x1), -3/2 (x3), -1/2 (x12), 1 (x4), 3/2 (x4), 2 (x1), 7/2 (x3)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-7/2: 4, t>-3: 12, t>-2: 13, t>-3/2: 16, t>-1/2: 28, t>1: 32, t>3/2: 36, t>2: 37, t>7/2: 40
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -7/2 |       0 |       0 | 0
+         -3 |       2 |       4 | 2
+         -2 |      14 |      16 | 2
+       -3/2 |    41/2 |      23 | 5/2
+         -1 |    57/2 |      33 | 9/2
+       -1/2 |    73/2 |      45 | 17/2
+        1/2 |   129/2 |      73 | 17/2
+          1 |   157/2 |      89 | 21/2
+        3/2 |   189/2 |     108 | 27/2
+          2 |   225/2 |     127 | 29/2
+        7/2 |     168 |     184 | 16
+        9/2 |     208 |     224 | 16
+   C_K(0) = 101/2, C_row(0) = 59  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=5 k=1 gauge w=0 norm=monomial lambda=1: dims 12x13, rank 12, gain = 1 eps
+   controls: v(I_1), v(I_2), v(I_top) match
+   row minima m_i  : -1/4 (x8), 0 (x2), 3/4 (x2)
+   elem. divisors s_i: -1/4 (x8), 0 (x1), 3/4 (x3)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-1/4: 8, t>0: 9, t>3/4: 12
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -1/4 |       0 |       0 | 0
+          0 |       2 |       2 | 0
+        3/4 |    35/4 |    19/2 | 3/4
+        7/4 |    83/4 |    43/2 | 3/4
+   C_K(0) = 2, C_row(0) = 2  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=5 k=1 gauge w=1 norm=monomial lambda=1: dims 12x13, rank 12, gain = 1 eps
+   row minima m_i  : 0 (x1), 3/4 (x1), 7/4 (x3), 11/4 (x2), 15/4 (x2), 19/4 (x1), 23/4 (x1), 6 (x1)
+   elem. divisors s_i: 0 (x1), 3/4 (x1), 7/4 (x3), 11/4 (x2), 15/4 (x2), 19/4 (x1), 23/4 (x1), 27/4 (x1)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>0: 1, t>3/4: 2, t>7/4: 5, t>11/4: 7, t>15/4: 9, t>19/4: 10, t>23/4: 11, t>27/4: 12
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+          0 |       0 |       0 | 0
+        3/4 |     3/4 |     3/4 | 0
+        7/4 |    11/4 |    11/4 | 0
+       11/4 |    31/4 |    31/4 | 0
+       15/4 |    59/4 |    59/4 | 0
+       19/4 |    95/4 |    95/4 | 0
+       23/4 |   135/4 |   135/4 | 0
+          6 |    73/2 |    73/2 | 0
+       27/4 |   179/4 |    91/2 | 3/4
+       31/4 |   227/4 |   115/2 | 3/4
+   C_K(0) = 0, C_row(0) = 0  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=5 k=1 gauge w=0 norm=divided lambda=1: dims 12x13, rank 12, gain = 1 eps
+   row minima m_i  : -5/4 (x8), 0 (x2), 3/4 (x2)
+   elem. divisors s_i: -5/4 (x8), 0 (x1), 3/4 (x3)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-5/4: 8, t>0: 9, t>3/4: 12
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -5/4 |       0 |       0 | 0
+          0 |      10 |      10 | 0
+        3/4 |    67/4 |    35/2 | 3/4
+        7/4 |   115/4 |    59/2 | 3/4
+   C_K(0) = 10, C_row(0) = 10  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=5 k=2 gauge w=0 norm=monomial lambda=1: dims 33x46, rank 33, gain = 13 eps
+   row minima m_i  : -1/4 (x16), 0 (x3), 1/2 (x8), 3/4 (x4), 3/2 (x2)
+   elem. divisors s_i: -1/4 (x8), 0 (x1), 1/2 (x16), 3/4 (x3), 3/2 (x5)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-1/4: 8, t>0: 9, t>1/2: 25, t>3/4: 28, t>3/2: 33
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -1/4 |       0 |       0 | 0
+          0 |       2 |       4 | 2
+        1/2 |    13/2 |    27/2 | 7
+        3/4 |    51/4 |    81/4 | 15/2
+        3/2 |   135/4 |    87/2 | 39/4
+        5/2 |   267/4 |   153/2 | 39/4
+   C_K(0) = 2, C_row(0) = 4  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=5 k=2 gauge w=1 norm=monomial lambda=1: dims 33x46, rank 33, gain = 13 eps
+   row minima m_i  : 0 (x1), 3/4 (x1), 7/4 (x3), 11/4 (x2), 7/2 (x2), 15/4 (x2), 9/2 (x1), 19/4 (x1), 11/2 (x1), 23/4 (x1), 6 (x1), 13/2 (x2), 27/4 (x1), 15/2 (x1), 31/4 (x3), 17/2 (x1), 35/4 (x2), 19/2 (x1), 39/4 (x2), 43/4 (x1), 23/2 (x1), 47/4 (x1), 12 (x1)
+   elem. divisors s_i: 0 (x1), 3/4 (x1), 7/4 (x3), 11/4 (x2), 7/2 (x2), 15/4 (x2), 9/2 (x1), 19/4 (x1), 11/2 (x1), 23/4 (x1), 13/2 (x2), 27/4 (x1), 15/2 (x2), 17/2 (x4), 19/2 (x3), 21/2 (x2), 23/2 (x2), 25/2 (x1), 27/2 (x1)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>0: 1, t>3/4: 2, t>7/4: 5, t>11/4: 7, t>7/2: 9, t>15/4: 11, t>9/2: 12, t>19/4: 13, t>11/2: 14, t>23/4: 15, t>13/2: 17, t>27/4: 18, t>15/2: 20, t>17/2: 24, t>19/2: 27, t>21/2: 29, t>23/2: 31, t>25/2: 32, t>27/2: 33
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+          0 |       0 |       0 | 0
+        3/4 |     3/4 |     3/4 | 0
+        7/4 |    11/4 |    11/4 | 0
+       11/4 |    31/4 |    31/4 | 0
+        7/2 |      13 |      13 | 0
+       15/4 |    61/4 |    61/4 | 0
+        9/2 |    47/2 |    47/2 | 0
+       19/4 |    53/2 |    53/2 | 0
+       11/2 |   145/4 |   145/4 | 0
+       23/4 |   159/4 |   159/4 | 0
+          6 |    87/2 |    87/2 | 0
+       13/2 |      51 |   103/2 | 1/2
+       27/4 |   221/4 |      56 | 3/4
+       15/2 |   275/4 |   281/4 | 3/2
+       31/4 |   295/4 |   301/4 | 3/2
+       17/2 |   355/4 |   185/2 | 15/4
+       35/4 |   379/4 |   197/2 | 15/4
+       19/2 |   451/4 |     118 | 21/4
+       39/4 |   239/2 |   499/4 | 21/4
+       21/2 |   559/4 |   293/2 | 27/4
+       43/4 |     147 |   615/4 | 27/4
+       23/2 |   675/4 |   705/4 | 15/2
+       47/4 |   353/2 |     184 | 15/2
+         12 |   737/4 |     192 | 31/4
+       25/2 |   799/4 |   417/2 | 35/4
+       27/2 |   927/4 |   483/2 | 39/4
+       29/2 |  1059/4 |   549/2 | 39/4
+   C_K(0) = 0, C_row(0) = 0  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+== p=5 k=2 gauge w=0 norm=divided lambda=1: dims 33x46, rank 33, gain = 13 eps
+   row minima m_i  : -5/4 (x16), -1/2 (x8), 0 (x3), 3/4 (x4), 3/2 (x2)
+   elem. divisors s_i: -5/4 (x8), -1/2 (x16), 0 (x1), 3/4 (x3), 3/2 (x5)
+   r_K(t) = #{s_i < t}: value just above each breakpoint: t>-5/4: 8, t>-1/2: 24, t>0: 25, t>3/4: 28, t>3/2: 33
+   breakpoints h | C_K(h) | C_row(h) | DeltaC(h)   (slope beyond last breakpoint = rank for both)
+       -5/4 |       0 |       0 | 0
+       -1/2 |       6 |      12 | 6
+          0 |      18 |      24 | 6
+        3/4 |   147/4 |   177/4 | 15/2
+        3/2 |   231/4 |   135/2 | 39/4
+        5/2 |   363/4 |   201/2 | 39/4
+   C_K(0) = 18, C_row(0) = 24  (so C_K(h) = C_K(0) + int_0^h r_K for h >= 0)
+
+Row scaling (gauge w=1): relative gain unchanged, absolute costs C_K(h) changed at some h in every case.
+
+Exploratory unit check (lambda != 1):
+   p=3 k=1 lambda=2: gain = 1 eps; elem. divisors -1/2 (x4), 0 (x1), 1/2 (x3)
+   p=3 k=2 lambda=2: gain = 9 eps; elem. divisors -1/2 (x4), 0 (x9), 1/2 (x3), 1 (x5)
+   p=5 k=2 lambda=2: gain = 13 eps; elem. divisors -1/4 (x8), 0 (x1), 1/2 (x16), 3/4 (x3), 3/2 (x5)
+   p=3 k=1 lambda=7/4: gain = 1 eps; elem. divisors -1/2 (x4), 0 (x1), 1/2 (x3)
+   p=3 k=2 lambda=7/4: gain = 9 eps; elem. divisors -1/2 (x4), 0 (x9), 1/2 (x3), 1 (x5)
+   p=5 k=2 lambda=7/4: gain = 13 eps; elem. divisors -1/4 (x8), 0 (x1), 1/2 (x16), 3/4 (x3), 3/2 (x5)
+
+All checks passed.

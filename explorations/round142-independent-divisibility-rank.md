@@ -2,7 +2,7 @@
 
 ## The actual five observations
 
-Use the odd inert local level-one domain and full partner order \(o>6\) of the [coefficient extraction](round142-higher-partner-structure.md). In order, take \(a,b_1,b_p,b_v,b_{p^2}\), with indices \(0,w_*,pw_*,v_*,p^2w_*\). Their projection ideals \(A_i\) are all attained by the same actual Fourier signed generator \(f_0\) of Round 141. To see this, put \(a_*=a(f_0)\), with \(v_p(a_*)=u\). All \(W_r,W_v\) take values of valuation at least \(u\). In the formulas for \(Z_i\), every coefficient of such a remainder has positive valuation. Thus \(v_p(Z_i(f))\ge u\) for every admitted input and \(v_p(Z_i(f_0))=u\). The principal ideal criterion in \(R\) then gives
+Use the odd inert local level-one domain and full partner order \(o>2\) of the [coefficient extraction](round142-higher-partner-structure.md). In order, take \(a,b_1,b_p,b_v,b_{p^2}\), with indices \(0,w_*,pw_*,v_*,p^2w_*\). Their projection ideals \(A_i\) are all attained by the same actual Fourier signed generator \(f_0\) of Round 141. To see this, put \(a_*=a(f_0)\), with \(v_p(a_*)=u\). All \(W_r,W_v\) take values of valuation at least \(u\). In the formulas for \(Z_i\), every coefficient of such a remainder has positive valuation. Thus \(v_p(Z_i(f))\ge u\) for every admitted input and \(v_p(Z_i(f_0))=u\). The principal ideal criterion in \(R\) then gives
 \[
 (A_0,A_1,A_2,A_3,A_4)
 =(a_*R,\ b_1(f_0)R,\ b_p(f_0)R,\ b_v(f_0)R,\ b_{p^2}(f_0)R),

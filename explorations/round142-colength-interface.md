@@ -1,6 +1,6 @@
 # Round 142 · Local interface for the colength investigation
 
-The input is the actual \(L_1=\mathrm{standardData}(V,1)\) for the positive rank-one Weil space with odd inert \(p\nmid dq_1\) and full order \(\operatorname{ord}_{q_1}(-p)>6\). The fixed raw jet scale is \(J=P.\mathrm{jetScale}(s)\), and each coordinate is the literal factorial-weighted Taylor coefficient of the embedded jet. Use indices
+The input is the actual \(L_1=\mathrm{standardData}(V,1)\) for the positive rank-one Weil space with odd inert \(p\nmid dq_1\) and full order \(\operatorname{ord}_{q_1}(-p)>2\). The fixed raw jet scale is \(J=P.\mathrm{jetScale}(s)\), and each coordinate is the literal factorial-weighted Taylor coefficient of the embedded jet. Use indices
 \[
 0,\qquad w_*,\qquad p w_*,\qquad v_*,\qquad p^2 w_*,
 \quad

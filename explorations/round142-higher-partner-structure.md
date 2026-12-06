@@ -20,7 +20,7 @@ Here \(\lambda\) is the unit chosen by the inert upstream construction, and \(\x
 
 Use the full place set \(G=(\mathbf Z/q_1)^\times\), \(g=-p\) in \(G\), and \(r=p^2\) in \(G\). For odd \(e\), the partner is \(g^e\tau\). It is a self-partner exactly when \(o=\operatorname{ord}_{q_1}(g)\) divides \(e\). The permutations for \(e,e'\) agree exactly when \(o\mid(e-e')\). Reduced order modulo \(q_0\) controls the reduced collision test and can be strictly smaller. Neither a reduced collision nor a repeated full permutation equates monomials of different degrees.
 
-The nonzero homogeneous polynomials \(\Gamma_e^{p^j}\) are linearly independent over a field of characteristic zero or \(p\). Their total degrees \((p^e+1)p^j\) are distinct by the two positions with digit one in base-\(p\) digits, and in characteristic zero or \(p\) at least one pure edge power survives with coefficient one. In characteristic zero a power can include mixed edges. In characteristic \(p\) the powers are just sums of individual powered edges, and no two \((e,j)\) share monomial support. For a fixed \(e\), functions at different \(j\) are algebraically dependent in either characteristic by the power relation. The full family also lies in a polynomial algebra of finite transcendence degree. Linear independence of these polynomials establishes neither independence of the actual coefficient tests nor independence of their normalized restrictions.
+The nonzero homogeneous polynomials \(\Gamma_e^{p^j}\) are linearly independent over a field of characteristic zero or \(p\). Their total degrees \((p^e+1)p^j\) are distinct by the two positions with digit one in base \(p\), and in characteristic zero or \(p\) at least one pure edge power survives with coefficient one. In characteristic zero a power can include mixed edges. In characteristic \(p\) the powers are just sums of individual powered edges, and no two \((e,j)\) share monomial support. For a fixed \(e\), functions at different \(j\) are algebraically dependent in either characteristic by the power relation. The full family also lies in a polynomial algebra of finite transcendence degree. Linear independence of these polynomials establishes neither independence of the actual coefficient tests nor independence of their normalized restrictions.
 
 In characteristic \(p\) there is a multivariate version of the PR #51 identity:
 \[
@@ -50,7 +50,10 @@ Equivalently multiply \(\exp(q_\gamma z^\gamma)\) over \(q_\gamma=[z^\gamma](Q|_
 
 ## Isolated supports and the four observations
 
-Assume \(o>6\). Use \(w=z_\tau^p z_{g\tau}\) and \(v=z_\tau^{p^3}z_{g^3\tau}\), and denote their exponent vectors by \(w_*,v_*\). In the support of \(w\), up to the target \(p^2w_*\), only the forward edge of \(\Gamma_1\) survives. For \(e=1,3\) the loop, reversal and unwanted orientations are excluded by \(o>6\), and \(e\ge5\) exceeds the target degrees. On the support of \(v\) up to \(v_*\), only the forward edge of \(\Gamma_3\) survives. Thus the characteristic-zero exponential coefficients needed here are
+Assume \(o>2\). Use \(w=z_\tau^p z_{g\tau}\) and \(v=z_\tau^{p^3}z_{g^3\tau}\), and denote their exponent vectors by \(w_*,v_*\). The first edge has distinct places. For its support, the largest target is \((p^3,p^2)\). The \(e=1\) reverse edge is absent since \(o\nmid2\). An \(e=3\) forward edge would require \(o\mid2\), a reverse edge has second exponent \(p^3>p^2\), and either loop has exponent \(p^3+1\), exceeding both coordinate caps. All \(e\ge5\) exceed total degree. Thus only the forward \(e=1\) monomial and its powers survive the coefficient truncation.
+
+For the support of \(v\), if the places are distinct, the caps are \((p^3,1)\). An \(e=1\) forward edge would require \(o\mid2\), and a reverse edge has second exponent \(p>1\). There are no \(e=1\) loops. The reverse \(e=3\) edge, if present, also exceeds the second cap. If the third partner coincides with the original place, then \(o=3\). The restricted target is \(z_\tau^{p^3+1}\), and only the \(e=3\) loop survives. In both cases the only nonconstant term of the restricted exponent within the target cap is \(C_v v\).
+Thus the characteristic-zero exponential coefficients needed here are
 \[
 E_m=[w^m]\exp\left(\sum_{j=0}^2 C_j w^{p^j}\right),\quad C_j=c\,l'_{1j},\quad 0\le m\le p^2,
 \qquad C_v=c\,l'_{30}.
@@ -67,19 +70,19 @@ Write \(W_r(f)=(U_f)_{r w_*}\) and \(W_v(f)=(U_f)_{v_*}\), and use \(U_f(0)=a(f)
 \begin{aligned}
 b_1&=(p!)\,\varpi^{-p-1}\left(E_1a+W_1\right),\\
 b_p&=(p^2)!\,p!\,\varpi^{-(p+1)p}\left(E_pa+\sum_{r=1}^p E_{p-r}W_r\right),\\
-b_v&=(p^3)!\,\varpi^{-(p^3+1)}(C_va+W_v),\\
+b_v&=v_*!\,\varpi^{-(p^3+1)}(C_va+W_v),\\
 b_{p^2}&=(p^3)!\,(p^2)!\,\varpi^{-(p+1)p^2}
        \left(E_{p^2}a+\sum_{r=1}^{p^2} E_{p^2-r}W_r\right).
 \end{aligned}
 \]
 The characteristic-zero powers of \(\Gamma_e\) are accounted for by the support restriction before the exponential. In the convolution, the remainder contributes only in the indicated exponent differences. The factors \(\varpi^{-|\beta|}\) convert the radius-scaled coefficient back to the raw row, so the common period in \(J\) is already accounted for.
 
-Divide the w-rows by \(L_n=(pn)!\,n!\,\varpi^{-(p+1)n}E_n\) and the v-row by \(L_v=(p^3)!\varpi^{-(p^3+1)}C_v\). The quotient rows over the ambient field are
+Divide the w-rows by \(L_n=(pn)!\,n!\,\varpi^{-(p+1)n}E_n\) and the v-row by \(L_v=v_*!\varpi^{-(p^3+1)}C_v\). The quotient rows over the ambient field are
 \[
 Z_n=a+\sum_{r=1}^n H_{n,r}W_r,\quad H_{n,r}=E_{n-r}/E_n,\qquad
 Z_v=a+C_v^{-1}W_v .
 \]
 Legendre's identity gives \(v_p(L_n)=v_p(n!)\) for \(n=1,p,p^2\), and \(v_p(L_v)=p^2\). Explicitly the w-row valuation is
 \(v_p((pn)!)-(p+1)n/(p^2-1)-n\epsilon=v_p(n!)\).
-The v-row gives \((p^2+p+1)-(p^3+1)/(p^2-1)-\epsilon=p^2\).
+The v-row has \(v_p(v_*!)=p^2+p+1\) in either case, since \((p^3+1)!\) differs from \((p^3)!\) by a unit. It gives \((p^2+p+1)-(p^3+1)/(p^2-1)-\epsilon=p^2\).
 In particular the four absolute projection costs above \(u\) are \(0,1,p^2,p+1\) in the displayed order. [Elimination and rank](round142-independent-divisibility-rank.md)

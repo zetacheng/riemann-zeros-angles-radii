@@ -118,6 +118,21 @@ def exact_exponential(p):
     return partitions, ratio_tests, cancellation_tests
 
 
+
+def isolated_supports(p, order):
+    """Discard edges that exceed the coefficient target, including reversals."""
+    w = edge(p, 0, 1, 1 % order)
+    v = edge(p**3, 0, 1, 3 % order)
+    for target, expect, cap in ((w, 1, p*p), (v, 3, 1)):
+        bounds = {label: exponent*cap for label, exponent in target}
+        surviving = [(e, a) for e in (1, 3) for a in bounds
+                     if all(k <= bounds.get(b, 0) for b, k in
+                            edge(p**e, a, 1, (a + e) % order))]
+        assert surviving == [(expect, 0)]
+    if order == 3:
+        assert len(v) == 1
+        assert vp_factorial(p**3+1, p) == vp_factorial(p**3, p)
+
 def settings():
     primes = [(230999, 1, 13, 20, 9720), (230999, 1, 479, 15, 1215),
               (46199, 0, 10559, 3, 243)]
@@ -155,4 +170,8 @@ if __name__ == "__main__":
     print(f"3 exponential controls, {sum(a for a, _, _ in controls)} partitions, "
           f"{sum(b for _, b, _ in controls)} remainder ratios, "
           f"{sum(c for _, _, c in controls)} shared-remainder cancellations")
+    for p in (3, 5, 7):
+        for o in (3, 4, 5, 6):
+            isolated_supports(p, o)
+    print("12 coordinate-cap controls, including the third-partner self case")
     settings()

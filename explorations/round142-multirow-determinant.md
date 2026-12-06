@@ -2,7 +2,7 @@
 
 ## Decision A on the stated local domain
 
-For the five rank-one rows \(a,b_1,b_p,b_v,b_{p^2}\) on the actual level-one module at odd inert \(p\nmid dq_1\) and \(\operatorname{ord}_{q_1}(-p)>6\), let
+For the five rank-one rows \(a,b_1,b_p,b_v,b_{p^2}\) on the actual level-one module at odd inert \(p\nmid dq_1\) and \(\operatorname{ord}_{q_1}(-p)>2\), let
 \[
 \mathfrak d_5=(\det(b_i(f_j))_{i,j}: f_j\in L_1),\qquad J_5=\prod_i A_i.
 \]
@@ -20,7 +20,7 @@ For the upper bound write \(\lambda_i(\eta)\) for the actual rational Weil chara
 \[
 f_i=\prod_{k<i}\bigl(T_{\eta_{ik}}-\lambda_k(\eta_{ik})\,\mathrm{id}\bigr) f_0 .
 \]
-Every factor is an actual integral endomorphism. Applying row \(j\) to any such composition multiplies its original value by the corresponding product of eigenvalue differences. Hence column \(i\) vanishes in rows \(j<i\), and its diagonal has valuation \(v_p(A_i)+\sum_{k<i}g_{ik}\). There is no need for one rotation to attain all gaps. The column costs in order are \(0,1,3,3,7\), which sum to 14. The resulting determinant is nonzero. The argument with all \(k\ne i\) instead gives \(p^{\sum_{k\ne i}g_{ik}}\) times the normalized \(i\)-th coordinate axis in \(M_*\), after dividing its nonzero unit. These exponents are \(7,4,6,4,7\), giving the simultaneous containment \(p^7R^5\subseteq M_*\). [Actual rational specialization](round140-rational-weil-separation.md) · [Attained character gaps](round141-character-gap.md)
+Every factor is an actual integral endomorphism. Applying row \(j\) to any such composition multiplies its original value by the corresponding product of eigenvalue differences. Hence column \(i\) vanishes in rows \(j<i\), and its diagonal has valuation \(v_p(A_i)+\sum_{k<i}g_{ik}\). There is no need for one rotation to attain all gaps. In the full-order-three case, the exponent of \(v\) is \((p^3+1)e_\tau\). Its difference from either \(pw_*\) or \(p^2w_*\) still has an entry prime to \(p\) at \(\tau\), and its other pair gaps are also one. The column costs in order are \(0,1,3,3,7\), which sum to 14. The resulting determinant is nonzero. The argument with all \(k\ne i\) instead gives \(p^{\sum_{k\ne i}g_{ik}}\) times the normalized \(i\)-th coordinate axis in \(M_*\), after dividing its nonzero unit. These exponents are \(7,4,6,4,7\), giving the simultaneous containment \(p^7R^5\subseteq M_*\). [Actual rational specialization](round140-rational-weil-separation.md) · [Attained character gaps](round141-character-gap.md)
 
 The upper witness attains valuation \(\inf v_p(J_5)+14\). The optimal determinant cut within the displayed interval, whether its endpoint is attained, and the exact deeper residual layers remain open. These statements do not use Smith normal form.
 
@@ -32,7 +32,7 @@ There is also a finite-range bound without the second elimination. For \(a\) and
 \[
 (J_*+1)\epsilon+J_*(J_*+1)/2.
 \]
-All projection minima still occur at \(f_0\). The pair gaps of the characters indexed by \(0,p^0,\ldots,p^{J_*}\) are \(1+j\) for \(0\) versus \(p^j\), and \(1+\min(j,k)\) for distinct nonzero entries. Their sum gives a finite upper bound by the same triangular construction. These lower bounds grow with the number of allowed rows within this support range. They supply no fixed-place asymptotic past the first possible return of other edges. Small full order, mixed support beyond this range, and exact optimal cuts require a new calculation.
+All projection minima still occur at \(f_0\). The pair gaps of the characters indexed by \(0,p^0,\ldots,p^{J_*}\) are \(1+j\) for \(0\) versus \(p^j\), and \(1+\min(j,k)\) for distinct nonzero entries. Their sum gives a finite upper bound by the same triangular construction. These lower bounds grow with the number of allowed rows within this support range. They supply no fixed-place asymptotic past the first possible return of other edges. Full order one or two, mixed support beyond this range, and exact optimal cuts require a new calculation.
 
 ## Local examples and falsification
 

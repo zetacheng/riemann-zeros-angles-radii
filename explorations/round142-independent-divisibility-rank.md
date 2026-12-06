@@ -1,0 +1,54 @@
+# Round 142 · Independent divisibility rank
+
+## The actual five observations
+
+Use the odd inert local level-one domain and full partner order \(o>6\) of the [coefficient extraction](round142-higher-partner-structure.md). In order, take \(a,b_1,b_p,b_v,b_{p^2}\), with indices \(0,w_*,pw_*,v_*,p^2w_*\). Their projection ideals \(A_i\) are all attained by the same actual Fourier signed generator \(f_0\) of Round 141. To see this, put \(a_*=a(f_0)\), with \(v_p(a_*)=u\). All \(W_r,W_v\) take values of valuation at least \(u\). In the formulas for \(Z_i\), every coefficient of such a remainder has positive valuation. Thus \(v_p(Z_i(f))\ge u\) for every admitted input and \(v_p(Z_i(f_0))=u\). The principal ideal criterion in \(R\) then gives
+\[
+(A_0,A_1,A_2,A_3,A_4)
+=(a_*R,\ b_1(f_0)R,\ b_p(f_0)R,\ b_v(f_0)R,\ b_{p^2}(f_0)R),
+\quad
+(v_p(A_i))_i=u+(0,0,1,p^2,p+1).
+\]
+The \(L_i\) used in the proof may belong to the ambient field only. The generators of the ideals here are actual coefficient values in \(R\).
+
+Divide the raw rows by these attained values to obtain the normalized image \(M_*\subseteq R^5\). Its image over the residue field is the diagonal line. Indeed the preceding estimates give \(Z_i(f)/Z_i(f_0)\equiv a(f)/a_*\) even modulo \(I_\epsilon\) in \(O\), where \(I_t=\{x:v_p(x)\ge t\}\). The image contains every diagonal residue by taking \(r f_0\), for \(r\in R\). In particular the rank defect at the maximal ideal is exactly four, even though the image has fraction-field rank five by the rotation argument in the [determinant report](round142-multirow-determinant.md).
+
+## Eliminate shared remainders in order
+
+For \(n=p^j\) and \(1\le r\le n\), the exact coefficient estimates give
+\[
+v_p(H_{n,r})=r\epsilon+v_p(n!)-v_p((n-r)!)\ \ge\ r\epsilon+j.
+\]
+Equality holds for \(1\le r\le\min(p,n)\) because the only integer divisible by \(p\) in \(n-r+1,\ldots,n\) is \(n\), in that range. All required pivots \(H_{1,1},H_{p,2},H_{p^2,2}\) are nonzero. Define the intermediate rows
+\[
+B_1=Z_1-a=H_{1,1}W_1,\qquad
+B_n=Z_n-a-\frac{H_{n,1}}{H_{1,1}}B_1=\sum_{r=2}^n H_{n,r}W_r
+\quad(n=p,p^2).
+\]
+The proportional first-remainder terms at their respective first thresholds therefore carry the same arithmetic information. Eliminate the second remainder by subtracting \((H_{p^2,2}/H_{p,2}) B_p\) from \(B_{p^2}\). This multiplier has valuation \(1\). The resulting row is
+\[
+B_{p^2}'=\sum_{r=3}^{p^2}
+\left(H_{p^2,r}-\frac{H_{p^2,2}}{H_{p,2}}H_{p,r}\right)W_r ,
+\]
+with \(H_{p,r}=0\) when \(r>p\). Each coefficient has valuation at least \(2+r\epsilon\). This estimate allows further cancellation. For the other support \(Z_v-a=C_v^{-1}W_v\) has relative threshold \(\epsilon\). The determinant-one row operations give the five rows and lower bounds
+\[
+\begin{array}{c|ccccc}
+ & a & B_1 & B_p & Z_v-a & B_{p^2}'\\
+\hline
+v_p-u\ \text{at least} &0&\epsilon&1+2\epsilon&\epsilon&2+3\epsilon .
+\end{array}
+\]
+The two off-diagonal coefficients \(H_{n,1}/H_{1,1}\) have valuation \(j\), so the full triangular change and its inverse are integral over \(O\). Each changed row has its own original coordinate with coefficient one. Thus these are four independent congruence tests on the normalized observation space, with the stated thresholds. Their count uses the successive coefficients \(W_1,W_2\) only once as pivots. It does not assert that the residual rows in the actual remainder map are independent at the listed thresholds.
+
+More explicitly let \(x_i=b_i(f)/b_i(f_0)\) (and \(x_0=a(f)/a_*\)). Passing from \(x\) to \(Z_i/a_*\) scales each coordinate by a unit of \(O\), and conjugating the triangular change by this diagonal unit matrix gives a unitriangular change \(S\) on \(x\) satisfying the same bounds. The congruences make sense on \(R^5\) through the embedding into \(O^5\). They can also be stated over \(R\) by approximating each off-diagonal coefficient of \(S\) within \(I_{2+3\epsilon}\) by an element of \(R\). This is possible because the image contains all algebraic numbers over \(\mathbb Q\), which are dense in \(\mathbf C_p\): approximate a defining polynomial over \(\mathbb Q_p\) by polynomials over \(\mathbb Q\) and use the continuity of simple roots, then complete. The unitriangular approximation \(S_R\) has inverse over \(R\) and induces the same tests. Hence the ambient row operations incur no denominator costs, even though their exact coefficients need not lie in the embedded coefficient field.
+
+## What the filtration detects
+
+For \(t\ge0\) in the value group of \(R\), choose \(z_t\in R\) of valuation \(t\). A coordinate-independent test is
+\[
+V_t=\operatorname{im}_{R/\mathfrak m_R}\bigl(
+z_t^{-1}(M_*\cap z_t R^5)\longrightarrow (R/\mathfrak m_R)^5\bigr).
+\]
+The rank is independent of the choice of \(z_t\), and \(V_t\) grows with \(t\) by multiplication of representatives of \(M_*\) by \(z_{t'}/z_t\) when \(t'\ge t\). At \(t=0\) the rank is exactly one. At other levels the congruences force the rows whose thresholds exceed \(t\) to vanish after reduction in the triangular chart. The diagonal copy generated by \(f_0\), scaled by \(z_t\), always supplies one direction. The character construction also gives \(p^7 R^5\subseteq M_*\), so \(V_t\) has rank five for \(t\ge7\). Intermediate dimensions and attainment at the lower thresholds are undetermined.
+
+For comparisons with previous constraints, work in any common integral chart and fix the input depth \(t\). A proposed new congruence at threshold \(h>t\) restricts \(V_t\) by a residue covector. It is redundant on the existing allowed residue space exactly when its covector vanishes there, equivalently lies in the span of the existing covectors for that layer. An actual primitive direction is detected by a nonzero class of the scaled image, rather than by a different exponent label. At deeper thresholds one must test the sliced image again. In this case the four upper-bound tests are independent in the triangular observation chart. This gives a cumulative valuation lower bound on actual five-row determinants even without calculating the exact higher residues. [Bounds and upper witnesses](round142-multirow-determinant.md)

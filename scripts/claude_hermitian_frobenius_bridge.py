@@ -206,8 +206,9 @@ def mulq(a, b, N):
 
 def check_identity(p, N, sign=1):
     """(1) g_origin - g_pinned == 1/2 log(z^2 (wp(z) - e))   exactly up to degree N
-       (2) U~ := (sigma_hat/z)(z/T) / theta_pinned = exp(g_pinned - g_origin - log(T/z)) is integral in T:
-           we test the equivalent statement that U~(z) has integral coefficients at radius 1/(q-1)
+       (2) With theta_pinned = (sigma_hat/z)(z/T) U~(T) (note B), g_pinned - g_origin = log(T/z) - log U~.
+           Hence exp(g_pinned - g_origin - log(T/z)) = U~^(-1) and exp(-(...)) = U~.
+           We test that both U~ and U~^(-1) have integral coefficients at radius 1/(q-1)
            after z -> varpi z, and that log(T/z) has only degrees == 0 mod q-1."""
     v = make_v(p, sign); q = p*p
     g, f = g_pinned(N); go = g_origin(N)
@@ -224,9 +225,10 @@ def check_identity(p, N, sign=1):
     Tz = T[1:N + 2]                                  # T/z
     logTz = log_series(Tz, N)
     ok2 = all(logTz[n].iszero() for n in range(1, N + 1) if n % (q - 1) != 0)
-    # U~ = exp(g_pinned - g_origin - log(T/z)) ; at varpi-scale its coefficients should be integral
-    Ut = exp_series([g[n] - go[n] - logTz[n] for n in range(N + 1)], N)
-    worstU = min(v(Ut[n]) + Fr(n, q - 1) for n in range(1, N + 1))
+    logUinv = [g[n] - go[n] - logTz[n] for n in range(N + 1)]       # = -log U~
+    Uinv = exp_series(logUinv, N)                                    # U~^(-1)
+    U = exp_series([-x for x in logUinv], N)                         # U~
+    worstU = min(min(v(U[n]), v(Uinv[n])) + Fr(n, q - 1) for n in range(1, N + 1))
     return ok1, ok2, worstU
 
 
@@ -288,7 +290,7 @@ if __name__ == "__main__":
         assert r["v(T_q)"] == -1 and r["U1 min v(Y - sum z^q^j)"] >= 1 and r["U2 A1 min"] >= 0
         assert r["v(lambda)"] == 0 and r["U2 min v(Xi - lam Y^(p+1))"] >= 1
         assert r["v(lambda - lambda_origin)"] >= 1 and r["min v(Xi_pinned - Xi_origin)"] >= 1
-        ok1, ok2, wu = check_identity(p, N, sgn); print("   identity", ok1, "log(T/z) equivariant", ok2, "U~ min", wu)
+        ok1, ok2, wu = check_identity(p, N, sgn); print("   identity", ok1, "log(T/z) equivariant", ok2, "min over U~ and U~^-1", wu)
         assert ok1 and ok2 and wu >= 0
     print("Multivariable identity sum Gamma_e^{p^r} == <phi Y, Y> in characteristic p")
     for p, m, D in [(3, 8, 40), (3, 20, 40), (5, 12, 160), (7, 8, 400), (5, 24, 160), (3, 4, 40), (5, 6, 160), (3, 14, 40)]:

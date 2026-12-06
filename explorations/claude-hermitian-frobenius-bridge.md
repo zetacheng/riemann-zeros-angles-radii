@@ -4,11 +4,11 @@
 
 | Result | Status |
 |---|---|
-| B. θ_pinned = σ̂·√(℘ − e) = (σ̂(z)/z)·(z/T(z))·Ũ(T(z)) with Ũ ∈ 1 + T𝒪[[T]] | Proved here (classical identities plus pinned facts); exact check to degree N for d = 7 |
-| B1. The pinned one-curve normal form transfers to the untranslated σ̂/z with the same ϖ and Ξ | Proved here, given the pinned `exists_exponent_tsum` |
-| B2. Translation does not change the flat exponent mod p | Proved here (Lemma L) |
+| B. θ_pinned = σ̂·√(℘ − e) (any `CMLattice`); = (σ̂(z)/z)·(z/T(z))·Ũ(T(z)) with Ũ ∈ 1 + T𝒪[[T]] (odd inert p, pinned hypotheses) | Proved here (classical identities plus pinned facts); exact check to degree N for d = 7 |
+| B1. The pinned one-curve normal form transfers to the untranslated σ̂/z with the same ϖ and Ξ (odd inert p) | Proved here, given the pinned `exists_exponent_tsum` |
+| B2. The flat coefficients of the two normalized logarithms agree mod p (odd inert p; no uniqueness of the exponent decomposition claimed) | Proved here (Lemma L) |
 | G. Σ_{e odd, r} Γ_e^{p^r} = ⟨φ𝐘, 𝐘⟩ with 𝐘 − φ²𝐘 = z, in characteristic p | Proved here; exact checks |
-| P. Higher partner rows of one tooth: same relative gap ε, normalized residue rank one, determinant gap ≥ (k−1)ε | **Written argument** in the Round 141 framework; not formalized, no numerical test |
+| P. Higher partner rows of one tooth: same relative gap ε, normalized residue rank one, determinant **lower bound** with gap ≥ (k−1)ε | **Written argument** in the Round 141 framework, under the orbit condition; not formalized, no numerical test; nonvanishing and full rank **not** proved |
 
 ## 1. The pinned objects
 
@@ -34,6 +34,14 @@
 Everything below lives in ℚ(√7), and p = 3, 5, 13 are inert in ℚ(√−7). At p = 3 both 3-adic embeddings of √7 are checked.
 
 ## 2. Translation by the 2-torsion point
+
+**Scope of this section.** Proposition B is a complex-analytic identity valid for any `CMLattice`. The integrality statements need more: B (the Ũ form), B1, Lemma L and B2 are stated only under the pinned hypotheses, namely:
+- d ≡ 7 mod 8 prime;
+- p an odd prime that is **inert** in ℚ(√−d), so q = p² and ρ_p = 1/(p²−1);
+- the fixed embedding ι_p;
+- the pinned lattice normalization.
+
+Odd p is needed for √V and for 0 < p+1 < q−1. The ramified prime p = d and split primes are not covered.
 
 **Proposition B.** θ_pinned(z)² = σ̂(z)²·(℘(z) − e). Equivalently, with F(z) = z²(℘(z) − e),
 
@@ -68,7 +76,9 @@ So the untranslated CM theta has the same integral normal form, with the same ϖ
    - Since m ≡ 1 − k mod p, v_p(m) ≥ 1 forces k ≥ 1.
    - Since m ≡ p+1−k mod p², v_p(m) ≥ 2 forces k ≥ p+1. Moreover p^{v_p(m)} ≤ m < (k+1)p² gives v_p(m) < 2 + log_p(k+1) ≤ k for k ≥ 4. ∎
 
-**Corollary B2.** On every flat degree n, the difference Ξ_pinned,n − Ξ_origin,n is ≡ 0 mod p.
+**Corollary B2.** Compare the normalized logarithms g_pinned = −log θ_pinned and g_origin = −log(σ̂(z)/z), and put Ξ_•,n = −p·g_•,n·ϖ^{n−p−1} on each flat degree n ≡ p+1 mod (q−1). Then Ξ_pinned,n − Ξ_origin,n ≡ 0 mod p for every flat n.
+
+This compares two specific coefficient sequences. It does not assert that the decomposition "integral series × exponential" is unique. Such a decomposition is determined only up to moving π_p-divisible or integral pieces between the factors; compare the pinned `HasNormalForm.of_dvd_sub`.
 - The term log(T/z) has only degrees ≡ 0 mod q−1. These are never flat, since 0 < p+1 < q−1.
 - The Ũ-term contributes p·[zⁿ]log Ũ(ϖY)/ϖ^{p+1}, which has valuation ≥ 1 by Lemma L.
 
@@ -82,6 +92,8 @@ Complex-analytic reading: |z+t|² − |z|² is real-linear in z, and the pinned 
 | 13 | 184 | −1 | (only n = q in range) | ≥ 1/84 | unit | ✓ | exact | integral | ✓ | ✓ |
 | 3 (√7 ≡ +) | 40 | −1 | ✓ | ≥ 1/4 | unit | ✓ | exact | integral | ✓ | ✓ |
 | 3 (√7 ≡ −) | 40 | −1 | ✓ | ≥ 1/4 | unit | ✓ | exact | integral | ✓ | ✓ |
+
+The Ũ column checks both Ũ and Ũ⁻¹ at radius 1/(q−1). An earlier version of the script computed only Ũ⁻¹ while labelling it Ũ; the integrality conclusion was unaffected.
 
 With the pinned equivariant parameter, the mismatch found for −x/Y in the earlier note disappears.
 
@@ -136,6 +148,15 @@ Fix τ and an odd e such that **π^jτ ≠ τ for 1 ≤ j ≤ e**. Put β_e = p^
   v(det) ≥ (ku + Σ_i v(κ_{e_i})) + (k−1)ε.
 
 The gap relative to the product of row minima therefore **accumulates linearly** in the number of partner rows.
+
+**What P does not prove.** P gives a valuation *lower bound* for every k×k determinant. It does not show:
+- that any such determinant is nonzero;
+- that the observation rows have full rank on the admitted module;
+- that the k−1 residual directions are independent beyond the residue level.
+
+Two further remarks:
+- **Counting constraints.** Residue rank one in a k-dimensional row space means the normalized rows satisfy **k−1** independent linear congruences b_i/b_i(f₀) − a/a(f₀) ≡ 0 mod I_ε. That is k−1 constraints, not one.
+- **Row operations over R.** κ_i need not lie in R = K_ι ∩ O, but ι(ℚ̄) ⊂ R is dense in ℂ_p. So one can pick κ′_i ∈ R with v(κ_i − κ′_i) ≥ v(κ_i) + ε. Then b_i − κ′_i·a still has valuation ≥ u + v(κ_i) + ε, and the reduction to [a; e₁; …] can be done by unimodular row operations over the valuation ring R. Conclusions about individual elementary divisors would additionally need full rank and are not claimed here.
 
 So the two alternatives that ChatGPT posed are both partly right, at different levels:
 - residually, all odd partners of one tooth are the same constraint (rank one);

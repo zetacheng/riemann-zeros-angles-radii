@@ -16,7 +16,11 @@ Let 𝒱 be the set of multi-indices over (place, matrix coordinate). This is th
 
   **[z^{μ−ν}] exp(c′C) = Σ_k (c′^k / k!)·(A^k)[μ, ν],**  hence  **𝒦 = D_row · exp(c′A)|_{rows × cols},**
 
-with D_row = diag(μ!·ϖ^{−|μ|}). Each entry of 𝒦 is a sum over **ordered walks** in the network, weighted by Π a_m·c′^k/k!. Different walks with the same endpoints add, and they can cancel.
+with D_row = diag(μ!·ϖ^{−|μ|}). This is the form for the **single-row (monomial) Schur models** tested here. For a general Schur weight, the Schur polynomials enter through the coefficient matrix P (rows: Schur entries (i′, i); columns: monomials μ), and
+
+  **𝒦 = P · D_row · exp(c′A)|**   (suitably restricted).
+
+In the monomial models P is the identity. Each entry of 𝒦 is a sum over **ordered walks** in the network, weighted by Π a_m·c′^k/k!. Different walks with the same endpoints add, and they can cancel. Together with determinant cancellations, this is the "arithmetic interference" that the shadow test below shows to be essential.
 
 The modulo-p skeleton of this network is the operator of Proposition G (PR #52): modulo p, C = ⟨φ𝐘, 𝐘⟩ with 𝐘 = (I − φ²)⁻¹z, so I − φ² is the characteristic-p "chain operator". The characteristic-zero lift A is **not** determined by it. For example, the characteristic-zero H^p contains mixed terms that vanish modulo p.
 
@@ -26,7 +30,7 @@ The modulo-p skeleton of this network is the operator of Proposition G (PR #52):
 
 Script: [`scripts/claude_prime_chain_test.py`](../scripts/claude_prime_chain_test.py), with exact arithmetic in ℚ(ϖ), ϖ^{p²−1} = −p, λ = ξ = 1, fixed seeds and asserts. Output: [`claude-prime-chain-test-output.txt`](claude-prime-chain-test-output.txt).
 
-**(2) Round 142 reproduced at the level of 𝒦.** Take the rank-one five-row model: places τ, gτ, g³τ with o large; rows 0, w, pw, v, p²w; C restricted to w, w^p, w^{p²}, v. The relative gain of 𝒦 is **exactly 4 + 7ε** for p = 3 (15/2) and p = 5 (37/4). So the Round 142 lower bound is precisely the elementary-divisor gain of the network matrix. This is consistent with my earlier finding that the bound 3 + rε in its elimination is attained.
+**(2) Round 142 reproduced at the level of 𝒦.** Take the rank-one five-row model: places τ, gτ, g³τ with o large; rows 0, w, pw, v, p²w; C restricted to w, w^p, w^{p²}, v. The relative gain of 𝒦 is **exactly 4 + 7ε** for p = 3 (15/2) and p = 5 (37/4). So the Round 142 lower bound is precisely the elementary-divisor gain of this network matrix. This is consistent with my earlier finding that the bound 3 + rε in its elimination is attained. It is a statement about 𝒦 only. It does **not** show that the determinant gap of the actual admitted theta module attains 4 + 7ε; that gap is known only to lie in [4+7ε, 14].
 
 **(3) A valuation-weighted graph is insufficient.** Replace every nonzero entry of 𝒦 by an element of the **same valuation**, either with coefficient 1 or with a random p-adic unit coefficient (the "valuation shadow"):
 
@@ -40,7 +44,7 @@ Script: [`scripts/claude_prime_chain_test.py`](../scripts/claude_prime_chain_tes
 | R142 p=3 (5×11) | 15ε | **16ε** | — |
 | R142 p=5 (5×27) | 37/3 ε | **46/3 ε** | — |
 
-**Minimal counterexample found:** the Round 142 five-row model at p = 3, a 5×11 matrix. The coefficient-1 shadow claims 16ε, more than the true 15ε. So valuations alone can **overestimate** the divisibility, which is the unsafe direction. In the Hom models the shadow underestimates, and with random units the result depends on the seed. Either way, elementary divisors depend on coefficient residues, not on valuations alone.
+**Smallest counterexample among the tested models:** the Round 142 five-row model at p = 3, a 5×11 matrix. Smaller models were not searched exhaustively. The coefficient-1 shadow claims 16ε, more than the true 15ε. So valuations alone can **overestimate** the divisibility, which is the unsafe direction. In the Hom models the shadow underestimates, and with random units the result depends on the seed. Either way, elementary divisors depend on coefficient residues, not on valuations alone.
 
 **(4) Characteristic p versus characteristic 0.** In the only case where they differ (Hom p = 3, k = 3, where H^p enters), replacing the characteristic-zero H^p by the Frobenius-additive Σ x_b^{p²}y_b^p leaves the gain at 32ε. One case; no general claim.
 
@@ -54,12 +58,13 @@ Script: [`scripts/claude_prime_chain_test.py`](../scripts/claude_prime_chain_tes
 | R142 p=3 | 8ε–21ε | 15ε or 16ε | 15ε |
 | R142 p=5 | 9ε–52/3 ε | 37/3 or 40/3 ε | 37/3 ε |
 
-So the Hom models are determined by each coefficient **modulo p** (relative to its valuation). The Round 142 model needs coefficients **modulo p²**. This matches the cancellation in Round 142's elimination: two integer products agree mod p and their difference has valuation exactly 1. Insufficient precision can raise the apparent gain as well as lower it.
+**Numerically**, the Hom models are stable once each coefficient is fixed **modulo p** relative to its valuation, and the Round 142 model once it is fixed **modulo p²**. This is evidence from fixed-seed perturbations, not a general precision theorem. This matches the cancellation in Round 142's elimination: two integer products agree mod p and their difference has valuation exactly 1. Insufficient precision can raise the apparent gain as well as lower it.
 
 ## 3. Conclusion and the refined model
 
 - **Supported:** the network formulation 𝒦 = D_row·exp(c′A)| is exact. It carries the full multidegree, place and coordinate, and it reproduces the Round 142 bound and the PR #56 gains.
-- **Falsified:** "edges weighted by valuation determine the elementary divisors". Minimal counterexample: R142, p = 3, 5×11.
+- **Falsified:** "edges weighted by valuation determine the elementary divisors". Smallest counterexample among the tested models: R142, p = 3, 5×11. Both an overestimate (R142) and underestimates (Hom) occur.
+- **Relation to absolute precision.** If 𝒦̃ = 𝒦 + E with every entry of E of valuation ≥ h, then 𝒦̃ ≡ 𝒦 mod I_h. Their Smith forms over 𝒪/I_h agree, so min(s_i, h) is unchanged for all i. Thus layered ranks and costs below a threshold h depend only on 𝒦 modulo I_h (ChatGPT's T3 formulation). The perturbations in §2(5) are **relative** (entrywise factors 1 + p^r·δ), so they are a different, entry-dependent precision.
 - **Refined hypothesis (to test):** label each edge by its coefficient in 𝒪/p^{r₀} relative to its valuation, i.e. a truncated initial form. Then the elementary divisors are determined by the network with these labels, where r₀ is a stability precision: 1 for the single-row Hom models, 2 for the Round 142 model. A useful theorem would bound r₀ from the graph, e.g. by the maximal number of walks that must cancel, and derive layered ranks by layer-by-layer elimination along the coupling count, as in Round 142's triangular elimination, without forming 𝒦.
 
 ## Limits

@@ -82,7 +82,11 @@ Divide the w-rows by \(L_n=(pn)!\,n!\,\varpi^{-(p+1)n}E_n\) and the v-row by \(L
 Z_n=a+\sum_{r=1}^n H_{n,r}W_r,\quad H_{n,r}=E_{n-r}/E_n,\qquad
 Z_v=a+C_v^{-1}W_v .
 \]
-Legendre's identity gives \(v_p(L_n)=v_p(n!)\) for \(n=1,p,p^2\), and \(v_p(L_v)=p^2\). Explicitly the w-row valuation is
-\(v_p((pn)!)-(p+1)n/(p^2-1)-n\epsilon=v_p(n!)\).
-The v-row has \(v_p(v_*!)=p^2+p+1\) in either case, since \((p^3+1)!\) differs from \((p^3)!\) by a unit. It gives \((p^2+p+1)-(p^3+1)/(p^2-1)-\epsilon=p^2\).
-In particular the four absolute projection costs above \(u\) are \(0,1,p^2,p+1\) in the displayed order. [Elimination and rank](round142-independent-divisibility-rank.md)
+For the three \(w\)-rows \(n\in\{1,p,p^2\}\), the checked value \(v_p(E_n)=-n\epsilon-v_p(n!)\) cancels the \(v_p(n!)\) contributed by the second variable's factorial. Thus
+\[
+v_p(L_n)=v_p((pn)!)-(p+1)n/(p^2-1)-n\epsilon
+        =v_p((pn)!)-n=v_p(n!).
+\]
+The middle equality uses \(1/(p-1)+\epsilon=1\). The factorial identity \(v_p((pn)!)=n+v_p(n!)\) holds for every integer \(n\ge0\), since the multiples of \(p\) among \(1,\ldots,pn\) are exactly \(p,2p,\ldots,np\). Its use for the actual leading scales above is at \(n=1,p,p^2\).
+
+For the \(v\)-row, both \(v_p((p^3)!)\) and \(v_p((p^3+1)!)\) equal \(p^2+p+1\) by the same factorial identity and \(p\nmid p^3+1\). This covers distinct places and the self-partner respectively. Hence \(v_p(L_v)=(p^2+p+1)-(p^3+1)/(p^2-1)-\epsilon=p^2\). The four absolute projection costs above \(u\) are \(0,1,p^2,p+1\) in the displayed order. [Elimination and rank](round142-independent-divisibility-rank.md)

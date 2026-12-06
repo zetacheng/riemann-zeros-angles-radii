@@ -1,6 +1,6 @@
 # Round 142 · Verification
 
-Authorized starting main is fd197e1ec996f213c9fb9efb9f802e20ce3bb519. GitHub confirmed PR #49 merged at 722f13d9b9ad5118a99a782464b5b3426d35a9a0, PR #50 at 196af74084fdef750ed9fec25ff3c0882fa92d20, and PR #51 at the starting main. The work is on a dedicated worktree and branch. Claude's separate open PR #52 is outside this branch, and its contribution number 592 is reserved.
+Authorized starting main is fd197e1ec996f213c9fb9efb9f802e20ce3bb519. GitHub confirmed PR #49 merged at 722f13d9b9ad5118a99a782464b5b3426d35a9a0, PR #50 at 196af74084fdef750ed9fec25ff3c0882fa92d20, and PR #51 at the starting main. The work is on a dedicated worktree and branch. Claude's separate PR #52 was outside this branch at the starting baseline. It has since merged with contribution 592, which is reserved here.
 
 ## Research build and regressions
 
@@ -35,3 +35,13 @@ SHA-256 comparison of all tracked blobs under paper/, notes/, validation/ and da
 - All 72 isolated regressions passed at 1d7e28d1158a76651590eba930fc80710cd9379a. The only later script change adds the short-order coordinate-cap tests to the Round 142 script. The complete updated script passed again separately at f4790a20a07bdca7399d155f3efac4820a8ac0cc. It reported all 12 additional coordinate-cap tests and the same certified local settings and bounds.
 - The authorized v50 SHA for the protected comparison is 97dbb26645e1efc9b0e21d93f0eafce30d9b5e22. No protected path or digest changed. The pinned inputs still match the accepted upstream cold run.
 - GitHub Lean CI passed at the mathematical head f4790a20a07bdca7399d155f3efac4820a8ac0cc. Later edits record evidence and research-map status. [Mathematical-head CI](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47662968585/job/146124462177) · [PR checks](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/53/checks)
+
+## Final Tier 2 review revisions
+
+The review parent is f17ee255ba83dbc8fef785e930ebdaaf83442c32. Claude's independent PASS, review document, verification script and contribution 594 remain intact. Entry 595 was checked against the open PR #54 and reserved. The revision is recorded as 596 without modifying that PR or incorporating its branch. [ChatGPT Conditional PASS](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/53#pullrequestreview-6211527851) · [Claude PASS](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/53#pullrequestreview-6211595443)
+
+- [Filtered rank](round142-independent-divisibility-rank.md#what-the-filtration-detects) now distinguishes the actual annihilator from the span of the known covectors and states the completeness hypothesis needed to identify them.
+- [Decision A](round142-multirow-determinant.md#decision-a-on-the-stated-local-domain) covers the five rows attached to one selected tooth and its partners. Cross-tooth independence remains open. The [coefficient estimates](round142-independent-divisibility-rank.md#eliminate-shared-remainders-in-order) distinguish symbolic sharpness from attainment on the actual image.
+- [Factorial and scale verification](round142-higher-partner-structure.md#isolated-supports-and-the-four-observations) proves the factorial identity for all nonnegative integers and specializes the leading-scale calculation to \(n=1,p,p^2\). The [colength note](round142-colength-interface.md) retains the absolute projection baselines and distinguishes them from the relative determinant gain.
+
+The clean research build and complete audit were rerun in a new detached worktree at f17ee25 using the commands above. The isolated regression rerun added scripts/claude_review_round142_check.py to the previous list. All Lean, script and workflow inputs are unchanged from this review parent. SHA-256 comparisons matched all 75 protected files across the reviewed and revised heads, authorized starting main, current main 64fe567a836d348646ea0d8f55bc384aff48994f, and v50. The independent review file and script also match f17ee25 byte for byte. The upstream source, pin and workflow inputs still match the accepted cold verification recorded above.

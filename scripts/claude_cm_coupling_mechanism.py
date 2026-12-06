@@ -8,6 +8,10 @@ For a prime p, q = p^2 for inert p.  We test, using exact rationals only:
  A4  same coefficient lambda at p+1 and p(p+1):  p^2 g_{p(p+1)} == p g_{p+1} * (p t_q)  mod p,
      where t_q is the z^{p^2} coefficient of the formal parameter T(z) = -x/Y.
 Here g_flat is the part of g in degrees n == p+1 (mod q-1).
+ A5  coefficientwise: with varpi^(q-1) = 1/t_q, Xi_n == lambda * [z^n]Y^(p+1) mod p on every flat degree.
+Controls C1-C3: no exponential removed, non-CM e2* for d = 7, split primes.
+All checks are finite truncations (degrees n <= N); they are evidence, not proofs.
+e2* = 0 for d = 1, 3 (unit symmetry); e2* = 1 for d = 7 (CM-isogeny proof in the exploration note).
 """
 from fractions import Fraction as Fr
 import sys
@@ -98,6 +102,55 @@ def run(d, p, N):
     return A1, A2u, A2, surv, A3, A4
 
 
+
+def formal_param(c, M):
+    """Coefficients t_n of T(z) = -2 wp(z)/wp'(z) = -x/Y, for n <= M."""
+    wp = {-2: Fr(1)}; wp.update({2*k - 2: c[k] for k in range(2, M//2 + 3) if k in c})
+    P = [Fr(0)]*(M + 2); D = [Fr(0)]*(M + 2)
+    for e, v in wp.items():
+        if 0 <= e + 2 <= M + 1:
+            P[e + 2] += v; D[e + 2] += -Fr(e, 2)*v
+    inv = [Fr(0)]*(M + 2); inv[0] = 1/D[0]
+    for n in range(1, M + 2):
+        inv[n] = -sum(D[k]*inv[n - k] for k in range(1, n + 1))/D[0]
+    U = mul(P, inv, M + 1)
+    return [Fr(0)] + U[:M]          # t_n = U[n-1]
+
+
+def coefficientwise(d, p, N):
+    """A5: with varpi^(q-1) := 1/t_q (a valid choice of radius), check coefficient by coefficient
+    (i)  in the mu_(q-1)-equivariant degrees n == 1 mod q-1, T(varpi z)/varpi == sum_j z^(q^j) mod p;
+         the remaining degrees of the naive parameter -x/Y are only reported (they need not vanish mod p,
+         since -x/Y is not the equivariant parameter of the pinned source)
+    (ii) Xi_n = -p g_n varpi^(n-p-1) == lambda * [n = (p^e+1)p^r, e odd]  mod p  on all flat degrees,
+         lambda = -p g_{p+1}.  Returns the minimal valuation of the differences (must be >= 1)."""
+    a, b, e2 = CURVES[d]
+    q = p*p
+    c = wp_coeffs(-4*a, -4*b, N//2 + 3)
+    t = formal_param(c, N)
+    tq = t[q]; w = 1/tq                      # varpi^(q-1)
+    vq = Fr(1, q - 1)
+    worst_eq = None; worst_ne = None
+    for n in range(2, N + 1):
+        if (n - 1) % (q - 1) == 0:          # mu_(q-1)-equivariant degrees: exact comparison
+            v = vp(t[n]*w**((n - 1)//(q - 1)) - (1 if n in {q**j for j in range(4)} else 0), p)
+            worst_eq = v if worst_eq is None else min(worst_eq, v)
+        elif t[n]:                           # non-equivariant degrees of the naive parameter -x/Y
+            v = vp(t[n], p) + (n - 1)*vq
+            worst_ne = v if worst_ne is None else min(worst_ne, v)
+    g = [Fr(0)]*(N + 1); g[2] += e2/2
+    for k in range(2, N//2 + 3):
+        if 2*k <= N:
+            g[2*k] += c[k]/(2*k*(2*k - 1))
+    lam = -p*g[p + 1]
+    herm = {(p**e + 1)*p**r for e in range(1, 8, 2) for r in range(6)}
+    worst_X = None
+    for n in range(p + 1, N + 1, q - 1):
+        Xi = -p*g[n]*w**((n - p - 1)//(q - 1))
+        v = vp(Xi - (lam if n in herm else 0), p)
+        worst_X = v if worst_X is None else min(worst_X, v)
+    return worst_eq, worst_X, vp(lam, p), worst_ne
+
 def theta_over_z(d, N, e2=None):
     a, b, e2d = CURVES[d]
     e2 = e2d if e2 is None else e2
@@ -126,6 +179,11 @@ if __name__ == "__main__":
         pred = sorted(n for n in {p**(2*j + 1) + p**(2*k) for j in range(4) for k in range(4)} if n <= N)
         print(d, p, N, A1, lu, A2, surv, A3, A4, flush=True)
         assert A1 == 0 and lu == 0 and A2 == 0 and A3 and surv == pred and A4 == (-1, True)
+    print("A5 coefficientwise: min v(Y_eq - sum z^(q^j)), min v(Xi - lambda*Y^(p+1)), v(lambda), min v(non-equivariant)")
+    for d, p, N in [(1, 3, 40), (1, 7, 58), (1, 11, 134), (3, 5, 152), (3, 11, 134),
+                    (7, 3, 40), (7, 5, 32), (7, 13, 184)]:
+        r = coefficientwise(d, p, N); print(d, p, N, r, flush=True)
+        assert r[0] >= 1 and r[1] >= 1 and r[2] == 0 and r[3] > 0
     print("C1 inert theta/z without the Hermitian exponential (expect < 0)")
     for d, p in [(1, 3), (3, 5), (7, 5)]:
         N = p*(p + 1) + 2; g, th = theta_over_z(d, N)

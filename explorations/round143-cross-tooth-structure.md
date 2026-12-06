@@ -40,3 +40,13 @@ After canceling \(a\), then \(W_{i,1}\) in every first-Frobenius row via its own
  (u+2\epsilon)^{[M]},\quad (u+2+2\epsilon)^{[N]}.
 \]
 Here brackets denote multiplicity. In raw units the multipliers are integral, for example the constant multiplier for \(d_i\) has valuation \(1\) and its first-row multiplier \(DH_1/(LH)\) has valuation \(2\). The mixed elimination multipliers are units. These are unitriangular operations over \(O_{\mathbf C_p}\). They can be approximated by unitriangular operations over \(R\) to precision above the largest displayed threshold after division by \(a_*\), using the density of the embedded algebraic numbers as in Round 142. The original raw projection baselines, attained simultaneously at \(f_*\), are \(u\) for the constant, first and mixed rows, and \(u+1\) for every first-Frobenius row. This follows from the strict valuations of the uneliminated errors after dividing by the leading scalars. [Actual independence](round143-cross-tooth-independence.md)
+
+## Pinned local examples and exact controls
+
+| \(d,s,p\) | \(q_1\) | Reduced order | Full order | Full orbits | Same-orbit eligible pair | Distinct-orbit pair |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| \(230999,1,13\) | 8981280 | 20 | 9720 | 192 | \(1,8979083\) | \(1,13\) |
+| \(230999,1,479\) | 8981280 | 15 | 1215 | 1536 | \(1,6854401\) | \(1,13\) |
+| \(46199,0,10559\) | 4490640 | 3 | 243 | 3840 | \(1,3603601\) | \(1,13\) |
+
+The script checks primality, the pinned discriminant congruence, inertness, \(p\nmid dq_1\), full orbit data and the induced pair test. For each eligible pair take \(N=2,M=1\), giving six actual rows with normalized residue rank one. For the first and mixed rows together, four rows have baseline \(u\), and three local directions are lost relative to their scalar projection box before the first threshold \(u+\epsilon\). The pairs in different orbits and in the same orbit both enjoy this conclusion. The first line is a noncollision control; the other two are local collision candidates. The exact arithmetic controls retain the full characteristic-zero finite-cap exponential with its ordinary powers and factorials before checking the isolation formulas. They use synthetic coefficients on small cycles to test the formulas. No actual translated theta coefficients or numerical value of \(u\) were computed. [Exact script](../scripts/round143_cross_tooth.py)

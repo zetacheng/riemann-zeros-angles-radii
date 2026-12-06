@@ -23,7 +23,7 @@ Take \(\eta\) principal at all places above \(p\), and write \(\ell_i=\chi_i(\et
 \[
 L_i(Y):=\overline{\ell_i/p}=-Y_{gi},
 \]
-where \(Y_\tau\) is the residue of \(\log(\Phi_\tau(\eta))/p\). The inverse \(p\)-power in the first exponent contributes zero to this derivative, and the partner exponent is one. Weak approximation realizes each permitted tuple \(Y\) by an actual rational norm-one \(\eta\). In a paired factor choose the local unit \(\exp(pY)\) at one representative, with the inverse at its conjugate. In a self factor lift the trace-zero residue via \((1-F^h)/2\), where \(F\) is absolute Frobenius and \(h=\operatorname{ord}_{q_1}(p^2)\). Use the local Hilbert 90 preimages to approximate in the global field exactly as in Round 141, to precision \(>1\) for the coefficient of \(p\). This keeps every component principal and preserves \(L_i\).
+where \(Y_\tau\) is the residue of \(\log(\Phi_\tau(\eta))/p\). The inverse \(p\)-power in the first exponent contributes zero to this derivative, and the partner exponent is one. Weak approximation realizes each permitted tuple \(Y\) by an actual rational norm-one \(\eta\). In a paired factor choose the local unit \(\exp(pY)\) at one representative, with the inverse at its conjugate. In a self factor lift the trace-zero residue via \((1-F^h)/2\), where \(F\) is absolute Frobenius and \(h=\operatorname{ord}_{q_1}(p^2)\). Use the local Hilbert 90 preimages to approximate in the global field exactly as in Round 141, so the local units agree modulo \(p^2\). This keeps every component principal and preserves \(L_i\).
 
 Over \(k=R/\mathfrak m_R\), the evaluation vectors \((L_i(Y))_i\) span \(k^N\). The evaluation vectors
 \[

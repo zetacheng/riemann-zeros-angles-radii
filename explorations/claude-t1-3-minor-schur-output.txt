@@ -1,0 +1,14 @@
+Schur rows, uniform over all input indices (p = 3):
+  tau Sym^3det^0 | gtau Sym^1det^0: rows=8 cols=82 rank=8 gain=0 eps  valuation-shadow=0 eps
+  tau Sym^1det^1 | gtau Sym^1det^0: rows=4 cols=32 rank=4 gain=0 eps  valuation-shadow=0 eps
+  tau Sym^6det^0 | gtau Sym^2det^0: rows=21 cols=1003 rank=21 gain=7 eps  valuation-shadow=7 eps
+  tau Sym^4det^1 | gtau Sym^2det^0: rows=15 cols=688 rank=15 gain=4 eps  valuation-shadow=4 eps
+  tau Sym^2det^2 | gtau Sym^2det^0: rows=9 cols=361 rank=9 gain=0 eps  valuation-shadow=0 eps
+  tau Sym^0det^3 | gtau Sym^2det^0: rows=3 cols=56 rank=3 gain=0 eps  valuation-shadow=0 eps
+  tau Sym^6det^0 | gtau Sym^0det^1: rows=7 cols=248 rank=7 gain=0 eps  valuation-shadow=0 eps
+  tau Sym^2det^2 | gtau Sym^0det^1: rows=3 cols=76 rank=3 gain=0 eps  valuation-shadow=0 eps
+  tau Sym^0det^3 | gtau Sym^0det^1: rows=1 cols=13 rank=1 gain=0 eps  valuation-shadow=0 eps
+Controls (p = 3): monomial rows with one input; binomial normalizations; single fixed input index
+  Sym^3det^0|Sym^1det^0: monomial rows (80, 81, 80, Fraction(3, 1)); colnorm (8, 82, 8, Fraction(0, 1)); rownorm (8, 82, 8, Fraction(0, 1)); fixed-input gains ['1', '0', '0', '0', '0', '0', '0', '1']
+  Sym^1det^1|Sym^1det^0: colnorm (4, 32, 4, Fraction(0, 1)); rownorm (4, 32, 4, Fraction(0, 1)); fixed-input gains ['0', '0', '0', '0']
+All checks passed.

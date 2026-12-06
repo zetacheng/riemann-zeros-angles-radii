@@ -86,4 +86,4 @@ The Round 141 weighted normal form gives ideal-valued remainder coefficients for
 
 ## Round 143 local multi-tooth interface
 
-The accepted ideal-valued normal form and rational Weil eigenrelations give simultaneous actual witnesses across distinct teeth, with the first and eligible mixed rows at their common raw baseline \(u\). The rank bounds and cost curves compare against the local projection box. A transfer through the weighted Schur rows of the composite lift or an identification with the original Hecke cost requires further work. [Exact local inputs](round143-colength-interface.md)
+The accepted ideal-valued normal form and rational Weil eigenrelations give simultaneous actual witnesses across distinct teeth, with the first and mixed rows at their common raw baseline \(u\). The rank bounds and cost curves compare against the local projection box. A transfer through the weighted Schur rows of the composite lift or an identification with the original Hecke cost requires further work. [Exact local inputs](round143-colength-interface.md)

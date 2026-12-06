@@ -76,7 +76,7 @@ def full_exponential(p, perm, cap):
 
 
 def exponential_controls():
-    first_checks = mixed_checks = exclusion_checks = 0
+    first_checks = mixed_checks = overlap_checks = 0
     c0, c1 = Fraction(2, 7), Fraction(3, 7)
     for p in (3, 5, 7):
         # A triangle, two triangles, and a cycle with eligible pairs.
@@ -95,19 +95,16 @@ def exponential_controls():
             for i, j in combinations(range(len(perm)), 2):
                 w, v = (monomial(p, perm, k, 1) for k in (i, j))
                 cap = tuple(s+t for s, t in zip(w, v))
-                vertices = {i, j, perm[i], perm[j]}
-                allowed = len(vertices) == 4 and {k for k in vertices if perm[k] in vertices} == {i, j}
                 full = full_exponential(p, perm, cap)
-                if allowed:
-                    expected = {(0,)*len(perm): Fraction(1), w: c0, v: c0, cap: c0*c0}
-                    assert full == expected
-                    mixed_checks += 1
-                else:
-                    # An overlapping pair is not admitted by the isolated-pair test.
-                    assert len(vertices) < 4 or any(perm[k] in vertices for k in vertices - {i, j})
-                    exclusion_checks += 1
-    print(f"{first_checks} single-edge exponential controls, {mixed_checks} mixed controls, "
-          f"{exclusion_checks} excluded pair configurations")
+                expected = {(0,)*len(perm): Fraction(1), w: c0, v: c0, cap: c0*c0}
+                assert full == expected
+                assert sum(vp_factorial(k, p) for k in cap) == 2
+                if perm[i] == j or perm[j] == i:
+                    assert factorial(p+1) == (p+1)*factorial(p)
+                    overlap_checks += 1
+                mixed_checks += 1
+    print(f"{first_checks} single-edge exponential controls, {mixed_checks} mixed controls "
+          f"including {overlap_checks} with shared vertices")
 
 
 def vector_rank(columns, p):
@@ -167,10 +164,15 @@ def local_profiles():
         assert o == (h if h % 2 == 1 and g in orbit(p*p, q) else 2*h)
         outside = next(i for i in range(1,q) if gcd(i,q)==1 and i not in cycle)
         same = pow(g,3,q)
-        for i, j in ((1,same),(1,outside)):
-            vertices = {i, j, g*i % q, g*j % q}
-            assert len(vertices) == 4
-            assert {a for a in vertices if g*a % q in vertices} == {i,j}
+        for i, j in ((1,g),(1,same),(1,outside)):
+            cap = {}
+            for a in (i,j):
+                cap[a] = cap.get(a,0) + p
+                b = g*a % q
+                cap[b] = cap.get(b,0) + 1
+            assert {a for a, t in cap.items() if t >= p} == {i,j}
+            assert all(t < 2*p for t in cap.values())
+            assert sum(vp_factorial(t,p) for t in cap.values()) == 2
         assert vp_factorial(p*p,p)-p==1
         # The tower modulus has exactly these prime factors in the selected cases.
         factors = [2,3,5,7,11]
@@ -182,7 +184,7 @@ def local_profiles():
                 leftover //= ell
         assert leftover == 1 and phi % o == 0
         print(f"d={d} s={s} p={p} q1={q} o0={o0} o={o} orbits={phi//o} "
-              f"mixed-teeth capacity={phi//o*(o//3)} same pair=(1,{same}) "
+              f"mixed-teeth capacity={phi} same pair=(1,{same}) "
               f"distinct pair=(1,{outside})")
 
 

@@ -13,7 +13,7 @@ One exact full-rank witness has raw elementary valuations
 \[
 u,\quad (u+1)^{[N]},\quad (u+2)^{[M]},\quad (u+4)^{[N]} .
 \]
-In this order the weights are sorted. Both statements allow all first and first-Frobenius rows from the same full orbit or from distinct orbits. The optional mixed rows use the specified pair test. [Absolute threshold bounds](round143-effective-cost.md)
+In this order the weights are sorted. Both statements allow all first and first-Frobenius rows from the same full orbit or from distinct orbits. The optional mixed rows allow every unordered pair of distinct selected teeth, including adjacent starts. [Absolute threshold bounds](round143-effective-cost.md)
 
 ## Simultaneous first and second character differences
 

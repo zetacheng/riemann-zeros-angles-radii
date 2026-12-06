@@ -4,7 +4,7 @@
 
 Use the positive rank-one level-one module \(L_1=\operatorname{standardData}(V,1)\) and its pinned jet scale \(J=P.\operatorname{jetScale}(s)\). Let \(R=\iota(\mathbb C)\cap O_{\mathbf C_p}\), with \(v(p)=1\), and take odd inert \(p\nmid dq_1\) and \(o=\operatorname{ord}_{q_1}(-p)>2\). The teeth are \(G=(\mathbb Z/q_1)^\times\), and \(g=-p\) acts by translation on \(G\). Reduced noncollision for the empty removed set is the subdomain where \(o_0=\operatorname{ord}_{q_0}(-p)\) is even. The arguments also allow reduced odd order. A local reduced collision candidate supplies no complete global Data or IsExceptional witness. [Accepted Round 142 extraction](round142-higher-partner-structure.md) · [Reduced collision criterion](prime-gearbox-collision-gear.md)
 
-Choose a finite nonempty set \(S\subseteq G\) of \(N\) distinct starting teeth. Set \(w_i=z_i^p z_{gi}\), and use the same letters for the corresponding exponent vector when indexing coefficients. Observe the constant \(a\), the factorial-weighted raw rows \(b_i\) at \(w_i\) and \(d_i\) at \(pw_i\). A mixed observation \(m_{ij}\) at \(w_i+w_j\) is allowed for a pair \(\{i,j\}\) whose four vertices are distinct and induce just the two directed edges \(i\to gi\) and \(j\to gj\) in the permutation graph of \(g\). Choose any set \(\mathcal P\) of \(M\) such pairs. Distinct full orbits automatically satisfy this pair test. Within an orbit both circular separations must be at least three. Adjacency is allowed for the unmixed observations, since each coefficient is extracted on its own support. The two members of a pair of full orbits may belong to different local torus factors, as described in the independence proof.
+Choose a finite nonempty set \(S\subseteq G\) of \(N\) distinct starting teeth. Set \(w_i=z_i^p z_{gi}\), and use the same letters for the corresponding exponent vector when indexing coefficients. Observe the constant \(a\), the factorial-weighted raw rows \(b_i\) at \(w_i\) and \(d_i\) at \(pw_i\). Choose any set \(\mathcal P\) of \(M\) unordered pairs of distinct elements of \(S\), and include \(m_{ij}\) at \(w_i+w_j\) for those pairs. The coefficient caps below allow shared vertices and cross edges between the two starts. In the unmixed observations each coefficient is extracted on its own support, so adjacency causes no joint extraction requirement. Starts in the same full orbit and in distinct orbits are both allowed.
 
 Write \(\rho=1/(p^2-1)\), \(\epsilon=1-1/(p-1)\), \(c=\varpi^{p+1}/p\), with \(v(\varpi)=\rho\). The actual fixed-scale jet \(F_f=\iota_*\operatorname{jetSeries}(J)f\) has the Round 141 ideal-valued normal form
 \[
@@ -28,11 +28,15 @@ The factorial valuations give \(v(L)=0,\ v(D)=1,\ v(H)=\epsilon,\ v(H_r)=1+r\eps
 \]
 In particular the only remainder shared by these two projections on the same edge is \(W_{i,1}\). These formulas account for the repeated first-partner powers and the additional \(C_1\) term.
 
-On the four-vertex support of an allowed pair \(\{i,j\}\), the only exponential terms inside the cap of \(w_i+w_j\) are those from \(C_0(w_i+w_j)\). Indeed \(p(p+1)>2(p+1)\), so the \(j\ge1\) terms of the exponent exceed the total degree, as do all \(e\ge3\) terms. The quadratic part of the exponential contributes \(C_0^2 w_i w_j\): the two orderings cancel the denominator \(2!\). As the supports are disjoint the factorial is \((p!)^2\), and the exact raw row is
+At the cap of \(w_i+w_j\), only the two starting vertices have exponents at least \(p\). Every other vertex has exponent at most one, so an unwanted first-partner edge must leave a vertex whose cap excludes it. The two starts each have exactly one outgoing edge, and their caps are at most \(p+1<2p\). Thus only \(w_i,w_j\) survive among the edges, and neither square fits. The terms of the exponent with \(j\ge1\) exceed \(2(p+1)\) because \(p>2\), as do all \(e\ge3\) terms. The quadratic exponential contributes \(C_0^2w_iw_j\) because the two orderings cancel \(2!\). Put
 \[
- m_{ij}/L^2=a+H(W_{i,1}+W_{j,1})+H^2 [w_i+w_j]U_f .
+L_{ij}=(w_i+w_j)!\,\varpi^{-2(p+1)} C_0^2 .
 \]
-The same \(W_{i,1}\) can occur in many mixed rows. Subtracting the two first rows and adding the constant cancels it once per mixed row, with a distinct mixed coordinate as pivot. No assertion is made for mixed rows across shared vertices or a cross edge, where other exponential terms or factorials can enter. The allowed-pair test is sufficient.
+For disjoint supports \(L_{ij}=L^2\). If one start is the partner of the other, there is a single shared vertex and the exponents are \(p,p+1,1\). Then \(L_{ij}=(p+1)L^2\), so \(v(L_{ij})=0\) in both cases. The raw row is
+\[
+ m_{ij}/L_{ij}=a+H(W_{i,1}+W_{j,1})+H^2 [w_i+w_j]U_f .
+\]
+The same \(W_{i,1}\) can occur in many mixed rows. Subtracting the two first rows with the indicated leading scales and adding the constant cancels both shared terms, with one distinct mixed coordinate as pivot. This argument uses the directed permutation and the bound on the caps. For three or more edges the same proof need not apply.
 
 After canceling \(a\), then \(W_{i,1}\) in every first-Frobenius row via its own first row, and canceling the two shared terms in each mixed row, the absolute lower bounds on the remaining rows are
 \[
@@ -43,10 +47,10 @@ Here brackets denote multiplicity. In raw units the multipliers are integral, fo
 
 ## Pinned local examples and exact controls
 
-| \(d,s,p\) | \(q_1\) | Reduced order | Full order | Full orbits | Same-orbit eligible pair | Distinct-orbit pair |
+| \(d,s,p\) | \(q_1\) | Reduced order | Full order | Full orbits | Same-orbit separated pair | Distinct-orbit pair |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
 | \(230999,1,13\) | 8981280 | 20 | 9720 | 192 | \(1,8979083\) | \(1,13\) |
 | \(230999,1,479\) | 8981280 | 15 | 1215 | 1536 | \(1,6854401\) | \(1,13\) |
 | \(46199,0,10559\) | 4490640 | 3 | 243 | 3840 | \(1,3603601\) | \(1,13\) |
 
-The script checks primality, the pinned discriminant congruence, inertness, \(p\nmid dq_1\), full orbit data and the induced pair test. For each eligible pair take \(N=2,M=1\), giving six actual rows with normalized residue rank one. For the first and mixed rows together, four rows have baseline \(u\), and three local directions are lost relative to their scalar projection box before the first threshold \(u+\epsilon\). The pairs in different orbits and in the same orbit both enjoy this conclusion. The first line is a noncollision control; the other two are local collision candidates. The exact arithmetic controls retain the full characteristic-zero finite-cap exponential with its ordinary powers and factorials before checking the isolation formulas. They use synthetic coefficients on small cycles to test the formulas. No actual translated theta coefficients or numerical value of \(u\) were computed. [Exact script](../scripts/round143_cross_tooth.py)
+The script checks primality, the pinned discriminant congruence, inertness, \(p\nmid dq_1\), full orbit data and the exact support cap for adjacent starts and for both displayed pairs. For each eligible pair take \(N=2,M=1\), giving six actual rows with normalized residue rank one. For the first and mixed rows together, four rows have baseline \(u\), and three local directions are lost relative to their scalar projection box before the first threshold \(u+\epsilon\). The pairs in different orbits and in the same orbit both enjoy this conclusion. The first line is a noncollision control; the other two are local collision candidates. The exact arithmetic controls retain the full characteristic-zero finite-cap exponential with its ordinary powers and factorials before checking the isolation formulas. They use synthetic coefficients on small cycles to test the formulas. No actual translated theta coefficients or numerical value of \(u\) were computed. [Exact script](../scripts/round143_cross_tooth.py)

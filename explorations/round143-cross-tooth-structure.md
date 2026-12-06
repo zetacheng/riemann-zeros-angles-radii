@@ -1,0 +1,42 @@
+# Round 143 · Cross-tooth coefficients and support
+
+## Actual domain
+
+Use the positive rank-one level-one module \(L_1=\operatorname{standardData}(V,1)\) and its pinned jet scale \(J=P.\operatorname{jetScale}(s)\). Let \(R=\iota(\mathbb C)\cap O_{\mathbf C_p}\), with \(v(p)=1\), and take odd inert \(p\nmid dq_1\) and \(o=\operatorname{ord}_{q_1}(-p)>2\). The teeth are \(G=(\mathbb Z/q_1)^\times\), and \(g=-p\) acts by translation on \(G\). Reduced noncollision for the empty removed set is the subdomain where \(o_0=\operatorname{ord}_{q_0}(-p)\) is even. The arguments also allow reduced odd order. A local reduced collision candidate supplies no complete global Data or IsExceptional witness. [Accepted Round 142 extraction](round142-higher-partner-structure.md) · [Reduced collision criterion](prime-gearbox-collision-gear.md)
+
+Choose a finite nonempty set \(S\subseteq G\) of \(N\) distinct starting teeth. Set \(w_i=z_i^p z_{gi}\), and use the same letters for the corresponding exponent vector when indexing coefficients. Observe the constant \(a\), the factorial-weighted raw rows \(b_i\) at \(w_i\) and \(d_i\) at \(pw_i\). A mixed observation \(m_{ij}\) at \(w_i+w_j\) is allowed for a pair \(\{i,j\}\) whose four vertices are distinct and induce just the two directed edges \(i\to gi\) and \(j\to gj\) in the permutation graph of \(g\). Choose any set \(\mathcal P\) of \(M\) such pairs. Distinct full orbits automatically satisfy this pair test. Within an orbit both circular separations must be at least three. Adjacency is allowed for the unmixed observations, since each coefficient is extracted on its own support. The two members of a pair of full orbits may belong to different local torus factors, as described in the independence proof.
+
+Write \(\rho=1/(p^2-1)\), \(\epsilon=1-1/(p-1)\), \(c=\varpi^{p+1}/p\), with \(v(\varpi)=\rho\). The actual fixed-scale jet \(F_f=\iota_*\operatorname{jetSeries}(J)f\) has the Round 141 ideal-valued normal form
+\[
+F_f(\varpi z)=U_f(z)\exp(Q),\qquad
+Q=c\sum_{e>0\ {\rm odd},\,j\ge0}l'_{ej}\Gamma_e^{p^j}.
+\]
+Each coefficient of \(U_f\) belongs to \(a_* O_{\mathbf C_p}\), where one actual signed Fourier generator \(f_*\) attains \(a_*=a(f_*)\ne0\) and \(u=v(a_*)\). All \(l'_{ej}=\xi^{(p^e+1)p^j}\lambda\) come from the same inert unit and the fixed period rescaling \(\xi=\iota(P.\operatorname{periodFactor}(s))\). In particular, the constants used below are uniform across inputs and teeth. The exponent is used in characteristic zero. [Ideal-valued normal form](round141-first-partner-strictness.md) · [Pinned common coefficients and scale](round142-higher-partner-structure.md#domain-and-normalization)
+
+## Exact extraction of low-baseline rows
+
+On the support of one \(w_i\), the coordinate caps for \(pw_i\) are \((p^2,p)\). The reverse edge of \(\Gamma_1\) requires \(o\mid2\), and no \(e\ge3\) term fits the total degree \(p(p+1)<p^3+1\). Loops of \(\Gamma_1\) are excluded by \(o>2\). Thus the restricted exponential is \(\exp(C_0 w_i+C_1 w_i^p)\) to the required cap, with \(C_j=c l'_{1j}\) and \(v(C_j)=-\epsilon\). Put \(E_r=[w^r]\exp(C_0w+C_1w^p)\) for \(0\le r\le p\). In particular \(E_r=C_0^r/r!\) for \(r<p\), and \(E_p=C_0^p/p!+C_1\), with unique minimum at the first term, since \(v(C_1)-v(C_0^p/p!)=(p-1)\epsilon+1>0\). Let
+\[
+L=(p!)\,\varpi^{-(p+1)}C_0,\quad
+D=(p^2)!\,p!\,\varpi^{-p(p+1)}E_p,\qquad
+H=1/C_0,\qquad H_r=E_{p-r}/E_p.
+\]
+The factorial valuations give \(v(L)=0,\ v(D)=1,\ v(H)=\epsilon,\ v(H_r)=1+r\epsilon\) for \(1\le r\le p\). For example \(v((pn)!)=n+v(n!)\) follows by listing its multiples of \(p\); applying this at \(n=1,p\) and undoing the radius gives the asserted leading scales. With \(W_{i,r}=[rw_i]U_f\), the exact rows are
+\[
+ b_i/L=a+H W_{i,1},\qquad
+ d_i/D=a+\sum_{r=1}^p H_r W_{i,r}.
+\]
+In particular the only remainder shared by these two projections on the same edge is \(W_{i,1}\). These formulas account for the repeated first-partner powers and the additional \(C_1\) term.
+
+On the four-vertex support of an allowed pair \(\{i,j\}\), the only exponential terms inside the cap of \(w_i+w_j\) are those from \(C_0(w_i+w_j)\). Indeed \(p(p+1)>2(p+1)\), so the \(j\ge1\) terms of the exponent exceed the total degree, as do all \(e\ge3\) terms. The quadratic part of the exponential contributes \(C_0^2 w_i w_j\): the two orderings cancel the denominator \(2!\). As the supports are disjoint the factorial is \((p!)^2\), and the exact raw row is
+\[
+ m_{ij}/L^2=a+H(W_{i,1}+W_{j,1})+H^2 [w_i+w_j]U_f .
+\]
+The same \(W_{i,1}\) can occur in many mixed rows. Subtracting the two first rows and adding the constant cancels it once per mixed row, with a distinct mixed coordinate as pivot. No assertion is made for mixed rows across shared vertices or a cross edge, where other exponential terms or factorials can enter. The allowed-pair test is sufficient.
+
+After canceling \(a\), then \(W_{i,1}\) in every first-Frobenius row via its own first row, and canceling the two shared terms in each mixed row, the absolute lower bounds on the remaining rows are
+\[
+ u,\quad (u+\epsilon)^{[N]},\quad
+ (u+2\epsilon)^{[M]},\quad (u+2+2\epsilon)^{[N]}.
+\]
+Here brackets denote multiplicity. In raw units the multipliers are integral, for example the constant multiplier for \(d_i\) has valuation \(1\) and its first-row multiplier \(DH_1/(LH)\) has valuation \(2\). The mixed elimination multipliers are units. These are unitriangular operations over \(O_{\mathbf C_p}\). They can be approximated by unitriangular operations over \(R\) to precision above the largest displayed threshold after division by \(a_*\), using the density of the embedded algebraic numbers as in Round 142. The original raw projection baselines, attained simultaneously at \(f_*\), are \(u\) for the constant, first and mixed rows, and \(u+1\) for every first-Frobenius row. This follows from the strict valuations of the uneliminated errors after dividing by the leading scalars. [Actual independence](round143-cross-tooth-independence.md)

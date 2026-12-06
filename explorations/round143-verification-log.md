@@ -29,3 +29,9 @@ The pinned source is 5b395ffb49b628e2f373f664a8160f4fbfb7e88c. The upstream chec
     git diff --check c90b753d19c5a7a1edd10a63f5a977d368fb0f3e..HEAD
 
 The protected comparison uses SHA-256 over all tracked blobs under paper/, notes/, validation/ and data/, against the starting main and v50 merge 97dbb26645e1efc9b0e21d93f0eafce30d9b5e22.
+
+## Completed checks
+
+- The full clean research build succeeded with 6,784 jobs. The axiom audit passed all 790 reports, including 768 with standard axioms and 22 axiom-free declarations. No sorryAx or unauthorized axioms were found. The four new declarations are generic, with no new pinned source theorem or admissibility axiom.
+- All 74 scripts in the isolated regression list passed. The separately run accepted PR #52 script also passed in the same checkout, making 75 total. No scripts changed after the detached regression commit.
+- All 75 SHA-256 digests matched both the authorized starting main and v50. The pinned upstream and workflow-input diffs are empty. GitHub Lean CI passed at 8fedd733c2a9c5a3e1baf697e905f25c731c458c. Later edits record the checks and clarify scope. [Verified CI run](https://github.com/zetacheng/riemann-zeros-angles-radii/actions/runs/47672285849/job/146153950108) · [Submitted PR checks](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/57/checks)

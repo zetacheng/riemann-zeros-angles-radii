@@ -12,7 +12,7 @@ For the full actual image, at a value \(t\) choose \(z_t\in R\) with \(v(z_t)=t\
 \#\{i:s_i^+\le t\}\le \dim_k V_t^{\rm raw}
 \le\#\{i:s_i^-\le t\}.
 \]
-In particular it is zero below \(u\), exactly one for \(u\le t<u+\epsilon\), and full for \(t\ge u+4\). At \(t\ge u+1\) it is at least \(1+N\), and at \(t\ge u+2\) it is at least \(1+N+M\). The remaining intervals are given by the displayed envelope, with no exact transition or endpoint claimed where it is not forced by both sides.
+In particular it is zero below \(u\), exactly one for \(u\le t<u+\epsilon\), and full for \(t\ge u+4\). At \(t\ge u+1\) it is at least \(1+N\), and at \(t\ge u+2\) it is at least \(1+N+M\). In particular the rank is exactly \(1+N\) for \(u+1\le t<u+2\epsilon\) when that interval is nonempty, and exactly \(1+N+M\) for \(u+2\le t<u+2+2\epsilon\). No exact transition or endpoint is claimed where the two sides differ.
 
 After projection normalization by the actual values at \(f_*\), the same argument uses box thresholds \((0,\epsilon^{[N]},(2\epsilon)^{[M]},(1+2\epsilon)^{[N]})\) and \((0,1^{[N]},2^{[M]},3^{[N]})\). Thus the maximal-ideal rank of the normalized image is exactly one. In a fixed integral chart a covector vanishes on the actual sliced image precisely when it belongs to its annihilator. Membership in the span of the established covectors supplies one way to prove this. Equivalence requires that this span already be the full annihilator. The proof does not assert such completeness at the unresolved thresholds.
 

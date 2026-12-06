@@ -30,17 +30,29 @@ The proportional first-remainder terms at their respective first thresholds ther
 B_{p^2}'=\sum_{r=3}^{p^2}
 \left(H_{p^2,r}-\frac{H_{p^2,2}}{H_{p,2}}H_{p,r}\right)W_r ,
 \]
-with \(H_{p,r}=0\) when \(r>p\). Each coefficient has valuation at least \(2+r\epsilon\). This estimate allows further cancellation. For the other support \(Z_v-a=C_v^{-1}W_v\) has relative threshold \(\epsilon\). The determinant-one row operations give the five rows and lower bounds
+with \(H_{p,r}=0\) when \(r>p\). There is one further unit of valuation beyond the direct triangle estimate. By the partition proof,
+\[
+E_m=\frac{C_0^m}{m!}(1+\delta_m),\qquad v_p(\delta_m)\ge(p-1)\epsilon=p-2\ge1
+\]
+for all required \(m\): any nonsingleton part reduces the number of parts by at least \(p-1\). For \(n=p,p^2\) and \(3\le r\le p\), write
+\[
+\frac{H_{n,r}}{H_{n,2}}=
+ C_0^{2-r}\prod_{a=2}^{r-1}(n-a)\,
+ \frac{1+\delta_{n-r}}{1+\delta_{n-2}}.
+\]
+The two integer products agree modulo \(p\) for \(n=p,p^2\), and the last quotient is \(1\) modulo \(pO\). It follows that the difference of these two ratios has valuation at least \(1+(r-2)\epsilon\). Multiplying by \(H_{p^2,2}\) gives \(3+r\epsilon\) for the coefficient of \(W_r\). For \(p<r\le p^2\) only \(H_{p^2,r}\) contributes, and the factorial interval contains both \(p^2\) and \(p^2-p\), again giving \(3+r\epsilon\). For \(p\ge5\) the coefficient at \(r=3\) has exactly the stated bound, since the integer product difference is \(p^2-p\) and the relative exponential corrections have valuation at least \(p-2>1\). This is a valuation of an explicit row coefficient. The actual error row can have higher valuation due to the values of its remainders.
+
+The other support gives \(Z_v-a=C_v^{-1}W_v\) with relative threshold \(\epsilon\). Thus the determinant-one row operations give
 \[
 \begin{array}{c|ccccc}
  & a & B_1 & B_p & Z_v-a & B_{p^2}'\\
 \hline
-v_p-u\ \text{at least} &0&\epsilon&1+2\epsilon&\epsilon&2+3\epsilon .
+v_p-u\ \text{at least} &0&\epsilon&1+2\epsilon&\epsilon&3+3\epsilon .
 \end{array}
 \]
 The two off-diagonal coefficients \(H_{n,1}/H_{1,1}\) have valuation \(j\), so the full triangular change and its inverse are integral over \(O\). Each changed row has its own original coordinate with coefficient one. Thus these are four independent congruence tests on the normalized observation space, with the stated thresholds. Their count uses the successive coefficients \(W_1,W_2\) only once as pivots. It does not assert that the residual rows in the actual remainder map are independent at the listed thresholds.
 
-More explicitly let \(x_i=b_i(f)/b_i(f_0)\) (and \(x_0=a(f)/a_*\)). Passing from \(x\) to \(Z_i/a_*\) scales each coordinate by a unit of \(O\), and conjugating the triangular change by this diagonal unit matrix gives a unitriangular change \(S\) on \(x\) satisfying the same bounds. The congruences make sense on \(R^5\) through the embedding into \(O^5\). They can also be stated over \(R\) by approximating each off-diagonal coefficient of \(S\) within \(I_{2+3\epsilon}\) by an element of \(R\). This is possible because the image contains all algebraic numbers over \(\mathbb Q\), which are dense in \(\mathbf C_p\): approximate a defining polynomial over \(\mathbb Q_p\) by polynomials over \(\mathbb Q\) and use the continuity of simple roots, then complete. The unitriangular approximation \(S_R\) has inverse over \(R\) and induces the same tests. Hence the ambient row operations incur no denominator costs, even though their exact coefficients need not lie in the embedded coefficient field.
+More explicitly let \(x_i=b_i(f)/b_i(f_0)\) (and \(x_0=a(f)/a_*\)). Passing from \(x\) to \(Z_i/a_*\) scales each coordinate by a unit of \(O\), and conjugating the triangular change by this diagonal unit matrix gives a unitriangular change \(S\) on \(x\) satisfying the same bounds. The congruences make sense on \(R^5\) through the embedding into \(O^5\). They can also be stated over \(R\) by approximating each off-diagonal coefficient of \(S\) within \(I_{3+3\epsilon}\) by an element of \(R\). This is possible because the image contains all algebraic numbers over \(\mathbb Q\), which are dense in \(\mathbf C_p\): approximate a defining polynomial over \(\mathbb Q_p\) by polynomials over \(\mathbb Q\) and use the continuity of simple roots, then complete. The unitriangular approximation \(S_R\) has inverse over \(R\) and induces the same tests. Hence the ambient row operations incur no denominator costs, even though their exact coefficients need not lie in the embedded coefficient field.
 
 ## What the filtration detects
 
@@ -49,6 +61,6 @@ For \(t\ge0\) in the value group of \(R\), choose \(z_t\in R\) of valuation \(t\
 V_t=\operatorname{im}_{R/\mathfrak m_R}\bigl(
 z_t^{-1}(M_*\cap z_t R^5)\longrightarrow (R/\mathfrak m_R)^5\bigr).
 \]
-The rank is independent of the choice of \(z_t\), and \(V_t\) grows with \(t\) by multiplication of representatives of \(M_*\) by \(z_{t'}/z_t\) when \(t'\ge t\). At \(t=0\) the rank is exactly one. At other levels the congruences force the rows whose thresholds exceed \(t\) to vanish after reduction in the triangular chart. The diagonal copy generated by \(f_0\), scaled by \(z_t\), always supplies one direction. The character construction also gives \(p^7 R^5\subseteq M_*\), so \(V_t\) has rank five for \(t\ge7\). Intermediate dimensions and attainment at the lower thresholds are undetermined.
+The rank is independent of the choice of \(z_t\), and \(V_t\) grows with \(t\) by multiplication of representatives of \(M_*\) by \(z_{t'}/z_t\) when \(t'\ge t\). At \(t=0\) the rank is exactly one. At other levels the congruences force the rows whose thresholds exceed \(t\) to vanish after reduction in the triangular chart. The diagonal copy generated by \(f_0\), scaled by \(z_t\), always supplies one direction, giving exact rank one for \(0\le t<\epsilon\). The supported axes from the character construction give rank at least three for \(t\ge4\) and at least four for \(t\ge6\), by adding the diagonal direction to the available axes. It also gives \(p^7 R^5\subseteq M_*\), so \(V_t\) has rank five for \(t\ge7\). Intermediate dimensions and attainment at the lower thresholds are undetermined.
 
 For comparisons with previous constraints, work in any common integral chart and fix the input depth \(t\). A proposed new congruence at threshold \(h>t\) restricts \(V_t\) by a residue covector. It is redundant on the existing allowed residue space exactly when its covector vanishes there, equivalently lies in the span of the existing covectors for that layer. An actual primitive direction is detected by a nonzero class of the scaled image, rather than by a different exponent label. At deeper thresholds one must test the sliced image again. In this case the four upper-bound tests are independent in the triangular observation chart. This gives a cumulative valuation lower bound on actual five-row determinants even without calculating the exact higher residues. [Bounds and upper witnesses](round142-multirow-determinant.md)

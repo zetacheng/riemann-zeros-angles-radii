@@ -8,13 +8,13 @@ For the five rank-one rows \(a,b_1,b_p,b_v,b_{p^2}\) on the actual level-one mod
 \]
 Here the zeroth row \(b_0=a\), and the ordered list uses the labels from the [extraction](round142-higher-partner-structure.md). Then
 \[
-\boxed{\,3+7\epsilon
+\boxed{\,4+7\epsilon
 \ \le\ \inf v_p(\mathfrak d_5)-\inf v_p(J_5)\ \le\ 14,\quad
 \epsilon=1-\frac1{p-1}\,}.
 \]
 In particular the joint image has fraction-field rank five and the gain exceeds the two-row upper bound \(1\). This comparison concerns the product of the five separate projection ideals.
 
-To prove the lower bound, divide rows by \(1,L_1,L_p,L_v,L_{p^2}\), with \(L_n\) denoting the leading scalar of a raw row in the extraction note, and apply the integral determinant-one elimination. Each Leibniz term has valuation at least the sum of the row thresholds \(5u+3+7\epsilon\). By the nonarchimedean inequality the determinant has the same bound. Restoring the original scaling contributes \(\sum v_p(L_i)=p^2+p+2\), exactly the difference between \(\inf v_p(J_5)\) and \(5u\). Thus no imposed scaling is counted as a relative gain. Integral linear combinations of determinants preserve the bound. The integral combinations of signed generators that exhaust \(L_1\) also show that signed-generator minors generate the same ideal. [Independent row elimination](round142-independent-divisibility-rank.md)
+To prove the lower bound, divide rows by \(1,L_1,L_p,L_v,L_{p^2}\), with \(L_n\) denoting the leading scalar of a raw row in the extraction note, and apply the integral determinant-one elimination. Each Leibniz term has valuation at least the sum of the row thresholds \(5u+4+7\epsilon\). By the nonarchimedean inequality the determinant has the same bound. Restoring the original scaling contributes \(\sum v_p(L_i)=p^2+p+2\), exactly the difference between \(\inf v_p(J_5)\) and \(5u\). Thus no imposed scaling is counted as a relative gain. Integral linear combinations of determinants preserve the bound. The integral combinations of signed generators that exhaust \(L_1\) also show that signed-generator minors generate the same ideal. [Independent row elimination](round142-independent-divisibility-rank.md)
 
 For the upper bound write \(\lambda_i(\eta)\) for the actual rational Weil character of row \(i\). At every tested pair the residue characters agree, indeed all five are residually trivial: the residue at \(s^e\tau\) is the inverse \(p^e\)-power of the residue at \(\tau\) for odd \(e\), and taking a Frobenius multiple preserves this divisibility. Round 141 proves that any two distinct indices have a gap attained by an admissible rational rotation, here of valuation \(g_{ik}=1+\min_{\delta_\ell\ne0}v_p(\delta_\ell)\) where \(\delta\) is the exponent difference. For each \(i\) choose a rotation \(\eta_{ik}\) separately for every \(k<i\) attaining that gap. Set
 \[
@@ -40,9 +40,9 @@ At tower level \(s\) and level-one standard data, the exact script checks the fo
 
 | \(d,s,p\) | \(q_1\) | Reduced order \(o_0\) | Full order \(o\) | Five-row lower gap |
 | --- | ---: | ---: | ---: | ---: |
-| \(230999,1,13\) | 8981280 | 20 | 9720 | \(113/12\) |
-| \(230999,1,479\) | 8981280 | 15 | 1215 | \(10-7/478\) |
-| \(46199,0,10559\) | 4490640 | 3 | 243 | \(10-7/10558\) |
+| \(230999,1,13\) | 8981280 | 20 | 9720 | \(125/12\) |
+| \(230999,1,479\) | 8981280 | 15 | 1215 | \(11-7/478\) |
+| \(46199,0,10559\) | 4490640 | 3 | 243 | \(11-7/10558\) |
 
 For each row \(\mu\), realize the observation on actual rank-two charts by fixing the second factor to the signed generator \(f_0\) and feeding \(f\boxtimes f_0\) into the accepted tensor-law chart. Rank one itself has no height-one filling in the pinned Count convention \(h<\mathrm{card}(n')\). In rank two, use the all-marked height-one chart with \(B=|\mu|\) boxes distributed by \(\mu\), all in row 0 and none in row 1. The original column is Unit, its first direction entry is one, and the occupied frame is \([1]\). Use \(p I_h\) at higher heights and charge exponent one as in the accepted local audit. The chosen polynomial is the monomial of exponent \((\mu,0)\), with box count \(B\) and occupied frame determinant one. The constant observation uses the empty filling. The signed-generator tensor law and the pre-norm charged adapter give \(a(f_0)(p\varpi)^B a_\mu(f)\) on these actual inputs. The common nonzero spectator factor and each charge-radius factor cancel from relative valuations against the product of the charged projection ideals on this slice. The chart family compares different homogeneous observations on a common rank-one input via this tensor construction. It makes no assertion that the degrees and place profiles occur together in one global Data, filling or cutoff. A formal series family with only constant remainder would make all leading-scale rows proportional. The actual rational character action supplies the upper witnesses and rules out that degeneracy here. [Accepted height-one audit](round139-final-acceptance-record.md#fixed-chart-applicability)
 

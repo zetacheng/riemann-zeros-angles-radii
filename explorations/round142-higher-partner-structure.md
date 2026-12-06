@@ -18,27 +18,27 @@ Here \(\lambda\) is the unit chosen by the inert upstream construction, and \(\x
 
 ## Formal structure
 
-Use the full place set \(G=(\mathbf Z/q_1)^\times\), \(s=-p\) in \(G\), and \(r=p^2\) in \(G\). For odd \(e\), the partner is \(s^e\tau\). It is a self-partner exactly when \(o=\operatorname{ord}_{q_1}(s)\) divides \(e\). The permutations for \(e,e'\) agree exactly when \(o\mid(e-e')\). Reduced order modulo \(q_0\) controls the reduced collision test and can be strictly smaller. Neither a reduced collision nor a repeated full permutation equates monomials of different degrees.
+Use the full place set \(G=(\mathbf Z/q_1)^\times\), \(g=-p\) in \(G\), and \(r=p^2\) in \(G\). For odd \(e\), the partner is \(g^e\tau\). It is a self-partner exactly when \(o=\operatorname{ord}_{q_1}(g)\) divides \(e\). The permutations for \(e,e'\) agree exactly when \(o\mid(e-e')\). Reduced order modulo \(q_0\) controls the reduced collision test and can be strictly smaller. Neither a reduced collision nor a repeated full permutation equates monomials of different degrees.
 
-The nonzero homogeneous polynomials \(\Gamma_e^{p^j}\) are linearly independent over a field of characteristic zero or \(p\). Their total degrees \((p^e+1)p^j\) are distinct by the two binary-valued base-\(p\) digits, and in characteristic zero or \(p\) at least one pure edge power survives with coefficient one. In characteristic zero a power can include mixed edges. In characteristic \(p\) the powers are just sums of individual powered edges, and no two \((e,j)\) share monomial support. For a fixed \(e\), functions at different \(j\) are algebraically dependent in either characteristic by the power relation. The full family also lies in a polynomial algebra of finite transcendence degree. Linear independence of these polynomials establishes neither independence of the actual coefficient tests nor independence of their normalized restrictions.
+The nonzero homogeneous polynomials \(\Gamma_e^{p^j}\) are linearly independent over a field of characteristic zero or \(p\). Their total degrees \((p^e+1)p^j\) are distinct by the two positions with digit one in base-\(p\) digits, and in characteristic zero or \(p\) at least one pure edge power survives with coefficient one. In characteristic zero a power can include mixed edges. In characteristic \(p\) the powers are just sums of individual powered edges, and no two \((e,j)\) share monomial support. For a fixed \(e\), functions at different \(j\) are algebraically dependent in either characteristic by the power relation. The full family also lies in a polynomial algebra of finite transcendence degree. Linear independence of these polynomials establishes neither independence of the actual coefficient tests nor independence of their normalized restrictions.
 
 In characteristic \(p\) there is a multivariate version of the PR #51 identity:
 \[
 Y_\tau=\sum_{k\ge0}z_{r^{-k}\tau}^{p^{2k}},\qquad
 Y_\tau-Y_{r^{-1}\tau}^{p^2}=z_\tau,\qquad
-\sum_\tau Y_\tau^pY_{s\tau}=\sum_{e>0\ {\rm odd},\,j\ge0}\Gamma_e^{p^j}.
+\sum_\tau Y_\tau^pY_{g\tau}=\sum_{e>0\ {\rm odd},\,j\ge0}\Gamma_e^{p^j}.
 \]
-These are coefficientwise locally finite series over any characteristic-\(p\) coefficient ring. For the product term with indices \(i,k\), the exponents are \(p^{2i+1},p^{2k}\) and the places are \(r^{-i}\tau,r^{-k}s\tau\). If the odd position is larger, the smaller place is \(-p^{2i+1-2k}\) times the larger place. If the even position is larger, the corresponding ratio is \(-p^{2k-2i-1}\). The smaller digit position and the odd difference give the bijection of PR #51. For each fixed \(i,k\), the larger place ranges over all places by a permutation. This proves the identity, also when some partner is the same place. The necessary indexing data are the invertible \(r,s\) and the relation \(s^2=r\). Characteristic-zero exponent extraction below uses the full exponential. [Single-variable identity](claude-cm-coupling-mechanism.md#3-the-generating-identity-yp1) · [Pinned coupling and partner](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L108-L114)
+These are coefficientwise locally finite series over any characteristic-\(p\) coefficient ring. For the product term with indices \(i,k\), the exponents are \(p^{2i+1},p^{2k}\) and the places are \(r^{-i}\tau,r^{-k}g\tau\). If the odd position is larger, the smaller place is \(-p^{2i+1-2k}\) times the larger place. If the even position is larger, the corresponding ratio is \(-p^{2k-2i-1}\). The smaller digit position and the odd difference give the bijection of PR #51. For each fixed \(i,k\), the larger place ranges over all places by a permutation. This proves the identity, also when some partner is the same place. The necessary indexing data are the invertible \(r,g\) and the relation \(g^2=r\). Characteristic-zero exponent extraction below uses the full exponential. [Single-variable identity](claude-cm-coupling-mechanism.md#3-the-generating-identity-yp1) · [Pinned coupling and partner](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L108-L114)
 
 ## Exact extraction with any partner order
 
-For a target \(\beta=\beta_{d,j,\tau}\) (here \(d\) in the subscript denotes the positive odd partner exponent), set \(S=\operatorname{supp}\beta\). Set all variables outside \(S\) to zero in \(U_f\) and \(Q\). For two distinct places \(x=\tau,y=s^d\tau\), the restricted \(\Gamma_e\) is the sum of the following applicable terms:
+For a target \(\beta=\beta_{e_0,j,\tau}\), set \(S=\operatorname{supp}\beta\). Set all variables outside \(S\) to zero in \(U_f\) and \(Q\). For two distinct places \(x=\tau,y=g^{e_0}\tau\), the restricted \(\Gamma_e\) is the sum of the following applicable terms:
 \[
 {\bf1}_{o\mid e}(z_x^{p^e+1}+z_y^{p^e+1})
-+{\bf1}_{o\mid e-d}z_x^{p^e}z_y
-+{\bf1}_{o\mid e+d}z_y^{p^e}z_x .
++{\bf1}_{o\mid e-e_0}z_x^{p^e}z_y
++{\bf1}_{o\mid e+e_0}z_y^{p^e}z_x .
 \]
-For \(x=y\) the restriction is \({\bf1}_{o\mid e}z_x^{p^e+1}\). These formulas follow by testing each start and endpoint in \(S\). A self-partner target has factorial \((p^{d+j}+p^j)!\) in its single coordinate. With distinct places it has \((p^{d+j})!(p^j)!\).
+For \(x=y\) the restriction is \({\bf1}_{o\mid e}z_x^{p^e+1}\). These formulas follow by testing each start and endpoint in \(S\). A self-partner target has factorial \((p^{e_0+j}+p^j)!\) in its single coordinate. With distinct places it has \((p^{e_0+j})!(p^j)!\).
 
 The exact formula valid also in the coincident cases is
 \[
@@ -50,7 +50,7 @@ Equivalently multiply \(\exp(q_\gamma z^\gamma)\) over \(q_\gamma=[z^\gamma](Q|_
 
 ## Isolated supports and the four observations
 
-Assume \(o>6\). Use \(w=z_\tau^p z_{s\tau}\) and \(v=z_\tau^{p^3}z_{s^3\tau}\), and denote their exponent vectors by \(w_*,v_*\). In the support of \(w\), up to the target \(p^2w_*\), only the forward edge of \(\Gamma_1\) survives. For \(e=1,3\) the loop, reversal and unwanted orientations are excluded by \(o>6\), and \(e\ge5\) exceeds the target degrees. On the support of \(v\) up to \(v_*\), only the forward edge of \(\Gamma_3\) survives. Thus the characteristic-zero exponential coefficients needed here are
+Assume \(o>6\). Use \(w=z_\tau^p z_{g\tau}\) and \(v=z_\tau^{p^3}z_{g^3\tau}\), and denote their exponent vectors by \(w_*,v_*\). In the support of \(w\), up to the target \(p^2w_*\), only the forward edge of \(\Gamma_1\) survives. For \(e=1,3\) the loop, reversal and unwanted orientations are excluded by \(o>6\), and \(e\ge5\) exceeds the target degrees. On the support of \(v\) up to \(v_*\), only the forward edge of \(\Gamma_3\) survives. Thus the characteristic-zero exponential coefficients needed here are
 \[
 E_m=[w^m]\exp\left(\sum_{j=0}^2 C_j w^{p^j}\right),\quad C_j=c\,l'_{1j},\quad 0\le m\le p^2,
 \qquad C_v=c\,l'_{30}.

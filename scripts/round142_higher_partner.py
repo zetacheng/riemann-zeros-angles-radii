@@ -57,11 +57,27 @@ def generating_identity(p, cycle):
     return len(direct)
 
 
+def coefficient_order(coeffs, p):
+    return min((Fraction(i, p-1) + vp_integer(abs(x.numerator), p)
+                - vp_integer(x.denominator, p)
+                for i, x in enumerate(coeffs) if x), default=float("inf"))
+
+
+def uniformizer_product(a, b, p):
+    result = [Fraction(0) for _ in a]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            whole, residue = divmod(i+j, p-1)
+            result[residue] += p**whole*x*y
+    return result
+
+
 def exact_exponential(p):
     """Use C_j=pi^(-(p-2)), pi^(p-1)=p, in a finite algebraic control."""
     degree = p - 1
     eps = Fraction(p - 2, degree)
     orders = []
+    exponential = []
     partitions = 0
     for n in range(p*p + 1):
         coeffs = [Fraction(0) for _ in range(degree)]
@@ -73,11 +89,10 @@ def exact_exponential(p):
                 coeffs[residue] += Fraction(p)**whole / (
                     factorial(k0)*factorial(k1)*factorial(k2))
                 partitions += 1
-        order = min(Fraction(i, degree) + vp_integer(abs(x.numerator), p)
-                    - vp_integer(x.denominator, p)
-                    for i, x in enumerate(coeffs) if x)
+        order = coefficient_order(coeffs, p)
         assert order == -n*eps - vp_factorial(n, p)
         orders.append(order)
+        exponential.append(coeffs)
     ratio_tests = 0
     for j in (0, 1, 2):
         n = p**j
@@ -90,7 +105,17 @@ def exact_exponential(p):
         raw = vp_factorial(p*n, p) + vp_factorial(n, p) - Fraction(n, p-1) + orders[n]
         assert raw == vp_factorial(n, p)
     assert orders[p*p-2] - orders[p*p] - (orders[p-2] - orders[p]) == 1
-    return partitions, ratio_tests
+    cancellation_tests = 0
+    for r in range(3, p+1):
+        left = uniformizer_product(exponential[p*p-r], exponential[p-2], p)
+        right = uniformizer_product(exponential[p-r], exponential[p*p-2], p)
+        diff = [x-y for x, y in zip(left, right)]
+        order = coefficient_order(diff, p) - orders[p*p] - orders[p-2]
+        assert order >= 3 + r*eps
+        if r == 3 and p >= 5:
+            assert order == 3 + 3*eps
+        cancellation_tests += 1
+    return partitions, ratio_tests, cancellation_tests
 
 
 def settings():
@@ -120,13 +145,14 @@ def settings():
         assert [sum(g for i, j, g in gaps if k in (i, j)) for k in range(5)] == [7, 4, 6, 4, 7]
         eps = Fraction(p-2, p-1)
         assert vp_factorial(p**3, p) - Fraction(p**3+1, p*p-1) - eps == p*p
-        print(f"d={d} s={s} p={p} q1={q} o0={o0} o={o} gap=[{3+7*eps},14]")
+        print(f"d={d} s={s} p={p} q1={q} o0={o0} o={o} gap=[{4+7*eps},14]")
 
 
 if __name__ == "__main__":
     supports = sum(generating_identity(p, o) for p in (3, 5, 7) for o in (1, 2, 3, 8))
     controls = [exact_exponential(p) for p in (3, 5, 7)]
     print(f"12 generating-identity controls, {supports} distinct terms")
-    print(f"3 exponential controls, {sum(a for a, _ in controls)} partitions, "
-          f"{sum(b for _, b in controls)} remainder ratios")
+    print(f"3 exponential controls, {sum(a for a, _, _ in controls)} partitions, "
+          f"{sum(b for _, b, _ in controls)} remainder ratios, "
+          f"{sum(c for _, _, c in controls)} shared-remainder cancellations")
     settings()

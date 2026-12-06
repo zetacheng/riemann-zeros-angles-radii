@@ -79,3 +79,7 @@ What the Gearbox does not explain:
 1. **Collision gear.** Develop the gear `τ ↦ −p^e τ` on `(ℤ/q₁)ˣ` with a-places and b-places marked. Compute and draw collisions for small admissible `q₁`, and state the formal correspondence with `partner`, `coupling`, `partnerExponents` and `le_divisibilityBound`.
 2. **Formal dictionary.** Add a `lean-upstream` file that proves each row of the table in §4 as an equality between the Gearbox operation and the upstream declaration.
 3. **Explanatory visual.** Show primes as gears on the circle of places, then collisions, then the divisibility kept, then the prime sum. Do this only after steps 1–2, so that every picture is backed by a declaration.
+
+## Round 142 interface to the jet layer
+
+The Round 141 weighted normal form gives ideal-valued remainder coefficients for the actual level-one rank-one module. Round 142 uses isolated supports and successive elimination to bound a joint minor of five raw observations. Individual charged observations are realized on the accepted rank-two tensor slice with a fixed spectator. This feeds an explicit local observation module and valuation cut to the colength investigation. The bound concerns one selected tooth and its partner observations, with raw projection baselines u + (0, 0, 1, p², p+1). Cross-tooth independence and transfer to the actual Schur rows and finite arithmetic lattices in the original LocalDivisibility stage remain open. The relative determinant gap supplies no absolute effective colength by itself. [Observation module and costs](round142-colength-interface.md)

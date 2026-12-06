@@ -25,7 +25,7 @@ permissions:
 
 env:
   UPSTREAM_REV: 5b395ffb49b628e2f373f664a8160f4fbfb7e88c
-  FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits TensorLaw GearCollision GearResidue
+  FORMAL_ORDER: VacuumUnit PeriodUnit CMUnits TensorLaw GearCollision GearResidue GearHeisenberg
   CLOSURE: >-
     New.Derivatives.Vacuum.IntegralVacuum New.Derivatives.Vacuum.JetIntegrality
     New.Derivatives.Vacuum.Divisibility New.UpperBound.Divisibility.JetExponent
@@ -81,8 +81,10 @@ jobs:
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log 2>&1 |
             tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
-          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/GearResidue.lean ../formal.log 2>&1 |
-            tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
+          for m in GearResidue GearHeisenberg; do
+            python3 ../lean-upstream/audit_tensor_axioms.py "../lean-upstream/$m.lean" ../formal.log 2>&1 |
+              tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
+          done
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
           echo "Probes and all FORMAL_ORDER modules compile against the development cache." >> "$GITHUB_STEP_SUMMARY"
@@ -97,9 +99,9 @@ jobs:
               lines = log.read_text().splitlines()
               errors = []
               for i, line in enumerate(lines):
-                  if ": error" in line and any(name in line for name in ("TensorLaw.lean", "GearResidue.lean")):
+                  if ": error" in line and any(name in line for name in ("TensorLaw.lean", "GearResidue.lean", "GearHeisenberg.lean")):
                       end = next((j for j in range(i + 1, len(lines))
-                                  if any(name in lines[j] for name in ("TensorLaw.lean:", "GearResidue.lean:"))), len(lines))
+                                  if any(name in lines[j] for name in ("TensorLaw.lean:", "GearResidue.lean:", "GearHeisenberg.lean:"))), len(lines))
                       body = "\n".join(lines[i:min(end, i+35)])
                       errors.append(body)
               for i in range(0, len(errors), 3):
@@ -200,8 +202,10 @@ jobs:
           if grep -E "declaration uses 'sorry'|sorryAx" ../formal.log; then exit 1; fi
           python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/TensorLaw.lean ../formal.log 2>&1 |
             tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
-          python3 ../lean-upstream/audit_tensor_axioms.py ../lean-upstream/GearResidue.lean ../formal.log 2>&1 |
-            tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
+          for m in GearResidue GearHeisenberg; do
+            python3 ../lean-upstream/audit_tensor_axioms.py "../lean-upstream/$m.lean" ../formal.log 2>&1 |
+              tee -a "$GITHUB_STEP_SUMMARY" ../tensor-audit.log
+          done
           git status --porcelain --untracked-files=no | tee ../tracked-changes.txt
           test ! -s ../tracked-changes.txt
           echo "- Probes and all FORMAL_ORDER modules compile against the source build" >> "$GITHUB_STEP_SUMMARY"

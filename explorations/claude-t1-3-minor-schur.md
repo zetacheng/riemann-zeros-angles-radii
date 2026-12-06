@@ -2,6 +2,14 @@
 
 *Exploratory computation by Claude (Tier 1 proposal). It uses the [T1 step 1](claude-t1-universal-kernel-matrix.md) framework (merged, PR #55) and the methods of PRs #56 and #59 (open). It uses exact arithmetic on toy weights only. It does not change Count, v50, the accepted Lean results, Level IV or M3, and it claims no RH progress.*
 
+## Scope correction (added after opening)
+
+The 2×2 Hom space used below (n = n′ = 2) is **not an admissible lift shape**: the pinned `IsLiftWeight` requires card n < card n′. The computations remain correct for this square matrix model, but they do not model an actual lift.
+
+On the admissible 3×2 shape (rank 2 → 3, Sym weights, p = 3; see the composite/restricted-input PR), the single-layer gain at k = 2 is **57ε**. So the strong suppression reported here is partly an artefact of the square shape and of the det-containing weights. The conclusion is therefore narrowed:
+- Schur mixing and determinant antisymmetry suppress interference **in the tested square GL₂ models**;
+- the negative signal for actual weights below is withdrawn as a general indication.
+
 ## Model
 
 - **Space.** A 2×2 Hom space (n = n′ = 2) at two places τ, gτ with o > 2. There are 8 variables z_{τ,bc} and z_{gτ,bc}.
@@ -40,7 +48,7 @@ Script: [`scripts/claude_t1_3_minor_schur.py`](../scripts/claude_t1_3_minor_schu
 ## Consequence for the transfer question
 
 - The rank-one mechanism of Rounds 141–142 does **not** transfer automatically to Schur rows. In this GL₂ model, Round 141's basic pair already fails to give a congruence uniform over all inputs at k = 1.
-- The actual weights contain many columns of heights k and k + j(t+1), i.e. heavy determinant-type structure. If the pattern seen here persisted, Schur-level joint divisibility would be strongly suppressed at actual weights. This is a **negative signal** for obtaining colength savings from joint jet divisibility, to be weighed by Codex's Round 143 and ChatGPT's T3.
+- The actual weights contain many columns of heights k and k + j(t+1). The square models here do not settle whether that determinant-type structure suppresses Schur-level joint divisibility at actual, admissible shapes. The earlier "negative signal" is **withdrawn** as a general indication; see the scope correction above.
 - The pattern is observed in toy n = 2 models with two places. It is not a theorem, and heights above 2 were not modelled.
 
 ## Limits and next

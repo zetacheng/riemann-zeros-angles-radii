@@ -56,7 +56,7 @@ A q-series evaluation of G₂*(τ) at τ = (1+√−7)/2, rescaled to g₂ = 140
 Let p be inert in K. The curve has supersingular reduction, and its formal group has height 2.
 - Its endomorphisms contain O_K ⊗ Z_p = Z_{p²}, which contains μ_{p²−1}.
 - In the logarithmic coordinate, [ζ]z = ζz.
-- On F_{p²}, Frobenius is conjugation: ζ̄ = ζ^p.
+- On the residue field F_{p²}, the p-power Frobenius acts on the reduction of O_K as complex conjugation: the residue of ā is the residue of a^p, and for Teichmüller lifts ζ ∈ μ_{p²−1}, ζ̄ = ζ^p.
 
 **Proved here (elementary).** The Hermitian character ζ ↦ ζζ̄ equals ζ ↦ ζ^{p+1}. A degree n = (p^e + 1)p^r has ζ^n = ζ^{p^e+1}, and this equals ζ^{p+1} for all ζ ∈ μ_{p²−1} **iff e is odd**. The reason is that p² ≡ 1 mod p²−1, so p^e ≡ p for odd e and p^e ≡ 1 for even e, and 1 + 1 = 2 ≢ p + 1.
 
@@ -66,7 +66,7 @@ Let p be inert in K. The curve has supersingular reduction, and its formal group
 
 The experiments in §5 support H on finitely many coefficients. H is **not proved** here.
 
-**Hypothesis D** (classical background, not proved here). The 1/p comes from Frobenius on the Dieudonné module swapping the two CM eigenlines. Frobenius is semilinear for conjugation on Z_{p²}, so the CM splitting is not Frobenius-stable. In the ordinary case the CM splitting is the unit-root splitting, and no exponential is needed.
+**Hypothesis D** (classical background, not proved here). The 1/p comes from Frobenius on the Dieudonné module swapping the two CM eigenlines. Frobenius is semilinear for the Frobenius automorphism of Z_{p²} = W(F_{p²}), and this automorphism restricts to complex conjugation on K. So the CM splitting is not Frobenius-stable. In the ordinary case the CM splitting is the unit-root splitting, and no exponential is needed.
 
 ## 3. The generating identity Y^{p+1}
 
@@ -83,7 +83,7 @@ In characteristic p, let Y(z) = Σ_{k≥0} z^{p^{2k}}. Then Y − Y^{p²} = z, a
 3. The inverse map is: for r even, (j, k) = ((r+e−1)/2, r/2); for r odd, (j, k) = ((r−1)/2, (r+e)/2). So the map is a bijection onto {e odd ≥ 1} × {r ≥ 0}.
 4. The exponents (p^e+1)p^r are pairwise distinct, since in base p they have exactly two digits 1, at positions r and r+e. So no terms combine. ∎
 
-This matches the upstream description Ξ₁ ≡ λY^{p+1} ([pinned Exponent.lean, docstring](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/Exponent.lean#L22-L35)). It means that, modulo p, all l_{e r} with e odd equal the single λ. Two caveats:
+This matches the upstream description Ξ₁ ≡ λY^{p+1} ([pinned Exponent.lean, docstring](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/Exponent.lean#L22-L35)). It explains why one λ serves every odd partner modulo p. The pinned proof in fact takes l_{er} = λ for all (e, r) (§4), which is consistent because the normal form is only determined modulo π_p. Two caveats:
 - This is a statement modulo p. It does not say that the actual characteristic-zero coefficients agree.
 - It does not say whether the divisibility conditions contributed by different (e, r) are independent.
 
@@ -91,9 +91,16 @@ This matches the upstream description Ξ₁ ≡ λY^{p+1} ([pinned Exponent.lean
 
 In the product of thetas, each factor sees w = u†z = Σ_τ conj(τ(u)) z_τ. Modulo p, w^{p^e} ≡ Σ_τ conj(τ(u))^{p^e} z_τ^{p^e}.
 
-The map x ↦ conj(x)^{p^e} is σ_{−p^e} in Gal(E/ℚ). It is K-linear iff e is odd (the same parity condition as in §2), and then conj(τ(u))^{p^e} ≡ (σ_{−p^e}τ)(u). The tight-frame identity Σ_j m_j τ(u_j)·conj(ρ(u_j)) = δ_{τρ} then gives Σ_j m_j (u_j†z)^{p^e+1} ≡ Γ_e.
+Here x ↦ x^{p^e} is the Frobenius of the residue field, not an automorphism of E. Its characteristic-zero counterpart is the decomposition-group element σ_{p^e} ∈ Gal(E/ℚ) of the chosen prime above p, which is the cyclotomic p^e-gear and restricts to conj^e on K. For p-integral u, the congruence conj(τ(u))^{p^e} ≡ (σ_{−p^e}τ)(u) holds modulo the maximal ideal of O_{ℂ_p}; it is the content of the pinned `dvd_pow_sub_sum_partner` and `norm_conj_pow_sub_partner_le`. The element σ_{−p^e} = conj∘σ_{p^e} fixes K exactly when e is odd, which is the same parity condition as in §2. The tight-frame identity Σ_j m_j τ(u_j)·conj(ρ(u_j)) = δ_{τρ} then gives Σ_j m_j (u_j†z)^{p^e+1} ≡ Γ_e.
 
-This step is the formalized upstream lemma `piPrimeInt_dvd_sum_linearSeries_sub_coupling`. It is restated here only for interpretation.
+This step is the formalized upstream lemma `piPrimeInt_dvd_sum_linearSeries_sub_coupling` ([ThetaProducts.lean L251](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L251)). It is restated here only for interpretation.
+
+**From one variable to the multivariable normal form.** The passage from the one-curve congruence to the coupling sum is made upstream, not here. It uses three results:
+- `CMLattice.exists_exponent_tsum` ([Exponent.lean L656](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/Exponent.lean#L656)) gives θ(ϖz) = W·exp(c_ϖΞ) on one curve, with Ξ ≡ Σ λ_{ej}(z^{p^e}z)^{p^j} mod π_p. In the inert case it takes **λ_{ej} = λ for every (e, j)** ([L685–689](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/Exponent.lean#L685-L689)).
+- `dvd_sum_subst_sub_couplingSum` ([ThetaProducts.lean L308](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L308)) substitutes the linear forms L_j = u_j†z into Ξ. Combined with the frame congruence above, it shows that Σ m_j Ξ(L_j) ≡ Σ λ_{ej}Γ_e^{p^j} mod π_p.
+- `exists_hasNormalForm` ([L449–486](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L449-L486)) assembles these. The π_p-divisible difference is absorbed into W by `HasNormalForm.of_dvd_sub`.
+
+So the coefficients l_{ej} of the pinned normal form are literally one constant λ, and the normal form is determined only modulo π_p. The §5 experiments test the one-curve input in a different (origin, untranslated) normalization. They do not test this transfer.
 
 **Gearbox reading.** The partner of tooth τ is the mirror image of its p^e-rotation, and only odd steps couple.
 
@@ -139,7 +146,7 @@ Controls:
 
 Round 141's pair β = p e_τ + e_{τ′} is the leading Hermitian monomial z_τ^p z_{(−p)τ}. Under Hypothesis H, its three inputs have one common source:
 - the unit coefficient (A2 is the one-curve analogue);
-- invisibility under every rational rotation (the Hermitian character cancels);
+- a **residually trivial** character under rational rotations: the Hermitian character of β agrees with that of the constant coefficient modulo the maximal ideal. It does not agree in characteristic zero. Round 141 computed the character-difference ideal for this pair to be pR, which is nonzero, so some rational rotation separates the pair with gap valuation exactly 1 and gives pJ₁ ⊆ 𝔡. What the cancellation explains is only why no rotation separates the pair with a **unit** gap, which is the obstruction to the Round 140 method;
 - uniformity across translates, which is the pinned fact quoted in §4, not a consequence of these experiments.
 
 Open problems. Proposed next study, the Hermitian–Frobenius bridge:
@@ -153,6 +160,6 @@ It has three parts:
 
 Also open:
 - whether the characteristic-zero coefficients l_{ej} agree beyond mod p;
-- whether different partners give independent divisibility conditions.
+- the **independent rank** of the coupling conditions. All odd partners arise from the single product Y·Y^p and, in the pinned normal form, carry one λ. Do the higher partners Γ_e^{p^j} impose divisibility conditions independent of Γ₁, so that determinant gains can accumulate, or are they manifestations of one constraint that must not be counted twice? This decides whether Round 142's multi-row accumulation can feed a Count gain.
 
 Nothing here bears on the analytic parts of the proof, the exceptional-prime count, or the fixed Round 139 pair.

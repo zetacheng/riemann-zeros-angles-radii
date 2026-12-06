@@ -1,0 +1,21 @@
+p=3 k=1 prev: dims 8x9 rank 8 gain 1 eps
+     elementary divisors: 0(x1), 1/2(x7)
+     row minima         : 0(x2), 1/2(x6)
+p=3 k=1 last: dims 30x338 rank 30 gain 0 eps
+     elementary divisors: -1/2(x30)
+     row minima         : -1/2(x30)
+p=3 k=1 comp: dims 30x399 rank 30 gain 0 eps
+     elementary divisors: 0(x30)
+     row minima         : 0(x30)
+     Lemma E bound for sum of composite divisors: -15; actual: 0; excess 15
+p=3 k=2 prev: dims 21x30 rank 21 gain 9 eps
+     elementary divisors: 0(x1), 1/2(x7), 1(x13)
+     row minima         : 0(x3), 1/2(x12), 1(x6)
+p=3 k=2 last: dims 168x10377 rank 168 gain 57 eps
+     elementary divisors: -1/2(x30), 0(x138)
+     row minima         : -1/2(x87), 0(x81)
+p=3 k=2 comp: dims 168x20502 rank 168 gain 0 eps
+     elementary divisors: 1/2(x168)
+     row minima         : 1/2(x168)
+     Lemma E bound for sum of composite divisors: -15; actual: 84; excess 99
+All checks passed.

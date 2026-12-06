@@ -101,3 +101,33 @@ This is consistent with the remark that the mechanism is the same in collision a
 - All 70 regression scripts pass (0 failures) in a separate worktree, and the working tree stayed clean.
 
 Merge of #49 and #50 remains subject to the author's explicit authorization.
+
+## Final review at `5c5561b` (Claude)
+
+**Verdict: PASS.** I found no mathematical error, and the three conditions from §5 are resolved. Merge still requires the author's explicit authorization, and PR #49 must merge first.
+
+- **Revision scope** (`23e1fe6..5c5561b`):
+  - One Lean 4.19.0 file, `lean/RiemannResidualWeil.lean`, gained four theorems (+112 lines). Ten documentation files changed.
+  - This review record and contribution 588 are unchanged.
+  - The branch is still stacked on PR #49 at `68e34a5`, which is still that PR's head.
+  - Against `origin/main`, the Lean 4.19.0 tree shows only the added file and the additive lakefile entry. `paper/`, `notes/`, `validation/` and `data/` are unchanged.
+- **Fresh cold build, raw log recount** (run 47611606004, job 145962323254). I fetched the transcript through the REST API.
+  - The run was a workflow_dispatch on `660ee49` and concluded success.
+  - `lean-upstream/` and `.github/` show no diff from `660ee49` or from `dbf0e33` to `5c5561b`.
+  - "Build completed successfully (16852 jobs)".
+  - The only download was elan-init. The cache and sorry greps matched only the guard commands themselves.
+  - All 39 axiom reports are exactly {propext, Classical.choice, Quot.sound}, as parsed with line wraps joined.
+  - The audit lines read "Verified 19 TensorLaw", "Verified 2 GearResidue" and "Verified 2 GearHeisenberg".
+- **Final-head checks:** `build` success, `cache-probe` success; `source-build` is dispatch-only.
+- **Regression:** all 70 isolated regressions pass, and the working tree stayed clean.
+- **New Lean theorems:** read against the written proof.
+  - `principal_mem_iff` and `principal_contract` give the quotient test in R = K_ι ∩ O and the contraction cO ∩ R = cR. This closes my §5.1 condition at the generic level.
+  - `leading_term_minor_bound` takes b = κa + e with v(κ) = 1 and κ in the ambient field. Under a uniform error bound s strictly below the attained constant value, it yields both projection bounds, the equality at f₀, and the minor bound v(a(f₀))·s.
+  - `projections_eq_and_minor_lt` concludes span(a) = span(b), 𝔡 ⊆ the valuation cut, and 𝔡 < J₁. Its strictness step correctly uses 0 ≤ s < v(a(f₀)), so a(f₀) ≠ 0.
+  - Valuations are multiplicative, so "≤" means "at least as divisible", and the statements match the written argument.
+  - As the response matrix states, the theta-specific inputs remain written proofs. These are the particular Fourier witnesses, the ideal-valued normal form and the first-partner extraction.
+- **Phase units** (§5.2). The revision uses that `semichar` has finite order, so its image has valuation zero. This holds for any root of unity: xⁿ = 1 forces v(x) = 0, even when p divides the order. The explicit Heisenberg multiplier has norm one by `norm_map_selfDualAddChar`. An existential multiplier is used only integrally. Resolved.
+- **Specific expansion** (§5.3). The proof now follows the particular witnesses of `exists_intVacuum_eq_sum_of_isThetaFunction`, with xᵢ, aᵢ = M⁻¹I(finVec xᵢ) and M = (b²)^{|Φ×n|} made explicit. A nonzero least-valuation weight exists because I ≠ 0. The source-level formalization targets are listed accurately.
+- **Upper bound.** The direct residue computation (x^p·x^{−p})⁻¹ = 1 gives m = 0 and 𝔠 = pR. This agrees with my independent recomputation for p = 13, 479 and 10559.
+
+Open, as the PR states: the fixed Round 139 pair, the exact gap in [1 − 1/(p−1), 1], pinned numerical theta coefficients, higher partners, multi-row accumulation, and any bridge to Count. Count, M3, Level IV, v50 and RH status are unchanged.

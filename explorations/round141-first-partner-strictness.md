@@ -64,14 +64,14 @@ F_f(\varpi z)=U_f(z)\exp\!\left(
 \frac{\varpi^{p+1}}p\sum_{e\ {\rm odd},\,j\ge0}
 l'_{ej}\Gamma_e^{p^j}\right).
 \]
-The exponential has constant term one and no terms in degrees 1 through \(p\). Its degree-\((p+1)\) part is \(\varpi^{p+1}l'_{1,0}\Gamma_1/p\): all higher exponents and all nonlinear exponential powers have higher degree. The coefficient of \(z^\beta\) in \(\Gamma_1\) is exactly one, since \(p>1\) and \(\tau\ne\tau'\). Since \(U_f(0)=a_0(f)\) and \(\beta!=p!\), the literal fixed-scale factorial row satisfies
+The inert partner exponents are positive odd integers. Each summand in the source coupling sum is homogeneous of degree \((p^e+1)p^j\), so only \((e,j)=(1,0)\) contributes at degree \(p+1\). This degree calculation uses finite truncation of the formal exponential. The exponent has no term below degree \(p+1\), so powers of order at least two begin at degree \(2(p+1)\). Therefore the exponential has constant term one, no terms in degrees 1 through \(p\), and degree-\((p+1)\) part \(\varpi^{p+1}l'_{1,0}\Gamma_1/p\). The coefficient of \(z^\beta\) in \(\Gamma_1\) is exactly one, since \(p>1\) and \(\tau\ne\tau'\). Since \(U_f(0)=a_0(f)\) and \(\beta!=p!\), the literal fixed-scale factorial row satisfies
 \[
 b(f)=\kappa a(f)+e(f),
 \qquad
 \kappa=(p-1)!l'_{1,0}\in O^\times,\quad
 e(f)=p!\,\varpi^{-(p+1)}[z^\beta]U_f .
 \]
-Put \(u=\inf v_p(A)\) and \(\epsilon=1-1/(p-1)>0\). The exact radius gives \(v_p(e(f))\ge u+\epsilon\) since \(v_p(p!)=1\). This error estimate is relative to the actual projection ideal. It is unchanged in relative units by a common nonzero rescaling of the vacuum, and it does not presume that \(a(f)\) is a unit.
+Put \(u=\inf v_p(A)\) and \(\epsilon=1-1/(p-1)>0\). The inert radius has \(v_p(\varpi)=1/(p^2-1)\). Since \(v_p(p!)=1\), the error bound is \(u+1-(p+1)/(p^2-1)=u+\epsilon\). This error estimate is relative to the actual projection ideal. It is unchanged in relative units by a common nonzero rescaling of the vacuum, and it does not presume that \(a(f)\) is a unit.
 
 The unit \(\kappa\) gives \(v_p(\kappa a(f))\ge u\), while \(v_p(e(f))>u\), so \(v_p(b(f))\ge u\). Since \(b(f)\in R\), this means \(b(f)\in a(f_0)R=A\). At \(f_0\) the main term has valuation \(u\) and the error has strictly larger valuation. Thus \(v_p(b(f_0))=u\), and \(b(f_0)R=A\) by the quotient test. Since \(B_1\) contains \(b(f_0)\) and is an \(R\)-module, it follows that \(B_1=A\), with both minima attained by the same admitted signed generator.
 

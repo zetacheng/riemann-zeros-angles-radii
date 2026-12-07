@@ -4,36 +4,65 @@
 
 ## 1. Composite reduction (written; conditional)
 
-*Revised after ChatGPT's first review: the conditions needed for the formula are now stated explicitly.*
+*Revised twice after ChatGPT's reviews. This revision makes two changes:*
+- *the three intermediate-matrix cases are now separate sufficient conditions, each with its own conclusion and threshold shift;*
+- *the cancellation of the intermediate gauge is now an explicit hypothesis.*
 
-In Theorem K (PR #55), each layer's observation is E = (I ⊗ 𝒦)·Ũ. The remainder matrix Ũ acts as the **identity on the Weyl input index**: its entries are δ_{i i₀}·W_ν(g, h). Write 𝒦^{(ν)} for the i′ × i block of 𝒦 at the remainder index ν.
+### 1.1 Setting
 
-**Conditions.** For two consecutive lifts the formula below needs (C1)–(C4).
+In Theorem K (PR #55), each layer's observation is E = (I ⊗ 𝒦)·Ũ. The remainder matrix Ũ acts as the **identity on the Weyl input index**: its entries are δ_{i i₀}·W_ν(g, h). Write 𝒦^{(ν)} for the i′ × i block of 𝒦 at the remainder index ν. Let Λ ⊂ Q(ϖ)^{(i)} be the 𝒪-column lattice of 𝒦_prev.
 
-- **(C1) Common basis.** The output Weyl basis of the previous layer is the input Weyl basis of the last layer. This means the same weight κ and the same coordinates, with no change of basis between the layers.
-- **(C2) Intermediate class matrices.** Let M be whatever sits between the two layers: the (P3-mid) chain weights of `kernelProduct`, normalizations, and so on. Then one of the following must hold:
-  - (a) M is scalar on the Weyl index, possibly depending on the class. Then it passes through, and a valuation lower bound v(M) ≥ m shifts every composite divisor by at least m.
-  - (b) M is data-independent. Then it is part of the composite: 𝒦_last·(I ⊗ M𝒦_prev).
-  - (c) M maps the image lattice Λ of 𝒦_prev into ϖ^m·Λ.
+Two consecutive lifts with an intermediate matrix M give
 
-  **Integrality of M alone, or a uniform lower bound v_min(M) ≥ m, is not enough.** It gives only the Lemma E bound s(𝒦_last M 𝒦_prev) ≥ s(𝒦_last) + v_min(M𝒦_prev), which forgets the lattice Λ. PR #62 finds that Λ is not torus-stable, so even a diagonal M can fail (c).
-- **(C3) Intermediate gauge.** The previous lift ends, and the last lift starts, at the same base point d. Its row scaling D(d) on the previous output (T1.4, PR #58) and weightRep(d)⁻¹ on the last input are then the same torus character, and they cancel. If the base points differ, the leftover D(d)·D(d′)⁻¹ is a diagonal M and falls under (C2).
-- **(C4) Remainders and data.**
-  - Theorem K's hypotheses (P1)–(P3) hold for both layers.
-  - The remaining class matrices (W^{last}_ν, Ũ_prev, and the input-side weights (P3-in)) are integral, or have a uniform valuation lower bound. That bound enters additively, exactly as v_min(Y) does in Theorem K.
+  T = (I ⊗ 𝒦_last)·Ũ_last·(I ⊗ M)·(I ⊗ 𝒦_prev)·Ũ_prev.
 
-**Reduction.** Under (C1)–(C4),
+**Standing hypotheses.**
 
-  E_last · E_prev = Σ_ν (W^{last}_ν ⊗ 𝒦_last^{(ν)} · 𝒦_prev) · Ũ_prev,
+- **(C1) Common basis.** The output Weyl basis of the previous layer is the input Weyl basis of the last layer: the same weight κ and the same coordinates. M acts **only on the Weyl index**, so it commutes with Ũ_last, whose Weyl part is the identity.
+- **(C3) Gauge cancellation.** This is now an explicit hypothesis. The transformed output coordinates of the previous lift and the transformed input coordinates of the last lift agree, up to a factor that is absorbed into M.
+- **(C4) Theorem K for both layers.** Hypotheses (P1)–(P3) of PR #55 hold for both layers. Collect W^{last}, Ũ_prev and the input-side weights into Y, as in Theorem K, with v_min(Y) its uniform valuation lower bound. That bound need not be 0.
 
-up to factors covered by (C2a) and (C4). A covector q on the output Weyl indices with q·𝒦_last^{(ν)}·𝒦_prev ≡ 0 mod I_t for every ν therefore gives a uniform row congruence for all chain data that satisfy (C1)–(C4). The relevant data-independent object is
+Under (C1), T = Σ_ν (W^{last}_ν ⊗ 𝒦_last^{(ν)}·M·𝒦_prev)·Ũ_prev.
 
-  **𝒦_comp = 𝒦_last · (I_ν ⊗ 𝒦_prev),**
+### 1.2 Three separate sufficient conditions on M
 
-that is, the last layer with its inputs restricted to the **image lattice** of the previous layer. This keeps the full lattice structure, not only the field image.
+Each case below has its own conclusion. They are not combined into one formula.
 
+**(C2a) M is scalar on the Weyl index.** That is, M = m_x·I, where the scalar may depend on the class, and v(m_x) ≥ m₀.
+- *Conclusion:* in the sense of Theorem K, s_k(T) ≥ s_k(I ⊗ 𝒦_comp) + m₀ + v_min(Y), with 𝒦_comp = 𝒦_last·(I_ν ⊗ 𝒦_prev).
+- *Threshold shift:* a covector congruence q·𝒦_comp ≡ 0 mod I_t gives q·T ≡ 0 mod I_{t + m₀ + v_min(Y)}.
+
+**(C2b) M is data-independent but not scalar.**
+- *Conclusion:* only for the **new** matrix 𝒦_comp,M = 𝒦_last·(I_ν ⊗ M·𝒦_prev). Here s_k(T) ≥ s_k(I ⊗ 𝒦_comp,M) + v_min(Y), and a congruence modulo I_t of 𝒦_comp,M gives one modulo I_{t + v_min(Y)} of T.
+- **Nothing follows for the original 𝒦_comp.** ChatGPT's counterexample: K₁ = diag(1, p), K₂ = (0, 1) and M the swap. Then K₂K₁ = (0, p) is divisible by p, but K₂MK₁ = (1, 0) is not.
+- So in this case 𝒦_comp,M must be computed on its own.
+
+**(C2c) M maps Λ into ϖ^m·Λ.** Here m is any rational, possibly negative, and M may be data-dependent.
+- Every column of M·𝒦_prev lies in ϖ^m·Λ, so M·𝒦_prev = ϖ^m·𝒦_prev·N with N integral.
+- Hence 𝒦_last·(I ⊗ M𝒦_prev) = ϖ^m·𝒦_comp·(I ⊗ N). Lemma E with v_min(N) ≥ 0 gives:
+- *Conclusion:* s_k(T) ≥ s_k(I ⊗ 𝒦_comp) + m + v_min(Y).
+- *Threshold shift:* a congruence modulo I_t of 𝒦_comp gives one modulo I_{t + m + v_min(Y)} of T. If m < 0, the threshold **drops**.
+
+**Not sufficient.** Integrality of M, or a uniform lower bound v_min(M) ≥ m₀, is not enough on its own. It gives only the Lemma E bound s(𝒦_last·M·𝒦_prev) ≥ s(𝒦_last) + v_min(M·𝒦_prev), which forgets Λ. PR #62 finds that Λ is not torus-stable. So a diagonal M, even an integral one, need not satisfy (C2c).
+
+### 1.3 Why (C3) is a hypothesis
+
+The single-lift computation of T1.4 (PR #58) moves each lift into its own transformed coordinates. A junction between two lifts involves three things.
+- **Rational coordinate transformations.** The previous lift uses ε_prev and g₁ = ε_prev·g′xd on its output. The next lift uses γ_next on its input; γ_next is chosen from its own input point. These are different rational elements. Their mismatch is a rational matrix acting by weightRep, and in general it is not diagonal.
+- **Weyl bases.** D(d) is diagonal only in the weight basis in which d is diagonal. The mismatch above need not preserve that basis.
+- **Determinant characters.** In T1.4 the output scalar χ_d carries the exponents ea, and the input gauge is measured with the exponent e. So the two scalars cancel only if the exponents at the junction match.
+
+I have not proved that these three are compatible, so the cancellation is assumed as (C3). If (C3) holds only up to a residual matrix, that matrix is an M and falls under (C2a)–(C2c) with its own threshold shift.
+
+### 1.4 What remains
+
+With (C1), (C3), (C4) and one of (C2a) or (C2c), uniform congruences of all such chain data are governed, up to the stated shifts, by the data-independent
+
+  **𝒦_comp = 𝒦_last·(I_ν ⊗ 𝒦_prev):**
+
+the last layer with its inputs restricted to the **image lattice** of the previous layer, keeping the lattice structure.
 - Only the sufficient direction holds, as in PR #55.
-- (C1)–(C4) are hypotheses here. They are not verified against the pinned `kernelProduct`.
+- (C1)–(C4) are hypotheses. They are not verified against the pinned `kernelProduct`.
 
 ## 2. Admissible rank shape versus a full admissible lift
 
@@ -72,7 +101,7 @@ The **Lemma E lower bound** for the composite is Σ_i s_i(𝒦_last) + rank·v_m
    - k = 2: by 1 for the 30 smallest divisors and by 1/2 for the other 138.
 
    The composite divisors are all equal, so the relative structure of one layer has become a uniform absolute level of the composite. (An earlier version said "1 per row at k = 2"; that was wrong for 138 of the 168 divisors.) This matches ChatGPT's point that zero relative gain does not mean no extra divisibility. The uniform absolute shift is a finding **about these computed models only**: p = 3, k = 1, 2, two layers, toy weights. It is **not** a general transmission theorem, and nothing here shows that it persists for full admissible lifts, more layers or other p.
-4. **Not yet a comparison with the pinned chain bound.** A fair comparison with `gaugeLe_chain`, which adds per-lift entrywise exponents, must include the gauge row scalings D₁^{(j)} at each stage (T1.4, PR #58) and the class weights. These can shift the absolute alignment. PR #62 has a first gauge comparison under the model in (C3). It has no class weights, so no saving against the pinned chain bound is claimed.
+4. **Not yet a comparison with the pinned chain bound.** A fair comparison with `gaugeLe_chain`, which adds per-lift entrywise exponents, must include the gauge row scalings D₁^{(j)} at each stage (T1.4, PR #58) and the class weights. These can shift the absolute alignment. PR #62 has a first gauge comparison. It assumes the cancellation hypothesis (C3). It has no class weights, so no saving against the pinned chain bound is claimed.
 
 ## Limits and next
 

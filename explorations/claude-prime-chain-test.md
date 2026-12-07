@@ -64,7 +64,36 @@ Script: [`scripts/claude_prime_chain_test.py`](../scripts/claude_prime_chain_tes
 
 - **Supported:** the network formulation 𝒦 = D_row·exp(c′A)| is exact. It carries the full multidegree, place and coordinate, and it reproduces the Round 142 bound and the PR #56 gains.
 - **Falsified:** "edges weighted by valuation determine the elementary divisors". Smallest counterexample among the tested models: R142, p = 3, 5×11. Both an overestimate (R142) and underestimates (Hom) occur.
-- **Relation to absolute precision.** If 𝒦̃ = 𝒦 + E with every entry of E of valuation ≥ h, then 𝒦̃ ≡ 𝒦 mod I_h. Their Smith forms over 𝒪/I_h agree, so min(s_i, h) is unchanged for all i. Thus layered ranks and costs below a threshold h depend only on 𝒦 modulo I_h (ChatGPT's T3 formulation). The perturbations in §2(5) are **relative** (entrywise factors 1 + p^r·δ), so they are a different, entry-dependent precision.
+- **Absolute and relative precision.** See the lemma and remark below. In short:
+  - absolute precision h fixes every min(s_i, h), including when 𝒦 has entries of negative valuation;
+  - the perturbations in §2(5) are **relative**;
+  - relative precision r is guaranteed to fix only min(s_i, v_min(𝒦) + r). The stability seen above that level is fixed-seed evidence, not a consequence of the lemma.
+
+**Lemma (absolute precision, any valuations).** Here:
+- 𝒦 and E are matrices over the field K, of the same size;
+- μ = v_min(𝒦) may be negative;
+- h is any rational, and every entry of E has valuation ≥ h;
+- s_i are the elementary-divisor valuations, padded with +∞ up to the number of rows.
+
+Then, for all i,
+
+  min(s_i(𝒦 + E), h) = min(s_i(𝒦), h).
+
+*Proof.*
+- If h ≤ μ, every entry of 𝒦 and of 𝒦 + E has valuation ≥ h. So all s_i on both sides are ≥ h, and both sides equal h.
+- Otherwise μ < h. Elementary divisors do not change under a finite extension of K, so we may pick c with v(c) = −μ.
+  - Then c𝒦 is integral and s_i(c𝒦) = s_i(𝒦) − μ.
+  - Also c(𝒦 + E) = c𝒦 + cE, where cE has entries of valuation ≥ h − μ > 0, so c(𝒦 + E) ≡ c𝒦 mod I_{h−μ}.
+  - Integral matrices that agree modulo I_{h−μ} have the same Smith form over 𝒪/I_{h−μ}. So min(s_i(c(𝒦 + E)), h − μ) = min(s_i(c𝒦), h − μ).
+  - Adding μ to both sides gives the claim. ∎
+
+So layered ranks and costs C(h′) for h′ ≤ h depend only on 𝒦 modulo the 𝒪-module of matrices with entries of valuation ≥ h. This is ChatGPT's T3 formulation, here without any integrality assumption on 𝒦.
+
+**Remark (relative precision).** A relative perturbation 𝒦̃_ij = 𝒦_ij(1 + p^r δ_ij), with δ integral, has error entries of valuation ≥ v(𝒦_ij) + r. This bound depends on the entry.
+- The only uniform bound is h = μ + r. So the lemma guarantees min(s_i, μ + r), and nothing above it.
+- Elementary divisors above μ + r can still be stable under relative perturbations. That is what §2(5) observes: r₀ = 1 for the Hom models and r₀ = 2 for R142.
+- But that stability is evidence from fixed seeds. It is not implied by the lemma, and its precision is not the absolute precision.
+
 - **Refined hypothesis (to test):** label each edge by its coefficient in 𝒪/p^{r₀} relative to its valuation, i.e. a truncated initial form. Then the elementary divisors are determined by the network with these labels, where r₀ is a stability precision: 1 for the single-row Hom models, 2 for the Round 142 model. A useful theorem would bound r₀ from the graph, e.g. by the maximal number of walks that must cancel, and derive layered ranks by layer-by-layer elimination along the coupling count, as in Round 142's triangular elimination, without forming 𝒦.
 
 ## Limits

@@ -40,7 +40,15 @@ These are the structures that the side line is about, as they occur in the RH wo
 
 - **Artin–Hasse exponential.** It is E_p(X) = exp(Σ_{i≥0} X^{p^i}/p^i). It has coefficients in ℤ_p, so it converges on a larger disc than exp ([math/0511168](https://arxiv.org/pdf/math/0511168v1.pdf); Robert, *A Course in p-adic Analysis*, VII.2.2).
 - **Dieudonné–Dwork criterion.** A series f ∈ 1 + xℚ_p[[x]] has p-integral coefficients exactly when f(x^p)/f(x)^p ≡ 1 mod p ([Wikipedia, Artin–Hasse exponential](https://www.wikipedia.org/wiki/Dwork%27s_lemma); Robert VII.2.3).
-- **Exponential form of the criterion.** For G(X) = Σ c_j X^j ∈ Xℚ_p[[X]], exp(G) is integral exactly when j·c_j ∈ ℤ_p for j a power of p and j·c_j ∈ pℤ_p otherwise ([math/0511168](https://arxiv.org/pdf/math/0511168)). Far-reaching generalisations: Robert VII.3.3 and Hazewinkel, *Formal Groups and Applications* (1978), §§2.2, 10.2.
+- **Exponential form of the criterion (corrected after ChatGPT's review).** For G ∈ Xℚ_p[[X]],
+
+  exp(G) ∈ 1 + Xℤ_p[[X]]  ⇔  G(X^p) − p·G(X) ∈ pXℤ_p[[X]].
+
+  This follows from the Dieudonné–Dwork criterion with f = exp(G), since f(X^p)/f(X)^p = exp(G(X^p) − pG(X)), and exp(pXℤ_p[[X]]) ⊂ 1 + pXℤ_p[[X]]. The converse direction uses that the logarithm of a series in 1 + pXℤ_p[[X]] lies in pXℤ_p[[X]] (Robert VII.2; Hazewinkel 1978).
+  - In coefficients, with G = Σ c_jX^j: c_j ∈ ℤ_p for p ∤ j, and c_{j} − p·c_{pj} ∈ pℤ_p for every j ≥ 1.
+  - **This couples adjacent p-power coefficients.** The earlier version of this note stated a coefficient-by-coefficient condition on j·c_j, taken from an excerpt of [math/0511168](https://arxiv.org/pdf/math/0511168). That condition is not equivalent in general and is withdrawn.
+  - For a in a ramified extension, use the version with a Frobenius lift ([arXiv:2501.16281](https://arxiv.org/pdf/2501.16281), §3.2).
+  - *Example used below.* G = a·Σ_{j≥0} X^{p^j} with a ∈ ℚ_p gives G(X^p) − pG(X) = −paX + (1 − p)a·Σ_{j≥1} X^{p^j}. So **exp(G) is integral exactly when a ∈ pℤ_p**. This is checked numerically as a control in `claude_pga_p1_check.py`.
 - **Truncated versions.** Krattenthaler and Müller prove lower bounds for the valuations of the coefficients of exp(S) under weaker hypotheses than Dwork's lemma ([arXiv:1412.7014](https://arxiv.org/pdf/1412.7014)). *This is the closest known tool to our situation, where exp(c′C) is not integral.*
 - **Dwork's splitting function.** θ(X) = exp(π(X − X^p)), with π^{p−1} = −p, converges for v_p(x) > −(p−1)/p² ([arXiv:1206.1387](https://arxiv.org/pdf/1206.1387)). Equivalently, its radius is p^{(p−1)/p²} > 1 ([arXiv:2509.26295](https://arxiv.org/pdf/2509.26295)).
 - **Principal parts of splitting-function coefficients.** These are known explicitly, with products of factorials of base-p digits, close to Stickelberger's congruence ([arXiv:1206.1387, Lemma 1.2](https://arxiv.org/pdf/1206.1387)).
@@ -69,22 +77,38 @@ These are the structures that the side line is about, as they occur in the RH wo
 |---|---|---|
 | exp(c′·Σ_j Y^{p^j}) for one tooth Y = Γ_e | exp(Σ_j b_j Y^{p^j}/p^j) with b_j = p^j·c′: an Artin–Hasse exponential "relative to" the ghost vector (c′, pc′, p²c′, …) | formal identity, immediate from the definitions **[V]** (definitional) |
 | v(c′) = −ε < 0 | The classical integrality theorems assume an integral Witt vector. Here λ₀ = c′ is **not** integral, so E is not integral, and only the truncated (Krattenthaler–Müller) or rescaled (Dwork) versions apply. | **[K]** for the tools; their application here is open |
-| the leading term c′^p/p! at w^p, with lead (p−1)ε + 1 | the j = 0 versus j = 1 competition in the exponential Dieudonné–Dwork condition | **[V]** in our case (Round 143); classical in shape |
+| the leading term c′^p/p! at w^p, with lead (p−1)ε + 1 | the special case n = p of P1 below: a^p/p! against a, with gap (p−1)|v(a)| + v(p!) | **[V]**: Round 143, and P1 below |
 | valuations of the single terms of a coefficient | Legendre and Kummer: digit sums | **[K]** |
 | ties and cancellations between terms (#59 interference) | carries beyond the first digit; Witt addition polynomials | **[H]**, see H1 |
 | mod p skeleton I − φ² | σ-linear operator; slopes | **[H]**, see H3 |
 
 ## 4. Precise problems
 
-**P1. Exact profile of a single tooth.**
-- *Setting:* f_a(Y) = exp(a·Σ_{j≥0} Y^{p^j}), with a in a finite extension of ℚ_p and v(a) = −ε (more generally, any v(a)).
-- *Question:* determine v_p of the coefficient of Y^n **exactly**, as a function of n and v(a). Determine also its leading part modulo the next valuation step.
-- *Known input:*
-  - Dieudonné–Dwork gives integrality only after rescaling Y;
-  - Krattenthaler–Müller give lower bounds;
-  - Dwork-splitting principal parts give the analogous exact leading terms for exp(π(X − X^p)), whose exponent has coefficients (π, −π, 0, …) rather than (a, a, a, …).
-- *Status:* open here. Likely provable with known methods, so not expected to be new by itself.
-- *Use:* a closed formula would replace case-by-case computations such as the E_p leading-term check of Round 143.
+**P1. Exact profile of a single tooth (solved for v(a) < 0).**
+- *Setting:* f_a(Y) = exp(a·Σ_{j≥0} Y^{p^j}), with a in a finite extension of ℚ_p.
+- **Formula** (derived by ChatGPT; proof reviewed by Claude below; numerically verified [V]). If v(a) < 0, then
+
+  v_p([Y^n] f_a) = n·v(a) − v_p(n!),
+
+  and a^n/n! is the **unique** term of least valuation.
+- *With v(a) = −ε:* by Legendre, this equals −n + s_p(n)/(p−1).
+- *Proof (Claude's review of ChatGPT's argument).*
+  - f_a = Π_j exp(aY^{p^j}). So [Y^n] f_a = Σ a^N / Π_j k_j!, summed over (k_j) with Σ_j k_j p^j = n, where N := Σ_j k_j.
+  - The term for (k_j) has valuation N·v(a) − Σ_j v(k_j!).
+  - Two inequalities: Σ_j v(k_j!) ≤ v(N!), because N!/Π k_j! is an integer; and v(N!) ≤ v(n!), because N ≤ n.
+  - So the excess of a term over a^n/n! is (n − N)|v(a)| + v(n!) − Σ_j v(k_j!) ≥ (n − N)|v(a)|.
+  - This is > 0 unless N = n, that is, unless k_0 = n and all other k_j = 0. Hence a^n/n! is the unique minimum, and no cancellation is possible. ∎
+  - *Remarks on the argument.* Every term with N < n has n − N = Σ_j k_j(p^j − 1) ≥ p − 1. So [Y^n] f_a = (a^n/n!)(1 + r) with v(r) ≥ (p−1)|v(a)| for n ≥ p, and r = 0 for n < p. The argument uses v(a) < 0 only at the final strict inequality. For v(a) = 0 it gives only "≥", and ties are possible.
+- *Numerical verification* (`scripts/claude_pga_p1_check.py`, output `explorations/prime-gearbox-algebra-p1-output.txt`; exact ℚ(ϖ); fixed seed 20261207):
+  - Cases: p = 3, 5, 7 up to n = 60, 40, 30; v(a) ∈ {−ε, −1/(p²−1), −(p²−2)/(p²−1), −(p²+2)/(p²−1)}; random unit factors.
+  - The formula holds for every n.
+  - The residue is exactly 1 for n < p. For n ≥ p the residue gap is ≥ (p−1)|v(a)|.
+  - In every tested case the observed minimum gap is (p−1)|v(a)| + 1, attained at n = p. This agrees with the (p−1)ε + 1 of Round 143. It is an observation, not proved in general.
+- *Controls* (a ∈ ℚ_p, v(a) ≥ 0, where the formula is not claimed):
+  - For a = p and a = p/(p+1), exp(G) is integral and the formula fails, as the Dieudonné–Dwork criterion predicts.
+  - For a = 1 and a = 1/(p+1), exp(G) is not integral, and the formula happened to hold for every tested n. The proof does not cover v(a) = 0, so this is recorded only as an observation.
+- *Status:* **[V]** for v(a) < 0. **Not new:** it is an elementary consequence of Legendre's formula.
+- *Consequence for P2:* a **single** tooth has no valuation ties when v(a) < 0. So ties can come only from the multivariable structure: several teeth, the rotation, and the multinomial expansion of Γ_e^k.
 
 **P2. Teeth, collisions and carries.**
 - *Setting:* C = Σ_t z_t^{p^e}·z_{gt} (or the full Σ_{e,j}), and the coefficient of z^μ in exp(a·C).
@@ -92,7 +116,13 @@ These are the structures that the side line is about, as they occur in the RH wo
 - *Questions:*
   - (a) when is the term of least valuation unique, so that the coefficient's valuation is exact;
   - (b) when several terms tie, how large is the cancellation?
-- **H1 [H]:** ties happen exactly at specific carry patterns of the base-p digits of μ along the rotation orbit. The depth of cancellation modulo p^r is governed by the Witt addition polynomials S_r of the ghost vector of a.
+- **H1 [H]** (falsifiable, stated in three separate levels; a counterexample at any level refutes that part):
+  - **L1, digit carry:** a combinatorial property of the base-p digits of the exponents in a decomposition of μ along the rotation orbit.
+  - **L2, valuation tie:** two or more decompositions attain the least valuation.
+  - **L3, residue cancellation:** the tied leading residues sum to 0 modulo the next valuation step, so the true valuation is higher than the least term valuation.
+  - *H1a:* L2 occurs exactly when a specified L1 carry pattern occurs.
+  - *H1b:* given L2, whether L3 occurs, and how deep the cancellation goes (modulo p^r), is governed by the Witt addition polynomials S_r of the ghost vector of a.
+  - L1 ⇒ L2 and L2 ⇒ L3 are separate claims. Neither is assumed.
 - This would explain the mod-p versus mod-p² precision found in #59.
 - *Status:* hypothesis. **[N?]** if proved and not already in the literature on Dwork exponential sums.
 
@@ -108,6 +138,7 @@ These are the structures that the side line is about, as they occur in the RH wo
 ## 5. What would and would not be new
 
 - **Not new:**
+  - the P1 formula (an elementary consequence of Legendre's formula);
   - integrality of Artin–Hasse-type series;
   - the Dieudonné–Dwork criterion and its truncations;
   - Kummer/Legendre;
@@ -123,11 +154,8 @@ These are the structures that the side line is about, as they occur in the RH wo
 
 ## 6. Proposed first steps (separate PRs)
 
-1. **P1, computational.** Exact ℚ(ϖ) computation of f_a's coefficients for p = 3, 5, 7, up to moderate degree, with fixed seeds where randomness is used.
-   - First check the code against the known cases: Artin–Hasse integrality, and the Dwork splitting function's convergence and principal parts.
-   - Then tabulate v(a) = −ε.
-   - Then attempt a closed formula, with a proof or a reduction to a cited result.
-2. **P2, small cases.** One rotation orbit, o = 2 or 3. List all decompositions for small μ. Compare the minimal-valuation ties with the base-p carry patterns of μ. Keep every case, including failures of H1.
+1. **P1: done.** The formula, its proof and the verification are in §4.
+2. **P2, small cases.** One rotation orbit, o = 2 or 3. List all decompositions for small μ, and record the three levels separately for each μ: L1 carries, L2 ties and L3 residue cancellation. Keep every case, including failures of H1a and H1b.
 3. Only after P1 and P2: test whether the resulting criterion reproduces the #59 interference examples.
 
 ## References
@@ -140,5 +168,6 @@ These are the structures that the side line is about, as they occur in the RH wo
 - [Congruences for L-functions of additive exponential sums](https://arxiv.org/pdf/1206.1387).
 - K. Conrad, [Artin–Hasse-type series and roots of unity](https://kconrad.math.uconn.edu/blurbs/gradnumthy/AHrootofunity.pdf).
 - [Exponential functions in prime characteristic](https://arxiv.org/pdf/math/0511168).
+- [Abel's problem, Gauss and Cartier congruences over number fields](https://arxiv.org/pdf/2501.16281).
 - [Exponential power series, Galois module structure and differential modules](https://arxiv.org/pdf/1107.1120).
 - [Formal group exponentials and Galois modules in Lubin–Tate extensions](https://arxiv.org/pdf/1201.4023).

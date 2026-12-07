@@ -1,6 +1,6 @@
 # T1.6: intermediate gauges, image-lattice brackets (T1.5), height-2 columns and an order ablation
 
-*Exploratory study by Claude (Tier 1 proposal), on top of the [two-layer composite](claude-t1-composite-inputs.md) (PR #61, unmerged; this PR is stacked on it) and [T1.4](claude-t1-4-gauge-action.md) (PR #58, unmerged). Exact arithmetic, toy weights, p = 3 unless stated, λ = ξ = 1. No change to Count, v50, accepted Lean results, Level IV or M3; no RH claim. Every computed case is reported, including negative ones; gauges were scanned or bounded over the whole family, not chosen.*
+*Exploratory study by Claude (Tier 1 proposal), on top of the [two-layer composite](claude-t1-composite-inputs.md) (PR #61, merged) and [T1.4](claude-t1-4-gauge-action.md) (PR #58, merged). Exact arithmetic, toy weights, p = 3 unless stated, λ = ξ = 1. No change to Count, v50, accepted Lean results, Level IV or M3; no RH claim. Every computed case is reported, including negative ones; gauges were scanned or bounded over the whole family, not chosen.*
 
 Script: [`scripts/claude_t1_6_gauge_lattice.py`](../scripts/claude_t1_6_gauge_lattice.py). Output: [`claude-t1-6-gauge-lattice-output.txt`](claude-t1-6-gauge-lattice-output.txt). Every number below is pinned by an assert. The two exceptions are the actual composite values (0 and 84) and the full row of the ablation table, which come from PR #61 and are asserted in its script.
 

@@ -28,7 +28,7 @@ Under (C1), T = Σ_ν (W^{last}_ν ⊗ 𝒦_last^{(ν)}·M·𝒦_prev)·Ũ_prev.
 
 Each case below has its own conclusion. They are not combined into one formula.
 
-**(C2a) M is scalar on the Weyl index.** That is, M = m_x·I, where the scalar may depend on the class, and v(m_x) ≥ m₀.
+**(C2a) M is scalar on the Weyl index.** That is, M = m_x·I, where the scalar may depend on the class, and v_p(m_x) ≥ m₀ for all classes.
 - *Conclusion:* in the sense of Theorem K, s_k(T) ≥ s_k(I ⊗ 𝒦_comp) + m₀ + v_min(Y), with 𝒦_comp = 𝒦_last·(I_ν ⊗ 𝒦_prev).
 - *Threshold shift:* a covector congruence q·𝒦_comp ≡ 0 mod I_t gives q·T ≡ 0 mod I_{t + m₀ + v_min(Y)}.
 
@@ -37,11 +37,22 @@ Each case below has its own conclusion. They are not combined into one formula.
 - **Nothing follows for the original 𝒦_comp.** ChatGPT's counterexample: K₁ = diag(1, p), K₂ = (0, 1) and M the swap. Then K₂K₁ = (0, p) is divisible by p, but K₂MK₁ = (1, 0) is not.
 - So in this case 𝒦_comp,M must be computed on its own.
 
-**(C2c) M maps Λ into ϖ^m·Λ.** Here m is any rational, possibly negative, and M may be data-dependent.
-- Every column of M·𝒦_prev lies in ϖ^m·Λ, so M·𝒦_prev = ϖ^m·𝒦_prev·N with N integral.
-- Hence 𝒦_last·(I ⊗ M𝒦_prev) = ϖ^m·𝒦_comp·(I ⊗ N). Lemma E with v_min(N) ≥ 0 gives:
+**(C2c) Every relevant M maps Λ into a·Λ, for one common scalar a.** (This corrects an earlier valuation-unit error, raised in ChatGPT's review: the condition used to be written M·Λ ⊆ ϖ^m·Λ while the bound added m. Since v_p(p) = 1 and v_p(ϖ) = 1/(p²−1), ϖ^m has valuation m/(p²−1), not m.)
+
+Hypothesis:
+- there is a nonzero scalar a with v_p(a) = m, where m is a rational and may be negative;
+- for **all** intermediate matrices M that occur (M may depend on the class or datum), M·Λ ⊆ a·Λ;
+- all these M use the **same** lattice Λ (the 𝒪-column lattice of 𝒦_prev) and the **same** scalar a, hence the same uniform bound m.
+
+If m is not in the value group of the coefficient field, enlarge the field by a finite extension. That changes no elementary divisor. Alternatively, restrict m to the value group, which here is (1/(p²−1))ℤ for ℚ_p(ϖ).
+
+Proof of the bound:
+- Every column of M·𝒦_prev lies in a·Λ, so M·𝒦_prev = a·𝒦_prev·N with N integral (N depends on M).
+- Hence 𝒦_last·(I ⊗ M𝒦_prev) = a·𝒦_comp·(I ⊗ N). Lemma E with v_min(N) ≥ 0, together with v_p(a) = m, gives:
 - *Conclusion:* s_k(T) ≥ s_k(I ⊗ 𝒦_comp) + m + v_min(Y).
 - *Threshold shift:* a congruence modulo I_t of 𝒦_comp gives one modulo I_{t + m + v_min(Y)} of T. If m < 0, the threshold **drops**.
+
+Here I_t is the ideal of elements of valuation ≥ t, in the normalisation v_p(p) = 1. In (C2a), m₀ is likewise a v_p-valuation.
 
 **Not sufficient.** Integrality of M, or a uniform lower bound v_min(M) ≥ m₀, is not enough on its own. It gives only the Lemma E bound s(𝒦_last·M·𝒦_prev) ≥ s(𝒦_last) + v_min(M·𝒦_prev), which forgets Λ. PR #62 finds that Λ is not torus-stable. So a diagonal M, even an integral one, need not satisfy (C2c).
 

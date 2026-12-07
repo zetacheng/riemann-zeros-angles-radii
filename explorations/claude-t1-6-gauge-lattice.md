@@ -76,8 +76,10 @@ Reading:
 ## 2. T1.5: torus-stable lattices around the image lattice (priority 3)
 
 Let Λ be the column lattice of 𝒦_prev in Q(ϖ)^{il}. It is the input lattice of the last layer in the composite. Two lattices are spanned by torus weight vectors and bracket it:
-- the hull, ⊕ ϖ^{hull_i}O·e_i, where hull_i is the row-i minimum of 𝒦_prev;
-- the core, ⊕ ϖ^{core_i}O·e_i, where core_i is the least c with ϖ^c·e_i ∈ Λ.
+- the hull, ⊕ a_i·O·e_i with v_p(a_i) = hull_i, where hull_i is the row-i minimum valuation of 𝒦_prev;
+- the core, ⊕ b_i·O·e_i with v_p(b_i) = core_i, where core_i is the least valuation c such that b·e_i ∈ Λ for a scalar b with v_p(b) = c.
+
+All exponents in this note are v_p-valuations, with v_p(p) = 1. They are not powers of ϖ: v_p(ϖ) = 1/(p²−1). An earlier version wrote ϖ^{hull_i}, which in that normalisation would have valuation hull_i/(p²−1). The script was always right, because it builds the scalar as ϖ^{hull_i·(p²−1)}. Every valuation here lies in (1/(p²−1))ℤ, the value group of ℚ_p(ϖ), so a_i and b_i exist.
 
 They satisfy core ⊆ Λ ⊆ hull. Pushing them through 𝒦_last brackets the composite lattice.
 

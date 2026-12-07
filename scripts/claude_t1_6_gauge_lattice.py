@@ -50,7 +50,8 @@ def setup(p, k):
     return dict(Kp=Kp, cp=cp_, rl=rl, il=il, blocks=blocks, vmB=vmB)
 
 def scaled_ed(D, ex):
-    """Elementary divisors of the column lattice sum_i varpi^{ex_i} * (column lattice of K_last block i)."""
+    """Elementary divisors of sum_i a_i * (column lattice of K_last block i), where v_p(a_i) = ex_i is a v_p-valuation
+    (v_p(p) = 1); a_i is realised as varpi^(ex_i*(p^2-1)), with the integrality asserted."""
     cs = []
     for i in D["il"]:
         e = ex[i]*F.m; assert e.denominator == 1

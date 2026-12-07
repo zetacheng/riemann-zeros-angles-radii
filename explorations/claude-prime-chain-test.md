@@ -71,7 +71,7 @@ Script: [`scripts/claude_prime_chain_test.py`](../scripts/claude_prime_chain_tes
 
 **Lemma (absolute precision, any valuations).** Here:
 - 𝒦 and E are matrices over the field K, of the same size;
-- μ = v_min(𝒦) may be negative;
+- μ = v_min(𝒦) may be negative, and μ = +∞ when 𝒦 = 0;
 - h is any rational, and every entry of E has valuation ≥ h;
 - s_i are the elementary-divisor valuations, padded with +∞ up to the number of rows.
 
@@ -80,14 +80,24 @@ Then, for all i,
   min(s_i(𝒦 + E), h) = min(s_i(𝒦), h).
 
 *Proof.*
-- If h ≤ μ, every entry of 𝒦 and of 𝒦 + E has valuation ≥ h. So all s_i on both sides are ≥ h, and both sides equal h.
+- If h ≤ μ, every entry of 𝒦 and of 𝒦 + E has valuation ≥ h. So all s_i on both sides are ≥ h, and both sides equal h. **This branch includes 𝒦 = 0 (μ = +∞)**: there all s_i(𝒦) = +∞, every s_i(E) ≥ h, and no scalar normalisation is used.
 - Otherwise μ < h. Elementary divisors do not change under a finite extension of K, so we may pick c with v(c) = −μ.
   - Then c𝒦 is integral and s_i(c𝒦) = s_i(𝒦) − μ.
   - Also c(𝒦 + E) = c𝒦 + cE, where cE has entries of valuation ≥ h − μ > 0, so c(𝒦 + E) ≡ c𝒦 mod I_{h−μ}.
   - Integral matrices that agree modulo I_{h−μ} have the same Smith form over 𝒪/I_{h−μ}. So min(s_i(c(𝒦 + E)), h − μ) = min(s_i(c𝒦), h − μ).
   - Adding μ to both sides gives the claim. ∎
 
-So layered ranks and costs C(h′) for h′ ≤ h depend only on 𝒦 modulo the 𝒪-module of matrices with entries of valuation ≥ h. This is ChatGPT's T3 formulation, here without any integrality assumption on 𝒦.
+**Consequences (revised after ChatGPT's review: the boundary at t = h is now handled separately).** Assume 𝒦 ≡ 𝒦̃ modulo the 𝒪-module of matrices whose entries all have valuation ≥ h.
+
+- **Inclusive layered rank** r(t) = #{i : s_i ≤ t}.
+  - For t < h it agrees for 𝒦 and 𝒦̃, because s_i ≤ t holds exactly when min(s_i, h) ≤ t.
+  - **At t = h it is not determined.** Only the strict rank #{i : s_i < h} is.
+  - Counterexample: 𝒦 = [p], 𝒦̃ = [p²], h = 1. The two agree modulo I_1, but r(1) = 1 for 𝒦 and 0 for 𝒦̃.
+- **Cost** C(h′) = Σ_i max(h′ − s_i, 0), for every h′ ≤ h.
+  - It agrees for 𝒦 and 𝒦̃, because max(h′ − s_i, 0) = h′ − min(min(s_i, h), h′), which depends only on min(s_i, h).
+  - The padded entries s_i = +∞ contribute 0.
+
+This is ChatGPT's T3 formulation, here without any integrality assumption on 𝒦.
 
 **Remark (relative precision).** A relative perturbation 𝒦̃_ij = 𝒦_ij(1 + p^r δ_ij), with δ integral, has error entries of valuation ≥ v(𝒦_ij) + r. This bound depends on the entry.
 - The only uniform bound is h = μ + r. So the lemma guarantees min(s_i, μ + r), and nothing above it.

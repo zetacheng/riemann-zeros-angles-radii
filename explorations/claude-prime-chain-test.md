@@ -1,6 +1,6 @@
 # Prime Chain: a falsification test of a graph model for 𝒦
 
-*Exploratory study by Claude (Tier 1 proposal). It uses the [T1 step 1](claude-t1-universal-kernel-matrix.md) framework (merged, PR #55) and the [small models](claude-t1-step2-small-models.md) of PR #56, still open. It does not change Count, v50, the accepted Lean results, Level IV or M3, and it claims no RH progress.*
+*Exploratory study by Claude (Tier 1 proposal). It uses the [T1 step 1](claude-t1-universal-kernel-matrix.md) framework (merged, PR #55) and the [small models](claude-t1-step2-small-models.md) of PR #56 (merged). It does not change Count, v50, the accepted Lean results, Level IV or M3, and it claims no RH progress.*
 
 ## Question
 

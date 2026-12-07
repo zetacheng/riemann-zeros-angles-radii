@@ -157,3 +157,7 @@ The rational torus criterion and its sharp character-ideal bound specify the res
 ### Round 142 — Optimal higher-partner determinant and transfer
 
 The local five-row determinant has a proved positive relative gap in [4 + 7ε, 14] for the displayed full-order domain. Cross-tooth independence, deeper residue ranks, the optimal determinant cut and endpoint, numerical pinned theta values, other full-order support configurations and the original fixed Round 139 pair remain open. Sharpness of an elimination coefficient does not establish an attained minor in the actual image. The separate colength investigation must compare the actual integral images and normalizations to the finite arithmetic lattice before drawing any Count consequence. [Local bounds](round142-multirow-determinant.md) · [Interface](round142-colength-interface.md)
+
+### Round 143 — Exact cuts and finite-source transfer
+
+Cross-tooth independence and growing low-baseline rank deficits are proved for the selected actual local families. Exact intermediate ranks, the optimal determinant cuts and their attainment remain open. The mixed rows allow overlapping edges but can have larger charged baselines despite low raw baselines. Admissibility in a global profile, matching actual Schur rows, the comparison to the original Hecke lattice and common ColengthDvd witnesses remain open. [Local scope and costs](round143-colength-interface.md)

@@ -1,0 +1,10 @@
+3 3 [('adjacent', True), ('next-adjacent', True), ('p*w cap', True)]
+3 4 [('adjacent', True), ('next-adjacent', True), ('far', True), ('p*w cap', True)]
+3 5 [('adjacent', True), ('next-adjacent', True), ('far', True), ('p*w cap', True)]
+3 7 [('adjacent', True), ('next-adjacent', True), ('far', True), ('p*w cap', True)]
+3 witness residues True
+5 3 [('adjacent', True), ('next-adjacent', True), ('p*w cap', True)]
+5 4 [('adjacent', True), ('next-adjacent', True), ('far', True), ('p*w cap', True)]
+5 5 [('adjacent', True), ('next-adjacent', True), ('far', True), ('p*w cap', True)]
+5 7 [('adjacent', True), ('next-adjacent', True), ('far', True), ('p*w cap', True)]
+5 witness residues True

@@ -32,18 +32,22 @@ In a chain, the previous lift ends at a diagonal base point d and the last lift 
 
 On the Weyl index i = (α at τ, β at gτ), D is a torus character, v(D_i) = α₁s + β₁t. Here s and t are the valuation differences of d at τ and at gτ; a common shift cancels. The scalars χ_d cancel too.
 
-So **the intermediate gauge cancels exactly in the composite, but not in the bounds**:
+**Assuming the cancellation hypothesis (C3) of PR #61**, the intermediate gauge cancels in the composite, but not in the bounds:
 
 - **Lemma E:** Σ s(𝒦_comp) ≥ Σ s(𝒦_last D⁻¹) + r·v_min(D𝒦_prev).
 - **Entrywise, the analogue of `gaugeLe_chain`:** rowmin_r(𝒦_comp) ≥ rowmin_r(𝒦_last D⁻¹) + v_min(D𝒦_prev).
 
-This uses a source-reading model of how consecutive base points enter. It is not a formalised identity, and the class weights of `kernelProduct` are not included.
+**Dependence on PR #61 (added after ChatGPT's review of #61).**
+- The statement that D cancels between the layers is exactly hypothesis (C3) of PR #61. That hypothesis is **not proved**: the rational coordinate changes, the Weyl bases and the determinant-character exponents at the junction have not been shown compatible.
+- Reading 𝒦_comp as the matrix that governs actual two-lift data also needs (C1), (C4), and an intermediate matrix M = I or one that satisfies (C2a) or (C2c) of PR #61. (C2b) would replace 𝒦_comp by a different matrix.
+- So every statement in §1 that compares 𝒦_comp with **gauge-adjusted chain bounds** is conditional on these hypotheses. The class weights of `kernelProduct` are not included.
+- The **computations themselves do not depend on them.** These are: the elementary divisors of 𝒦_last·D⁻¹ and D·𝒦_prev for every D, the ceilings, the lattice brackets of §2, the height-2 matrices of §3, and the ablation of §4. Each is a statement about explicit matrices.
 
 **Gauge-independent ceilings.** For every fixed i₀, the block of 𝒦_last that takes input i₀ already has full row rank (computed: 21 blocks, each of rank 168 at k = 2). That gives two bounds:
 - Σ s(𝒦_last D⁻¹) ≤ Σ s(block i₀) − r·v(D_{i₀});
 - v_min(D𝒦_prev) ≤ v_min(row i₀ of 𝒦_prev) + v(D_{i₀}).
 
-The D terms cancel. So, **over all diagonal scalings of the intermediate Weyl basis** (torus characters or not), the Lemma E bound is at most min over i₀ of [Σ s(block i₀) + r·v_min(row i₀)]. The same argument gives a ceiling on the entrywise bound for each row. Both ceilings are rigorous given the model.
+The D terms cancel. So, **over all diagonal scalings of the intermediate Weyl basis** (torus characters or not), the Lemma E bound is at most min over i₀ of [Σ s(block i₀) + r·v_min(row i₀)]. The same argument gives a ceiling on the entrywise bound for each row. Both ceilings are rigorous statements about these matrices. Their reading as limits on gauge-adjusted chain bounds assumes (C3).
 
 ## 1. Gauge scalings against the absolute composite (priority 1)
 
@@ -60,7 +64,7 @@ How the k = 1 search was done: a step-1/2 grid on [−3,3]², and a step-1/8 gri
 
 Reading:
 
-1. **k = 2 (rigorous within the model).** No choice of intermediate diagonal gauge closes the gap.
+1. **k = 2 (the matrix inequality is rigorous; its reading as a chain-bound comparison assumes (C1), (C3), (C4) of PR #61).** No choice of intermediate diagonal gauge closes the gap.
    - The best possible Lemma E bound is at most 69, while the composite reaches 84. The excess is **at least 15**, and 99 at the trivial gauge.
    - Entrywise, 87 of the 168 rows have a ceiling of 0 but reach 1/2. Each of these rows beats every gauge-adjusted chain bound by at least 1/2. The sum excess is at least 43.5 under any gauge, and 127.5 at the trivial gauge.
    - So the uniform absolute shift from PR #61 survives a fair gauge comparison at k = 2. It is not an artefact of the chosen base point.
@@ -151,7 +155,7 @@ Reading:
 
 ## Summary
 
-- **Gauges:** at k = 2 the composite's uniform absolute shift is not a gauge artefact.
+- **Gauges, conditional on (C3) of PR #61:** at k = 2 the composite's uniform absolute shift is not a gauge artefact.
   - Every diagonal intermediate gauge leaves an excess of at least 15 in the Lemma E sum.
   - Every gauge leaves at least 1/2 on 87 of 168 rows of the entrywise chain bound.
   - At k = 1 the excess holds only for torus-character gauges (numerical evidence).

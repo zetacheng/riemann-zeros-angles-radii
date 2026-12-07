@@ -83,3 +83,7 @@ What the Gearbox does not explain:
 ## Round 142 interface to the jet layer
 
 The Round 141 weighted normal form gives ideal-valued remainder coefficients for the actual level-one rank-one module. Round 142 uses isolated supports and successive elimination to bound a joint minor of five raw observations. Individual charged observations are realized on the accepted rank-two tensor slice with a fixed spectator. This feeds an explicit local observation module and valuation cut to the colength investigation. The bound concerns one selected tooth and its partner observations, with raw projection baselines u + (0, 0, 1, p², p+1). Cross-tooth independence and transfer to the actual Schur rows and finite arithmetic lattices in the original LocalDivisibility stage remain open. The relative determinant gap supplies no absolute effective colength by itself. [Observation module and costs](round142-colength-interface.md)
+
+## Round 143 local multi-tooth interface
+
+The accepted ideal-valued normal form and rational Weil eigenrelations give simultaneous actual witnesses across distinct teeth, with the first and mixed rows at their common raw baseline \(u\). The rank bounds and cost curves compare against the local projection box. A transfer through the weighted Schur rows of the composite lift or an identification with the original Hecke cost requires further work. [Exact local inputs](round143-colength-interface.md)

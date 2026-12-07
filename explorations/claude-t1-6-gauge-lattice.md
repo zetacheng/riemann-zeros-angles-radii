@@ -39,7 +39,7 @@ On the Weyl index i = (α at τ, β at gτ), D is a torus character, v(D_i) = α
 
 **Dependence on PR #61 (added after ChatGPT's review of #61).**
 - The statement that D cancels between the layers is exactly hypothesis (C3) of PR #61. That hypothesis is **not proved**: the rational coordinate changes, the Weyl bases and the determinant-character exponents at the junction have not been shown compatible.
-- Reading 𝒦_comp as the matrix that governs actual two-lift data also needs (C1), (C4), and an intermediate matrix M = I or one that satisfies (C2a) or (C2c) of PR #61. (C2b) would replace 𝒦_comp by a different matrix.
+- Reading 𝒦_comp as the matrix that governs actual two-lift data also needs (C1), (C4), (C5) and intermediate matrices M_x that are the identity or satisfy (C2a) or (C2c) of PR #61. #61 proves these for the whole class sum. (C2b) would replace 𝒦_comp by a different matrix.
 - So every statement in §1 that compares 𝒦_comp with **gauge-adjusted chain bounds** is conditional on these hypotheses. The class weights of `kernelProduct` are not included.
 - The **computations themselves do not depend on them.** These are: the elementary divisors of 𝒦_last·D⁻¹ and D·𝒦_prev for every D, the ceilings, the lattice brackets of §2, the height-2 matrices of §3, and the ablation of §4. Each is a statement about explicit matrices.
 

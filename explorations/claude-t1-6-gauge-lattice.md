@@ -13,7 +13,7 @@ Script: [`scripts/claude_t1_6_gauge_lattice.py`](../scripts/claude_t1_6_gauge_la
 
 ## 0. Setting
 
-This uses the admissible chain 1 → 2 → 3 of PR #61:
+This uses the admissible rank chain 1 → 2 → 3 of PR #61. The rank chain is admissible in the sense card n < card n′ at each layer; this is not the full IsLiftWeight admissibility of an actual lift.
 - the previous layer is 2×1;
 - the last layer is 3×2;
 - the weights are Sym^{kp} at τ and Sym^k at gτ.
@@ -64,14 +64,15 @@ How the k = 1 search was done: a step-1/2 grid on [−3,3]², and a step-1/8 gri
 
 Reading:
 
-1. **k = 2 (the matrix inequality is rigorous; its reading as a chain-bound comparison assumes (C1), (C3), (C4) of PR #61).** No choice of intermediate diagonal gauge closes the gap.
+1. **k = 2.** The matrix inequality is rigorous. Its reading as a chain-bound comparison assumes (C1), (C3), (C4) and (C5) of PR #61, with intermediate matrices M_x under (C2a) (M_x = I is the case m₀ = 0) or (C2c). Under that reading, no choice of intermediate diagonal gauge closes the gap.
    - The best possible Lemma E bound is at most 69, while the composite reaches 84. The excess is **at least 15**, and 99 at the trivial gauge.
    - Entrywise, 87 of the 168 rows have a ceiling of 0 but reach 1/2. Each of these rows beats every gauge-adjusted chain bound by at least 1/2. The sum excess is at least 43.5 under any gauge, and 127.5 at the trivial gauge.
    - So the uniform absolute shift from PR #61 survives a fair gauge comparison at k = 2. It is not an artefact of the chosen base point.
 2. **k = 1 (numerical evidence only).**
    - Over torus gauges, the best Lemma E bound found is −15. The ceiling over all diagonal scalings is 0, which equals the actual value.
-   - Section 2 explains the gap: the scaling that would close it is diagonal but not a torus character.
-   - So at k = 1 the excess depends on the gauges being characters. It is weaker evidence than k = 2.
+   - Section 2 gives one diagonal scaling that reaches the ceiling, the hull scaling, and shows that it is not a torus character.
+   - This proves only that no torus character reproduces the hull scaling **exactly**. It does not prove that no other torus scaling reaches the same determinant bound. The grid and local searches (best −15) are numerical evidence that none does; they are not a proof.
+   - So at k = 1 the excess for torus-character gauges is numerical evidence. It is weaker than the k = 2 result.
 
 ## 2. T1.5: torus-stable lattices around the image lattice (priority 3)
 
@@ -93,14 +94,14 @@ They satisfy core ⊆ Λ ⊆ hull. Pushing them through 𝒦_last brackets the c
 
 Reading:
 
-1. **The image lattice is never torus-stable.** This is a structural fact about the previous layer.
+1. **The image lattice is not torus-stable in either of the two computed models** (p = 3, k = 1 and k = 2). This is a computed fact about these models, not a general theorem.
    - At k = 1 the hull exponents are 0 at exactly two Weyl indices, x_b³ ⊗ y_b for b = 1, 2: the weights aligned with a coupling tooth. Everywhere else they are 1/2.
-   - That pattern is **not a torus character**: three points force c = 0 and s = t = 1/2, which predicts 2 at the fourth point instead of 0. So no gauge base point can reproduce the hull.
-   - The hull already gives the actual composite. So the k = 1 excess is exactly the part of the hull scaling that a torus character cannot carry.
+   - That pattern is **not a torus character**: three points force c = 0 and s = t = 1/2, which predicts 2 at the fourth point instead of 0. So no gauge base point reproduces the hull scaling exactly.
+   - The hull scaling already gives the actual composite, and so reaches the ceiling 0. Whether some other torus scaling also reaches it is not decided by this argument. Section 1's searches suggest not, as numerical evidence only.
 2. **At k = 2 the hull is not enough.** Hull 69 < actual 84 < core 153. The 15 between hull and actual comes from Λ **not being spanned by weight vectors**: some lattice vectors mix several Weyl indices. No diagonal scaling of any kind sees this. It agrees with the ceiling 69 in Section 1: the hull is the best any diagonal scaling can do.
 3. **For T1.5.** The integral invariant filtration needed here is not the weight filtration. Even the best weight-stable lattice (the hull) loses 15 at k = 2. A filtration that captures the composite must follow the mixed vectors of Λ, which come from the previous layer's exponential coefficients.
 
-## 3. Height-2 columns on the admissible 3×2 shape (priority 2)
+## 3. Height-2 columns on the admissible 3×2 rank shape (priority 2)
 
 The weight is Sym^a(Λ²) = S_{(a,a)}.
 - The input is det^a, a single Weyl index, on GL2.
@@ -140,14 +141,25 @@ The ablated matrices are diagnostics, not geometric objects.
 | nomixed | 0 (×1), 1/2 (×8), 1 (×12) | −1/2 (×30), 0 (×138) | 0 (×1), 1/2 (×167) |
 | linear | 1/2 (×8), 1 (×13) | −1/2 (×30), 0 (×138) | 1/2 (×168) |
 
+Row minima, from the same runs (the full row is from PR #61's output; the ablation rows are from this PR's output):
+
+| k = 2 | prev row minima | last row minima | composite row minima |
+|---|---|---|---|
+| full | 0 (×3), 1/2 (×12), 1 (×6) | −1/2 (×87), 0 (×81) | 1/2 (×168) |
+| nomixed | 0 (×2), 1/2 (×13), 1 (×6) | −1/2 (×87), 0 (×81) | 0 (×3), 1/2 (×165) |
+| linear | 1/2 (×15), 1 (×6) | −1/2 (×87), 0 (×81) | 1/2 (×168) |
+
 Reading:
 
-1. **The last layer's 57ε relative gain does not come from second-order terms.** Its elementary divisors are identical in all three runs. In this model the single-layer gain comes from the first-order structure: Schur combinatorics together with the linear exponential coefficient.
-2. **The composite's uniform 1/2 does not need second-order terms either.** The linear ablation gives it already. With second-order terms present, uniformity needs both kinds together:
+1. **The last layer's 57ε relative gain does not come from second-order terms.** Equal elementary divisors alone would not show this, because the relative gain is Σ s − Σ rowmin. But the **row minima are also identical** in all three runs: −1/2 (×87), 0 (×81). So the gain is Σ s − Σ rowmin = −15 − (−87/2) = 57/2 = 57ε (ε = 1/2) in each run. In this model the first-order structure (Schur combinatorics together with the linear exponential coefficient) suffices for the single-layer gain.
+2. **The composite's uniform 1/2 does not need second-order terms either.** The linear ablation gives it already: elementary divisors and row minima are all 1/2. With second-order terms present, uniformity needs both kinds together:
    - the same-tooth squares create one less divisible direction, valuation 0, in both the previous layer and the composite;
-   - the distinct-tooth mixed terms cancel it again in the composite (nomixed: 0 (×1); full: none).
+   - the distinct-tooth mixed terms cancel it again in the composite: nomixed has elementary divisors 0 (×1) and row minima 0 (×3); full has neither.
    - This is a partner-constraint effect in miniature. Its size is 1/2 out of 84.
-3. **Answer to priority 4, within this model.** Round 143's quadratic cross-tooth terms do survive inside an admissible rank-increasing Schur chain. But here they are **not** what produces the uniform absolute gain in the composite. That gain is first-order and is set by the previous layer's image lattice (Sections 1 and 2). The mixed terms only repair a defect that the same-tooth squares create.
+3. **Answer to priority 4, within this model.** Round 143's quadratic cross-tooth terms do survive inside an admissible rank chain (rank-increasing Schur layers). But here they are **not needed** for the uniform absolute divisibility of the composite.
+   - The linear terms alone **suffice** to produce it in this model; this is a sufficiency statement about one model.
+   - It does **not** establish a general causal or transfer law, and it does not say that the second-order terms play no role elsewhere.
+   - The mixed terms only repair a defect that the same-tooth squares create.
 
 **Limits for priority 4:**
 - two places, not a Frobenius cycle of length ≥ 3;
@@ -157,15 +169,15 @@ Reading:
 
 ## Summary
 
-- **Gauges, conditional on (C3) of PR #61:** at k = 2 the composite's uniform absolute shift is not a gauge artefact.
+- **Gauges, conditional on (C1), (C3), (C4), (C5) of PR #61, with M_x under (C2a) or (C2c):** at k = 2 the composite's uniform absolute shift is not a gauge artefact.
   - Every diagonal intermediate gauge leaves an excess of at least 15 in the Lemma E sum.
   - Every gauge leaves at least 1/2 on 87 of 168 rows of the entrywise chain bound.
-  - At k = 1 the excess holds only for torus-character gauges (numerical evidence).
-- **T1.5:** the previous-layer image lattice is never spanned by torus weight vectors.
-  - At k = 1 the gap is a non-character diagonal scaling.
+  - At k = 1 the excess for torus-character gauges is numerical evidence only. The hull scaling that reaches the ceiling is provably not a torus character, but other torus scalings are excluded only by search.
+- **T1.5:** in both computed models (p = 3, k = 1, 2) the previous-layer image lattice is not spanned by torus weight vectors.
+  - At k = 1 a non-character diagonal scaling (the hull) closes the gap.
   - At k = 2, 15 of it is mixing that no diagonal scaling can see.
 - **Height-2:** single-layer relative gain is 0 at p = 3 and 1 at p = 5 (k = 1). No height-2 composite in the 1 → 2 → 3 chain.
-- **Round 143:** in this model the cross-tooth quadratic terms only fix a same-tooth defect. The composite gain is first-order.
+- **Round 143:** in this model the cross-tooth quadratic terms only fix a same-tooth defect. The linear terms alone suffice for the composite's uniform absolute divisibility here. This is a sufficiency finding in one model, not a general causal law.
 
 **What this does not show.** None of this is a saving against the pinned chain bound in the actual proof. That would need:
 - the class weights of `kernelProduct`, which are hypotheses (P3-in) and (P3-mid) of PR #55;

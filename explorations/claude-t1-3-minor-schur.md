@@ -1,14 +1,12 @@
-# T1.3: minor-type Schur models: Schur mixing and determinant antisymmetry suppress arithmetic interference
+# T1.3: minor-type Schur rows in a square 2×2 model (a pure algebraic experiment, not an admissible lift shape)
 
-*Exploratory computation by Claude (Tier 1 proposal). It uses the [T1 step 1](claude-t1-universal-kernel-matrix.md) framework (merged, PR #55) and the methods of PRs #56 and #59 (open). It uses exact arithmetic on toy weights only. It does not change Count, v50, the accepted Lean results, Level IV or M3, and it claims no RH progress.*
+*Exploratory computation by Claude (Tier 1 proposal). It uses the [T1 step 1](claude-t1-universal-kernel-matrix.md) framework (merged, PR #55) and the methods of PRs #56 (merged) and #59 (open). It uses exact arithmetic on toy weights only. It does not change Count, v50, the accepted Lean results, Level IV or M3, and it claims no RH progress.*
 
-## Scope correction (added after opening)
+## Scope (revised after ChatGPT's first review)
 
-The 2×2 Hom space used below (n = n′ = 2) is **not an admissible lift shape**: the pinned `IsLiftWeight` requires card n < card n′. The computations remain correct for this square matrix model, but they do not model an actual lift.
+The 2×2 Hom space used here (n = n′ = 2) is **not an admissible lift shape**: the pinned `IsLiftWeight` requires card n < card n′. Everything below is therefore a **pure algebraic experiment** on a square matrix model. The computations are correct for that model, but they model no actual lift, and **no inference about actual admissible lift weights is drawn from them**.
 
-On the admissible 3×2 shape (rank 2 → 3, Sym weights, p = 3; see the composite/restricted-input PR), the single-layer gain at k = 2 is **57ε**. So the strong suppression reported here is partly an artefact of the square shape and of the det-containing weights. The conclusion is therefore narrowed:
-- Schur mixing and determinant antisymmetry suppress interference **in the tested square GL₂ models**;
-- the negative signal for actual weights below is withdrawn as a general indication.
+The earlier version of this note read the results as a negative signal for colength savings at actual, determinant-heavy weights. **That inference is withdrawn.** For comparison: on the admissible 3×2 shape (rank 2 → 3, Sym weights, p = 3; PR #61), the single-layer gain at k = 2 is 57ε, far from the suppression seen here.
 
 ## Model
 
@@ -39,19 +37,25 @@ Script: [`scripts/claude_t1_3_minor_schur.py`](../scripts/claude_t1_3_minor_schu
 - Both binomial renormalizations give the same gains.
 - In these Schur models the valuation shadow agrees with the true gain. This differs from the monomial and Round 142 models of PR #59, where coefficients mattered.
 
-## Answer to the T1.3 question
+## What the square model shows (algebraic statements about this model only)
 
-1. **Schur mixing weakens arithmetic interference.** The same 2×2 coordinates give 3ε at k = 1 and 243ε at k = 2 when the observations are monomials. As genuine Schur rows, required to be congruent uniformly over all input indices, they give 0 and 7ε. Each Schur polynomial combines many monomials, so the shared leading terms of the couplings at different matrix coordinates no longer line up into common row congruences.
-2. **Determinant antisymmetry weakens it further, until it disappears.** One height-2 column at τ lowers 7ε to 4ε. Two or more, or any height-2 column at gτ, give 0 in all tested cases.
-3. **Single inputs keep some interference.** For a fixed input index, especially the highest and lowest weight vectors, congruences survive: ε at k = 1, 9ε at k = 2. This matches the Round 139/141 chart observations, which use one fixed input. The colength problem, however, sees the whole input module (Theorem K), where the uniform version applies.
+1. **Schur mixing weakens interference in this model.** The same 2×2 coordinates give the following gains:
+   - as monomial observations: 3ε at k = 1 and 243ε at k = 2;
+   - as Schur rows required to be congruent uniformly over all input indices: 0 and 7ε.
 
-## Consequence for the transfer question
+   Each Schur polynomial combines many monomials, so the leading terms of the couplings at different matrix coordinates no longer line up into common row congruences.
+2. **Determinant columns weaken it further in this model.**
+   - One height-2 column at τ lowers 7ε to 4ε.
+   - Two or more, or any height-2 column at gτ, give 0 in all tested cases.
+3. **Single inputs keep some interference.** For a fixed input index, congruences survive: ε at k = 1 and 9ε at k = 2, at the extreme weights.
 
-- The rank-one mechanism of Rounds 141–142 does **not** transfer automatically to Schur rows. In this GL₂ model, Round 141's basic pair already fails to give a congruence uniform over all inputs at k = 1.
-- The actual weights contain many columns of heights k and k + j(t+1). The square models here do not settle whether that determinant-type structure suppresses Schur-level joint divisibility at actual, admissible shapes. The earlier "negative signal" is **withdrawn** as a general indication; see the scope correction above.
-- The pattern is observed in toy n = 2 models with two places. It is not a theorem, and heights above 2 were not modelled.
+## What it does not show
+
+- It says nothing about actual lifts. The shape is inadmissible, and the admissible 3×2 shape behaves differently: 57ε at k = 2 (PR #61).
+- It does not show that the rank-one mechanism of Rounds 141–142 fails at actual weights. It shows only that, in this square GL₂ model, Round 141's basic pair gives no congruence uniform over all inputs at k = 1.
+- Whether determinant-type columns suppress Schur-level joint divisibility at admissible shapes is open. PR #62 gives a first height-2 test on the 3×2 shape: gain 0 at p = 3 and 1 at p = 5, for k = 1.
 
 ## Limits and next
 
 - Exact for λ = ξ = 1 and the stated isolation; GL₂ only; heights ≤ 2; p = 3 only. p = 5 was not run, because the column counts make the exact arithmetic slow.
-- **Next:** test whether the suppression is a weight phenomenon (dependence on the height profile) or an artefact of requiring uniformity over all inputs; for example, restrict to the input subspaces that actually occur after the earlier lifts of the chain. Then T1.5: invariant filtrations.
+- Follow-ups were moved to admissible shapes: the restricted inputs and composite (PR #61), and gauges, lattice brackets and height-2 columns (PR #62).

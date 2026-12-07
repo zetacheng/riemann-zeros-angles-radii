@@ -1,0 +1,125 @@
+# T1.7: source audit of (C1)–(C5) in the pinned kernelProduct and gaugeLe_chain
+
+*Exploratory source reading by Claude (Tier 1 proposal), asked for by ChatGPT after PRs #61 and #62 merged. It audits the hypotheses (C1)–(C5) of the [composite reduction](claude-t1-composite-inputs.md) (#61) against the pinned source at [`5b395ff`](https://github.com/leanprover-community/riemann-hypothesis/tree/5b395ffb49b628e2f373f664a8160f4fbfb7e88c). No code and no new computation. No change to Count, v50, the accepted Lean results, Level IV or M3. No RH claim.*
+
+**Status labels used below:**
+- **[source]**: read directly off a pinned definition or statement;
+- **[proved]**: follows from [source] facts by the elementary algebra written out here;
+- **[open]**: not settled.
+
+Nothing here is formalised in Lean.
+
+**Short answer:**
+- **(C1), (C2) with M = I, (C3) and (C5) hold for the pinned chain combination.**
+  - (C3) holds because the junction factors telescope **exactly**, once the gauge coordinates are chosen once per stage.
+  - The intermediate base points d₁, …, d_{m−1} do not appear in the composite at all.
+- **(C4) is only partly settled.** Standardness (P1) of the transformed data holds for the plain chain, t = 1. It is open for two of the three uses in the source, which change the data by operators t_j. (P2)/(P3) of PR #55 remain open, as before.
+
+Permalink prefix for all links: `https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/`.
+
+## 1. Source facts
+
+- **(F1) [source] kernelProduct is a plain composite of jet maps.**
+
+  `kernelProduct k Φ φ g m = compUpTo (j ↦ jetMap(ω(g_j, g_{j+1}) Φ_j)) m (φ(g_0))`
+
+  See [`LiftChains.lean` L194–L198](src/New/UpperBound/Objects/LiftChains.lean#L194-L198). Nothing is inserted between consecutive jet maps.
+- **(F2) [source] The chain value is a double sum.**
+
+  `(chainCombination ϑ Ψ Φ m φ)(g_m) = Σ_c Σ_{x∈supp Ψ} Ψ_x · kernelProduct(Φ_x, φ, classPoints c g)`
+
+  See [`ChainValuation.lean` L162–L171](src/New/UpperBound/Divisibility/ChainValuation.lean#L162-L171) (`chainCombination_eq_sum`). The term details:
+  - c runs over tuples of double cosets for the levels below m;
+  - `classPoints c g` replaces g_j by the representative of c_j for j < m, and **keeps g_m** ([L183–L186](src/New/UpperBound/Objects/LiftChains.lean#L183-L186));
+  - the classes have trivial stabilisers, so there are no denominators.
+- **(F3) [source] The output factor of each term is the scalar Ψ_x,** with ‖ιₚ Ψ_x‖ ≤ 1 (`h_int` in [`gaugeLe_chainCombination`](src/New/UpperBound/Divisibility/ChainValuation.lean#L221-L253)). After the chain, the source applies one map to the whole form:
+  - `restrictToY` ([L161](src/New/UpperBound/Divisibility/LocalDivisibility.lean#L155-L162));
+  - or `restrictToY_of_diag` ([`ChainValuation.lean` L303](src/New/UpperBound/Divisibility/ChainValuation.lean#L303-L325)), which is a scalar times the integer matrix `branching`.
+
+  Neither depends on c or x.
+- **(F4) [source] Junction typing.** `liftKernel j : Kernel (X j) (X (j+1)) columnCount (lastEntry j) (lastEntry (j+1))` ([`Columns.lean` L879](src/New/UpperBound/Objects/Columns.lean#L879-L893)). So the output of lift j and the input of lift j + 1 are the same space `WeylIndex (X (j+1)) columnCount → ℂ`, with the same weight (columnCount, lastEntry (j+1)). In particular the determinant exponents are equal by type.
+- **(F5) [source] Gauge.** weylGauge(h)(v) = ‖N(h)·ιₚv‖, where N(h) is weylRep of h⁻¹ read through the p-adic embeddings ([`SmoothAlgebraicForms.lean` L136](src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L131-L138)). Two consequences:
+  - N(γh) = N(h)·ρ(γ)⁻¹ for rational γ ([`weylGauge_embFin`](src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L124-L141));
+  - N(hk) = W(k)·N(h) with W(k) = weylRep(k⁻¹) integral in both directions, for k integral above p ([`weylGauge_mul_of_mem_integralAbove`](src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L144-L157)).
+- **(F6) [source] Rational equivariance.** jetMap(ω(γ, δ)Φ)·ρ_e(γ) = ρ_{ea}(δ)·jetMap(Φ) for rational γ, δ (`Kernel.equivariant`, [`ThetaKernelDefs.lean` L135–L146](src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L135-L146)).
+- **(F7) [source] Weak approximation.** For any g and d there is a rational γ with γg and d(γg)d⁻¹ both integral above p ([`exists_mul_mem_integralAbove`](src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L102-L120)).
+- **(F8) [source] Stability of standard data.** ω(g, h) with g, h integral above p preserves standard data ([`pairWeil_mem_standardData`](src/New/UpperBound/Kernels/ThetaLiftGauge.lean#L155-L170)). For t = 1, the data `translateDatum x j` are standard ([`ChainValuation.lean`](src/New/UpperBound/Divisibility/ChainValuation.lean#L180-L198)), under the hypotheses of that lemma on p and δ.
+- **(F9) [source] The three uses of gaugeLe_chain.**
+  - `gaugeLe_restrictedChain_of_mem_raises`: d_j = 1 and t = 1 ([L155–L162](src/New/UpperBound/Divisibility/LocalDivisibility.lean#L155-L162)).
+  - [`ValuationAtNonSplitPrimes.lean` L998](src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L985-L1001): d_j = 1 and operators t_j.
+  - [`ValuationAtLevel.lean` L604](src/New/UpperBound/Divisibility/ValuationAtLevel.lean#L595-L612): d_j = `diagPointN j` and t_j = `schrodingerOpAtN`.
+
+## 2. Proposition (exact telescoping) [proved]
+
+Fix a class tuple c and a datum x. Write q_j = classPoints(c, g)_j and h_j = q_j·d_j, where the d_j are the base points of the step bounds.
+
+**Construction.** For each stage j, choose by (F7) a rational γ_j with:
+- k_j := γ_j·q_j integral above p;
+- k̃_j := d_j·k_j·d_j⁻¹ integral above p.
+
+**One choice per stage, used on both sides of every junction.** Put Ψ′_j := ω(k_j, k_{j+1})·Φ_{x,j} and J′_j := jetMap(Ψ′_j).
+
+**Claim.** In gauge coordinates at the chain points,
+
+  N(h_m) · kernelProduct-map · N(h_0)⁻¹ = W(k̃_m) N(d_m) · J′_{m−1} ⋯ J′_0 · N(d_0)⁻¹ W(k̃_0)⁻¹.
+
+Here the kernelProduct-map is J_{m−1} ⋯ J_0 with J_j = jetMap(ω(q_j, q_{j+1})Φ_{x,j}).
+
+*Proof.*
+1. By (F6) applied to ω(γ_j, γ_{j+1}), we get J′_j = ρ(γ_{j+1})·J_j·ρ(γ_j)⁻¹. So J_{m−1} ⋯ J_0 = ρ(γ_m)⁻¹·J′_{m−1} ⋯ J′_0·ρ(γ_0), because the inner ρ(γ_j) cancel in pairs.
+2. By (F5), N(h_m)ρ(γ_m)⁻¹ = N(γ_m h_m) = N(k_m d_m) = N(d_m k̃_m) = W(k̃_m)N(d_m).
+3. In the same way, ρ(γ_0)N(h_0)⁻¹ = N(d_0)⁻¹W(k̃_0)⁻¹. ∎
+
+**Per-step version.** The step matrix is Ĵ_j := N(h_{j+1}) J_j N(h_j)⁻¹ = W(k̃_{j+1}) N(d_{j+1}) J′_j N(d_j)⁻¹ W(k̃_j)⁻¹. Its operator norm is what `raises (d_j) (d_{j+1})` bounds. In the product Ĵ_{j+1}Ĵ_j, the junction factor N(d_{j+1})⁻¹W(k̃_{j+1})⁻¹·W(k̃_{j+1})N(d_{j+1}) equals I **exactly**.
+
+**Remarks.**
+- The source's own proof of each step bound chooses γ separately for each lift (T1.4, [`ThetaLiftGauge.lean` L229–L231](src/New/UpperBound/Kernels/ThetaLiftGauge.lean#L220-L221)). The composite object kernelProduct does not depend on those choices, so the analysis may choose once per stage.
+- **The intermediate base points d₁, …, d_{m−1} do not occur in the composite.** They occur only in the per-step bounds. So the pinned bound p^{Σ r_j} is a sum of step bounds, each depending on the d_j, while the composite does not depend on them. This is the situation that #62 modelled, and that model is now justified.
+
+## 3. Audit table
+
+| Hypothesis of #61 | Source | Status | Precise statement |
+|---|---|---|---|
+| (C1) common basis; intermediate matrices act on the Weyl index only | F1, F4 | **holds** [source] | Same space and the same weight (columnCount, lastEntry (j+1)) at every junction, and nothing inserted between the jet maps. |
+| (C2) intermediate matrices M_x | F1, §2 | **holds with M_x = I**, i.e. (C2a) with m₀ = 0 [proved] | In global coordinates nothing is inserted. In the transformed coordinates of §2 the junction factors cancel exactly. |
+| (C3) gauge cancellation | F4–F7, §2 | **holds exactly** [proved] | The rational coordinate changes, Weyl bases and determinant characters agree at each junction. All three come from the single choice (γ_{j+1}, k̃_{j+1}, d_{j+1}) and the single representation of stage j + 1 (F4). The exponent matching that #61 listed as a sufficient condition is automatic by type. |
+| (C4) Theorem K hypotheses, constituent bounds | F8, #55 | **partly holds; partly open** | See §4. |
+| (C5) output factor common to all terms | F2, F3, §2 | **holds** [proved] | The common left factor is R := (restrictToY or its diag version)·W(k̃_m)N(d_m). It is common to all (c, x): q_m = g_m is not replaced by classPoints, and γ_m is chosen from (g_m, d_m) only. The x-dependent factor Ψ_x is a scalar of valuation ≥ 0, so it moves to the right factor with constituent bound 0. |
+
+**What #61's reduction now gives.** Under (C4), apply #61 with M_x = I, R as above, and stagewise transformed data Ψ′_{x,c,j}. For two layers, the whole chain value has the form
+
+  T = R · (I ⊗ 𝒦_comp) · Y′,  Y′ = Σ_{c,x} Ψ_x · Y′_{c,x},
+
+with 𝒦_comp = 𝒦_last·(I_ν ⊗ 𝒦_prev). For m layers 𝒦_comp is iterated the same way.
+
+The right factor also carries N(d_0)⁻¹W(k̃_0)⁻¹·ρ(γ_0)φ(q_0). Its norm is the gauge of φ(q_0) at h_0, which is at most 1 by `hφ`. So it contributes the constituent bound 0.
+
+## 4. (C4) in detail
+
+1. **(P1), the data are standard.**
+   - For t = 1 (first use in F9): Φ_{x,j} = `translateDatum x j` is standard (F8, under the p and δ hypotheses there), and Ψ′_j = ω(k_j, k_{j+1})Φ_{x,j} is standard by `pairWeil_mem_standardData`, since k_j and k_{j+1} are integral. **[proved from source]**
+   - For the uses with operators t_j (second and third in F9): standardness of t_j(`translateDatum x j`) is not given by any lemma I found. **[open]**
+   - *Weaker sufficient condition:* t_j maps standard data into standard data, possibly up to a scalar of known valuation, and commutes with ω of points integral above p. The source provides commutation with the levels (`ht`), but not preservation of standardness.
+2. **Uniform constituent bounds.** The full jets of standard data are integral: ‖ιₚ jet‖ ≤ 1 for every embValRing-polynomial Q ([`norm_jet_jetSeries_le_one`](src/New/Derivatives/Vacuum/Divisibility.lean#L56-L72)). This is uniform over all standard data, so over all (c, x). **[source]**
+   - It bounds the jets themselves.
+   - It bounds Theorem K's remainders Ũ only through hypothesis (P2) of #55 (and (P3)), which identifies the jet with (I ⊗ 𝒦)Ũ and controls Ũ.
+   - That step is still **[open]**, exactly as in #55.
+3. **Identification of jetMap with schurJet.** For standard data, Theorem K's object schurJet(jetSeries Ψ′) is jetMap(Ψ′) read through ιₚ. This is how T1.4 reads the calc chain ([`ThetaLiftGauge.lean` L237 onwards](src/New/UpperBound/Kernels/ThetaLiftGauge.lean#L237)), for the same kernel family. **[source reading; not formalised]**
+
+## 5. Consequences and limits
+
+- The #61 conditions (C1), (C2) with M = I, (C3) and (C5) are **not obstacles** for the pinned chain combination. The remaining gap is (C4): (P2)/(P3) of #55 everywhere, and (P1) for the uses with t_j.
+- The two hypotheses I expected to fail, (C3) and (C5), both hold.
+  - (C3) holds because both sides of a junction are measured at the same point h_{j+1} in the same representation.
+  - (C5) holds because the last point g_m is never replaced by a class representative.
+- The torus-character gauge model of #62 is consistent with this. In the exact source structure, the intermediate gauges do not merely cancel up to a character: they are absent from the composite.
+- **Still not shown:**
+  - any improvement of the pinned chain bound;
+  - the interface from lattice statements to GaugeLe/ColengthDvd, which is ChatGPT's track;
+  - (P2)/(P3) and (P1) for t_j.
+- Only the sufficient direction holds, as in #55 and #61.
+
+## 6. Suggested next steps (main line)
+
+- (P1) for the t_j uses: check whether `schrodingerOpAtN` and the operators Y^j of `ValuationAtNonSplitPrimes` preserve standard data, or preserve them up to a scalar.
+- (P2): state, at the level of the pinned jet series, what has to hold for jetMap(Ψ′) = (I ⊗ 𝒦)Ũ with Ũ bounded uniformly by the integrality of jets. This would close (C4) for the plain chain.

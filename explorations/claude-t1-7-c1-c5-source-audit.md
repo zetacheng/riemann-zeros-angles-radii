@@ -13,7 +13,7 @@ Nothing here is formalised in Lean.
 - **(C1), (C2) with M = I, (C3) and (C5) hold for the pinned chain combination.**
   - (C3) holds because the junction factors telescope **exactly**, once the gauge coordinates are chosen once per stage.
   - The intermediate base points d₁, …, d_{m−1} do not appear in the composite at all.
-- **(C4) is only partly settled.** Standardness (P1) of the transformed data holds for the plain chain, t = 1. It is open for two of the three uses in the source, which change the data by operators t_j. (P2)/(P3) of PR #55 remain open, as before.
+- **(C4) is only partly settled.** Its parts are proved separately from the telescoping identity: the input-vector bound in §4.0 and standardness in §4.1. Standardness (P1) of the transformed data holds for the plain chain, t = 1. It is open for two of the three uses in the source, which change the data by operators t_j. (P2)/(P3) of PR #55 remain open, as before.
 
 Permalink prefix for all links: `https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/`.
 
@@ -70,6 +70,8 @@ Here the kernelProduct-map is J_{m−1} ⋯ J_0 with J_j = jetMap(ω(q_j, q_{j+1
 2. By (F5), N(h_m)ρ(γ_m)⁻¹ = N(γ_m h_m) = N(k_m d_m) = N(d_m k̃_m) = W(k̃_m)N(d_m).
 3. In the same way, ρ(γ_0)N(h_0)⁻¹ = N(d_0)⁻¹W(k̃_0)⁻¹. ∎
 
+*The Proposition is a pure operator identity. It uses no integrality and no gauge bound, and it is all that (C3) needs. Integrality statements (C4) are proved separately in §4.*
+
 **Per-step version.** The step matrix is Ĵ_j := N(h_{j+1}) J_j N(h_j)⁻¹ = W(k̃_{j+1}) N(d_{j+1}) J′_j N(d_j)⁻¹ W(k̃_j)⁻¹. Its operator norm is what `raises (d_j) (d_{j+1})` bounds. In the product Ĵ_{j+1}Ĵ_j, the junction factor N(d_{j+1})⁻¹W(k̃_{j+1})⁻¹·W(k̃_{j+1})N(d_{j+1}) equals I **exactly**.
 
 **Remarks.**
@@ -92,10 +94,29 @@ Here the kernelProduct-map is J_{m−1} ⋯ J_0 with J_j = jetMap(ω(q_j, q_{j+1
 
 with 𝒦_comp = 𝒦_last·(I_ν ⊗ 𝒦_prev). For m layers 𝒦_comp is iterated the same way.
 
-The right factor also carries N(d_0)⁻¹W(k̃_0)⁻¹·ρ(γ_0)φ(q_0). Its norm is the gauge of φ(q_0) at h_0, which is at most 1 by `hφ`. So it contributes the constituent bound 0.
+**The input vector (corrected after ChatGPT's review).** The earlier version wrote N(d_0)⁻¹W(k̃_0)⁻¹·ρ(γ_0)φ(q_0). That multiplied in ρ(γ_0) twice and is withdrawn. There are three distinct objects:
+- the gauge-coordinate input w_0 := N(h_0)φ(q_0), with ‖w_0‖ = weylGauge(h_0)(φ(q_0));
+- the global-coordinate input v′_0 := ρ(γ_0)φ(q_0), which is what J′_0 acts on;
+- the endpoint gauge factors: W(k̃_m)N(d_m) on the left, and N(d_0)⁻¹W(k̃_0)⁻¹ on the right.
+
+They are related by one identity. By step 3 of §2, N(d_0)⁻¹W(k̃_0)⁻¹·N(h_0) = ρ(γ_0), so
+
+  N(d_0)⁻¹W(k̃_0)⁻¹ · w_0 = v′_0.
+
+Applying the telescoping identity of §2 to w_0 therefore gives **either one of two equivalent forms, never both factors at once**:
+
+  N(h_m)·kernelProduct(φ(q_0)) = W(k̃_m)N(d_m) · J′_{m−1}⋯J′_0 · v′_0
+                 = W(k̃_m)N(d_m) · J′_{m−1}⋯J′_0 · N(d_0)⁻¹W(k̃_0)⁻¹ · w_0.
+
+In the reduction of #61, the right factor Y′ contains v′_0 (first form). Its constituent bound is a C4 matter and is proved separately in §4, item 0. It is **not** part of the telescoping identity (C3).
 
 ## 4. (C4) in detail
 
+0. **Constituent bound of the input vector [proved].** Here v′_0 = ρ(γ_0)φ(q_0) = N(d_0)⁻¹·u, with u := W(k̃_0)⁻¹w_0.
+   - W(k̃_0)⁻¹ is integral, since k̃_0 is integral above p (F5). Also ‖w_0‖ = weylGauge(q_0 d_0)(φ(q_0)) ≤ 1 by `hφ` (`GaugeLe (d 0) 1 φ`).
+   - So ‖u‖ ≤ 1, and v_min(v′_0) ≥ v_min(N(d_0)⁻¹), where N(d_0)⁻¹ is diagonal.
+   - The constituent bound is therefore b_Z = v_min(N(d_0)⁻¹), not 0 in general. It is 0 when d_0 = 1, which is the case in the first two uses of F9.
+   - In the third use, d_0 = `diagPointN 0`, so b_Z is the least valuation of the torus character of that diagonal point on the stage-0 weight. I have not evaluated it.
 1. **(P1), the data are standard.**
    - For t = 1 (first use in F9): Φ_{x,j} = `translateDatum x j` is standard (F8, under the p and δ hypotheses there), and Ψ′_j = ω(k_j, k_{j+1})Φ_{x,j} is standard by `pairWeil_mem_standardData`, since k_j and k_{j+1} are integral. **[proved from source]**
    - For the uses with operators t_j (second and third in F9): standardness of t_j(`translateDatum x j`) is not given by any lemma I found. **[open]**

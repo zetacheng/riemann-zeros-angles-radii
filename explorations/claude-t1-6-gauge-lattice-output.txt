@@ -1,0 +1,25 @@
+== default run ==
+k=1: max over torus gauges (s,t) in step 1/2 grid of the Lemma E bound: -15 at (Fraction(0, 1), Fraction(0, 1))
+     entrywise bound at trivial gauge: -15
+     ceilings over all diagonal scalings: ED 0, entrywise 0(x30) (sum 0); actual composite 0
+     T1.5: Lambda torus-stable: False; covolume 7/2, hull 3, core 4
+           hull exponents 0(x2), 1/2(x6); composite through hull 0(x30), through core 0(x30)
+height-2 p=3 k=1 (3x2): ED 0(x30) | row minima 0(x30)
+All checks passed. (42s)
+
+== --full (additional lines; run before a print-only fix of the elapsed-time counter, so no timing shown) ==
+k=2: trivial gauge: ED bound -15, entrywise -87/2; ceilings over all diagonal scalings: ED 69, entrywise 0(x87), 1/2(x81) (sum 81/2)
+     actual composite: ED 1/2(x168), row minima 1/2(x168), sum 84
+     T1.5: covolume 33/2, hull 12, core 21; composite through hull 0(x30), 1/2(x138) (sum 69), through core 1/2(x30), 1(x138) (sum 153)
+height-2 p=5 k=1 (3x2): ED 0(x1), 1/2(x62) | row minima 0(x3), 1/2(x60)
+height-1 p=5 k=1 (3x2): ED -1/4(x63) | row minima -1/4(x63)
+All checks passed.
+
+== --ablation (additional lines) ==
+  [nomixed] prev: ED 0(x1), 1/2(x8), 1(x12) | row minima 0(x2), 1/2(x13), 1(x6)
+  [nomixed] last: ED -1/2(x30), 0(x138) | row minima -1/2(x87), 0(x81)
+  [nomixed] comp: ED 0(x1), 1/2(x167) | row minima 0(x3), 1/2(x165)
+  [linear] prev: ED 1/2(x8), 1(x13) | row minima 1/2(x15), 1(x6)
+  [linear] last: ED -1/2(x30), 0(x138) | row minima -1/2(x87), 0(x81)
+  [linear] comp: ED 1/2(x168) | row minima 1/2(x168)
+All checks passed. (1931s)

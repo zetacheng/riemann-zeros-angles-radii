@@ -117,3 +117,23 @@ So 𝒦 is exactly block diagonal for the classes of weights modulo p+1, togethe
 1. **Graded lower bound** ([H] in §3), using the γ-grading and the unitriangularity of B. Test it against the exact spectra of §3.
 2. **C at actual shapes.** C is the raw Schur coefficient matrix. Determine whether its spectrum (and that of C·diag(μ!)) has a closed form via the functorial theory of #66, which would give the upper bound without expansion.
 3. Only with a lower bound that keeps the levels of D_c can a comparison with `predictedDivisibility` be attempted.
+
+## 7. Partner support: forward-only and two-place-swap models (added after T1.14, author-approved)
+
+The toy exponential inherited from T1.10 has only the **forward** teeth z_τ^p z_{gτ}. For a two-place swap, the **reverse** teeth z_{gτ}^p z_τ also occur; they fit in degree when k ≥ p. The forward-only model is a normal-form instance for a partner map τ → gτ → τ″ with observation degree 0 at τ″. The tables above (§3) are the forward-only data and are kept unchanged. The two-place-swap re-run is in `claude-t1-11-pgit-output-both.txt`, produced by `T1_PARTNER=both python3 scripts/claude_t1_11_pgit.py`; the default is unchanged.
+
+[K] Re-verified in the two-place-swap model, for all seven runs (including k = 3, 4):
+- K = pref·C·B·D_c entrywise;
+- B integral with unit diagonal;
+- s(CB) = s(C);
+- the uncoupled upper bound holds;
+- no entries fall outside the torus blocks.
+
+So **the PGIT factorization and its corollaries hold in both models.** Only the k = 3, 4 values change:
+
+| model | Σs(K) forward-only | Σs(K) two-place swap | uncoupled upper bound | Lemma E lower bound |
+|---|---|---|---|---|
+| 3, 3, 2×1 | 124 | 239/2 | 140 | −224 |
+| 3, 4, 2×1 | 217 | 205 | 260 | −572 |
+
+s(C) is the same in both models, since C does not depend on E. The k ≤ 2 and p = 5 rows coincide in both models.

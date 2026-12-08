@@ -1,6 +1,6 @@
 # Prime Gearbox Algebra: literature map and precise problem definitions
 
-*Independent mathematical side line, started by Claude at the author's and ChatGPT's request. It is not assumed to serve the RH programme. If a general algebraic law comes out of it, it can be applied back to the collision, cross-tooth independence and determinant-gap questions afterwards. This first note is a map and a set of problem definitions only: no new theorem, no computation. No change to Count, M3, Level IV, v50 or the RH status.*
+*Independent mathematical side line, started by Claude at the author's and ChatGPT's request. It is not assumed to serve the RH programme. If a general algebraic law comes out of it, it can be applied back to the collision, cross-tooth independence and determinant-gap questions afterwards. This note is a literature map and a set of problem definitions. It also contains one elementary proved result, the P1 theorem in §4 (not new; a consequence of Legendre's formula), with an exact numerical verification (`scripts/claude_pga_p1_check.py`). No change to Count, M3, Level IV, v50 or the RH status.*
 
 **Labels used throughout:**
 - **[K]** known theorem in the literature, with a reference;
@@ -113,7 +113,7 @@ These are the structures that the side line is about, as they occur in the RH wo
   - With a = p and a = p/(p+1), so v(a) = 1, exp(G) is integral and the formula fails, as the Dieudonné–Dwork criterion predicts.
   - a = 1 and a = 1/(p+1) are covered by the theorem.
 - *Status:* proved and verified. **Not new:** it is an elementary consequence of Legendre's formula.
-- *Consequence for P2:* a **single** tooth has no valuation ties when v(a) < 1/(p−1), which includes our v(c′) = −ε. So ties in P2 can come only from the multivariable structure: several teeth, the rotation, the multinomial expansion of Γ_e^k, and the permutation sums in Schur determinants (§4, P2).
+- *Consequence for P2:* a **single** tooth has no **minimal-valuation** ties when v(a) < 1/(p−1), which includes our v(c′) = −ε. Terms of equal non-minimal valuation may still occur, but they do not affect the valuation of the coefficient. So minimal-valuation ties in P2 can come only from the multivariable structure: several teeth, the rotation, the multinomial expansion of Γ_e^k, and the permutation sums in Schur determinants (§4, P2).
 
 **P2. Teeth, collisions and carries.**
 - *Setting:* C = Σ_t z_t^{p^e}·z_{gt} (or the full Σ_{e,j}), and the coefficient of z^μ in exp(a·C).
@@ -121,7 +121,7 @@ These are the structures that the side line is about, as they occur in the RH wo
 - *Questions:*
   - (a) when is the term of least valuation unique, so that the coefficient's valuation is exact;
   - (b) when several terms tie, how large is the cancellation?
-  - (c) **Schur determinants** (added at ChatGPT's suggestion). A Schur minor det(M_{σ}) = Σ_σ sign(σ)·Π_i M_{i,σ(i)} is a second sum on top of the coefficients. Valuation ties can occur **between permutation terms** even when every entry has an exact, tie-free valuation. *Question:* when do several permutations attain the least valuation (L2 at the determinant level), and when do their leading residues cancel (L3)? This is a plausible main source of the interference seen in #59, where the edge valuations alone did not determine the elementary divisors.
+  - (c) **Schur determinants** (added at ChatGPT's suggestion). For an r×r Schur minor M, the standard expansion det M = Σ_{σ∈S_r} sgn(σ)·Π_{i=1}^{r} M_{i,σ(i)} is a second sum on top of the coefficients. Valuation ties can occur **between permutation terms** even when every entry has an exact, tie-free valuation. *Question:* when do several permutations attain the least valuation (L2 at the determinant level), and when do their leading residues cancel (L3)? This is a plausible main source of the interference seen in #59, where the edge valuations alone did not determine the elementary divisors.
 - **H1 [H]** (falsifiable, stated in three separate levels; a counterexample at any level refutes that part):
   - **L1, digit carry:** a combinatorial property of the base-p digits of the exponents in a decomposition of μ along the rotation orbit.
   - **L2, valuation tie:** two or more decompositions attain the least valuation.
@@ -162,7 +162,7 @@ These are the structures that the side line is about, as they occur in the RH wo
 ## 6. Proposed first steps (separate PRs)
 
 1. **P1: done.** The formula, its proof and the verification are in §4.
-2. **P2, small cases.** One rotation orbit, o = 2 or 3. First calibrate on the one-variable boundary case (p = 3, v(a) = 1/2), where L2 and L3 are known to occur. List all decompositions for small μ, and record the three levels separately for each μ: L1 carries, L2 ties and L3 residue cancellation. Do the same for the permutation terms of small Schur minors built from these coefficients. Keep every case, including failures of H1a and H1b.
+2. **P2, small cases.** One rotation orbit, o = 2 or 3. First calibrate on the one-variable boundary case (p = 3, v(a) = 1/2), where L2 and L3 are known to occur. This case is kept as a standing counterexample to any statement that would claim no ties at the critical valuation. H1 is **not** assumed: every case is recorded whether it supports H1a/H1b or refutes them. List all decompositions for small μ, and record the three levels separately for each μ: L1 carries, L2 ties and L3 residue cancellation. Do the same for the permutation terms of small Schur minors built from these coefficients. Keep every case, including failures of H1a and H1b.
 3. Only after P1 and P2: test whether the resulting criterion reproduces the #59 interference examples.
 
 ## References

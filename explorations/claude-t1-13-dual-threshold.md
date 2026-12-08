@@ -3,6 +3,8 @@
 Builds on T1.11 (#68) and T1.12 (#69), neither merged. Notation: 𝒦 = pref·K′ with K′ = (CB)·D_c. Λ = K′𝒪^N. Λ^∨ = {y : yᵀK′ ∈ 𝒪^N}. s′_i = s_i(𝒦) − v(pref).
 Scripts: `scripts/claude_t1_13_dual_threshold.py` and `scripts/claude_t1_13_band_merges.py`. Both are exact in ℚ(ϖ) and deterministic. They carry copies of the T1.9–T1.12 scripts they import.
 Output: `explorations/claude-t1-13-dual-threshold-output.txt`.
+**Units (corrected after ChatGPT review).** Valuations are normalized by v(p) = 1. The DVR here is 𝒪 = 𝒪_{ℚ_p(ϖ)} with uniformizer ϖ, v(ϖ) = 1/e₀, e₀ = p² − 1 (inert). For h in the value group (1/e₀)ℤ, a_h denotes any element with v(a_h) = h (e.g. ϖ^{e₀h}); ideals are a_h𝒪 = {x : v(x) ≥ h}. For a finite-length 𝒪-module M, **ℓ_𝒪(M)** is the DVR module length (in ϖ-units) and **ℓ_v(M) := ℓ_𝒪(M)/e₀** is the normalized colength (in v-units). Every C(h) below is an ℓ_v. All s′_i lie in (1/e₀)ℤ, so restricting h to (1/e₀)ℤ loses nothing in the Legendre step.
+
 Labels: **[P]** proved here; **[K]** checked by exact computation on the six toy models; **[H]** hypothesis or reading.
 
 No Count, M3 or RH conclusion is drawn. Count, v50 and the Lean results are unchanged. ChatGPT owns the strict threshold-cost ↔ GaugeLe/ColengthDvd interface; this note only supplies computations and elementary lemmas.
@@ -13,9 +15,9 @@ In all six models K′ has full row rank (asserted), so Λ and Λ^∨ are full l
 
 **Lemma 1 (dual form of the threshold cost).** Define C(h) = Σ_i max(h − s′_i, 0). Then
 
-C(h) = ℓ((Λ^∨ + ϖ^{−h}𝒪^M)/Λ^∨) = colength in 𝒪^M of Y_h := {z ∈ 𝒪^M : v(z·(CB)_j) ≥ h − v(d_j) for every column j}.
+for h ∈ (1/e₀)ℤ, C(h) = ℓ_v((Λ^∨ + a_h^{−1}𝒪^M)/Λ^∨) = ℓ_v(𝒪^M/Y_h), with Y_h := {z ∈ 𝒪^M : v(z·(CB)_j) ≥ h − v(d_j) for every column j}.
 
-*Proof.* In adapted bases Λ = ⊕ϖ^{s′_i}𝒪 and Λ^∨ = ⊕ϖ^{−s′_i}𝒪. Then (ϖ^{−s}𝒪 + ϖ^{−h}𝒪)/ϖ^{−s}𝒪 has length max(h − s, 0). Multiplying by ϖ^h gives 𝒪^M/(𝒪^M ∩ ϖ^hΛ^∨). Here ϖ^hΛ^∨ = {z : zᵀK′ ∈ ϖ^h𝒪^N}, and zᵀK′_j = (z·(CB)_j)·d_j. ∎
+*Proof.* In adapted bases Λ = ⊕a_{s′_i}𝒪 and Λ^∨ = ⊕a_{s′_i}^{−1}𝒪. Then (a_s^{−1}𝒪 + a_h^{−1}𝒪)/a_s^{−1}𝒪 has ℓ_𝒪 = e₀·max(h − s, 0), i.e. ℓ_v = max(h − s, 0). Multiplying by a_h gives 𝒪^M/(𝒪^M ∩ a_hΛ^∨). Here a_hΛ^∨ = {z : zᵀK′ ∈ a_h𝒪^N}, and zᵀK′_j = (z·(CB)_j)·d_j. ∎
 
 **Corollary 2.** A column with v(d_j) ≥ h imposes nothing on Y_h, because CB is integral. So C(h) depends only on the columns with v(d_j) < h. In other words, the prime-digit filtration of T1.12 cuts the dual problem exactly. [K] C(h) of K′ equals C(h) of the restriction (K′)_{v(d)<h}, at every breakpoint h of every model.
 
@@ -32,7 +34,7 @@ So **controlling C(h) from above is the same as bounding the spectrum from below
 ## 2. Threshold cost without the spectrum: stackable bounds [P]
 
 **Lemma 4 (subadditivity).** For any partition of the columns into groups G, C(h) ≤ Σ_G C_G(h), and C(h) ≥ max_G C_G(h). Here C_G is the threshold cost of the column block K′_G.
-*Proof.* Y_h = ∩_G Y_h^G, and 𝒪^M/∩_G Y^G injects into ⊕_G 𝒪^M/Y^G. Also Y_h ⊆ Y_h^G for each G. ∎
+*Proof.* Y_h = ∩_G Y_h^G, and 𝒪^M/∩_G Y^G injects into ⊕_G 𝒪^M/Y^G; length (ℓ_𝒪, hence ℓ_v) is additive and monotone. Also Y_h ⊆ Y_h^G for each G. ∎
 
 Groupings tested:
 - (a) by prime-digit level v(d);
@@ -60,7 +62,7 @@ Full rank (the S_k for other k are in the output; all bounds are asserted ≤ th
 | 5,1,2×1 | 33/4 | 7/2 | 1/4 | **33/4** | 33/4 | 33/4 | 33/4 |
 
 - The content bound is **exact on three models** at every printed k, and within 1/2, 5 and 37/2 on the other three. It is far stronger than B3/B4 (124 vs 29; 217 vs −10).
-- **Coarser groupings add nothing** in these models: (a), (b) and (d) all coincide with B6. This is consistent with each band block having spectrum equal to its column contents (not checked separately).
+- In these six models, at the printed k, the bounds from groupings (a), (b) and (d) coincide numerically with B6. This is an observation on these cases only; no statement about the grouped spectra themselves is made.
 - **The residual gap is cross-band.** Merging two bands q, q′ (still a valid partition bound) recovers part of it. At (3,4,2×1): merging (2,3) gives +8, (1,2) +11/2, (0,1) +2, (1,3) +3/2, (0,2) +1/2, others 0. At (3,3,2×1): (1,2) gives +4, (0,1) +1, (0,2) +1/2. The pair gains are close to the total gap but **not additive** (17.5 vs 18.5 at k = 4; 5.5 vs 5 at k = 3). Only each single merge is a proved bound.
 
 **Digit cancellation at the column level** [K], with a counterexample kept:
@@ -71,14 +73,14 @@ Full rank (the S_k for other k are in the output; all bounds are asserted ≤ th
 ## 4. Pinned predictedDivisibility: dictionary and normalization
 
 **Dictionary** [P], from the Lean definitions (Count.lean L397–L436; PrimeNotation.lean):
-- κ τ h is the number of columns of height h of the diagram at τ. A Schur functor S_λ gives κ τ h = λ_h − λ_{h+1} (column heights of λ). Sym^a is a one-row diagram: κ τ 1 = a, every other κ τ h = 0.
+- κ τ h is the number of columns of height h of the diagram at τ. Reading a Schur functor S_λ as such a diagram gives κ τ h = λ_h − λ_{h+1}. Sym^a is a one-row diagram: κ τ 1 = a, every other κ τ h = 0. Treating the toy's Sym functors as pinned diagrams is a modelling choice of the toy.
 - Toy models: Sym^{kp} at τ, Sym^k at the partner. So a_τ = kp, a_{τ′} = k, and a′ = l = 0 at both places. The toy has two places, so it must assume pr e τ = τ′ and pr e τ′ = τ for every odd e. That is an assumption, not pinned data.
 - **Normalization.** For p inert, piPrimeValuation d p = 1 and I_p is the set of odd e ≥ 1. For p = d, piPrimeValuation = 1/2, every e ≥ 1 is allowed, and there is a correction term. The scripts normalize v(p) = 1, which matches v(π_p) = 1 for inert p. The bridge to ε is the pinned lemma `norm_pow_succ_div_mul_piPrimeInt`: v(c_ϖ π_p) = 1/(p−1).
 
 **Proposition** [P]. predictedDivisibility = 0 for every balanced toy model (a_τ = kp, a_{τ′} = k), for every k and every inert p.
 *Proof.* With a′ = l = 0, the sum is Σ_{e odd}[(kp/p^e − k)₊ + (k/p^e − kp)₊], and kp/p^e ≤ k for e ≥ 1. ∎ [K] Evaluated for the five (p, k) pairs.
 
-So the T1.12 toy analogue was not just uninformative; it is identically zero. **The six toy models cannot test predictedDivisibility.**
+So, under the toy's pairing assumption, the T1.12 toy analogue is identically zero, and the six balanced toy models give no nontrivial comparison with predictedDivisibility. (This says nothing about predictedDivisibility for pinned IsLiftWeight data.)
 
 **Smallest nondegenerate family:** unbalanced Sym^A ⊗ Sym^B with A > pB. Then predicted = Σ_{e odd}(A/p^e − B)₊, e.g. (A − pB)/p when A < p³B. Columns of height ≥ 2 (Λ² factors) would also make a′ and l nonzero. They are not built here.
 
@@ -106,4 +108,4 @@ So the T1.12 toy analogue was not just uninformative; it is identically zero. **
 | 2. C(h) without the spectrum | **[P]** Legendre duality + subadditive upper bounds; content bound B6 needs only column contents |
 | 3. stackable cost formula | **[P]** Ĉ(h) = Σ_types m·max(h − c, 0); **[K]** exact on 3/6 models, gaps 1/2, 5, 37/2; the residue is cross-band |
 | 4. validation, counterexamples | six models; counterexamples: digit cancellation fails on 3×2; pair-merge gains are not additive; coarser groupings never help here |
-| 5. predictedDivisibility dictionary and normalization | **[P]** dictionary; balanced toy ≡ 0 (proved); unbalanced family built, raw data only; bridge to the Count determinant open **[H]** |
+| 5. predictedDivisibility dictionary and normalization | **[P]** dictionary from the Lean definitions; ≡ 0 on the balanced toy models under the two-place pairing assumption (proved); unbalanced family built, raw data only; bridge open **[H]** (taken up in T1.14) |

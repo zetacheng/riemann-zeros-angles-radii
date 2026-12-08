@@ -13,10 +13,10 @@ Script: [`scripts/claude_t1_11_pgit.py`](../scripts/claude_t1_11_pgit.py). It ne
 
   where:
   - C_{i′,(i,μ)} = [z^μ] S_κ(z)_{i′i} are the raw Schur coefficients, which are **integral**;
-  - B_{μ,ν} = [z^{μ−ν}]E · μ!/ν! · c_ϖ^{−|μ−ν|} is the conjugated multiplication ("Koopman") operator, which is **integral with unit diagonal**;
+  - B_{μ,ν} = [z^{μ−ν}]E · μ!/ν! · c_ϖ^{−|μ−ν|} is a **rectangular slice** (rows |μ| = |D|, columns those of 𝒦) of the square conjugated multiplication ("Koopman") operator B̂ on V_{≤D}. **B̂** is integral, unitriangular and in GL(𝒪). The slice **B** is integral, with B_{μ,μ} = 1 on the degree-|D| columns, but it is **not** itself invertible;
   - D_c = diag(ν!·c_ϖ^{−|ν|}) is a diagonal lift scaling.
 
-  The non-integral exponential is thereby turned into an integral matrix B, conjugated by a diagonal scaling. This is the lattice-level statement of "Carleman/Koopman linearization".
+  The non-integral exponential is thereby turned into the integral unimodular matrix B̂, conjugated by a diagonal scaling. 𝒦 sees only the rectangular slice B. This is the lattice-level statement of "Carleman/Koopman linearization".
 - **[P] Bounds** that follow without expanding the coupling:
   - **upper bound**: s_k(𝒦) ≤ s_k(ϖ^{−|D|}·C·diag(μ!)), the spectrum of the **uncoupled** Fischer matrix;
   - **lower bound**: s_k(𝒦) ≥ v(pref) + s_k(C) + min v(D_c).
@@ -73,11 +73,13 @@ From §2, with pref = ϖ^{−|D|}c_ϖ^{|D|}:
 **Reading.**
 - The **upper** bound, from the uncoupled matrix, is close to the truth: equal in the 3×2 case and within about 20% elsewhere. In these models **the coupling lowers divisibility relative to the uncoupled matrix**, and the loss is moderate.
 - The **lower** bound is useless as it stands. The whole spread of v(d_ν), up to 14, is lost to its minimum.
-- So PGIT reduces the problem to controlling C·B·D_c from **below**. The integral, unimodular part B is harmless. The diagonal D_c is the entire difficulty.
+- So PGIT reduces the problem to controlling C·B·D_c from **below**. Two corrections to the earlier wording (ChatGPT's review):
+  - **B is not harmless.** It does not change s(C), since s(C·B) = s(C). But it decides **how** the column lattice of C·B lines up with the scaling D_c. Two matrices with the same spectrum can line up with D_c very differently (#66 §4).
+  - **D_c is not a function of |ν| alone.** v_p(d_ν) = |ν| − Σ_x s_p(ν_x)/(p−1) depends on the base-p digits of every coordinate (T1.12).
 - This is a sharper statement of the obstruction than before, but it is **not** yet a lower bound comparable with `predictedDivisibility`.
 
-**[H] A graded lower bound.** Write D_c = Σ_ℓ π_ℓ·d_ℓ over the levels ℓ = |ν| of the columns.
-- Lemma E is applied with one global minimum. A refined argument would apply it level by level. Since B is unitriangular for the γ-grading, a filtration argument (layered ranks through the grading, as in Lemma S of #54) could give a lower bound that keeps the level-dependent v(d_ℓ).
+**[H] A graded lower bound** (now pursued in T1.12 with the exact prime-digit valuation of D_c, not by total degree). Write D_c = Σ_ℓ π_ℓ·d_ℓ over the levels ℓ of v_p(d_ν).
+- Lemma E is applied with one global minimum. A refined argument would apply it level by level. Since B̂ is unitriangular for the γ-grading, a filtration argument (layered ranks through the grading, as in Lemma S of #54) could give a lower bound that keeps the level-dependent v(d_ℓ).
 - Not attempted yet. This is the natural next step towards item 4's weaker version.
 
 ## 4. Torus blocks (item 6) [P]
@@ -103,7 +105,7 @@ So 𝒦 is exactly block diagonal for the classes of weights modulo p+1, togethe
 |---|---|
 | 1. lift to Frobenius monomial coordinates | done: Ξ_teeth is linear in u = γ^{p^j}; multiplication by E is exp of a nilpotent operator |
 | 2. coefficient operations versus the Schur pairing | done in matrix form: 𝒦 = ϖ^{−|D|}·C·diag(μ!)·M_E |
-| 3. lattice-preserving representation | **done [P]**: M_E = D⁻¹B̂D with B̂ ∈ GL(𝒪) integral and unitriangular |
+| 3. lattice-preserving representation | **done [P]**: M_E = D⁻¹B̂D with B̂ ∈ GL(𝒪) integral and unitriangular; 𝒦 uses only the rectangular slice B |
 | 4. a compressed representation, or a weaker version for ED lower bounds | factorization 𝒦 = pref·C·B·D_c [P]; upper bound good, lower bound weak; graded lower bound [H] |
 | 5. verification on #56–#62 and #67 | done for seven models; no counterexample to the factorization |
 | 6. torus blocks | exact block structure [P]; actual-shape blocks remain ≥ 10^{194} rows |

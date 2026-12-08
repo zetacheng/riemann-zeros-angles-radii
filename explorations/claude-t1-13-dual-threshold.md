@@ -109,3 +109,31 @@ So, under the toy's pairing assumption, the T1.12 toy analogue is identically ze
 | 3. stackable cost formula | **[P]** Ĉ(h) = Σ_types m·max(h − c, 0); **[K]** exact on 3/6 models, gaps 1/2, 5, 37/2; the residue is cross-band |
 | 4. validation, counterexamples | six models; counterexamples: digit cancellation fails on 3×2; pair-merge gains are not additive; coarser groupings never help here |
 | 5. predictedDivisibility dictionary and normalization | **[P]** dictionary from the Lean definitions; ≡ 0 on the balanced toy models under the two-place pairing assumption (proved); unbalanced family built, raw data only; bridge open **[H]** (taken up in T1.14) |
+
+## 6. Partner support: forward-only and two-place-swap models (added after T1.14, author-approved)
+
+The toy exponential inherited from T1.10 has only the **forward** teeth. For a two-place swap the **reverse** teeth z_{gτ}^p z_τ also occur; they fit in degree when k ≥ p. All data above are forward-only and are kept unchanged; the forward-only model is a normal-form instance for a partner map τ → gτ → τ″.
+
+Two caveats:
+- The unbalanced family of §4 uses its own forward-only kernel, but every model there has B < p, so the reverse teeth do not fit and those rows are the same in both models.
+- The §4 statement "predictedDivisibility ≡ 0 on the balanced toys" assumes the two-place swap. Under τ → gτ → τ″ it would be Σ_{e odd} B/p^e instead.
+
+The two-place-swap re-run is in `claude-t1-13-dual-threshold-output-both.txt`, produced by `T1_PARTNER=both` for both scripts; the defaults are unchanged.
+
+[K] Re-verified in the two-place-swap model:
+- full row rank;
+- the column-restriction identity of Corollary 2 at every breakpoint;
+- exact Legendre for every k;
+- all grouped bounds ≤ the truth;
+- the sandwich max_G C_G ≤ C ≤ Σ_G C_G.
+
+Results compared (forward-only in parentheses):
+
+| model | actual Σs | content bound B6 | gap | pair-merge gains (bands) |
+|---|---|---|---|---|
+| 3,3,2×1 | 239/2 (124) | 229/2 (119) | 5 (5) | (0,1) 1, (0,2) 1/2, (1,2) 4 (unchanged) |
+| 3,4,2×1 | 205 (217) | 194 (397/2) | 11 (37/2) | (0,1) 2, (0,2) 1/2, (1,2) 4; the (2,3) gain of 8 and the (1,3) gain of 3/2 disappear |
+
+- The **content bound and the grouping observation survive**. Groupings by level, digit type and band again give the same numbers as B6 at the printed k. The k ≤ 2, 3×2 and p = 5 models are unchanged.
+- **Counterexample (new):** the 2×1 "digit cancellation" (the column content of 𝒦 depends only on the band q) **fails** in the two-place-swap model for k = 3, 4. Band 0 carries contents {1, 3}, and at k = 4 band 1 carries {3/2, 7/2}. The extra contents come from reverse-tooth columns. The observation in §3 is therefore specific to the forward-only model.
+- The cross-band pair gains are not additive in either model (two-place swap at k = 4: 6.5 vs 11).

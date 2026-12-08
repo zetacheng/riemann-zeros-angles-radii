@@ -19,7 +19,11 @@ Nothing here is formalised in Lean.
   - Plain chain (t = 1): (P1) holds, and b_Z = 0.
   - ValuationAtLevel: (P1) holds up to a scalar c_j, which equals the source's own step loss, and b_Z = 0 (§7.1).
   - ValuationAtNonSplitPrimes: the source does not guarantee (P1). The Hecke data are sums of ω(1, u·d_J·v)-translates of standard data, and they leave coset-dependent diagonal junction matrices D_J. With these, (C2) is available only through a valuation-shifted absorption (§7.2).
-  - (P2)/(P3) of PR #55 remain open in all three uses.
+  - (P2)/(P3) of PR #55 remain open in all three uses. (P2) for level-one data is addressed in T1.8.
+- **Exact absorption shift (§8).** ChatGPT's formula m_exact(D) = v_min(B⁻¹DB) is correct and basis-independent, and m_bracket ≤ m_exact ≤ m_lossless.
+  - On the #62 lattices with toy diagonals, m_exact = m_bracket for every non-scalar D tested.
+  - The actual composites with a diagonal junction inserted lose at most 15 relative to the lossless reference: 0 at k = 1; 15 in two of nine neighbor-type cases at k = 2. The bound-level loss is 168.
+  - These are toy diagonals, not the actual `neighborDiagonal`. Nothing here shows that a composite gain outweighs the Hecke loss.
 
 Permalink prefix for all links: `https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/`.
 
@@ -241,3 +245,73 @@ So the chain with points q_j, data Φ_{x,j} and base points δ_j is literally th
 | plain chain (t = 1, d = 1) | holds | 0 | none (§2) | net, **if** (P2)/(P3) hold and the output restriction keeps the gain |
 | ValuationAtLevel (N, δ_j) | holds up to the scalar c_j⁻¹, which equals the source's step loss | **0** (δ's absorbed into the points) | none | net, **if** (P2)/(P3) hold at level δ and the output restriction keeps the gain |
 | ValuationAtNonSplitPrimes (Hecke) | not guaranteed (no counterexample known); sums of ω(1, u d_J v)-translates of standard data | 0 | coset-dependent diagonal D_J | through shifted absorption, with a determinant loss ≤ r·ℓ_J ≤ r·g_max; in the toy models this can cancel the gain in the worst case; open |
+
+## 8. Exact absorption shift (ChatGPT's formula), reviewed and tested on the #62 lattices
+
+### 8.1 The formula [proved; independent review of ChatGPT's derivation]
+
+Let Λ = B·𝒪^n, where the columns of B form an 𝒪-basis of the image lattice, and let D be diagonal. For a nonzero scalar a:
+
+  D·Λ ⊆ a·Λ ⇔ D·B·𝒪^n ⊆ a·B·𝒪^n ⇔ a⁻¹·B⁻¹·D·B·𝒪^n ⊆ 𝒪^n ⇔ a⁻¹·B⁻¹DB is integral ⇔ v_p(a) ≤ v_min(B⁻¹DB).
+
+So the **best shift** is m_exact(D) := v_min(B⁻¹DB). A scalar of exactly this valuation exists after a finite extension, which changes no elementary divisor. m_exact does not depend on the choice of basis B: another basis is B·U with U ∈ GL_n(𝒪), and U⁻¹(B⁻¹DB)U has the same v_min.
+
+**Two bounds [proved]:**
+
+  m_bracket(D) := min_i [v(D_i) + hull_i − core_i] ≤ m_exact(D) ≤ m_lossless(D) := min_i v(D_i).
+
+- *Left inequality.* §7.2 shows D·Λ ⊆ a·Λ whenever v(a) ≤ m_bracket.
+- *Right inequality.* For each i, some x ∈ Λ has v(x_i) = hull_i. If D·Λ ⊆ a·Λ, then (Dx)_i = D_i x_i lies in the i-th coordinate projection of a·Λ, whose least valuation is v(a) + hull_i. This gives v(D_i) ≥ v(a).
+
+So "lossless" absorption means m_exact = m_lossless. The bracket gives a lower bound on m_exact. Only m_exact is sharp.
+
+### 8.2 Test on the #62 image lattices
+
+Script: [`scripts/claude_t1_7_exact_shift.py`](../scripts/claude_t1_7_exact_shift.py), output [`claude-t1-7-exact-shift-output.txt`](claude-t1-7-exact-shift-output.txt). Exact ℚ(ϖ), p = 3, admissible rank chain 1→2→3, k = 1, 2; all bounds asserted.
+
+**Diagonals tested.**
+- *Toy diagonals:* the torus characters of #62, with v(D_i) = α₁s + β₁t. The grid is s, t ∈ {−3/2, −1, −1/2, 0, 1/2, 1, 3/2}, 49 pairs.
+- *Neighbor-type diagonals:* the subgrid s, t ∈ {−1, 0, 1}.
+  - **Modelling assumption.** I assume that the toy's two places lie above the marked split prime l, and that the image of `neighborDiagonal J` at each of them is diag(p, 1)^{±1}, diag(1, p)^{±1}, a scalar or 1. This gives s, t ∈ {−1, 0, 1}.
+  - The toy does **not** determine the actual image of `neighborDiagonal` at its places. These rows are therefore a plausible range, not the actual D_J.
+
+**Results.**
+- **m_exact = m_bracket at every non-scalar diagonal tested**, at both k = 1 and k = 2. So in these models the bracket bound is sharp except for scalars.
+- At the scalar D (s = t = 0), m_exact = m_lossless = 0, while m_bracket is lower by g_max.
+- **The exact loss ℓ = m_lossless − m_exact takes only the values 0 and g_max** (1/2 at k = 1, 1 at k = 2).
+  - The loss is 0 exactly when the least v(D_i) is attained at a coordinate with zero gap.
+  - Among the neighbor-type diagonals, ℓ = 0 at (s, t) = (−1, 1), (1, −1) and (0, 0). At the other six, ℓ = g_max.
+- Determinant-level loss of the shifted bound: r·ℓ ∈ {0, 15} at k = 1, and r·ℓ ∈ {0, 168} at k = 2.
+
+### 8.3 Shifted bound versus the actual inserted composite
+
+The shift only gives a **lower bound**, Σ s(𝒦_comp,D) ≥ Σ s(𝒦_comp) + r·m_exact(D), for the composite with the junction inserted, 𝒦_comp,D := 𝒦_last·(I_ν ⊗ D·𝒦_prev). The script [`scripts/claude_t1_7_inserted_composite.py`](../scripts/claude_t1_7_inserted_composite.py) computes the **actual** elementary divisors of 𝒦_comp,D for the nine neighbor-type diagonals. It takes under 1 s at k = 1 and about 70 min at k = 2.
+
+Columns: the actual Σ s(𝒦_comp,D); the shifted bound Σ s(𝒦_comp) + r·m_exact; the lossless reference Σ s(𝒦_comp) + r·m_lossless; and actual − lossless.
+
+| (s, t) | k = 1 (r = 30, Σ s(𝒦_comp) = 0): actual / bound / lossless / actual − lossless | k = 2 (r = 168, Σ s(𝒦_comp) = 84): actual / bound / lossless / actual − lossless |
+|---|---|---|
+| (−1, −1) | −211/2 / −135 / −120 / **+29/2** | −2383/2 / −1428 / −1260 / **+137/2** |
+| (−1, 0) | −151/2 / −105 / −90 / **+29/2** | −1711/2 / −1092 / −924 / **+137/2** |
+| (−1, 1) | −60 / −90 / −90 / **+30** | −672 / −924 / −924 / **+252** |
+| (0, −1) | −30 / −45 / −30 / **0** | −267 / −420 / −252 / **−15** |
+| (0, 0) | 0 / 0 / 0 / 0 | 84 / 84 / 84 / 0 |
+| (0, 1) | 0 / −15 / 0 / **0** | 69 / −84 / 84 / **−15** |
+| (1, −1) | 0 / −30 / −30 / **+30** | 0 / −252 / −252 / **+252** |
+| (1, 0) | 29/2 / −15 / 0 / **+29/2** | 305/2 / −84 / 84 / **+137/2** |
+| (1, 1) | 29/2 / −15 / 0 / **+29/2** | 305/2 / −84 / 84 / **+137/2** |
+
+The k = 2 run took about 7.5 min per diagonal. The output is in [`claude-t1-7-inserted-composite-k2-output.txt`](claude-t1-7-inserted-composite-k2-output.txt). Every row satisfies actual ≥ bound, which the script asserts.
+
+**Reading.**
+- **The shifted bound is far from sharp** for the actual inserted composites. Actual − bound ranges from 15 to 30 at k = 1, and from 153 to 252 at k = 2, except at the scalar D.
+- **Compared with the lossless reference, the outcome is mixed:**
+  - k = 1: in all nine cases, actual ≥ lossless.
+  - k = 2: in seven cases, actual ≥ lossless, by +137/2 or +252. In two cases, **(s, t) = (0, −1) and (0, 1)**, actual is **15 below** the lossless reference.
+- **So a diagonal junction can genuinely cost divisibility.** At k = 2 the cost is 15 for these two neighbor-type diagonals, much less than the bound-level loss r·ℓ = 168. That 15 equals the rigorous k = 2 margin of #62, where the composite beats every diagonal-gauge Lemma E bound by at least 15. This is a numerical coincidence in one model, and I draw no conclusion from it.
+- The earlier statement that the bracket route "can cancel the gain in the worst case" is a statement about the **bound**. In the actual inserted composites, the realised loss relative to the lossless reference is 0 at k = 1 and at most 15 at k = 2, for the nine diagonals tested.
+
+**Limits.**
+- These are toy diagonals on the toy image lattice. The actual D_J = ρ_p(neighborDiagonal J) on the actual weight, and the actual Λ, are not computed.
+- The comparison is with the lossless reference, a lower bound of the same Lemma E type. It is not a comparison with the pinned Hecke bound (`liftLoss`). It does **not** show that a composite gain outweighs the Hecke loss in the source, and that is not assumed.
+- Only the sufficient direction holds.

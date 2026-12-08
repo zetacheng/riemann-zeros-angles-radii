@@ -17,7 +17,7 @@ Script: [`scripts/claude_t1_9_functorial_spectra.py`](../scripts/claude_t1_9_fun
 
   The pieces are: G_{A⊗B} = G_A·G_B, G_{Λ^kA} = e_k(X^s), G_{Sym^kA} = h_k(X^s) and G_{S_λA} = s_λ(X^s). All are verified exactly on random matrices.
 - **Compression works on the Schur side.** The count, sum, minimum and maximum of the spectrum of S_λ(A) have closed forms in λ and s **[P]**. They can be evaluated at actual admissible shapes, for example r = 2 with 501 columns of height 12, without expanding any matrix.
-- **However, the universal kernel matrix 𝒦 is not of the form F(A).** The Frobenius coupling makes the exponent nonlinear, so the superposition laws do **not** apply to 𝒦 directly. What can be proved about the gearbox corrections is in §3:
+- **However, the existing functor formula does not apply directly to the universal kernel matrix 𝒦.** Its entries are jet pairings with z^ν·exp(c_ϖΞ), where the Frobenius coupling Ξ is nonlinear. So 𝒦 is not presented as F(A) for one matrix A. Whether 𝒦 admits some other functorial description is **open**: it is not claimed to be impossible. What can be proved about the gearbox corrections is in §3:
   - superposition over coordinates is exact for the j = 0 part;
   - the j ≥ 1 cross terms carry exact Kummer valuations ≥ 1.
 - **Spectra do not determine composites** (§4). The alignment of lattices at a junction has to be kept.
@@ -33,7 +33,16 @@ Script: [`scripts/claude_t1_9_functorial_spectra.py`](../scripts/claude_t1_9_fun
   - Sym^k, with the monomial lattice (or the divided-power lattice: both are GL(𝒪)-stable and have weight bases);
   - Schur/Weyl modules, with any GL(𝒪)-stable form. The pinned Weyl modules are of this kind: `weylRep` of an integral element and of its inverse are both integral, as used in #63 F5.
 
-**Theorem [P].** Let A ∈ M_{n′×n}(𝒪) have rank r and elementary-divisor valuations s_1, …, s_r. Then the elementary-divisor valuations of F(A) on L are the numbers ⟨χ, s⟩, one for each weight χ of V_n (with multiplicity), that is supported on the first r coordinates. Equivalently,
+**Compatibility of integral forms under embedding and projection (C-int).** This hypothesis is needed for rectangular A, and it is now stated explicitly after ChatGPT's review.
+- For n ≤ N, let ι: 𝒪^n → 𝒪^N be the inclusion of the first n coordinates and π: 𝒪^N → 𝒪^n the projection, so π∘ι = id.
+- (C-int) requires F(ι)·L_n = L_N ∩ V_N^{[n]}, where V_N^{[n]} is the sum of the weight spaces whose weights are supported on the first n coordinates. Then F(π)∘F(ι) = id, and F(π) maps L_N onto L_n.
+- Under (C-int), F(ι) identifies the χ-part of L_n with the χ-part of L_N, for every χ supported on [n]. A rectangular A ∈ M_{n′×n} can then be treated as the square matrix ι_{n′}·A·π_n of size N = max(n, n′), with F(ι_{n′}A π_n) = F(ι_{n′})F(A)F(π_n). The spectra agree up to zero divisors.
+- (C-int) holds for:
+  - ⊗^k, Λ^k and Sym^k (monomial or divided-power lattice), where the standard bases restrict to standard bases;
+  - the Schur/Weyl modules with standard (bitableau) ℤ-forms, by restriction to the Levi factor.
+- For the **pinned** Weyl modules I have **not checked** (C-int) in Lean. The statement would be that `WeylIndex n κ` fillings by elements of n ⊂ n′ span the corresponding sublattice for n′. For the pinned case this is a hypothesis.
+
+**Theorem [P]** (for square A; for rectangular A under (C-int)). Let A ∈ M_{n′×n}(𝒪) have rank r and elementary-divisor valuations s_1, …, s_r. Then the elementary-divisor valuations of F(A) on L are the numbers ⟨χ, s⟩, one for each weight χ of V_n (with multiplicity), that is supported on the first r coordinates. Equivalently,
 
   G_{F(A)}(X) := Σ_i X^{s_i(F(A))} = char_{V}(X^{s_1}, …, X^{s_r}, 0, …, 0).
 
@@ -69,11 +78,11 @@ The actual weights (#65 §5.5) are given by **column types and multiplicities**:
 
 **What this does not give.** These invariants describe S_λ(A) for a matrix A. §3 explains why the actual 𝒦 is not of that form, so this demo is a statement about capacity, **not** a divisibility result for actual lifts.
 
-## 3. Gearbox corrections: why 𝒦 is not functorial
+## 3. Gearbox corrections: why the existing functor formula does not apply directly to 𝒦
 
 Pairing a Schur polynomial P_{i′i}(z) with a pure exponential exp(⟨Y, z⟩), through the Fischer/jet pairing, gives S_κ(Y)_{i′i}. That case would be functorial. But #55's 𝒦 pairs with z^ν·exp(c_ϖ·Ξ), where Ξ = Σ l′_{ej}·Γ_e^{p^j} and Γ_e = Σ_x z_{τ,x}^{p^e}·z_{τ′,x}. This differs from the functorial case in three ways.
 
-1. **Frobenius coupling (nonlinearity).** Γ_e is not linear in z, so exp(c_ϖΞ) is not a superposition of linear exponentials of bounded height. The laws of §1 therefore do not apply to 𝒦.
+1. **Frobenius coupling (nonlinearity).** Γ_e is not linear in z, so exp(c_ϖΞ) is not presented as a superposition of linear exponentials. The formula of §1 therefore does not apply to 𝒦 **as presented**. This does not exclude a different functorial description.
 2. **Superposition over coordinates (j = 0) [P][PGA].** Γ_e = Σ_x γ_{e,x}, with γ_{e,x} = z_{τ,x}^{p^e}·z_{τ′,x}, is a sum over coordinates x, and the terms commute. Hence
 
    exp(c_ϖ·Σ_e l′_{e0}·Γ_e) = Π_x Π_e exp(c_ϖ·l′_{e0}·γ_{e,x}),
@@ -100,11 +109,13 @@ So any compressed treatment of composites must carry the lattice alignment at th
 | 6. comparison with `predictedDivisibility` | **not done**: there is no functorial A for 𝒦, so there is nothing to compare yet in the same normalization |
 
 **[H] Compression through the finite unitary group.** Modulo π_p the pinned source shows that the p^e-th power at τ is complex conjugation at the partner (`norm_pow_sub_conj_partner_le`). So Γ_e ≡ a Hermitian form at each coordinate, and the j = 0 coupling is invariant, mod π_p, under the finite unitary groups of X_j and X_{j+1} acting on the Hom space.
-- *Hypothesis:* 𝒦 mod π_p is equivariant for U(n_j) × U(n_{j+1}) over the residue field. If so, it decomposes along isotypic components, and the elementary divisors could be computed blockwise from representation data of the finite unitary groups. That would be a compression that keeps the coupling.
-- *Status:* not tested. A first test is the k = 1, 2 toy layers.
+- *Hypothesis:* 𝒦 mod π_p is equivariant for U(n_j) × U(n_{j+1}) over the residue field.
+- **Caution (ChatGPT's review).** We are in the defining characteristic: p divides |U(n, q)|. So Maschke's theorem fails, and equivariance would **not** by itself give an isotypic decomposition over 𝒪 or over the residue field.
+- **Priority: prime-to-p subgroups.** A finite subgroup H whose order is a p-adic unit, such as the diagonal unitary torus of order (q+1)^n, does act semisimply over 𝒪. Equivariance under H would split 𝒦 into character blocks with exactly computable elementary divisors.
+- *Status:* not tested. A first test is the toy layers, restricted to such a torus.
 
 ## 6. Next steps (separate PRs)
 
-1. Test [H] on the toy layers: compute 𝒦 mod π_p and check the equivariance. If it holds, compute the isotypic decomposition.
+1. Test [H] on the toy layers, for a prime-to-p torus first: check the equivariance, then the character-block decomposition.
 2. Bound the collision terms of §3.4 in the toy models, keeping levels L2/L3 apart, and compare with the #59 interference examples.
 3. Only after 1–2: look for a compressed bound for actual weights, and compare it with `predictedDivisibility` in the same normalization.

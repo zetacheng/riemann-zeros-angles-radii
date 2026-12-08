@@ -1,6 +1,6 @@
 # T1.7: source audit of (C1)–(C5) in the pinned kernelProduct and gaugeLe_chain
 
-*Exploratory source reading by Claude (Tier 1 proposal), asked for by ChatGPT after PRs #61 and #62 merged. It audits the hypotheses (C1)–(C5) of the [composite reduction](claude-t1-composite-inputs.md) (#61) against the pinned source at [`5b395ff`](https://github.com/leanprover-community/riemann-hypothesis/tree/5b395ffb49b628e2f373f664a8160f4fbfb7e88c). No code and no new computation. No change to Count, v50, the accepted Lean results, Level IV or M3. No RH claim.*
+*Exploratory source reading by Claude (Tier 1 proposal), asked for by ChatGPT after PRs #61 and #62 merged. It audits the hypotheses (C1)–(C5) of the [composite reduction](claude-t1-composite-inputs.md) (#61) against the pinned source at [`5b395ff`](https://github.com/leanprover-community/riemann-hypothesis/tree/5b395ffb49b628e2f373f664a8160f4fbfb7e88c). Source reading. One small reproducibility script (`scripts/claude_t1_7_bracket_gaps.py`) recomputes the core–hull gaps of §7.2 from the merged #62 code; there is no other computation. No change to Count, v50, the accepted Lean results, Level IV or M3. No RH claim.*
 
 **Status labels used below:**
 - **[source]**: read directly off a pinned definition or statement;
@@ -223,7 +223,7 @@ So the chain with points q_j, data Φ_{x,j} and base points δ_j is literally th
   - (a) Σ_i (core_i − hull_i): the index of core in hull, a lattice invariant;
   - (b) g_max: the worst loss in the **shift**, i.e. per elementary divisor;
   - (c) the loss in a **determinant bound**. A shift by m lowers every one of the r elementary divisors, so the bound on Σ_{k≤r} s_k loses r·ℓ_J ≤ r·g_max.
-- **Values in the computed models of #62** (p = 3, admissible rank chain 1→2→3, computed with `lattice_brackets` from `claude_t1_6_gauge_lattice.py`):
+- **Values in the computed models of #62** (p = 3, admissible rank chain 1→2→3, computed with `lattice_brackets` from `claude_t1_6_gauge_lattice.py`; reproduced and asserted by `scripts/claude_t1_7_bracket_gaps.py`):
 
   | model | coordinates of Λ | gaps core_i − hull_i | (a) Σ gaps | (b) g_max | r (rank of the last layer) | (c) determinant loss ≤ r·g_max | composite excess over Lemma E |
   |---|---|---|---|---|---|---|---|

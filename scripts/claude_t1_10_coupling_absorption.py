@@ -131,8 +131,23 @@ def check_factorization(p, k, npr, n):
     Kt, rows, cols, ins = kernel(p, k, npr, n, Et); Kf, _, cols2, _ = kernel(p, k, npr, n, Ef)
     allc = sorted(set(cols) | set(cols2))
     Kt, _, _, _ = kernel(p, k, npr, n, Et, set(allc)); Kf, _, _, _ = kernel(p, k, npr, n, Ef, set(allc))
-    # closure: for (i, nu) in allc and every m in Ec with nu - m >= 0, (i, nu - m) in allc
-    S = set(allc); closed = all(((i, tuple(a - b for a, b in zip(nu, m))) in S) for (i, nu) in allc for m in Ec if min(a - b for a, b in zip(nu, m)) >= 0)
+    # closure in the direction the factorization needs (nu -> nu + m): for every column (i, nu) and every monomial m of
+    # E_cross, either (i, nu + m) is a column, or the extended pure-tooth entry K_teeth[r, (i, nu + m)] vanishes for all r
+    # (no mu in the Schur support has mu - (nu + m) in supp E_teeth).
+    S = set(allc)
+    supp = {}
+    nv2 = 2*nv
+    Ssch = {}
+    S1, o1, i1 = sym_schur(npr, n, k*p); S2, o2, i2 = sym_schur(npr, n, k)
+    for (oa, ob) in rows:
+        for (ia, ib) in [(a, b) for a in i1 for b in i2]:
+            A, B = S1.get((oa, ia), {}), S2.get((ob, ib), {})
+            for ma in A:
+                for mb in B: supp.setdefault((ia, ib), set()).add(ma + mb)
+    def extended_nonzero(i, nu2):
+        return any(min(a - b for a, b in zip(mu, nu2)) >= 0 and tuple(a - b for a, b in zip(mu, nu2)) in Et for mu in supp.get(i, ()))
+    closed = all(((i, tuple(a + b for a, b in zip(nu, m))) in S) or not extended_nonzero(i, tuple(a + b for a, b in zip(nu, m)))
+                 for (i, nu) in allc for m in Ec)
     # K_full[r, (i,nu)] == sum_{nu''} K_teeth[r, (i,nu'')] * Ec[nu'' - nu]
     bad = 0
     for r in rows:
@@ -145,7 +160,7 @@ def check_factorization(p, k, npr, n):
                 x = Kt.get((r, (i2, nu2)))
                 if x is not None: tot = tot + x*Ec[m]
             if not (tot - Kf.get((r, (i, nu)), F.const(0))).iszero(): bad += 1
-    print(f"  factorization p={p} k={k} {npr}x{n}: E_cross integral, constant 1, other valuations {vals[:4]}...; column set closed: {closed}; K_full == K_teeth . U entrywise: {bad == 0}")
+    print(f"  factorization p={p} k={k} {npr}x{n}: E_cross integral, constant 1, other valuations {vals[:4]}...; column set closed under nu -> nu + m (or the extended entry vanishes): {closed}; K_full == K_teeth . U entrywise: {bad == 0}")
     assert closed and bad == 0
 
 if __name__ == "__main__":

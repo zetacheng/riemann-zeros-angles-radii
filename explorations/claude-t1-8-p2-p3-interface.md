@@ -72,3 +72,87 @@ with α = ιₚ(c·periodFactor) and with ϖ and l from (S2). This holds because
 1. **Units for j ≥ 1.** The inert-case construction in `exists_exponent_tsum` ([`Exponent.lean` L656–L690](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/Exponent.lean#L656-L690)) uses l_{ej} = λ, a unit, for all j, but the theorem exports only "l_{e0} is a unit". A strengthened statement, inert ⇒ l_{ej} = l_{00} for all e odd and all j, would make the j ≥ 1 valuation analyses citable. It would not change existing pinned results.
 2. A level-δ version of the normal form, for ValuationAtLevel.
 3. The Hecke junctions D_J (#63 §8): the actual images of `neighborDiagonal J` on the actual weights.
+
+## 5. Second round (after ChatGPT's review): level one, non-split, plain chain
+
+*Scope fixed by ChatGPT: level-one data, non-split p, plain chain (t = 1, d = 1). Level δ, Hecke junctions and three-layer composites are deferred.*
+
+### 5.1 Coordinates [source; one point not checked in Lean]
+
+- **Pinned coordinates.** In `norm_jet_minorProd_jetSeries_le` ([`Vacuum/Divisibility.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/Vacuum/Divisibility.lean#L217-L250)), the jet variable (τ, b, a) of the Hom space is the entry (b, a) of the matrix z_τ, with rows b ∈ n′ = X_{j+1} and columns a ∈ n = X_j. The Schur/minor entries are minors of z_τ·y_τ on the rows that i′ puts into a column.
+- **Pinned coupling.** `coupling pr e` pairs the variable (τ, x) with (pr(e, τ), x) for the **same** coordinate x = (b, a), where pr(e, τ) = −p^e·τ (`partner`). This agrees with #55's Γ_e = Σ z_{τ,b,c}^{p^e}·z_{g^eτ,b,c}, with g^e τ := −p^e τ.
+- **The toy models of #56–#62** keep only two places, τ and its partner gτ, and one edge τ → gτ. Their weights are Sym^{kp} at τ and Sym^k at gτ with k < p. They are therefore **truncations** of the pinned Ξ: every other coupling monomial either involves a place outside the model or exceeds the degree caps. With k < p, the terms z_{gτ}^p·z_{partner(gτ)} cannot fit under the cap k at gτ.
+- **Not checked in Lean:** that the basis of `(stdSpace n).hom (stdSpace n')`, used by `homX j`, is exactly the (b, a) matrix-entry basis named in that docstring. I relied on the docstring.
+
+### 5.2 Parameters of each lift stage and their uniformity [source]
+
+| Item | Value at stage j (lift X_j → X_{j+1}) | Depends on j? | Source |
+|---|---|---|---|
+| space | Hom(X_j, X_{j+1}), ranks n_{j+1} × n_j with n_j = k + j(t+1) | yes | `homX`, `card_X`, Weights.lean |
+| weight | (columnCount, lastEntry j) → (columnCount, lastEntry (j+1)); columnCount is the same for all j | lastEntry: yes | `liftKernel`, Weights.lean L58–L76 |
+| kernel jet scale c | star(piMBar)·jetScale(towerExp) | **no** | `liftKernel` (Columns.lean, `thetaKernel … (star ↑D.piMBar * P.jetScale D.towerExp)`) |
+| α = ξ | ιₚ(c·periodFactor(towerExp)), integral; a unit when ιₚ(star piMBar) is a unit | **no** | (S4), `norm_star_piMBar_le_one` |
+| ϖ, l_{ej} | from `P.exists_hasNormalForm towerExp`, chosen before every resolution and every space | **no** | (S2): the quantifier ∀ {n J} … comes after ∃ ϖ l |
+| l′_{ej} | α^{(p^e+1)p^j}·l_{ej} | **no** | (S3) |
+| data | ω(k_j, k_{j+1})·translateDatum x j, standard of level one | yes (datum) | #63 §2, F8 |
+
+**Uniformity scope.** For fixed (P, s = towerExp, non-split p), one ϖ, one l and one α serve **every stage and every level-one standard datum**. So the universal matrices 𝒦_j of the different stages differ only through their weights (columnCount, lastEntry j, lastEntry (j+1)) and ranks. They are built from the same exponent c_ϖ·Σ l′_{ej}Γ_e^{p^j}.
+
+### 5.3 Finite-degree Theorem K [proved]
+
+Fix a stage and its observation multidegree D = (D_τ)_τ. Every entry of `schur κ` is homogeneous of this multidegree (#55, Reduction). Write Ξ := Σ_{e,j} l′_{ej}·Γ_e^{p^j}.
+
+**Claim.** The entries [z^{μ−ν}] exp(c_ϖ·Ξ) of 𝒦, with |μ| = |D|, depend only on
+
+  Ξ_{≤D} := Σ { l′_{ej}·Γ_e^{p^j} : p^{e+j} ≤ max_τ D_τ and p^j ≤ max_τ D_τ }.
+
+They depend a fortiori only on the coarser set L_D := {(e, j) : (p^e+1)p^j ≤ |D|}.
+
+*Proof.*
+- Every monomial of Ξ has positive degree. The coefficient of z^γ in exp(c_ϖΞ) = Σ_n (c_ϖΞ)^n/n! is a sum over n-tuples of monomials of Ξ whose product is z^γ.
+- A monomial of Γ_e^{p^j} has degree p^{e+j} in the variables of one place and p^j in those of its partner. It can divide z^γ only if both are ≤ the corresponding entries of γ ≤ D.
+- So every other term of Ξ contributes nothing to any coefficient z^γ with γ ≤ D. ∎
+
+**Consequences.**
+- Theorem K at a stage of multidegree D needs only the finitely many coefficients l_{ej} with (e, j) ∈ L_D.
+- In the toy models, L_D = {(1, 0)}, together with (1, 1) when p^2 ≤ D_τ and p ≤ D_{gτ}.
+- At the actual weights (§5.5), D is very large, so L_D is finite but not small.
+
+### 5.4 l_{ej} = λ on the finite range [source reading; Lean statement proposed, not formalised]
+
+- The pinned proof of `exists_exponent_tsum`, inert branch, takes the coefficient function to be the constant fun _ _ ↦ l with l a unit ([`Exponent.lean` L685–L690](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Derivatives/FormalGroup/Exponent.lean#L685-L690)). `exists_hasNormalForm` passes this witness on unchanged (refine ⟨ϖ, l, …⟩), and `exists_hasNormalForm_jetSeries` rescales it by (S3).
+- So, for the **construction**, l_{ej} = λ for all (e, j), in particular on L_D, and l′_{ej} = α^{(p^e+1)p^j}·λ. This is #55's description, with ξ = α.
+- **This is not an exported theorem.** The existential hides the witness. A citable version needs one added conjunct, propagated through the three statements:
+
+  ```
+  -- exists_exponent_tsum: add
+  (chiK d p = -1 → ∀ e j : ℕ, l e j = l 1 0)
+  -- exists_hasNormalForm, exists_hasNormalForm_jetSeries: carry the same conjunct
+  --   (for the jet series: l' e j = α ^ ((p ^ e + 1) * p ^ j) * l 1 0, with α = ιₚ (c * periodFactor s))
+  ```
+
+  The first is immediate in the inert branch, by `rfl` on the constant function. The other two follow from the existing proofs. A finite-range version (∀ (e, j) ∈ L_D) is implied.
+- I have not formalised it. The pinned repository cannot be modified from here. In this repository it would need the pinned project's toolchain, and the existing Lean 4.19.0 environment must not be changed. So it stays a **proposed statement**. The valuation analyses that use l_{ej} for j ≥ 1 should cite "the construction of `exists_exponent_tsum` (inert branch)" until it is formalised.
+
+### 5.5 The first actual admissible lift weight: what can and cannot be computed [source; feasibility finding]
+
+**Actual weights [source].** These come from `AdmissibleData.lean` and `Weights.lean`:
+- k = r + 1 − m, t = 5r, gap Δ = 2r^8;
+- ranks n_j = k + j(t+1);
+- at each place, `columnCount` gives:
+  - a columns of height 1 (a = x·b, at the a-places only);
+  - κ₁(τ) − ⌊(k+t+1)/2⌋ columns of height k;
+  - **Δ − (t+1) columns at every height k + i(t+1) < n_j**.
+
+**Smallest shape the definitions allow.** k ≥ 1 forces r ≥ m, and m = 2(ϱ+1) ≥ 2. So r ≥ 2, giving t ≥ 10 and Δ ≥ 512. Even in this shape:
+- the first stage already maps rank k to rank k + 11;
+- the weight has about 500 columns at each gap height;
+- the Schur modules have dimension far beyond any exact elementary-divisor computation.
+
+The admissibility conditions of `IsAdmissibleData` also require x, W and b to be large (`IsLargeScale`), so the actual data are not small instances at all.
+
+**Conclusion (negative, for the method).** A plain-chain composite bound for an actual admissible weight **cannot** be obtained by the exact matrix computations of #56–#62. It needs a structural argument. The natural route is the one the pinned proof itself uses in `norm_jet_minorProd_jetSeries_le`:
+- the Schur jet entry factors through **products of minors, one per column**, grouped by column type (height 1, height k, gap heights);
+- the pinned bound `predictedDivisibility` is a sum over column types.
+
+A composite version would bound the two-stage composite **per column type** and add the results. Then the comparison with `predictedDivisibility` would be made in the same normalization. This is the proposed next step. **No bound is claimed here.**

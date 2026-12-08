@@ -1,8 +1,9 @@
 """P1 check (Prime Gearbox Algebra): test a stated formula, not a search for one.
 
-Claim (ChatGPT; proof reviewed in explorations/prime-gearbox-algebra-literature-map.md, section 4):
-for v(a) < 0,  v_p([Y^n] exp(a * sum_{j>=0} Y^{p^j})) = n v(a) - v_p(n!),
-the unique term of least valuation is a^n/n!, so [Y^n] = (a^n/n!)(1 + r) with v(r) >= (p-1)|v(a)| for n >= p.
+Claim (ChatGPT; proofs reviewed in explorations/prime-gearbox-algebra-literature-map.md, section 4):
+for v(a) < 1/(p-1),  v_p([Y^n] exp(a * sum_{j>=0} Y^{p^j})) = n v(a) - v_p(n!),
+the unique term of least valuation is a^n/n!, and [Y^n] = (a^n/n!)(1 + r) with
+v(r) >= 1 - (p-1) v(a) for n >= p (r = 0 for n < p), with equality attained at n = p.
 With v(a) = -eps, eps = (p-2)/(p-1): the valuation is -n + s_p(n)/(p-1).
 Controls: v(a) >= 0 (the formula is not claimed there), and the exponential Dieudonne-Dwork criterion
 for a in Q_p: exp(a S) is integral iff G(X^p) - pG(X) in pXZ_p[[X]] iff a in pZ_p.
@@ -46,7 +47,7 @@ def pw(x, n):
     return r
 
 def check_negative(p, k, N, rnd):
-    """a = u * varpi^(-k), v(a) = -k/m < 0, u a random rational p-unit."""
+    """a = u * varpi^(-k), v(a) = -k/m (k may be <= 0), u a random rational p-unit; requires v(a) < 1/(p-1)."""
     F.p, F.m = p, p*p - 1
     u = Fr(rnd.randrange(1, 10**4)*p + rnd.randrange(1, p), rnd.randrange(1, 10**4)*p + rnd.randrange(1, p))
     a = F.const(u)*F.varpi_pow(-k); va = Fr(-k, F.m); assert a.val() == va
@@ -60,10 +61,11 @@ def check_negative(p, k, N, rnd):
         r = c[n]*lead.inv() - F.const(1)
         if n >= p:
             g = r.val() if not r.iszero() else None
-            assert g is not None and g >= (p - 1)*(-va), (p, k, n, g)
+            assert g is not None and g >= 1 - (p - 1)*va, (p, k, n, g)
             worst_gap = g if worst_gap is None or g < worst_gap else worst_gap
         else:
             assert r.iszero()
+    assert worst_gap == 1 - (p - 1)*va, (p, k, worst_gap)   # equality attained (at n = p)
     return va, worst_gap
 
 def main():
@@ -71,10 +73,16 @@ def main():
     plan = [(3, 60), (5, 40), (7, 30)]
     for p, N in plan:
         m = p*p - 1; eps_k = (p - 2)*(p + 1)          # v(varpi^-eps_k) = -(p-2)/(p-1) = -eps
-        for k in (eps_k, 1, m - 1, m + 3):
+        for k in (eps_k, 1, m - 1, m + 3, 0, -1, -p):     # v(a) = -k/m; k = 0, -1, -p give v(a) = 0 and 0 < v(a) < 1/(p-1)
             va, g = check_negative(p, k, N, rnd)
             tag = " (= -eps)" if k == eps_k else ""
-            print(f"p={p} v(a)={va}{tag}: formula n v(a) - v(n!) holds for n <= {N}; leading term unique, min residue gap {g} >= (p-1)|v(a)| = {(p-1)*(-va)}")
+            print(f"p={p} v(a)={va}{tag}: formula n v(a) - v(n!) holds for n <= {N}; leading term unique; min residue gap {g} = 1 - (p-1) v(a)")
+        # boundary v(a) = 1/(p-1): the proof gives only Delta >= 0; record what happens, no claim
+        F.p, F.m = p, m
+        a = F.const(Fr(1))*F.varpi_pow(p + 1); c = coeffs(a, p, N)
+        from math import factorial
+        bad = [n for n in range(N + 1) if c[n].iszero() or c[n].val() != n*Fr(1, p - 1) - vp_fact(n, p)]
+        print(f"   boundary v(a) = 1/(p-1) (a = varpi^(p+1)): formula fails at {len(bad)} of {N+1} n (first: {bad[:4]}) -- outside the theorem")
         F.p, F.m = p, m
         for n in range(N + 1):   # closed form at v(a) = -eps
             assert n*Fr(-(p - 2), p - 1) - vp_fact(n, p) == -n + Fr(digit_sum(n, p), p - 1)
@@ -85,7 +93,7 @@ def main():
             integral = all(x.val() is None or x.iszero() or x.val() >= 0 for x in c)
             dd = (a_val.numerator % p == 0)          # Dieudonne-Dwork: integral iff a in pZ_p
             fails = [n for n in range(N + 1) if not c[n].iszero() and c[n].val() != n*Fr(0 if a_val.numerator % p else 1) - vp_fact(n, p)]
-            print(f"   control {name}: integral up to n={N}: {integral} (DD predicts {dd}); formula n v(a) - v(n!) fails at {len(fails)} of {N+1} n (first: {fails[:3]})")
+            print(f"   control {name}: integral up to n={N}: {integral} (DD predicts {dd}); formula n v(a) - v(n!) fails at {len(fails)} of {N+1} n (first: {fails[:3]}); v(a) = 0 is covered by the theorem, v(a) = 1 is not")
             assert integral == dd
     print("All checks passed.")
 

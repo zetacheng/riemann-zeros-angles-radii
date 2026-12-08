@@ -84,31 +84,36 @@ These are the structures that the side line is about, as they occur in the RH wo
 
 ## 4. Precise problems
 
-**P1. Exact profile of a single tooth (solved for v(a) < 0).**
+**P1. Exact profile of a single tooth (solved for v(a) < 1/(p−1)).**
 - *Setting:* f_a(Y) = exp(a·Σ_{j≥0} Y^{p^j}), with a in a finite extension of ℚ_p.
-- **Formula** (derived by ChatGPT; proof reviewed by Claude below; numerically verified [V]). If v(a) < 0, then
+- **Theorem [V].**
+  - (i) If v(a) < 1/(p−1), then v_p([Y^n] f_a) = n·v(a) − v_p(n!), and a^n/n! is the **unique** term of least valuation.
+  - (ii) Moreover [Y^n] f_a = (a^n/n!)(1 + r), with r = 0 for n < p and v(r) ≥ 1 − (p−1)v(a) for n ≥ p. Equality is attained at n = p.
+  - Credits: ChatGPT derived the formula for v(a) < 0, and then the residue-gap bound together with the extension to v(a) ≤ 0. Claude reviewed both proofs and noticed that the same argument works up to v(a) < 1/(p−1).
+- *With v(a) = −ε:* by Legendre, the valuation is −n + s_p(n)/(p−1). The gap in (ii) is (p−1)ε + 1, which is the gap of Round 143.
+- *Proof.*
+  - Expansion: f_a = Π_j exp(aY^{p^j}). So [Y^n] f_a = Σ a^N/Π_j k_j!, summed over (k_j) with Σ_j k_j p^j = n, where N := Σ_j k_j.
+  - The term for (k_j) has valuation N·v(a) − Σ_j v(k_j!). Its excess over a^n/n! is
 
-  v_p([Y^n] f_a) = n·v(a) − v_p(n!),
+    Δ = (n − N)(−v(a)) + v(n!) − Σ_j v(k_j!).
 
-  and a^n/n! is the **unique** term of least valuation.
-- *With v(a) = −ε:* by Legendre, this equals −n + s_p(n)/(p−1).
-- *Proof (Claude's review of ChatGPT's argument).*
-  - f_a = Π_j exp(aY^{p^j}). So [Y^n] f_a = Σ a^N / Π_j k_j!, summed over (k_j) with Σ_j k_j p^j = n, where N := Σ_j k_j.
-  - The term for (k_j) has valuation N·v(a) − Σ_j v(k_j!).
-  - Two inequalities: Σ_j v(k_j!) ≤ v(N!), because N!/Π k_j! is an integer; and v(N!) ≤ v(n!), because N ≤ n.
-  - So the excess of a term over a^n/n! is (n − N)|v(a)| + v(n!) − Σ_j v(k_j!) ≥ (n − N)|v(a)|.
-  - This is > 0 unless N = n, that is, unless k_0 = n and all other k_j = 0. Hence a^n/n! is the unique minimum, and no cancellation is possible. ∎
-  - *Remarks on the argument.* Every term with N < n has n − N = Σ_j k_j(p^j − 1) ≥ p − 1. So [Y^n] f_a = (a^n/n!)(1 + r) with v(r) ≥ (p−1)|v(a)| for n ≥ p, and r = 0 for n < p. The argument uses v(a) < 0 only at the final strict inequality. For v(a) = 0 it gives only "≥", and ties are possible.
+  - By Legendre, v(n!) − Σ_j v(k_j!) = [n − N + Σ_j s_p(k_j) − s_p(n)]/(p−1).
+  - The digit sum is subadditive and s_p(k·p^j) = s_p(k). Since n = Σ_j k_j p^j, this gives s_p(n) ≤ Σ_j s_p(k_j).
+  - Hence Δ ≥ (n − N)·(1/(p−1) − v(a)).
+  - If N < n, then n − N = Σ_j k_j(p^j − 1) ≥ p − 1. So Δ ≥ 1 − (p−1)v(a), which is > 0 exactly when v(a) < 1/(p−1). This proves (i), and (ii) for n ≥ p. For n < p, the only decomposition is k_0 = n.
+  - Equality: at n = p with k_1 = 1, both inequalities are equalities, since n − N = p − 1 and s_p(p) = 1 = s_p(1). ∎
+  - *Review notes.* The only inputs are Legendre's formula and the subadditivity of s_p. At v(a) = 1/(p−1) the bound gives only Δ ≥ 0, so ties are possible (see below).
 - *Numerical verification* (`scripts/claude_pga_p1_check.py`, output `explorations/prime-gearbox-algebra-p1-output.txt`; exact ℚ(ϖ); fixed seed 20261207):
-  - Cases: p = 3, 5, 7 up to n = 60, 40, 30; v(a) ∈ {−ε, −1/(p²−1), −(p²−2)/(p²−1), −(p²+2)/(p²−1)}; random unit factors.
+  - Cases: p = 3, 5, 7 up to n = 60, 40, 30, with seven valuations each. These are four negative ones (including −ε), v(a) = 0, and two with 0 < v(a) < 1/(p−1). Random unit factors.
   - The formula holds for every n.
-  - The residue is exactly 1 for n < p. For n ≥ p the residue gap is ≥ (p−1)|v(a)|.
-  - In every tested case the observed minimum gap is (p−1)|v(a)| + 1, attained at n = p. This agrees with the (p−1)ε + 1 of Round 143. It is an observation, not proved in general.
-- *Controls* (a ∈ ℚ_p, v(a) ≥ 0, where the formula is not claimed):
-  - For a = p and a = p/(p+1), exp(G) is integral and the formula fails, as the Dieudonné–Dwork criterion predicts.
-  - For a = 1 and a = 1/(p+1), exp(G) is not integral, and the formula happened to hold for every tested n. The proof does not cover v(a) = 0, so this is recorded only as an observation.
-- *Status:* **[V]** for v(a) < 0. **Not new:** it is an elementary consequence of Legendre's formula.
-- *Consequence for P2:* a **single** tooth has no valuation ties when v(a) < 0. So ties can come only from the multivariable structure: several teeth, the rotation, and the multinomial expansion of Γ_e^k.
+  - The residue is exactly 1 for n < p.
+  - The minimum residue gap equals 1 − (p−1)v(a) in every case, as (ii) predicts.
+- *Boundary and controls (outside the theorem):*
+  - At v(a) = 1/(p−1) with a = ϖ^{p+1}, the formula fails for p = 3: at 36 of 61 n, first at n = 9. For p = 5 and 7 it held in the tested range. **The p = 3 boundary is a genuine instance of valuation ties with residue cancellation (levels L2 and L3 of H1) in one variable.** It is a useful test case for P2.
+  - With a = p and a = p/(p+1), so v(a) = 1, exp(G) is integral and the formula fails, as the Dieudonné–Dwork criterion predicts.
+  - a = 1 and a = 1/(p+1) are covered by the theorem.
+- *Status:* proved and verified. **Not new:** it is an elementary consequence of Legendre's formula.
+- *Consequence for P2:* a **single** tooth has no valuation ties when v(a) < 1/(p−1), which includes our v(c′) = −ε. So ties in P2 can come only from the multivariable structure: several teeth, the rotation, the multinomial expansion of Γ_e^k, and the permutation sums in Schur determinants (§4, P2).
 
 **P2. Teeth, collisions and carries.**
 - *Setting:* C = Σ_t z_t^{p^e}·z_{gt} (or the full Σ_{e,j}), and the coefficient of z^μ in exp(a·C).
@@ -116,6 +121,7 @@ These are the structures that the side line is about, as they occur in the RH wo
 - *Questions:*
   - (a) when is the term of least valuation unique, so that the coefficient's valuation is exact;
   - (b) when several terms tie, how large is the cancellation?
+  - (c) **Schur determinants** (added at ChatGPT's suggestion). A Schur minor det(M_{σ}) = Σ_σ sign(σ)·Π_i M_{i,σ(i)} is a second sum on top of the coefficients. Valuation ties can occur **between permutation terms** even when every entry has an exact, tie-free valuation. *Question:* when do several permutations attain the least valuation (L2 at the determinant level), and when do their leading residues cancel (L3)? This is a plausible main source of the interference seen in #59, where the edge valuations alone did not determine the elementary divisors.
 - **H1 [H]** (falsifiable, stated in three separate levels; a counterexample at any level refutes that part):
   - **L1, digit carry:** a combinatorial property of the base-p digits of the exponents in a decomposition of μ along the rotation orbit.
   - **L2, valuation tie:** two or more decompositions attain the least valuation.
@@ -123,6 +129,7 @@ These are the structures that the side line is about, as they occur in the RH wo
   - *H1a:* L2 occurs exactly when a specified L1 carry pattern occurs.
   - *H1b:* given L2, whether L3 occurs, and how deep the cancellation goes (modulo p^r), is governed by the Witt addition polynomials S_r of the ghost vector of a.
   - L1 ⇒ L2 and L2 ⇒ L3 are separate claims. Neither is assumed.
+  - The same three levels apply at the determinant level of (c), with permutations in place of decompositions.
 - This would explain the mod-p versus mod-p² precision found in #59.
 - *Status:* hypothesis. **[N?]** if proved and not already in the literature on Dwork exponential sums.
 
@@ -138,7 +145,7 @@ These are the structures that the side line is about, as they occur in the RH wo
 ## 5. What would and would not be new
 
 - **Not new:**
-  - the P1 formula (an elementary consequence of Legendre's formula);
+  - the P1 theorem (an elementary consequence of Legendre's formula and the subadditivity of digit sums);
   - integrality of Artin–Hasse-type series;
   - the Dieudonné–Dwork criterion and its truncations;
   - Kummer/Legendre;
@@ -155,7 +162,7 @@ These are the structures that the side line is about, as they occur in the RH wo
 ## 6. Proposed first steps (separate PRs)
 
 1. **P1: done.** The formula, its proof and the verification are in §4.
-2. **P2, small cases.** One rotation orbit, o = 2 or 3. List all decompositions for small μ, and record the three levels separately for each μ: L1 carries, L2 ties and L3 residue cancellation. Keep every case, including failures of H1a and H1b.
+2. **P2, small cases.** One rotation orbit, o = 2 or 3. First calibrate on the one-variable boundary case (p = 3, v(a) = 1/2), where L2 and L3 are known to occur. List all decompositions for small μ, and record the three levels separately for each μ: L1 carries, L2 ties and L3 residue cancellation. Do the same for the permutation terms of small Schur minors built from these coefficients. Keep every case, including failures of H1a and H1b.
 3. Only after P1 and P2: test whether the resulting criterion reproduces the #59 interference examples.
 
 ## References

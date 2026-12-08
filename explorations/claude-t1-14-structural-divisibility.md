@@ -40,7 +40,14 @@ There is no lemma named `norm_jet_schurJet_le` at the pin. The Schur-entry state
 - **Same normalization.** The quantity bounded by the pinned theorem, for the worst integral W, is the **row minimum** S0(μ) = min_ν v(ϖ^{−|μ|}·μ!·[z^{μ−ν}]E). It is computed directly; no determinant sums are used (item 5).
   - With n = 1, minorProd = Π_{boxes} y·z_{τ,b} has coefficient 1. The Schur entry of Sym^A additionally carries a multinomial coefficient, so v(Schur entry) = v(multinomial) + (minorProd jet) ≥ S0.
   - The T1.10–T1.13 kernels used Schur entries. That is why their v_min (e.g. 0 at (3; A=3, B=1)) differs from the row minimum of minorProd jets here (−1/2).
-- **IsLiftWeight admissibility** [P] for Sym^A × Sym^B with n = 1, n′ = 2 or 3. The definition is FitsRanks ∧ card n < card n′ ∧ e = eb + κ(card n). Here card n = 1 < n′. All columns have height 1, so no height lies strictly between card n and card n′. Any A, B are admissible (eb is free). The heights below N = n′ that are counted are h = 1.
+- **Rank/weight admissibility vs a full pinned admissible datum** (corrected wording).
+  - What is checked [P] is only the **rank/weight predicate** `IsLiftWeight n n′ κ eb e` = FitsRanks ∧ card n < card n′ ∧ e = eb + κ(card n). For Sym^A × Sym^B with n = 1 and n′ = 2 or 3 it holds for every A, B (eb free): all columns have height 1 = card n < n′, and no height lies strictly between card n and card n′.
+  - This is **not** a full pinned admissible datum. In the pinned chain the theorem is applied through `mem_raises_predictedDivisibility` → `Data.mem_raises_neg_divisibilityBound` with D : Data P. There:
+    - κ = D.columnCount: heights 1, k and k + i(t+1), with multiplicities a, κ₁(τ) − ⌊(k+t+1)/2⌋ and Δ − (t+1);
+    - N = n_{j+1} = k + (j+1)(t+1), with k = r + 1 − m, t = 5r, Δ = 2r⁸;
+    - Φ = P.Φ s and the partner map is P.partner (−p^e acting on the places of E);
+    - φ is standard data of level one, with c = star piMBar.
+  - The toy κ (pure Sym, n = 1), its two-place partner map (which needs p² to act trivially on Φ), and its W = 1, l = 1 are none of these. No Parameters/Data instance realizing the toy has been exhibited.
 - **Error terms** [K]: |Φ|N³(1 + log_p B) ≈ 36–149 on these models, while card DirectionVar = 4 (n′ = 2) or 18 (n′ = 3).
 - **Frobenius partner support — a correction to T1.10–T1.13** [P]+[K].
   - For a two-place swap (pr e τ = τ′ and pr e τ′ = τ for all odd e, which needs p² to act trivially on Φ), Γ_e sums over both places. So the reverse teeth z_{τ′}^{p^{e+j}} z_τ^{p^j} occur.
@@ -61,21 +68,44 @@ v(jet_G(columnDetProd)) ≥ (B − Σ_{τ, h<N, b} M_p(c_{τhb}, h))/(p−1),  M
 
 *Proof.* Legendre's formula, monomial by monomial (the proof of `norm_jet_le_of_isHomogeneous`, without the worst-case bound). ∎
 
-[K] M_p(c,h)/(p−1) ≤ h(⌊log_p c⌋ + 1) for p = 3, 5, c < 200, h ≤ 3. So the PGA error never exceeds the pinned card σ·(log + 1). It is row-dependent and depends only on the filling counts c_{τhb}, not on the matrix dimension. For height 1, M_p(c,1) = s_p(c). For height 2, M_p(c,2) is tabulated in the output.
+**Proposition A′ (general error comparison)** [P]. For every filling and every B ≥ 1,
+
+Σ_{τ, h<N, b} M_p(c_{τhb}, h)/(p−1) ≤ card(DirectionVar)·(⌊log_p B⌋ + 1) ≤ |Φ|·N³·(1 + log_p max(B,1)).
+
+So Theorem A never loses against the pinned error term.
+
+*Proof.*
+1. For n ≥ 1, s_p(n) ≤ (p−1)·(number of base-p digits of n) = (p−1)(⌊log_p n⌋ + 1); and s_p(0) = 0.
+2. For a composition d_1 + … + d_h = c, each d_k ≤ c, so Σ_k s_p(d_k) ≤ h(p−1)(⌊log_p c⌋ + 1). Hence M_p(c,h)/(p−1) ≤ h(⌊log_p c⌋ + 1) for c ≥ 1, and the term is 0 for c = 0.
+3. c_{τhb} ≤ κ τ h ≤ B, so ⌊log_p c⌋ ≤ ⌊log_p B⌋.
+4. Summing h over the index set {(τ, h < N, b)}: Σ_{τ,b} Σ_{h<N} h = |Φ|·N·N(N−1)/2 = card(DirectionVar). DirectionVar = (Σ_{h<N} Fin h) × Φ × n′, and N = card n′.
+5. The last inequality is the pinned `card_directionVar_le` together with ⌊log_p B⌋ ≤ log_p max(B,1). ∎
+
+The inequality is strict as soon as some (τ, h, b) has c_{τhb} = 0 (for example a height absent from κ), or some composition cannot have every part with all digits equal to p − 1. [K] Spot check: M_p(c,h)/(p−1) ≤ h(⌊log_p c⌋ + 1) for p = 3, 5, c < 200, h ≤ 3. T1.15 gives M_p in closed form. It is row-dependent and depends only on the filling counts c_{τhb}, not on the matrix dimension. For height 1, M_p(c,1) = s_p(c). For height 2, M_p(c,2) is tabulated in the output.
 
 **Theorem B (structural deduction; Sym^A × Sym^B, n = 1, two-place swap).** For every F in normal form, with any integral W and l, and every row μ,
 
 S0(μ) ≥ v(μ!) − ρ_p(A+B) − D_pga,  D_pga = max{v(d_{q_f}) + v(d_{q_r}) : q_f, q_r ∈ ℤ_{≥0}, p·q_f + q_r ≤ A, q_f + p·q_r ≤ B}.
 
-*Proof.*
-1. Write [z^μ]F = ϖ^{−|μ|} Σ_ν W_ν [z^{μ−ν}]E.
+*Proof* (written out as a finite collision sum; every sum below is finite because degrees are bounded by A + B).
+1. Write [z^μ]F = ϖ^{−|μ|} Σ_{ν ≤ μ} W_ν [z^{μ−ν}]E.
 2. By the Kummer argument of #67, E = E_teeth·E_cross with E_cross integral. This holds for both directions and integral l: Γ_e^{p^j} − Σ_x γ_x^{p^j} ∈ p·(integral), and v((pc)^n/n!) = s_p(n)/(p−1) ≥ 0.
 3. A coefficient of E_teeth is Π_teeth (l·c)^{n}/n!, of valuation ≥ −Σ v(d_n).
 4. Group the forward teeth by their partner degree q_f = Σ n·p^j, and the reverse teeth by their τ-degree q_r. Two facts give Σ v(d_n) ≤ v(d_{q_f}) + v(d_{q_r}):
    - superadditivity, v(d_{a+b}) ≥ v(d_a) + v(d_b), from s_p(a+b) ≤ s_p(a) + s_p(b);
    - v(d_n) ≤ v(d_{np^j}).
 5. Degrees: a forward tooth uses τ-degree ≥ p·(partner degree), and a reverse tooth uses partner degree ≥ p·(τ-degree). So p·q_f + q_r ≤ A and q_f + p·q_r ≤ B.
-6. Multiply by μ!·ϖ^{−|μ|}. ∎
+6. **Coefficient collision sum.** For m = μ − ν,
+   [z^m]E = Σ_{m₁+m₂=m} [z^{m₁}]E_teeth·[z^{m₂}]E_cross,
+   [z^{m₁}]E_teeth = Σ_{n ∈ N(m₁)} Π_{teeth t} (l_t c_ϖ)^{n_t}/n_t!,
+   where N(m₁) is the finite set of tooth-multiplicity vectors n with Σ_t n_t·(exponent of t) = m₁. Different n can give the same monomial m₁ ("collisions"), and the products of commuting exponentials are combined in the commutative ring of power series.
+   - Each term of the inner sum has valuation ≥ −Σ_t v(d_{n_t}) ≥ −(v(d_{q_f(n)}) + v(d_{q_r(n)})) ≥ −D_pga, by steps 3–5 (the pair (q_f(n), q_r(n)) is feasible).
+   - Each [z^{m₂}]E_cross and each W_ν has valuation ≥ 0.
+   - By the non-Archimedean triangle inequality v(Σ x_i) ≥ min v(x_i), applied to the sums over n, over (m₁, m₂) and over ν, every coefficient has v([z^μ]F) ≥ −ρ_p|μ| − D_pga, with |μ| = A + B.
+   Collisions can only raise the valuation (by cancellation), never lower it.
+7. Multiply by μ! (exactly v(μ!)) and note that the minorProd coefficient is 1 for n = 1. ∎
+
+[K] Equality is attained on some row of every model (§4). So at those rows no cancellation occurs among the colliding terms of minimal valuation.
 
 It is **dimension-free**: n′ does not enter.
 
@@ -102,7 +132,7 @@ All rows of every model satisfy S0 ≥ PGA bound ≥ S1 ≥ S2 ≥ S3 (asserted)
 
 - **Theorem B is attained** (S0 = bound) on some row in every model, so D_pga cannot be lowered within this family.
 - The structural deduction is v(d_{q_f}) + v(d_{q_r}). For B < p this is v(d_1) = ε, compared with the pinned 1 + 1/p.
-- **Negative result kept.** In **all 16** models, the worst-row S0 lies **below** predictedDivisibility. Examples: 3/8 < 5/3 at (3,8,1); −1/2 < 0 in the balanced cases. So at these sizes the pinned error term is load-bearing, not merely asymptotic slack.
+- **Negative result kept (narrowed).** In **all 16** models the worst-row S0 lies **below** predictedDivisibility, by between 1/4 and 15/8. Examples: 3/8 < 5/3 at (3,8,1); −1/2 < 0 in the balanced cases. So at these sizes **some** allowance below predictedDivisibility is necessary. The amount shown necessary is only predicted − S0 ≤ 15/8. Theorem B shows that predicted − (Theorem B bound) suffices on these models. **No claim is made that the pinned allowance |Φ|N³(1 + log_p max(B,1)) ≈ 36–149 is necessary**, or that the error term is load-bearing in its full size.
   - [H] Reading: the γ_pB main term assumes v(μ!) ≈ B/(p−1), but the worst rows have large digit sums. Theorem A replaces this by the exact Σs_p.
   - No statement is made about the asymptotic regime in which Count uses the theorem.
 

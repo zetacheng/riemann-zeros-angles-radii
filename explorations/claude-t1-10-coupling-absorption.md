@@ -100,3 +100,26 @@ The last two factors are invertible over 𝒪. Hence:
 - Inert p only. At p = d the valuation of ϖ is different, and the lemma needs v(p·c_ϖ) ≥ 1/(p−1) to be rechecked.
 - Universal level. The data enter through W′ = W·E_cross, which is integral, so (P2)/(P3) are unchanged.
 - No bound for actual weights is claimed, and no comparison with `predictedDivisibility` is made.
+
+## 8. Partner support: forward-only and two-place-swap models (added after T1.14, author-approved)
+
+The computations above use the original toy exponential, which contains only the **forward** teeth z_{τ,t}^p z_{gτ,t}. For a two-place swap (gτ's partner is τ again), the pinned coupling Γ_e sums over both places, so the **reverse** teeth z_{gτ,t}^p z_{τ,t} also occur. They fit in degree only when the partner degree k ≥ p, which is exactly the case for k = 3, 4 here. The forward-only model remains a legitimate normal-form instance, for a partner map τ → gτ → τ″ with observation degree 0 at τ″.
+
+Both data sets are kept:
+- forward-only, as before: `claude-t1-10-coupling-absorption-output.txt` (re-run unchanged);
+- two-place swap: `claude-t1-10-coupling-absorption-output-both.txt`, produced by `T1_PARTNER=both python3 scripts/claude_t1_10_coupling_absorption.py`. The default is unchanged.
+
+[K] Re-verified in the two-place-swap model, for p = 3, k = 3 and 4, 2×1:
+- E_cross is integral with constant term 1;
+- the column set is closed under ν → ν + m;
+- K_full = K_teeth·U holds entrywise;
+- the elementary divisors of K_full and K_teeth agree.
+
+So **the main conclusion of this note (§1–§2) holds in both models.** The spectra themselves differ between the models:
+
+| k | forward-only Σs (multiplicities) | two-place swap Σs (multiplicities) |
+|---|---|---|
+| 3 | 124 | 239/2 = 1·1 + 7·(5/2) + 22·3 + 10·(7/2) |
+| 4 | 217 | 205 = 1·1 + 7·(3/2) + 22·3 + 25·(7/2) + 10·4 |
+
+The forward-only spectra are in the original output.

@@ -9,11 +9,17 @@
 
 Nothing here is formalised in Lean.
 
-**Short answer:**
-- **(C1), (C2) with M = I, (C3) and (C5) hold for the pinned chain combination.**
+**Short answer** (revised after ChatGPT's third review; the details depend on which of the three uses of `gaugeLe_chain` is meant, see §7.3):
+- **For the chain itself** (any data, with junctions as in `kernelProduct`):
+  - (C1), (C3) and (C5) hold.
+  - (C2) holds with M = I, provided each datum Φ_{x,j} is a standard datum or a scalar multiple of one, up to integral moves. In that case nothing remains at the junctions.
   - (C3) holds because the junction factors telescope **exactly**, once the gauge coordinates are chosen once per stage.
   - The intermediate base points d₁, …, d_{m−1} do not appear in the composite at all.
-- **(C4) is only partly settled.** Its parts are proved separately from the telescoping identity: the input-vector bound in §4.0 and standardness in §4.1. Standardness (P1) of the transformed data holds for the plain chain, t = 1. It is open for two of the three uses in the source, which change the data by operators t_j. (P2)/(P3) of PR #55 remain open, as before.
+- **(C4) is only partly settled.** Its parts are proved separately from the telescoping identity: the input-vector bound in §4.0, and standardness in §4.1 and §7.
+  - Plain chain (t = 1): (P1) holds, and b_Z = 0.
+  - ValuationAtLevel: (P1) holds up to a scalar c_j, which equals the source's own step loss, and b_Z = 0 (§7.1).
+  - ValuationAtNonSplitPrimes: the source does not guarantee (P1). The Hecke data are sums of ω(1, u·d_J·v)-translates of standard data, and they leave coset-dependent diagonal junction matrices D_J. With these, (C2) is available only through a valuation-shifted absorption (§7.2).
+  - (P2)/(P3) of PR #55 remain open in all three uses.
 
 Permalink prefix for all links: `https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/`.
 
@@ -83,9 +89,9 @@ Here the kernelProduct-map is J_{m−1} ⋯ J_0 with J_j = jetMap(ω(q_j, q_{j+1
 | Hypothesis of #61 | Source | Status | Precise statement |
 |---|---|---|---|
 | (C1) common basis; intermediate matrices act on the Weyl index only | F1, F4 | **holds** [source] | Same space and the same weight (columnCount, lastEntry (j+1)) at every junction, and nothing inserted between the jet maps. |
-| (C2) intermediate matrices M_x | F1, §2 | **holds with M_x = I**, i.e. (C2a) with m₀ = 0 [proved] | In global coordinates nothing is inserted. In the transformed coordinates of §2 the junction factors cancel exactly. |
+| (C2) intermediate matrices M_x | F1, §2, §7 | **holds with M_x = I**, i.e. (C2a) with m₀ = 0, when the data are standard up to scalars and integral moves: plain chain and ValuationAtLevel [proved]. **Not guaranteed** for the Hecke use, where diagonal D_J remain (§7.2) | In global coordinates nothing is inserted. In the transformed coordinates of §2 the junction factors cancel exactly. |
 | (C3) gauge cancellation | F4–F7, §2 | **holds exactly** [proved] | The rational coordinate changes, Weyl bases and determinant characters agree at each junction. All three come from the single choice (γ_{j+1}, k̃_{j+1}, d_{j+1}) and the single representation of stage j + 1 (F4). The exponent matching that #61 listed as a sufficient condition is automatic by type. |
-| (C4) Theorem K hypotheses, constituent bounds | F8, #55 | **partly holds; partly open** | See §4. |
+| (C4) Theorem K hypotheses, constituent bounds | F8, #55, §7 | **partly holds; partly open** | See §4 and §7. (P1) holds for the plain chain, holds up to scalars c_j in ValuationAtLevel, and is not guaranteed in the Hecke use. (P2)/(P3) are open. |
 | (C5) output factor common to all terms | F2, F3, §2 | **holds** [proved] | The common left factor is R := (restrictToY or its diag version)·W(k̃_m)N(d_m). It is common to all (c, x): q_m = g_m is not replaced by classPoints, and γ_m is chosen from (g_m, d_m) only. The x-dependent factor Ψ_x is a scalar of valuation ≥ 0, so it moves to the right factor with constituent bound 0. |
 
 **What #61's reduction now gives.** Under (C4), apply #61 with M_x = I, R as above, and stagewise transformed data Ψ′_{x,c,j}. For two layers, the whole chain value has the form
@@ -129,7 +135,7 @@ In the reduction of #61, the right factor Y′ contains v′_0 (first form). Its
 
 ## 5. Consequences and limits
 
-- The #61 conditions (C1), (C2) with M = I, (C3) and (C5) are **not obstacles** for the pinned chain combination. The remaining gap is (C4): (P2)/(P3) of #55 everywhere, and (P1) for the uses with t_j.
+- For the plain chain and for ValuationAtLevel, the #61 conditions (C1), (C2) with M = I, (C3) and (C5) are **not obstacles**. The remaining gap there is (P2)/(P3) of #55. For the Hecke use, (C2) is additionally available only with a valuation shift (§7.2).
 - The two hypotheses I expected to fail, (C3) and (C5), both hold.
   - (C3) holds because both sides of a junction are measured at the same point h_{j+1} in the same representation.
   - (C5) holds because the last point g_m is never replaced by a class representative.
@@ -137,12 +143,12 @@ In the reduction of #61, the right factor Y′ contains v′_0 (first form). Its
 - **Still not shown:**
   - any improvement of the pinned chain bound;
   - the interface from lattice statements to GaugeLe/ColengthDvd, which is ChatGPT's track;
-  - (P2)/(P3) and (P1) for t_j.
+  - (P2)/(P3) in all uses, and a lossless (C2c) in the Hecke use.
 - Only the sufficient direction holds, as in #55 and #61.
 
 ## 6. Suggested next steps (main line)
 
-- (P1) for the t_j uses: check whether `schrodingerOpAtN` and the operators Y^j of `ValuationAtNonSplitPrimes` preserve standard data, or preserve them up to a scalar.
+- (P1) for the t_j uses: done in §7.
 - (P2): state, at the level of the pinned jet series, what has to hold for jetMap(Ψ′) = (I ⊗ 𝒦)Ũ with Ũ bounded uniformly by the integrality of jets. This would close (C4) for the plain chain.
 
 ## 7. Follow-up (after ChatGPT's second review): (P1) for the t_j uses, and b_Z at diagPointN 0
@@ -167,12 +173,15 @@ So the chain with points q_j, data Φ_{x,j} and base points δ_j is literally th
   - This is **exactly the loss the source pays for the step**, before the relaxation to fb.
   - These are standard data at level δ ≠ 1. Whether Theorem K's hypotheses cover level δ is part of the open (P2)/(P3).
 
-**Comparison with a composite gain.** In this use the composite reduction loses nothing relative to the pinned chain bound:
+**Comparison with a composite gain.** In this use the bookkeeping of the composite reduction adds no loss relative to the pinned chain bound:
 - b_Z = 0;
 - the scalar losses c_j⁻¹ coincide with the per-step losses;
 - the base points disappear by §2.
 
-So any extra divisibility of 𝒦_comp beyond the product of stagewise bounds, like the excess over the Lemma E baseline in the computed models of #61/#62, would be a **net** gain here. How large it is at the actual weights is not computable with the present tools. The toy models give no quantitative prediction for actual weights.
+**The conclusion is conditional.** Any extra divisibility of 𝒦_comp beyond the product of stagewise bounds would be a net gain here **only if** all of the following hold:
+- (P2)/(P3) of #55 hold for these data;
+- Theorem K applies to standard data at **level δ ≠ 1** (the δ of `schrodingerOpAt_directDatum_mem_raises`), not only at level 1;
+- the output restriction `restrictToY_of_diag` (a scalar times the integer matrix `branching`) keeps the gain, i.e. its v_min and its action on the composite's divisors are accounted for. It is a common left factor (C5), so it enters only through Lemma E's v_min(R) term. Whether it destroys a gain located in particular rows has not been checked. How large it is at the actual weights is not computable with the present tools. The toy models give no quantitative prediction for actual weights.
 
 ### 7.2 Second use: ValuationAtNonSplitPrimes (Hecke operators, base points 1)
 
@@ -180,7 +189,7 @@ So any extra divisibility of 𝒦_comp beyond the product of stagewise bounds, l
 - The data t_j(`translateDatum x j`) are finite sums Σ_u c_u·s·ω(1, g_u)·ψ_u, with ‖c_u‖ ≤ 1 and ‖s‖ = p^{transferExponent − heckeScalingExponent} ([L940–L960](src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L940-L960)).
 - Each ψ_u is standard: it comes from `translateDatum_mem_standardData` and the Hecke recursion ([L896–L908](src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L896-L908)).
 - Each g_u = u·d_J·v, with u and v integral above p and d_J = `neighborDiagonal p Λ J` diagonal at the marked split places. Each summand is bounded by T1.4's lemma `omega_mem_raises_of_schurJet_le` ([L312–L333](src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L312-L333)).
-- So **(P1) fails in the strong form**: the data are sums of ω(1, g_u)-translates of standard data, with g_u not integral.
+- So **(P1) in the strong form is not guaranteed by the source.** The source proves standardness only for ψ_u, not for the translates ω(1, g_u)ψ_u, and g_u is not integral. I have **no proof that these translates are non-standard**: "not guaranteed" is not "shown to fail", and no counterexample is claimed.
 
 **The junction for one coset term [proved].**
 - The summand ω(q_j, q_{j+1})·ω(1, g_u)ψ_u = ω(q_j, q_{j+1}g_u)ψ_u is a step whose **output point is q_{j+1}g_u**. The next step's input point is q_{j+1}.
@@ -193,21 +202,42 @@ So any extra divisibility of 𝒦_comp beyond the product of stagewise bounds, l
 - What remains is the **coset-dependent diagonal junction matrix D_J := ρ_p(d_J)**, a torus character of d_J.
 
 **Status of the #61 conditions in this use:**
-- (C2a) fails, because D_J is not scalar.
-- (C2b) fails, because D_J depends on the coset.
-- (C2c), D_J·Λ ⊆ a·Λ, holds exactly when the image lattice is suitably stable under D_J. It is false in general, since Λ is not torus-stable in the computed models of #62.
+- **(C2a)** is not guaranteed. It needs D_J scalar on the Weyl index. D_J is a torus character of the non-central diagonal d_J, so it is non-scalar whenever the weight separates d_J. I have not checked this weight by weight, so "fails" is **not** claimed in general.
+- **(C2b)** is not guaranteed. It needs one data-independent M, but D_J varies with the coset J whenever two cosets with different D_J occur. Again this is not shown to fail in every case.
+- **(C2c)** has two forms that must be kept apart:
+  - *lossless absorption:* D_J·Λ ⊆ a·Λ with v_p(a) = min_i v_p((D_J)_i), the shift that a torus-stable Λ would give;
+  - *shifted absorption:* D_J·Λ ⊆ a·Λ with some smaller v_p(a).
+
+  #62 shows that Λ is not torus-stable in the computed models. **That alone does not show that lossless absorption fails for a particular D_J.** For example, it holds trivially for scalar D_J. What can be proved in general is the shifted version below.
 
 **Weaker sufficient condition (C2c-bracket) [proved].**
 - Let core(Λ) ⊆ Λ ⊆ hull(Λ) be the torus-stable brackets of #62. Their exponents hull_i and core_i are v_p-valuations of the coordinate scalars.
 - Then D_J·Λ ⊆ D_J·hull ⊆ a_J·core ⊆ a_J·Λ, whenever v_p(a_J) ≤ m_J := min_i [v_p((D_J)_i) + hull_i − core_i].
 - So (C2c) holds with the shift m_J. With a single scalar a for all cosets, the shift is m := min_J m_J.
-- *Cost:* compared with a torus-stable Λ, where the shift would be min_i v_p((D_J)_i), this loses at most max_i(core_i − hull_i). In the k = 2 toy model of #62 the brackets differ by a total of 9 (Σ core_i − Σ hull_i over 21 coordinates).
-- Whether a composite gain survives this loss at the actual weights is **open**.
+- *Cost.* Compared with lossless absorption, the shift is smaller by
+
+  ℓ_J := min_i v_p((D_J)_i) − m_J ∈ [0, g_max],  g_max := max_i (core_i − hull_i).
+
+  ℓ_J depends on D_J: it is 0 if the coordinates of least v_p((D_J)_i) all have gap 0.
+- **Three different quantities must not be confused:**
+  - (a) Σ_i (core_i − hull_i): the index of core in hull, a lattice invariant;
+  - (b) g_max: the worst loss in the **shift**, i.e. per elementary divisor;
+  - (c) the loss in a **determinant bound**. A shift by m lowers every one of the r elementary divisors, so the bound on Σ_{k≤r} s_k loses r·ℓ_J ≤ r·g_max.
+- **Values in the computed models of #62** (p = 3, admissible rank chain 1→2→3, computed with `lattice_brackets` from `claude_t1_6_gauge_lattice.py`):
+
+  | model | coordinates of Λ | gaps core_i − hull_i | (a) Σ gaps | (b) g_max | r (rank of the last layer) | (c) determinant loss ≤ r·g_max | composite excess over Lemma E |
+  |---|---|---|---|---|---|---|---|
+  | k = 1 | 8 | 0 (×6), 1/2 (×2) | 1 | 1/2 | 30 | 15 | 15 |
+  | k = 2 | 21 | 0 (×6), 1/2 (×12), 1 (×3) | 9 | 1 | 168 | 168 | 99 (≥ 15 under every diagonal gauge) |
+
+- **Reading.** In these toy models the worst-case determinant loss of the shifted absorption equals the composite excess at k = 1 and exceeds it at k = 2. So the bracket route **can** cancel the gain in the worst case. The actual loss r·ℓ_J depends on D_J and may be much smaller.
+- The total 9 quoted in the previous version is quantity (a). It is **not** comparable with a composite gain, and that comparison is withdrawn.
+- Whether a composite gain survives at the actual weights is **open**. Deciding it needs the actual D_J = ρ_p(neighborDiagonal J) on the actual weight, and the actual Λ.
 
 ### 7.3 Summary of the follow-up
 
 | Use | (P1) | b_Z | Junction | Net position of a composite gain |
 |---|---|---|---|---|
-| plain chain (t = 1, d = 1) | holds | 0 | none (§2) | net, under (P2)/(P3) |
-| ValuationAtLevel (N, δ_j) | holds up to the scalar c_j⁻¹, which equals the source's step loss | **0** (δ's absorbed into the points) | none | net, under (P2)/(P3) at level δ |
-| ValuationAtNonSplitPrimes (Hecke) | fails strictly; sums of ω(1, u d_J v)-translates of standard data | 0 | coset-dependent diagonal D_J | survives only through (C2c-bracket), with a loss of at most the core–hull gap; open |
+| plain chain (t = 1, d = 1) | holds | 0 | none (§2) | net, **if** (P2)/(P3) hold and the output restriction keeps the gain |
+| ValuationAtLevel (N, δ_j) | holds up to the scalar c_j⁻¹, which equals the source's step loss | **0** (δ's absorbed into the points) | none | net, **if** (P2)/(P3) hold at level δ and the output restriction keeps the gain |
+| ValuationAtNonSplitPrimes (Hecke) | not guaranteed (no counterexample known); sums of ω(1, u d_J v)-translates of standard data | 0 | coset-dependent diagonal D_J | through shifted absorption, with a determinant loss ≤ r·ℓ_J ≤ r·g_max; in the toy models this can cancel the gain in the worst case; open |

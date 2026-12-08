@@ -11,7 +11,7 @@ No Count, M3 or RH conclusion is drawn. Count, v50 and the Lean results are unch
 **Short answer.**
 1. The joint-resource ("gear sharing") effect lands exactly on the pinned **collisionSum**. A hybrid deduction (pinned rotation plus the PGA joint-degree bound on the height-one s-variables) is proved. It strictly improves the pinned deduction on 7 of 8 toy diagrams and asymptotically recovers a fraction **p^{−o₀}** of the collision charge, i.e. about a/(p^{2o₀}−1) per a-place.
 2. **Ceiling.** In the pinned budget, collisions are already absorbed:
-   - for non-exceptional p: m·collisionSum ≤ loss(p), with a margin of about (log b)²;
+   - for non-exceptional p: m·collisionSum ≤ (2/(log b)²)·loss(p) (see §6);
    - for exceptional p: marking (IsFullMark) makes collisionSum = 0.
    So this improvement **cannot change the status of any pinned budget inequality** as the budget is currently organized. It is a valid strengthening of divisibilityBound, not a main-term gain for Count.
 
@@ -22,7 +22,7 @@ From the pin (UpperBound/Size/ShortColumns.lean, UpperBound/Divisibility/JetExpo
 - A **collision** is a pair (τ, e), e ∈ I_p, with τ and (−p^e)τ both a-places outside S. This forces e to be an odd multiple of o₀ = ord(−p mod q₀), so collisions exist only if o₀ is odd (`IsCollision.ne_and_odd_and_dvd`).
 - collisionSum(S) = Σ_{collisions} a/p^e. Hence collisionSum(∅) = #aPlaces · a · p^{o₀}/(p^{2o₀} − 1) (an exact series, when all those e are in range).
 - `le_divisibilityBound` ("only collisions lose"): divisibilityBound p j S ≥ gain/m − collisionSum(S) + v(π_p)·a/x₁·#(aPlaces ∩ S) − f·a·(log b)²/(mp).
-- **Non-exceptional p** (`mul_collisionSum_le_loss`): m·collisionSum(∅) ≤ loss(p) = f(log b)²·a/p, times m if p ≡ ±1 mod m. The Lean proof uses collisionSum ≤ 2fa/p^o and 2 ≤ (log b)². So collisions use at most a fraction of order (log b)^{−2} of the allowed loss.
+- **Non-exceptional p** (`mul_collisionSum_le_loss`): m·collisionSum(∅) ≤ loss(p) = f(log b)²·a/p, times m if p ≡ ±1 mod m. The same proof chain gives the sharper m·collisionSum(∅) ≤ (2/(log b)²)·loss(p) uniformly (§6).
 - **Exceptional p** (o₀ odd, o₀ ≤ ⌈log_p m⌉, p ≢ ±1 mod m): the marked route; `IsFullMark.collisionSum_placesInducing_eq_zero` gives collisionSum = 0 on the marked places.
 
 [P] (reading of the pinned statements). Any improvement of the collision charge is bounded above by collisionSum. In the non-exceptional case this is O((log b)^{−2}) of the allowed loss. In the exceptional case the pinned proof avoids collisions altogether by marking. A hybrid that recovers only the fraction p^{−o₀} (§3) does not make marking unnecessary. Whether it could reduce the cost of the marked route is **not assessed** [H].
@@ -90,3 +90,25 @@ At pinned sizes, r′ = lowColumns(τ′) ≈ a/x₁ + (2j+3)r⁸ for an a-place
 | hybrid deduction | **[P]** Theorem H (rotation for non-collision pairs plus the PGA joint bound on the height-one collision teeth); **[K]** 8 toy diagrams, strict in 7; counterexample kept |
 | structural saving | **[P]+[K]** fraction p^{−o₀} of the collision charge on a regular orbit (assumed) |
 | Count impact | **none at the current budget organization** (ceiling already met); marked-route cost not assessed **[H]** |
+
+
+## 6. Review addendum (after ChatGPT's review of #73)
+
+**(1) Is the margin uniform?** [P] Yes, as the ratio m·collisionSum(∅)/loss(p) ≤ 2/(log b)², for every non-exceptional small non-split p. The pinned proof shows this, with (log b)² ≥ 2 only used at the end:
+- *p ≡ ±1 mod m.* Every collision has e ≥ 1, so collisionSum ≤ 2fa/p (`collisionSum_le` with o = 1). Here loss = m·f(log b)²·a/p.
+- *Otherwise.* Collisions have e ≥ 𝔯 + 1 (p is not exceptional), so collisionSum ≤ 2fa/p^{𝔯+1} ≤ 2fa/(mp), using m ≤ p^𝔯. Here loss = f(log b)²·a/p.
+
+The earlier phrase "margin about (log b)²" should read **(log b)²/2, relative to the bound 2fa/p^o**. The true collisionSum can be smaller still.
+
+**(2) Regular orbit, with all low-column costs.**
+- *Regularity* [P]: for an a-place τ and odd e, (−p^e)τ is an a-place iff o₀ ∣ e (`placeOfInt_mul_mem_aPlaces_iff`). Places form a group, so every a-place has exactly one out-edge and one in-edge per collision exponent. The assumption of §3 is therefore a consequence of the pinned lemma. [K] It is also checked in 40 group models in T1.17.
+- *Saving per a-place with the low-column cost included* [P]:
+  saving = a·p^{o₀}/(p^{2o₀}−1) − min_U [Σ_{e∉U} a/p^e + Σ_{e∈U} r′ + D_joint(U)],
+  with r′ = lowColumns(partner). The low-low terms r/p^e + min(B_σ/p^e, B_σ′) are identical in both deductions and cancel.
+- With U = {o₀}, the saving is ≈ a/(p^{o₀}(p^{o₀}+1)) − r′ − O(log a). For an a-place partner, the pinned `lowColumns_le` gives r′ ≲ a/x₁ + O(poly(x)). So **the saving is positive only when p^{o₀}(p^{o₀}+1) ≲ x₁**.
+- **New counterexample regime:** for o₀ = 1 and p² ≳ x₁, the hybrid saves nothing. The §3 table assumed r′ negligible and is valid only for p^{2o₀} ≪ x₁.
+
+**(3) Does Theorem H's partial CongruenceChoice fit the newDirection lemmas?** [P] (reading of the pin).
+- `dvd_sum_pow_mul_newDirection_of_covers` and `norm_rpow_sum_cost_eq_prod_congruenceModulus` are stated for an **arbitrary** choice function c. Only the wrapper `exists_newDirection_dvd` fixes c := the choice from `exists_congruenceChoice_cost_eq_and_covers`.
+- The partner-pairing case of `…_of_covers` requires source height h = 1, since it factors β = g τ 1 k 0 · y τ · 0. That is exactly the (1, h′ ≠ 1) use in Theorem H.
+- So Theorem H needs a variant of `exists_newDirection_dvd` taking a supplied c and concluding divisibility only for pairs covered by c. The proof is the same. **This variant is not formalized.**

@@ -22,7 +22,7 @@ Nothing here is formalised in Lean.
   - (P2)/(P3) of PR #55 remain open in all three uses. (P2) for level-one data is addressed in T1.8.
 - **Exact absorption shift (§8).** ChatGPT's formula m_exact(D) = v_min(B⁻¹DB) is correct and basis-independent, and m_bracket ≤ m_exact ≤ m_lossless.
   - On the #62 lattices with toy diagonals, m_exact = m_bracket for every non-scalar D tested.
-  - The actual composites with a diagonal junction inserted lose at most 15 relative to the lossless reference: 0 at k = 1; 15 in two of nine neighbor-type cases at k = 2. The bound-level loss is 168.
+  - The actual composites with a diagonal junction inserted lose, in the **determinant sum** relative to the lossless reference: 0 at k = 1; at k = 2, six positive cases, one equal and two with loss 15. The bound-level loss is 168. The 15 is not a per-divisor bound.
   - These are toy diagonals, not the actual `neighborDiagonal`. Nothing here shows that a composite gain outweighs the Hecke loss.
 
 Permalink prefix for all links: `https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/`.
@@ -307,9 +307,9 @@ The k = 2 run took about 7.5 min per diagonal. The output is in [`claude-t1-7-in
 - **The shifted bound is far from sharp** for the actual inserted composites. Actual − bound ranges from 15 to 30 at k = 1, and from 153 to 252 at k = 2, except at the scalar D.
 - **Compared with the lossless reference, the outcome is mixed:**
   - k = 1: in all nine cases, actual ≥ lossless.
-  - k = 2: in seven cases, actual ≥ lossless, by +137/2 or +252. In two cases, **(s, t) = (0, −1) and (0, 1)**, actual is **15 below** the lossless reference.
-- **So a diagonal junction can genuinely cost divisibility.** At k = 2 the cost is 15 for these two neighbor-type diagonals, much less than the bound-level loss r·ℓ = 168. That 15 equals the rigorous k = 2 margin of #62, where the composite beats every diagonal-gauge Lemma E bound by at least 15. This is a numerical coincidence in one model, and I draw no conclusion from it.
-- The earlier statement that the bracket route "can cancel the gain in the worst case" is a statement about the **bound**. In the actual inserted composites, the realised loss relative to the lossless reference is 0 at k = 1 and at most 15 at k = 2, for the nine diagonals tested.
+  - k = 2: **six positive** (actual above lossless, by +137/2 or +252), **one equal** (the scalar case (0, 0)) and **two negative**. The negative cases are **(s, t) = (0, −1) and (0, 1)**, where actual is **15 below** the lossless reference.
+- **So a diagonal junction can genuinely cost divisibility.** At k = 2 the cost is 15 for these two neighbor-type diagonals, much less than the bound-level loss r·ℓ = 168. **This 15 is a loss in the determinant valuation sum Σ_k s_k over all 168 divisors.** It is not a uniform per-divisor bound: it says nothing about how the loss is spread over the individual elementary divisors. That 15 equals the rigorous k = 2 margin of #62, where the composite beats every diagonal-gauge Lemma E bound by at least 15. This is a numerical coincidence in one model, and I draw no conclusion from it.
+- The earlier statement that the bracket route "can cancel the gain in the worst case" is a statement about the **bound**. In the actual inserted composites, the realised loss in the determinant sum, relative to the lossless reference, is 0 at k = 1 and at most 15 at k = 2, for the nine diagonals tested.
 
 **Limits.**
 - These are toy diagonals on the toy image lattice. The actual D_J = ρ_p(neighborDiagonal J) on the actual weight, and the actual Λ, are not computed.

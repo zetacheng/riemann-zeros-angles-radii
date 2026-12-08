@@ -1,7 +1,7 @@
 # T1.12 — PGIT prime-digit filtration (Claude, exploratory)
 
 Builds on T1.11 (PR #68, not merged): 𝒦 = pref·(C·B)·D_c with pref = ϖ^{−|D|}c_ϖ^{|D|}, the integral matrix C·B (B the rectangular slice of the unimodular B̂), and D_c = diag(d_ν), d_ν = ν!·c_ϖ^{−|ν|}.
-Script: `scripts/claude_t1_12_prime_digit_filtration.py` (exact arithmetic in ℚ(ϖ), no randomness). Output: `explorations/claude-t1-12-prime-digit-filtration-output.txt`.
+Script: `scripts/claude_t1_12_prime_digit_filtration.py` (exact arithmetic in ℚ(ϖ), no randomness; scipy is used only for the tropical matching). Output: `explorations/claude-t1-12-prime-digit-filtration-output.txt`.
 Labels: **[P]** proved here; **[K]** checked by exact computation on the stated models; **[H]** hypothesis / interpretation.
 
 Constraints kept: the diagonal valuation distribution is **not** assumed to determine the spectrum of C·B·D_c. All alignment information is kept through determinantal ideals. No Count, M3 or RH conclusion is drawn. Count, v50 and the Lean results are unchanged.
@@ -71,12 +71,32 @@ This identity keeps **all** the alignment information. The bounds below are rela
 | 5,1,2×1 | 12 (full) | 33/4 | −49 | 7/2 | 7/2 | 1/4 |
 
 Observations [K]:
-- Both filtered bounds improve on Lemma E by large amounts. At (3, 4, 2×1), full rank, B1 = −572 against B3 = −28.
-- B3 is the stronger bound for the full determinant. B4 is stronger for small k (it captures the first divisors). Their maximum is a valid bound.
+- Both filtered bounds improve on Lemma E by large amounts. At (3, 4, 2×1), full rank, B1 = −572; the best bound there is **B4 = −10** (B3 = −28). *Correction (ChatGPT review): the earlier text named B3 = −28 as the best bound for this case.*
+- **Neither bound dominates.** At full rank B3 is better on (3,1,2×1), (3,2,2×1), (3,3,2×1) and (5,1,2×1); B4 is better on (3,4,2×1) and (3,1,3×2). For small k, B4 is better in every model. Their maximum is a valid bound.
 - B4 is **exact** for every k on (3, 1, 3×2). That is the model where only two columns have v(d) = 0 and the rest sit at levels ≥ 2.
-- The gap that remains is still large at higher k: at (3, 3, 2×1), full rank, 124 − 29 = 95. The gap grows with k. The missing part is the cancellation inside (CB)_J, which none of B1–B4 sees: S_k((CB)_J) is much larger than S_k(CB) for the minimizing J.
+- The gap that remains is still large at higher k: at (3, 3, 2×1), full rank, 124 − 29 = 95.
 
-[H] Reading: the dominant loss is not the diagonal. It is the replacement of S_k((CB)_J) by S_k(CB), i.e. the filtered alignment of C·B with the digit filtration of D_c. That is exactly the information ChatGPT asked to keep. A useful next object is the **filtered spectrum** of CB: the elementary divisors of CB restricted to {v(d) ≤ h} for every h, not just their ranks. B3 uses only the ranks.
+**[P]+[K] Decomposition of the B3 gap** (replaces the earlier claim, withdrawn, that the whole gap is cancellation). Let J* be the first k pivot columns of min-valuation full pivoting on 𝒦. The pivot valuations are s_1,…,s_k, so J* attains the exact identity (asserted). Since B3 = k·v(pref) + S_k(CB) + greedy(k),
+gap(B3) = δ_d + δ_a, with
+- δ_d = Σ_{J*} v(d) − greedy(k) ≥ 0: **diagonal choice** (J* uses more expensive columns than the greedy);
+- δ_a = S_k((CB)_{J*}) − S_k(CB) ≥ 0, split as δ_a = μ + α:
+  - μ = S_k((CB)_{J*}) − T(J*) ≥ 0: **minor cancellation**, where T is the tropical k-minor (min-weight matching of the valuations);
+  - α = T(J*) − S_k(CB): **filtered alignment** (the restriction to J* already raises the matching value; α has no fixed sign in general).
+- **Incompatibility of optima.** δ_d > 0 and δ_a > 0 together mean that the optimal J* is neither CB-optimal nor diagonal-optimal. The cost at CB's own pivot columns J_CB is also reported; it is always ≥ the truth.
+
+| model | k | gap(B3) | δ_d | μ (cancellation) | α (filtered alignment) | cost at J_CB vs actual |
+|---|---|---|---|---|---|---|
+| 3,1,2×1 | 8 | 5/2 | 0 | 0 | 5/2 | 4 vs 7/2 |
+| 3,2,2×1 | 21 | 45/2 | 0 | 0 | 45/2 | 21 vs 33/2 |
+| 3,1,3×2 | 30 | 2 | 2 | 0 | 0 | −6 vs −15 |
+| 3,3,2×1 | 20 | 205/2 | 3 | 0 | 199/2 | 70 vs 109/2 |
+| 3,3,2×1 | 40 | 95 | 11 | 0 | 84 | 140 vs 124 |
+| 3,4,2×1 | 65 | 245 | 46 | 0 | 199 | 260 vs 217 |
+| 5,1,2×1 | 12 | 19/4 | 0 | 0 | 19/4 | 9 vs 33/4 |
+
+[K] **Minor cancellation is zero at J* in every case computed.** The gap is filtered alignment plus diagonal choice. On (3,1,3×2) it is purely diagonal. Caveats: J* is one optimal set (the argmin need not be unique), so the split is relative to this choice; and μ = 0 is measured only at J*.
+
+[H] Reading: the dominant loss is the filtered alignment of C·B with the digit filtration of D_c, visible already at the level of valuations (tropical matching). That is exactly the information ChatGPT asked to keep. A useful next object is the **filtered spectrum** of CB: the elementary divisors of CB restricted to {v(d) ≤ h} for every h, not just their ranks. B3 uses only the ranks.
 
 ## 4. Structural formula — status [H]
 
@@ -107,6 +127,6 @@ This is left open. No statement about predictedDivisibility or Count is made.
 | 1. generating function | **[P]+[K]** proved by digit additivity; checked p = 3, 5, 7, n < p⁴ |
 | 2. D_c distribution on actual supports | **[K]** table §2; v(d) depends on digits, not on |ν| |
 | 3. filtered rank of CB by threshold | **[K]** R_h computed and used in B3; filtered spectra used in B4 |
-| 4. rigorous lower bounds | **[P]** exact identity (verified [K]) + B2, B3, B4; one invalid first version recorded |
+| 4. rigorous lower bounds | **[P]** exact identity (verified [K]) + B2, B3, B4; one invalid first version recorded; B3 gap decomposed into diagonal / cancellation / filtered alignment |
 | 5. toy spectra / structural formula | bounds asserted against all six toy models; B4 exact on one model; no structural formula **[H]** |
 | 6. predictedDivisibility | attempted; toy analogue degenerate (all zero); dictionary and normalization open **[H]** |

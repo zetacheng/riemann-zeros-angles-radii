@@ -152,6 +152,63 @@ def predicted_divisibility_toy(p, k):
         for t in a: tot += max(Fr(a[t], p**e) - a[pr[t]], 0)
     return tot
 
+def pivot_columns(M, kk):
+    """Min-valuation full pivoting (as in elem_divisors); returns the first kk pivot columns and pivot valuations."""
+    M = [row[:] for row in M]; R, Cn = len(M), len(M[0]); rows, cols = list(range(R)), list(range(Cn)); J, pv = [], []
+    while rows and cols and len(J) < kk:
+        best = None
+        for i in rows:
+            for j in cols:
+                if not M[i][j].iszero():
+                    v = M[i][j].val()
+                    if best is None or v < best[0]: best = (v, i, j)
+        v, i0, j0 = best; J.append(j0); pv.append(v); pinv = M[i0][j0].inv()
+        for i in rows:
+            if i != i0 and not M[i][j0].iszero():
+                f = M[i][j0]*pinv; M[i] = [a - f*b if not b.iszero() else a for a, b in zip(M[i], M[i0])]
+        rows.remove(i0); cols.remove(j0)
+    return J, pv
+
+def tropical_minor(M):
+    """min over row subsets of the min-weight matching of all columns of M (valuations); zero entries excluded."""
+    import numpy as np
+    from scipy.optimize import linear_sum_assignment
+    BIG = 10**6
+    W = np.array([[float(x.val()) if not x.iszero() else BIG for x in row] for row in M])
+    r, c = linear_sum_assignment(W)
+    tot = W[r, c].sum(); assert tot < BIG/2
+    return Fr(tot).limit_denominator(10**4)
+
+def decompose(p, k, npr, n, ks):
+    """Gap of B3 at k = S_k(K) - B3 split at an optimal column set J* (first k pivot columns of K):
+    delta_d = sum_{J*} v(d) - greedy(k) >= 0 (diagonal choice), delta_a = S_k(CB_{J*}) - S_k(CB) >= 0 (alignment),
+    delta_a = mu + alpha with mu = S_k(CB_{J*}) - T(J*) >= 0 (minor cancellation, T = tropical k-minor) and
+    alpha = T(J*) - S_k(CB) (filtered alignment, either sign). Also the cost at J_CB (CB's own pivot columns)."""
+    K, CB, rows, cols, vpref, vd = setup(p, k, npr, n)
+    MK, MC = mat(K, rows, cols), mat(CB, rows, cols)
+    sK = sorted(elem_divisors(MK)); sCB = sorted(elem_divisors(MC)); r = len(sK)
+    levels = sorted(set(vd[nu] for (_, nu) in cols))
+    R = {}
+    for h in levels:
+        sub = [cc for cc in cols if vd[cc[1]] <= h]; R[h] = len(elem_divisors(mat(CB, rows, sub)))
+    def greedy(kk):
+        tot, taken, prev = Fr(0), 0, 0
+        for h in levels:
+            add = min(kk - taken, R[h] - prev); tot += add*h; taken += add; prev = R[h]
+            if taken == kk: break
+        return tot
+    for kk in ks(r):
+        J, pv = pivot_columns(MK, kk); Jc = [cols[j] for j in J]
+        assert sum(pv) == sum(sK[:kk])
+        sub = mat(CB, rows, Jc); SJ = sum(sorted(elem_divisors(sub))[:kk]); dJ = sum(vd[cc[1]] for cc in Jc)
+        assert kk*vpref + SJ + dJ == sum(sK[:kk])           # J* attains the exact identity
+        b3 = kk*vpref + sum(sCB[:kk]) + greedy(kk)
+        dd = dJ - greedy(kk); da = SJ - sum(sCB[:kk]); T = tropical_minor(sub); mu = SJ - T; al = T - sum(sCB[:kk])
+        assert dd >= 0 and da >= 0 and mu >= 0 and dd + da == sum(sK[:kk]) - b3
+        Jcb, _ = pivot_columns(MC, kk); cost_cb = kk*vpref + sum(sCB[:kk]) + sum(vd[cols[j][1]] for j in Jcb)
+        print(f"   p={p} k={k} {npr}x{n} S_{kk}: gap(B3) {sum(sK[:kk]) - b3} = diagonal {dd} + alignment {da} "
+              f"[cancellation {mu} + filtered alignment {al}]; cost at J_CB {cost_cb} vs actual {sum(sK[:kk])}")
+
 if __name__ == "__main__":
     check_generating_function()
     bounds(3, 1, 2, 1, exact_J=True)
@@ -161,4 +218,7 @@ if __name__ == "__main__":
         K, CB, rows, cols, vpref, vd = setup(p, k, npr, n)
         vmin = min(x.val() for x in K.values())
         print(f"   toy weight p={p} k={k} {npr}x{n}: pinned predictedDivisibility (in units of v(pi_p)) = {predicted_divisibility_toy(p, k)}; v_min(K) = {vmin}")
+    print("Gap decomposition of B3 at an optimal column set J*:")
+    for args in ((3, 1, 2, 1), (3, 2, 2, 1), (3, 1, 3, 2), (3, 3, 2, 1), (3, 4, 2, 1), (5, 1, 2, 1)):
+        decompose(*args, ks=lambda r: sorted({max(1, r//2), r}))
     print("All checks passed.")

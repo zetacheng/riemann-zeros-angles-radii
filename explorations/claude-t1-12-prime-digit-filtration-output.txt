@@ -34,7 +34,7 @@ p=3 k=4 2x1: K 65x135, rank 65; v(d) over the columns: {Fraction(0, 1): 1, Fract
    S_32: actual 89 | B1 -304 | B2 -154 | B3 -150 | B4 -70
    S_48: actual 149 | B1 -440 | B2 -156 | B3 -116 | B4 -60
    S_65: actual 217 | B1 -572 | B2 -128 | B3 -28 | B4 -10
-   (2s)
+   (1s)
 p=5 k=1 2x1: K 12x13, rank 12; v(d) over the columns: {Fraction(0, 1): 1, Fraction(9, 2): 8, Fraction(11, 2): 4}
    S_1: actual 0 | B1 -19/4 | B2 -19/4 | B3 -19/4 | B4 -1/4
    S_3: actual 3/2 | B1 -57/4 | B2 -21/4 | B3 -21/4 | B4 -3/4
@@ -45,4 +45,17 @@ p=5 k=1 2x1: K 12x13, rank 12; v(d) over the columns: {Fraction(0, 1): 1, Fracti
    toy weight p=3 k=1 3x2: pinned predictedDivisibility (in units of v(pi_p)) = 0; v_min(K) = -1/2
    toy weight p=3 k=2 2x1: pinned predictedDivisibility (in units of v(pi_p)) = 0; v_min(K) = 0
    toy weight p=3 k=3 2x1: pinned predictedDivisibility (in units of v(pi_p)) = 0; v_min(K) = 1
+Gap decomposition of B3 at an optimal column set J*:
+   p=3 k=1 2x1 S_4: gap(B3) 11/2 = diagonal 1 + alignment 9/2 [cancellation 0 + filtered alignment 9/2]; cost at J_CB 2 vs actual 3/2
+   p=3 k=1 2x1 S_8: gap(B3) 5/2 = diagonal 0 + alignment 5/2 [cancellation 0 + filtered alignment 5/2]; cost at J_CB 4 vs actual 7/2
+   p=3 k=2 2x1 S_10: gap(B3) 55/2 = diagonal 1 + alignment 53/2 [cancellation 0 + filtered alignment 53/2]; cost at J_CB 10 vs actual 11/2
+   p=3 k=2 2x1 S_21: gap(B3) 45/2 = diagonal 0 + alignment 45/2 [cancellation 0 + filtered alignment 45/2]; cost at J_CB 21 vs actual 33/2
+   p=3 k=1 3x2 S_15: gap(B3) 2 = diagonal 2 + alignment 0 [cancellation 0 + filtered alignment 0]; cost at J_CB -3/2 vs actual -15/2
+   p=3 k=1 3x2 S_30: gap(B3) 2 = diagonal 2 + alignment 0 [cancellation 0 + filtered alignment 0]; cost at J_CB -6 vs actual -15
+   p=3 k=3 2x1 S_20: gap(B3) 205/2 = diagonal 3 + alignment 199/2 [cancellation 0 + filtered alignment 199/2]; cost at J_CB 70 vs actual 109/2
+   p=3 k=3 2x1 S_40: gap(B3) 95 = diagonal 11 + alignment 84 [cancellation 0 + filtered alignment 84]; cost at J_CB 140 vs actual 124
+   p=3 k=4 2x1 S_32: gap(B3) 239 = diagonal 33 + alignment 206 [cancellation 0 + filtered alignment 206]; cost at J_CB 128 vs actual 89
+   p=3 k=4 2x1 S_65: gap(B3) 245 = diagonal 46 + alignment 199 [cancellation 0 + filtered alignment 199]; cost at J_CB 260 vs actual 217
+   p=5 k=1 2x1 S_6: gap(B3) 31/4 = diagonal 1 + alignment 27/4 [cancellation 0 + filtered alignment 27/4]; cost at J_CB 9/2 vs actual 15/4
+   p=5 k=1 2x1 S_12: gap(B3) 19/4 = diagonal 0 + alignment 19/4 [cancellation 0 + filtered alignment 19/4]; cost at J_CB 9 vs actual 33/4
 All checks passed.

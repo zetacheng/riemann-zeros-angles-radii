@@ -144,3 +144,70 @@ In the reduction of #61, the right factor Y′ contains v′_0 (first form). Its
 
 - (P1) for the t_j uses: check whether `schrodingerOpAtN` and the operators Y^j of `ValuationAtNonSplitPrimes` preserve standard data, or preserve them up to a scalar.
 - (P2): state, at the level of the pinned jet series, what has to hold for jetMap(Ψ′) = (I ⊗ 𝒦)Ũ with Ũ bounded uniformly by the integrality of jets. This would close (C4) for the plain chain.
+
+## 7. Follow-up (after ChatGPT's second review): (P1) for the t_j uses, and b_Z at diagPointN 0
+
+### 7.1 Third use: ValuationAtLevel (gauge prime N, base points δ_j = diagPointN j)
+
+**Source facts.**
+- The gauge prime here is N itself (`GaugeLe (p := D.N)`, [`ValuationAtLevel.lean` L580](src/New/UpperBound/Divisibility/ValuationAtLevel.lean#L577-L612)).
+- The data are Φ_{x,j} = ω(δ_j, δ_{j+1})·Θ_{x,j}, with Θ_{x,j} := `schrodingerOpAt directDatum (translateDatum x j)` (`schrodingerOpAtN`, [L300–L305](src/New/UpperBound/Divisibility/ValuationAtLevel.lean#L300-L305)).
+- The input satisfies `GaugeLe (diagPointN 0) 1 ψ₀`.
+- **Standardness up to a scalar [source].** The proof of [`schrodingerOpAt_directDatum_mem_raises`](src/New/UpperBound/Divisibility/ValuationAtLevel.lean#L194-L249) shows c_j·Θ_{x,j} ∈ `standardData (p := N) δ`, where c_j = absNorm(N·𝒪_E)^{n_{j+1}n_j}. Its whole step bound is the loss ‖c_j‖⁻¹ = N^{2f·n_j n_{j+1}}, which the source then relaxes to N^{fb} using b ≥ 2n_{j+1}n_j.
+
+**Absorbing the base points [proved].** ω is a representation of the product group, so
+
+  ω(q_j, q_{j+1})·ω(δ_j, δ_{j+1}) = ω(q_jδ_j, q_{j+1}δ_{j+1}).
+
+So the chain with points q_j, data Φ_{x,j} and base points δ_j is literally the chain with points h_j := q_jδ_j, data Θ_{x,j} and base points 1. The gauges used at each stage are the same, namely weylGauge(h_j). Apply §2 in this form, with d_j = 1 and γ_j chosen for h_j:
+- **b_Z = 0.** The input is v′_0 = ρ(γ_0)ψ₀(q_0) = W(k_0)⁻¹·N(h_0)ψ₀(q_0), with ‖N(h_0)ψ₀(q_0)‖ ≤ 1 by `GaugeLe (diagPointN 0) 1 ψ₀`. So diagPointN 0 costs **nothing** in the composite reduction.
+  - The bound v_min(N(d_0)⁻¹) of §4.0 belongs to the other bookkeeping, where δ_0 is kept as a base point. In that form the same δ's reappear inside the translated data ω(k_0, k_1)Φ_{x,0}, so the loss there is only apparent.
+- **(P1) in weak form.** The transformed data are ω(k_j, k_{j+1})Θ_{x,j} = c_j⁻¹·ω(k_j, k_{j+1})(c_jΘ_{x,j}), and ω(k_j, k_{j+1})(c_jΘ_{x,j}) is standard by `pairWeil_mem_standardData`.
+  - The only loss is the scalar c_j⁻¹, of N-adic valuation −2f·n_j n_{j+1}.
+  - This is **exactly the loss the source pays for the step**, before the relaxation to fb.
+  - These are standard data at level δ ≠ 1. Whether Theorem K's hypotheses cover level δ is part of the open (P2)/(P3).
+
+**Comparison with a composite gain.** In this use the composite reduction loses nothing relative to the pinned chain bound:
+- b_Z = 0;
+- the scalar losses c_j⁻¹ coincide with the per-step losses;
+- the base points disappear by §2.
+
+So any extra divisibility of 𝒦_comp beyond the product of stagewise bounds, like the excess over the Lemma E baseline in the computed models of #61/#62, would be a **net** gain here. How large it is at the actual weights is not computable with the present tools. The toy models give no quantitative prediction for actual weights.
+
+### 7.2 Second use: ValuationAtNonSplitPrimes (Hecke operators, base points 1)
+
+**Source facts.**
+- The data t_j(`translateDatum x j`) are finite sums Σ_u c_u·s·ω(1, g_u)·ψ_u, with ‖c_u‖ ≤ 1 and ‖s‖ = p^{transferExponent − heckeScalingExponent} ([L940–L960](src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L940-L960)).
+- Each ψ_u is standard: it comes from `translateDatum_mem_standardData` and the Hecke recursion ([L896–L908](src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L896-L908)).
+- Each g_u = u·d_J·v, with u and v integral above p and d_J = `neighborDiagonal p Λ J` diagonal at the marked split places. Each summand is bounded by T1.4's lemma `omega_mem_raises_of_schurJet_le` ([L312–L333](src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean#L312-L333)).
+- So **(P1) fails in the strong form**: the data are sums of ω(1, g_u)-translates of standard data, with g_u not integral.
+
+**The junction for one coset term [proved].**
+- The summand ω(q_j, q_{j+1})·ω(1, g_u)ψ_u = ω(q_j, q_{j+1}g_u)ψ_u is a step whose **output point is q_{j+1}g_u**. The next step's input point is q_{j+1}.
+- In gauge coordinates the junction factor is
+
+  N(q_{j+1})·N(q_{j+1}g_u)⁻¹ = W(u)⁻¹·ρ_p(d_J)·W(v)⁻¹,
+
+  using N(g) = ρ_p(g⁻¹), N(gk) = W(k)N(g) and ρ_p(d_J⁻¹)⁻¹ = ρ_p(d_J).
+- The integral factors W(u)⁻¹ and W(v)⁻¹ can be absorbed into the adjacent standard data (`pairWeil_mem_standardData`).
+- What remains is the **coset-dependent diagonal junction matrix D_J := ρ_p(d_J)**, a torus character of d_J.
+
+**Status of the #61 conditions in this use:**
+- (C2a) fails, because D_J is not scalar.
+- (C2b) fails, because D_J depends on the coset.
+- (C2c), D_J·Λ ⊆ a·Λ, holds exactly when the image lattice is suitably stable under D_J. It is false in general, since Λ is not torus-stable in the computed models of #62.
+
+**Weaker sufficient condition (C2c-bracket) [proved].**
+- Let core(Λ) ⊆ Λ ⊆ hull(Λ) be the torus-stable brackets of #62. Their exponents hull_i and core_i are v_p-valuations of the coordinate scalars.
+- Then D_J·Λ ⊆ D_J·hull ⊆ a_J·core ⊆ a_J·Λ, whenever v_p(a_J) ≤ m_J := min_i [v_p((D_J)_i) + hull_i − core_i].
+- So (C2c) holds with the shift m_J. With a single scalar a for all cosets, the shift is m := min_J m_J.
+- *Cost:* compared with a torus-stable Λ, where the shift would be min_i v_p((D_J)_i), this loses at most max_i(core_i − hull_i). In the k = 2 toy model of #62 the brackets differ by a total of 9 (Σ core_i − Σ hull_i over 21 coordinates).
+- Whether a composite gain survives this loss at the actual weights is **open**.
+
+### 7.3 Summary of the follow-up
+
+| Use | (P1) | b_Z | Junction | Net position of a composite gain |
+|---|---|---|---|---|
+| plain chain (t = 1, d = 1) | holds | 0 | none (§2) | net, under (P2)/(P3) |
+| ValuationAtLevel (N, δ_j) | holds up to the scalar c_j⁻¹, which equals the source's step loss | **0** (δ's absorbed into the points) | none | net, under (P2)/(P3) at level δ |
+| ValuationAtNonSplitPrimes (Hecke) | fails strictly; sums of ω(1, u d_J v)-translates of standard data | 0 | coset-dependent diagonal D_J | survives only through (C2c-bracket), with a loss of at most the core–hull gap; open |

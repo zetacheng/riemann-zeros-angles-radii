@@ -130,3 +130,26 @@ This is left open. No statement about predictedDivisibility or Count is made.
 | 4. rigorous lower bounds | **[P]** exact identity (verified [K]) + B2, B3, B4; one invalid first version recorded; B3 gap decomposed into diagonal / cancellation / filtered alignment |
 | 5. toy spectra / structural formula | bounds asserted against all six toy models; B4 exact on one model; no structural formula **[H]** |
 | 6. predictedDivisibility | attempted; toy analogue degenerate (all zero); dictionary and normalization open **[H]** |
+
+## 7. Partner support: forward-only and two-place-swap models (added after T1.14, author-approved)
+
+The toy exponential inherited from T1.10 has only the **forward** teeth. For a two-place swap the **reverse** teeth z_{gτ}^p z_τ also occur; they fit in degree when k ≥ p. All tables above are the forward-only data, kept unchanged; the forward-only model is a normal-form instance for a partner map τ → gτ → τ″. The two-place-swap re-run is in `claude-t1-12-prime-digit-filtration-output-both.txt`, produced by `T1_PARTNER=both python3 scripts/claude_t1_12_prime_digit_filtration.py`; the default is unchanged.
+
+[K] Re-verified in the two-place-swap model:
+- the digit formula on every column;
+- B1–B4 ≤ the truth at every printed k (asserted);
+- the gap decomposition identity gap(B3) = δ_d + μ + α at J*.
+
+The main conclusions hold in both models:
+- **Minor cancellation μ = 0 in every case**; the B3 gap is filtered alignment plus diagonal choice.
+- **Neither bound dominates.** At full rank, B3 is better at (3,3,2×1) (1 vs −39), and B4 is better at (3,4,2×1) (−80 vs −105).
+- B4 is exact on (3,1,3×2). This model is unaffected, since k < p.
+
+Values that change (k = 3, 4 only), with forward-only values in parentheses:
+
+| model, k | actual S_k | B3 | B4 | gap(B3) = δ_d + α (μ = 0) |
+|---|---|---|---|---|
+| 3,3,2×1, 40 | 239/2 (124) | 1 (29) | −39 (−11) | 237/2 = 10 + 217/2 (95 = 11 + 84) |
+| 3,4,2×1, 65 | 205 (217) | −105 (−28) | −80 (−10) | 310 = 45 + 265 (245 = 46 + 199) |
+
+The column v(d) distributions also change, because the reverse teeth add columns; see the output.

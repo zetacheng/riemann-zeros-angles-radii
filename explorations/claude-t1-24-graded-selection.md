@@ -17,6 +17,32 @@ Theorem I, whose output covers the case C = 1 (rows with d = 1), and the pinned 
 The pinned transfer is incomplete. No valuation gain is proved, because that would require knowing
 whether the lowest valuation is attained by Σ_N-non-invariant data, and this is not decided.
 
+> **Corrections (T1.25 brief, applied after review).**
+> 1. **Scope of the pinned sharpness (§4, §7 and Decision).** The sentence "the pinned
+>    sharpness witnesses lie entirely in the removed sector" is **withdrawn as a category
+>    error**.
+>    - `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` is a statement about a **local jet
+>      coefficient** of `indicatorDatum` on the rank-one twelve-copy space Hom(E, E¹²).
+>    - It is used on the **lower-bound / height side**: `exists_isTestForm_le_norm_inner_trivialLift`
+>      in TwistedValueHeights.lean.
+>    - It is not a statement about `liftKernel` data on Hom(X_j, X_{j+1}), nor about
+>      compositeLift or GaugeLe.
+>    - The Σ_N-sector notion does not apply to it. That it is the vacuum above N is true but
+>      irrelevant to ramified sources. See T1.25 §2.
+> 2. **Character-projection coefficients (§4).** The sector projection is
+>    e_χ = (N−1)⁻¹ Σ_i χ̄(z^i) ω(z^i, 1). Its coefficients are (N−1)⁻¹ · μ_{N−1}. They are
+>    p-integral exactly when p ∤ N−1, which includes p = N. The claim "standard with unit
+>    coefficients" holds only there.
+> 3. **Pole-orbit module (§2).** A free scalar orbit gives an 𝒪[C_w]-free module only after
+>    trivializing its monodromy μ = (product of the ω-multipliers around the orbit). This is
+>    proved in T1.25 §1 on the quotient seen by lifts of level forms. Without that step the module
+>    is 𝒪[x]/(x^{N−1} − μ), and R^∨ would have cokernel 𝒪/(1 − μ) (T1.23 correction 2).
+> 4. **`restrictToY` (§5).** It has three separate parts; see T1.25 §1.
+>
+> **Decision after correction:** C (the selection theorem stands, but the "sharpness lies in the
+> removed sector" evidence is withdrawn). The PR title keeps "B" for traceability; the reviewed
+> decision is C.
+
 ---
 
 ## 1. (A) Corrections to T1.23 (on #80)
@@ -127,7 +153,7 @@ eigenvalues are not used.
   The only effect is to remove the invariant part. The non-unit eigenvalue valuations 1/φ(pᵏ)
   do not appear as divisibility (counterexample kept from T1.23).
 
-**Where the lowest valuations live: the pinned evidence [P\*].** The pin's sharpness theorem
+**Where the lowest valuations live: the pinned evidence [P\*] — WITHDRAWN, see correction 1.** The pin's sharpness theorem
 (`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`, BoundAttained.lean) attains S_p with
 `indicatorDatum 𝔪 y₀`, 𝔪 = (π_M).
 - That datum is the **vacuum at every finite place not dividing 𝔪**, in particular at all places

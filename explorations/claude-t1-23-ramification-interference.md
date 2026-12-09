@@ -25,6 +25,38 @@ Tags:
   unramified at some w. This is ϑ-dependent kernel data, and no such gain is established.
 - No pinned transfer.
 
+> **Corrections (T1.24 brief, applied after review).**
+> 1. **Uniform gain formula (§5).** The gain is G = m_ram − m_full, with
+>    m_ram = inf_{φ∈M} v(compositeLift φ) and m_full = inf_{φ∈M_full} v(compositeLift φ), and
+>    G ≥ 0. The original formula "min_{unramified} v − min_{ramified} v" had the wrong form.
+>    For p ∤ N−1 the sectors split integrally, so m_full = min(m_ram, m_unram) and
+>    G = max(0, m_ram − m_unram). So G > 0 iff the unramified sectors are strictly lower. For p | N−1 there is no direct sum, and only G = m_ram − m_full
+>    is meaningful.
+> 2. **Torsion statement (control).** coker(1 − Cz) = 𝒪/(C⁻ⁿ − 1). It has p-torsion iff
+>    v_p(Cⁿ − 1) > 0, i.e. iff Cⁿ ≠ 1 has p-power order; its length is v_p(Cⁿ − 1). Example:
+>    n = 3, d = 2 gives Cⁿ = −1, v_2(2) = 1, so the torsion is at 2 only. "Order d ∤ n" alone
+>    does not imply torsion at a given p.
+> 3. **Rank reduction.** The factor ((N−2)/(N−1))^s is the reduction on the **ambient** orbit
+>    lattice. On the actual theta image, rank L(M) / rank L(M_full) can be anything in [0, 1],
+>    depending on which sectors L sees.
+> 4. **Characters verified (sharper).** All lift characters have trivial tame part above N:
+>    - `chiZero` and `upsilonU1` have trivial tame part;
+>    - `chiMLocal` is trivial off the chosen places, and chosen places are not above N;
+>    - ϑ.Q is coprime to N (`TameChar.coprime`).
+>
+>    By `HasWeight.apply_eq`, c_j(z_w) = 1, so **C_w = 1** and R_C = R at every X_j. The pin
+>    states the same thing in `liftLaw_liftAtN` ("the characters are unramified above N, so
+>    trivial on integral matrices").
+>
+>    Conventions checked:
+>    - `algFormRep` is right translation;
+>    - `lift_equivariant` holds for the pair (a, b);
+>    - onHom((1,ν),(1,ν′)) = ν′/ν;
+>    - pairChar(g, h) = b(det g)⁻¹ a(det h);
+>    - borderU(h)·z = borderU(hz)·t_z with t_z = diag(1, …, 1, z).
+>
+>    The μ_{N−1} statements below remain true but are not sharp.
+
 ---
 
 ## 1. (A) Corrections to T1.22
@@ -127,7 +159,8 @@ divisibility would be wrong.
 
 **Control (kept).** If C had order d ∤ n, the cokernel would be 𝒪/(ζ − 1) with torsion
 (output: n=3, d=2 gives 2; n=5, d=2 gives 2; n=2, d=5 gives 5). That would be genuine interference
-divisibility. It is excluded because the chain characters are tame (c_j ∈ μ_{N−1}).
+divisibility. It is excluded because the chain characters are tame (c_j ∈ μ_{N−1}; in fact
+c_j = 1 by correction 4). Torsion at p needs v_p(Cⁿ − 1) > 0 (correction 2).
 
 ### Uniform form [P\*]
 
@@ -168,7 +201,7 @@ established**.
 
 **Cost.** A selection gain would cost no ColengthDvd: the pinned requirement quantifies only over
 ramified φ, while the colength is measured in M_full. Its size, however, is
-min_{unramified-at-some-w} v − min_{ramified} v of the actual composite, which is unknown. So
+G = m_ram − m_full (correction 1) for the actual composite, which is unknown. So
 **ramification-induced interference gives no established improvement of GaugeLe**.
 
 ## 6. Negative results and counterexamples kept

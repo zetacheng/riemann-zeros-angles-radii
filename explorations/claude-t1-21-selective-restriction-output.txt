@@ -1,0 +1,44 @@
+=== python3 scripts/claude_t1_21_selective_restriction.py sym31 sym32 sym51 h2a h2b (run in three invocations) ===
+Sym p=3 k=1 (1->2->3): source rank |S| = 9; stage 1 rows 8 -> rank 8, EDs min 0 (multiplicity 1); stage 2 rows 339 (lattice basis 8) -> rank 8, EDs min 0 (multiplicity 5)  (0s)
+   second-lift entrywise minimum lam = -1/2
+   rows attaining the minimum: stage 1 2, stage 2 n/a (basis rows)  vs independent minimal directions 1, 5
+   t=1/2: uniform scaling 9/2 | individual C1+C2 = 1/2+5/2 = 3 | joint 5/2 (saving 1/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 9/2; directions restricted 5/9
+   t=1: uniform scaling 9 | individual C1+C2 = 9/2+5 = 19/2 | joint 13/2 (saving 3 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 17/2; directions restricted 8/9
+   t=3/2: uniform scaling 27/2 | individual C1+C2 = 17/2+9 = 35/2 | joint 21/2 (saving 7 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 25/2; directions restricted 8/9
+   t=2: uniform scaling 18 | individual C1+C2 = 25/2+13 = 51/2 | joint 29/2 (saving 11 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 33/2; directions restricted 8/9
+   t=3: uniform scaling 27 | individual C1+C2 = 41/2+21 = 83/2 | joint 45/2 (saving 19 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 49/2; directions restricted 8/9
+Sym p=3 k=2 (1->2->3): source rank |S| = 30; stage 1 rows 21 -> rank 21, EDs min 0 (multiplicity 1); stage 2 rows 10716 (lattice basis 21) -> rank 21, EDs min 1/2 (multiplicity 8)  (6s)
+   second-lift entrywise minimum lam = -1/2
+   rows attaining the minimum: stage 1 3, stage 2 n/a (basis rows)  vs independent minimal directions 1, 8
+   t=1/2: uniform scaling 15 | individual C1+C2 = 1/2+4 = 9/2 | joint 9/2 (saving 0 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 15; directions restricted 9/30
+   t=1: uniform scaling 30 | individual C1+C2 = 9/2+25/2 = 17 | joint 13 (saving 4 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 51/2; directions restricted 17/30
+   t=3/2: uniform scaling 45 | individual C1+C2 = 15+21 = 36 | joint 47/2 (saving 25/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 36; directions restricted 21/30
+   t=2: uniform scaling 60 | individual C1+C2 = 51/2+63/2 = 57 | joint 34 (saving 23 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 93/2; directions restricted 21/30
+   t=3: uniform scaling 90 | individual C1+C2 = 93/2+105/2 = 99 | joint 55 (saving 44 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 135/2; directions restricted 21/30
+Sym p=5 k=1 (1->2->3): source rank |S| = 13; stage 1 rows 12 -> rank 12, EDs min 0 (multiplicity 1); stage 2 rows 1515 (lattice basis 12) -> rank 12, EDs min 0 (multiplicity 1)  (3s)
+   second-lift entrywise minimum lam = -1/4
+   rows attaining the minimum: stage 1 2, stage 2 n/a (basis rows)  vs independent minimal directions 1, 1
+   t=1/2: uniform scaling 13/2 | individual C1+C2 = 1/2+1/2 = 1 | joint 1/2 (saving 1/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 3/4; directions restricted 1/13
+   t=1: uniform scaling 13 | individual C1+C2 = 15/4+5 = 35/4 | joint 23/4 (saving 3 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 27/4; directions restricted 12/13
+   t=3/2: uniform scaling 39/2 | individual C1+C2 = 39/4+19/2 = 77/4 | joint 47/4 (saving 15/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 51/4; directions restricted 12/13
+   t=2: uniform scaling 26 | individual C1+C2 = 63/4+31/2 = 125/4 | joint 71/4 (saving 27/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 75/4; directions restricted 12/13
+   t=3: uniform scaling 39 | individual C1+C2 = 111/4+55/2 = 221/4 | joint 119/4 (saving 51/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 123/4; directions restricted 12/13
+All checks passed.
+height-2 case a: tau 3 x h2, g h1 (2->3->4): source rank |S| = 342; stage 1 rows 81 -> rank 30, EDs min -7/8 (multiplicity 21); stage 2 rows 83208 (lattice basis 81) -> rank 30, EDs min -7/4 (multiplicity 21)  (120s)
+   second-lift entrywise minimum lam = -7/8
+   rows attaining the minimum: stage 1 72, stage 2 n/a (basis rows)  vs independent minimal directions 21, 21
+   t=1/2: uniform scaling 171 | individual C1+C2 = 21/2+21/2 = 21 | joint 21/2 (saving 21/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 21/2; directions restricted 21/342
+   t=1: uniform scaling 342 | individual C1+C2 = 21+21 = 42 | joint 21 (saving 21 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 21; directions restricted 21/342
+   t=3/2: uniform scaling 513 | individual C1+C2 = 36+36 = 72 | joint 36 (saving 36 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 36; directions restricted 30/342
+   t=2: uniform scaling 684 | individual C1+C2 = 51+51 = 102 | joint 51 (saving 51 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 51; directions restricted 30/342
+   t=3: uniform scaling 1026 | individual C1+C2 = 81+81 = 162 | joint 81 (saving 81 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 81; directions restricted 30/342
+All checks passed.
+height-2 case b: tau 3 x h2, g h2 (2->3->4): source rank |S| = 367; stage 1 rows 81 -> rank 30, EDs min -1 (multiplicity 21); stage 2 rows 251646 (lattice basis 81) -> rank 30, EDs min -2 (multiplicity 21)  (355s)
+   second-lift entrywise minimum lam = -1
+   rows attaining the minimum: stage 1 72, stage 2 n/a (basis rows)  vs independent minimal directions 21, 21
+   t=1/2: uniform scaling 367/2 | individual C1+C2 = 21/2+21/2 = 21 | joint 21/2 (saving 21/2 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 21/2; directions restricted 21/367
+   t=1: uniform scaling 367 | individual C1+C2 = 21+21 = 42 | joint 21 (saving 21 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 21; directions restricted 21/367
+   t=3/2: uniform scaling 1101/2 | individual C1+C2 = 36+36 = 72 | joint 36 (saving 36 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 36; directions restricted 30/367
+   t=2: uniform scaling 734 | individual C1+C2 = 51+51 = 102 | joint 51 (saving 51 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 51; directions restricted 30/367
+   t=3: uniform scaling 1101 | individual C1+C2 = 81+81 = 162 | joint 81 (saving 81 = l(M/(M^1+M^2))); transport bound C_1(max(h1, h2 - lam)) = 81; directions restricted 30/367
+All checks passed.

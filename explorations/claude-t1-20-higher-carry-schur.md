@@ -28,7 +28,7 @@ No higher-order Wilson error is dropped here: the w_j are exact. Item 4 asked fo
 | 5 | 1 | 2 | 3 | — | — |
 | 7 | 1 | 2 | 3 | — | — |
 
-**The pairing gain equals L, the number of Kummer carries, so it grows without bound along this family.**
+**In every computed case (L ≤ 5 for p = 3, L ≤ 3 for p = 5, 7) the pairing gain equals L, the number of Kummer carries.** *Correction (review): an earlier wording said the gain "grows without bound along this family". That is a finite check, not a proof; growth for all L would follow only from Conjecture C, which is unproved.*
 
 ### A3. Exact formula [Conj]
 
@@ -112,7 +112,7 @@ Model: (Λ²)^{⊗3} at τ (three height-2 columns, so a variable can reach expo
 
 ## C. Assessment for pinned multi-row weights
 
-- **Higher-order carries** make single-pairing gains grow like the number of carries, i.e. logarithmically in the multiplicity [K], with an exact form conjectured. Row and uniform minima pick up only part of that.
+- **Higher-order carries.** In the computed range, single-pairing gains equal the number of carries [K]. Logarithmic growth in general depends on Conjecture C, which is unproved. Row and uniform minima pick up only part of that.
 - **Height 2:** the cancellation that survives is the counting (carry) type. Antisymmetry contributes only exact zeros away from the minima. Tropical and uniform gains were 0 in both computed models.
 - **No common scalar invariant exists for the full coupling.** Only a Λ²-projected Frobenius–Plücker invariant does, modulo p.
 - **Pinned budget [H].** Nothing here gives a uniform per-stage gain that scales with boxes at pinned multi-row weights. The observed uniform gains are 0 (height 2) or O(log) (Sym), against per-stage budget items of order γ_p·boxes and fN³·log B. No GaugeLe or Count change is indicated.
@@ -120,9 +120,12 @@ Model: (Λ²)^{⊗3} at τ (three height-2 columns, so a variable can reach expo
 | item | status |
 |---|---|
 | 1. mod p^s, full valuation | **[P]** exact reduction g = v_p([x^m]W^N), no truncation |
-| 2. family m = p^L − 1 | **[K]** gain = L for L ≤ 5 (p = 3), L ≤ 3 (p = 5, 7) |
+| 2. family m = p^L − 1 | **[K]** gain = L for L ≤ 5 (p = 3), L ≤ 3 (p = 5, 7); unboundedness not proved (needs Conjecture C) |
 | 3. formula / bounds / counterexamples | **[Conj]** g = v_p(C(m+N−1, N−1)), no exception found; general pairings gain more (up to 6), kept; single ≠ row ≠ uniform |
 | 4. control of Wilson errors | exact w_j used; no inference from binomial valuations |
 | 5–7. multi-row pairing | **[P]** composite identity; mod-p Frobenius–Plücker invariant det 𝔊; antisymmetry gives no row-minimum gain in the height-2 models |
 | 8. obstruction | **[P]** trace coupling is not a Plücker function; minimal SL₂ counterexample |
 | pinned assessment | no scalable uniform gain found **[H]** |
+
+
+**Status note (after review).** At the author's request, further work on the Sym higher-order conjecture is paused. The results are kept for the independent PGA project.

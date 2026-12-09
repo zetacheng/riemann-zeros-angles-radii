@@ -1,0 +1,186 @@
+# T1.25 — Restricted sharpness and cross-prime arithmetic compatibility
+
+Claude, independent research round, stacked on PR #81 (T1.24). The T1.24 corrections are a
+separate commit on #81 (8af4cde). That commit withdraws T1.24's "sharpness lies in the removed
+sector" claim and revises T1.24 to Decision C. Pinned upstream:
+`leanprover-community/riemann-hypothesis@5b395ff`. No Lean, Count, M3 or v50 change. No RH
+claim. The factor-2 slack is left to T3.1. No toy computation.
+
+Tags: **[P]** pinned declaration; **[P\*]** proved here from pinned lemmas, not formalized;
+**[C]** conditional or speculative.
+
+**Decision: C.** The admissibility and sharpness interfaces are reconstructed.
+- The pinned sharpness is a **level-1** statement only: a local jet coefficient in the rank-one
+  twelve-copy model, used on the height side.
+- A pinned-style local replacement at N is proved at level 1.
+- Restricted sharpness at levels 2–4 remains **undecided**. The decisive quantity is whether the
+  replaced coefficients are congruent along a scalar orbit, and it is not computable from the pin.
+- The level invariance of chain data is a genuine admissibility constraint between levels 1 and
+  2. It is not shown to force a gap.
+- No transfer, no gain claimed.
+
+---
+
+## 1. (A) Verifications and corrections of T1.24
+
+**Tame characters above N [P].** Checked directly against the definitions:
+- `chainChar ϑ j = liftChar (ϑ.pow j) j`, with tame part `liftTamePart = chiMLocal ^ j * ϑ.tamePart`.
+- `chiMLocal w = 1` unless `IsChosen w`, and `not_isChosen_of_N_mem` holds for w | N.
+- `ϑ.tamePart w = 1` for w ∉ Q (`tamePart_eq_one`). A place w | N has w.q = N, so
+  `TameChar.coprime` excludes it from Q.
+- `chiZero_hasWeight` and `upsilonU1_hasWeight` both have tame part 1. `rankTwist` multiplies by
+  powers of `upsilonU1`.
+
+So every lift character is trivial on integral z_w with archimedean part 1, by
+`HasWeight.apply_eq`. Hence C_w = 1, confirmed.
+
+**Pole-orbit lattice [P\*].**
+- At w, the translates heis(x′)·vac with x′_w running over N⁻¹𝒪ⁿ/𝒪ⁿ are, up to roots of unity,
+  indicators of disjoint cosets times a fixed character.
+- They are therefore linearly independent, and their 𝒪-span is the direct sum over cosets.
+- The scalar z_w permutes the nonzero cosets freely: z mod w generates F_N^×.
+- Monodromy. Around an orbit of length N−1 the multipliers multiply to a root of unity μ, coming
+  from finMultiplier and the Heisenberg cocycle.
+- On level forms, z_w^{N−1} ∈ levelX 0 and lift_{ω(k,1)Φ} = lift_Φ for k in the level
+  (`lift_equivariant`). So on the quotient of data **seen by lifts of level forms** μ acts as 1.
+- That quotient is 𝒪[C_w]-free (rescale the basis along the orbit), and T1.23 Theorem I applies.
+- Outside that quotient, for example in the twelve-copy model of §2 where there is no level, μ may
+  differ from 1. The orbit module is then 𝒪[x]/(x^{N−1} − μ), and R^∨ has cokernel 𝒪/(1 − μ).
+
+**Projection coefficients.** Corrected on #81: they are (N−1)⁻¹·μ_{N−1}, integral iff p ∤ N−1.
+
+**`restrictToY` in three parts [P].** The definition is
+  restrictToY = (∏_τ Φ_τ(π̄)^{−n_τ}) • branching ∘ (coordinate restriction g ↦ φ(borderU g)).
+1. **Coordinate restriction** (sup over the points diag(h, 1) only) can only raise the valuation.
+   It acts differently on the full and ramified minima, so it can create or hide a gain.
+2. **Branching** is an integer matrix (`branching`, `IsBranchingMap`). It cannot lower valuations.
+3. **Normalization** is the scalar ∏ Φ_τ(π̄)^{−n_τ}. It is a unit at p ≠ N
+   (`GaugeLe.restrictToY` for p ≠ N). At p = N it is an exact, sector-blind scalar, handled by
+   `restrictToY_of_diag` with `diagPointN`.
+
+**Scope of the pinned sharpness [P].** It is a level-1 statement on the lower-bound side; §2 has
+the details. T1.24's sector claim is withdrawn.
+
+## 2. (B) The sharpness witness, reconstructed
+
+The theorem is `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` (BoundAttained.lean).
+
+**Statement.** For degrees κ ≤ l ≤ κ + x⁴² there is t ≠ 0, with conjugates ≤ exp(fmb/k) and
+**independent of p and of 𝔪**, such that the following holds for every 𝔪 = (π_M), every prime p
+(including N) and every ι:
+- there exist γ of degree l and a class y₀ mod 𝔪 with
+  v(vacuumScale¹² / t · ∏ l_τ! · coeff_γ twelveTaylor(indicatorDatum 𝔪 y₀)) ≤ S_p,
+  where S_p = `localPrimeSumTotal p`.
+- So the bound is sharp **up to v(t)**. It is an inequality, not an equality, and v(t) can be
+  positive at finitely many p.
+
+**Dependency chain.**
+1. `exists_isTightFrame`: a tight frame w of length M, with a unit index i₀ at p.
+2. `leastValLE_twelve`: the curve sharpness LeastValLE for θ and y of `P.cmCurve` at slope
+   p/(p²−1) (OneCurve, LeastValuation, Cases, Couplings and NearPairs).
+3. `exists_integral_isThetaFunction_twelveTaylor_eq` (via `exists_isResolutionProduct_of_isTightFrame`):
+   an integral F on Hom(E, E¹²) whose twelveTaylor is the product of the curve series.
+4. `exists_norm_le_norm_indicatorDatum`: Fourier inversion
+   (`exists_fourier_coefficients`, `exists_rho_finVec_vacElem_eq_sum_modDatum`) writes M^{12f}·F
+   as a root-of-unity combination of indicator data mod 𝔪. An ultrametric pigeonhole then picks y₀.
+5. `exists_le_norm_coeff_indicatorDatum`, then normalization by intFactor = M^{12f}·∏ lossProduct².
+
+**Local components of indicatorDatum 𝔪 y₀** (`modDatum`):
+
+| place | component |
+|---|---|
+| ∞ | Gaussian (`Fock.vacVector`) |
+| places dividing 𝔪 = (π_M) | indicator of the class y₀ in (𝒪/𝔪)¹² |
+| every other finite place, including p and all places above N | the vacuum (`vacElem`) |
+
+**Nature of the witness.** It is a **local jet-coefficient witness** in the rank-one twelve-copy
+model Hom(E, E¹²). It is not a `liftKernel` datum on Hom(X_j, X_{j+1}), not a chain datum, and
+not a compositeLift. Its only pinned use is `exists_isTestForm_le_norm_inner_trivialLift`
+(TwistedValueHeights.lean), which bounds heights of twisted Hecke values from below.
+
+## 3. (C) Local replacement at N
+
+1. **Tensor factorization does not give multiplicativity [P\*].** A theta jet coefficient is a
+   *global* lattice sum Σ_x ∏_v F_v(x). Changing F_N changes which coset is summed. There is no
+   local unit factor, so item 2 of the brief ("contributes only a unit") **fails as stated**.
+2. **Additive replacement works at level 1 [P\*].** This is the analogue at N of pinned step 4.
+   - The vacuum at the places above N is the twisted indicator of the standard lattice. It is the
+     exact sum, with coefficients 1, of the indicators of the cosets y₁ + N𝒪¹², y₁ ∈ (𝒪/N)¹².
+   - jetSeries is linear and the valuation is ultrametric.
+   - So for each (𝔪, y₀, γ) there is y₁ with
+     v(coeff_γ twelveTaylor(indicatorDatum 𝔪 y₀ with the N-part replaced by 1_{y₁})) ≤ v(original).
+   - The level-1 sharpness therefore survives replacement of the N-vacuum by **some** coset
+     indicator, at no cost.
+3. **Does ramification preserve the leading coefficient? Undecided [C].**
+   - If y₁ ≡ 0 at every w | π, the replaced datum is still scalar-invariant at every w and is
+     removed by R^∨.
+   - If y₁ ≢ 0 at some w, its scalar orbit is free. Write a_c = coeff_γ(datum with 1_{c·y₁}),
+     c ∈ C_w. By T1.23 Theorem I (with the monodromy caveat of §1), the restricted coefficient
+     has valuation equal to **the distance of (a_c)_c to the orbit-constant vectors**.
+   - So restricted sharpness at level 1 holds iff the a_c are not all congruent, at the minimal
+     valuation, along some orbit. The pin contains no data on the a_c.
+   - [C] Under CM reciprocity, which is not in the pin, the coset theta coefficients along a
+     scalar orbit are Galois conjugates σ_c(a₁). A congruence a_c ≡ a₁ would then be a congruence
+     between conjugates. Nothing forces this, and nothing excludes it.
+4. **Chain-datum admissibility fails for arbitrary coset indicators [P].**
+   - `IsChainDatum` requires the glued tensor to be invariant under the levels `levelX j`, whose
+     mirabolic congruence at the places above π acts on the N-local data.
+   - So the admissible N-local components are level averages: functions of the last column or row
+     mod N, i.e. `lastColDatum y`, `charDatum y` and their glued combinations
+     (LiftLawsModuloN.lean).
+   - A single coset indicator 1_{y₁} is not admissible.
+   - Scalars act on y freely (y ≠ 0), so the orbit analysis of item 3 carries over to the
+     admissible family. The coefficients a_c are then those of the actual lift data, which are
+     not available.
+5. **Realization in an actual theta lift: not established.** The twelve-copy witness lives in a
+   different space. The pin realizes it only inside a OneLift test form, not inside the chain.
+
+## 4. (D) Cross-prime compatibility
+
+The candidate obstructions:
+
+| candidate | status |
+|---|---|
+| gluing / level invariance | **proved constraint** (§3.4): admissible N-local data are mirabolic-averaged. This is a real difference between levels 1 and 2. No valuation gap is derived from it. |
+| global rationality / theta summation | the jet coefficient is a global sum (§3.1); it gives no gap, only non-multiplicativity |
+| character compatibility | C_w = 1 (§1): no obstruction |
+| CM / Frobenius | [C] orbit coefficients may be Galois conjugates; no congruence is forced |
+| ramification constraints | Theorems S and A (T1.24): removal of the invariant sector only |
+| shared resources | none identified |
+
+**Conclusion.** No obstruction is proved to force a positive uniform gap. What is missing is a
+limitation of the available construction, not an established arithmetic obstruction.
+
+## 5. (E) The prime p = N
+
+**Exact scalars [P].** `norm_detCharAt_diagN_le` rests on `HasWeight.norm_padic_eq_prod`, an
+*equality* of character norms. The factors γ (`upCommutationFactor`) and `gluedFactor` are exact
+scalars and are already contained in c of `doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain`.
+They are sector-blind and are not recounted.
+
+**Per-lift direct bound N^{fb} [P].** `schrodingerOpAt_directDatum_mem_raises` proves it by
+Fourier expansion of the direct datum mod N, normalization by c = absNorm(N)^{n′n}, and
+standard-data integrality. It is an **a priori upper bound**. The pin has no witness that it is
+attained after the ramification annihilation. Note that S_N = 0 here, since N ≥ x₁ and gain(N) = 0,
+so the pinned twelve-copy sharpness says nothing about it. **Undecided.**
+
+## 6. (F) Four levels
+
+| level | status |
+|---|---|
+| 1. local jet coefficient | **pinned** (all p, up to v(t)); survives additive N-replacement (§3.2) |
+| 2. admissible ramified datum | undecided: needs non-congruence of orbit coefficients (§3.3) for admissible mirabolic data (§3.4) |
+| 3. actual theta lift | no pinned witness |
+| 4. compositeLift and GaugeLe | no pinned witness |
+
+No level is inferred from another. Restricted sharpness does not fail in any proved sense, so no
+gap is claimed and there is no budget change.
+
+## 7. Negative results and counterexamples kept
+
+- Multiplicative local replacement fails (theta coefficients are global sums).
+- The twelve-copy witness is not a chain datum.
+- A single N-coset indicator is not an admissible chain component.
+- The orbit-module monodromy μ can be ≠ 1 outside the level quotient, which would give torsion
+  𝒪/(1 − μ).
+- All T1.12–T1.24 counterexamples are untouched.

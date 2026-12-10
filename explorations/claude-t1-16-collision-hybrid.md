@@ -62,7 +62,7 @@ Taking U = ∅ recovers the pinned deduction, so D_H ≤ D_trunc always.
 | p=5: 5 h1 \| 1 h1 | 6/5 | 3/4 | both | −1/4 | −29/20 | −1 |
 
 - The hybrid is strictly better on every filling in 7 of the 8 diagrams.
-- **Counterexample kept:** in the symmetric (1 h2 + 3 h1 | 1 h2 + 3 h1) case there is no gain. With r′ = 1 the pinned min(t/p, r′ + t′) = 1 already equals r′, so leaving the (1,1) pairs uncovered saves nothing. The hybrid helps only when r′ < t/p^e.
+- **Counterexample kept:** in the symmetric (1 h2 + 3 h1 | 1 h2 + 3 h1) case there is no gain. With r′ = 1 the pinned min(t/p, r′ + t′) = 1 already equals r′, so leaving the (1,1) pairs uncovered saves nothing. This illustrates a **necessary** condition (§4): some edge with r′ < t/p^e (and t′ > 0). It is not sufficient, because D_joint(U) must also be paid.
 
 ## 3. The regular a-place orbit (structural) [P]+[K]
 
@@ -77,7 +77,15 @@ At pinned sizes, r′ = lowColumns(τ′) ≈ a/x₁ + (2j+3)r⁸ for an a-place
 
 ## 4. What this means for the "gear sharing" picture
 
-- **Confirmed** [P]: the pinned deduction pays independently per (direction, e). A joint degree budget on the height-one s-variables proves a strictly smaller deduction once the low partner columns are cheap (r′ < t/p^e). The determinant rotation for all other pairs is kept.
+- **Confirmed** [P]: the pinned deduction pays independently per (direction, e). A joint degree budget on the height-one s-variables gives the hybrid deduction D_H of Theorem H. The determinant rotation for all other pairs is kept.
+- **Exact saving criterion** [P] (*corrected, consolidation review*; an earlier sentence said the hybrid is strictly smaller "once r′ < t/p^e", which is too strong because D_joint(U) must also be paid). U = ∅ in Theorem H gives the pinned deduction, and the low-low terms are common. So, for a covered set U, the hybrid saving is
+  Σ_{e∈U}[min(t/p^e, r′+t′) − r′] − D_joint(U),
+  and D_H is **strictly** smaller than the pinned deduction **iff** some U ≠ ∅ satisfies
+  **Σ_{e∈U}[min(t/p^e, r′+t′) − r′] > D_joint(U)**
+  (sums over the edges in U, with each edge's own t, r′, t′).
+  - *Necessary condition:* some edge has min(t/p^e − r′, t′) > 0, i.e. r′ < t/p^e and t′ > 0. This is necessary, because D_joint(U) ≥ 0; it is **not sufficient**.
+  - *Sufficient condition:* a single edge e with min(t/p^e − r′, t′) > D_joint({e}). This is the U = {e} case of the exact criterion.
+  - The 7-of-8 toy result in §2 was computed with the full D_H, including D_joint, so it stands [K]. The §3 and addendum (2) orbit estimates also subtract D_joint and the low-column cost, and they hold under their stated assumptions: regular orbit, height-one budget a, r′ = lowColumns(partner), the finite collision-exponent range e ∈ {o₀, 3o₀, …} with p^e ≤ x₁/2, and the O(log a) corrections. Positivity there requires p^{o₀}(p^{o₀}+1) ≲ x₁.
 - **Size**: a constant fraction p^{−o₀} of the collision term, which is linear in a. It is not a new positive main term.
 - **Pinned budget**: collisions are already inside the allowed loss for non-exceptional p, with room of about (log b)², and are removed by marking for exceptional p. So at the level of the pinned Count organization, this ceiling is **already met**. The improvement would matter only if the marked route for exceptional primes were itself the binding cost, which is not assessed [H].
 - The Θ(B) gain of T1.15 on A = pB came mostly from the reverse-direction and e ≥ 3 charges in an n = 1 family. At pinned weights those charges are exactly the collision terms analysed here.

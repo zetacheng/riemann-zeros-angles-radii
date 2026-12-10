@@ -1,0 +1,39 @@
+p=3 k=1 2x1 [teeth]: K 8x9 | B integral True, unit diagonal True | K = pref*C*B*Dc entrywise: True
+   s(C) = {Fraction(0, 1): 4, Fraction(1, 1): 4};  s(C*B) = s(C): True;  s(K) = {Fraction(0, 1): 1, Fraction(1, 2): 7}
+   v(pref) = -5/2, v(Dc) in [0, 3];  Lemma E bound on sum s(K): -16;  actual 7/2;  slack 39/2
+   upper bound s_k(K) <= s_k(varpi^-|D| * P * diag(mu!)) (uncoupled columns): holds True; sum of upper bound 4 vs actual 7/2
+   torus blocks (weights mod (p+1) and total): entries outside blocks 0; 4 row classes; largest blocks (rows, cols) [(2, 3), (2, 2), (2, 2), (2, 2)]
+p=3 k=2 2x1 [teeth]: K 21x30 | B integral True, unit diagonal True | K = pref*C*B*Dc entrywise: True
+   s(C) = {Fraction(0, 1): 9, Fraction(1, 1): 12};  s(C*B) = s(C): True;  s(K) = {Fraction(0, 1): 1, Fraction(1, 2): 7, Fraction(1, 1): 13}
+   v(pref) = -5, v(Dc) in [0, 6];  Lemma E bound on sum s(K): -93;  actual 33/2;  slack 219/2
+   upper bound s_k(K) <= s_k(varpi^-|D| * P * diag(mu!)) (uncoupled columns): holds True; sum of upper bound 21 vs actual 33/2
+   torus blocks (weights mod (p+1) and total): entries outside blocks 0; 4 row classes; largest blocks (rows, cols) [(6, 8), (5, 8), (5, 7), (5, 7)]
+p=3 k=1 3x2 [teeth]: K 30x338 | B integral True, unit diagonal True | K = pref*C*B*Dc entrywise: True
+   s(C) = {Fraction(0, 1): 30};  s(C*B) = s(C): True;  s(K) = {Fraction(-1, 2): 30}
+   v(pref) = -5/2, v(Dc) in [0, 3];  Lemma E bound on sum s(K): -75;  actual -15;  slack 60
+   upper bound s_k(K) <= s_k(varpi^-|D| * P * diag(mu!)) (uncoupled columns): holds True; sum of upper bound -15 vs actual -15
+   torus blocks (weights mod (p+1) and total): entries outside blocks 0; 13 row classes; largest blocks (rows, cols) [(3, 40), (3, 40), (3, 40), (3, 26)]
+p=3 k=3 2x1 [teeth]: K 40x70 | B integral True, unit diagonal True | K = pref*C*B*Dc entrywise: True
+   s(C) = {Fraction(0, 1): 4, Fraction(1, 1): 8, Fraction(2, 1): 16, Fraction(3, 1): 12};  s(C*B) = s(C): True;  s(K) = {Fraction(1, 1): 1, Fraction(5, 2): 7, Fraction(3, 1): 13, Fraction(7, 2): 19}
+   v(pref) = -15/2, v(Dc) in [0, 11];  Lemma E bound on sum s(K): -224;  actual 124;  slack 348
+   upper bound s_k(K) <= s_k(varpi^-|D| * P * diag(mu!)) (uncoupled columns): holds True; sum of upper bound 140 vs actual 124
+   torus blocks (weights mod (p+1) and total): entries outside blocks 0; 4 row classes; largest blocks (rows, cols) [(10, 18), (10, 18), (10, 17), (10, 17)]
+p=3 k=4 2x1 [teeth]: K 65x135 | B integral True, unit diagonal True | K = pref*C*B*Dc entrywise: True
+   s(C) = {Fraction(0, 1): 16, Fraction(1, 1): 24, Fraction(2, 1): 21, Fraction(3, 1): 4};  s(C*B) = s(C): True;  s(K) = {Fraction(1, 1): 1, Fraction(3, 2): 7, Fraction(3, 1): 13, Fraction(7, 2): 19, Fraction(4, 1): 25}
+   v(pref) = -10, v(Dc) in [0, 14];  Lemma E bound on sum s(K): -572;  actual 217;  slack 789
+   upper bound s_k(K) <= s_k(varpi^-|D| * P * diag(mu!)) (uncoupled columns): holds True; sum of upper bound 260 vs actual 217
+   torus blocks (weights mod (p+1) and total): entries outside blocks 0; 4 row classes; largest blocks (rows, cols) [(17, 35), (16, 34), (16, 33), (16, 33)]
+p=5 k=1 2x1 [teeth]: K 12x13 | B integral True, unit diagonal True | K = pref*C*B*Dc entrywise: True
+   s(C) = {Fraction(0, 1): 4, Fraction(1, 1): 8};  s(C*B) = s(C): True;  s(K) = {Fraction(0, 1): 1, Fraction(3, 4): 11}
+   v(pref) = -19/4, v(Dc) in [0, 11/2];  Lemma E bound on sum s(K): -49;  actual 33/4;  slack 229/4
+   upper bound s_k(K) <= s_k(varpi^-|D| * P * diag(mu!)) (uncoupled columns): holds True; sum of upper bound 9 vs actual 33/4
+   torus blocks (weights mod (p+1) and total): entries outside blocks 0; 6 row classes; largest blocks (rows, cols) [(2, 3), (2, 2), (2, 2), (2, 2)]
+p=3 k=1 3x2 [full]: K 30x338 | B integral True, unit diagonal True | K = pref*C*B*Dc entrywise: True
+   s(C) = {Fraction(0, 1): 30};  s(C*B) = s(C): True;  s(K) = {Fraction(-1, 2): 30}
+   v(pref) = -5/2, v(Dc) in [0, 3];  Lemma E bound on sum s(K): -75;  actual -15;  slack 60
+   upper bound s_k(K) <= s_k(varpi^-|D| * P * diag(mu!)) (uncoupled columns): holds True; sum of upper bound -15 vs actual -15
+   actual shape r=2, stage j=2, one place, a=1, p=3: dim S_lambda(C^23) ~ 10^225; at most (p+1)^(n+n'-1) = 10^20 weight classes, so some block has >= 10^204 rows
+   actual shape r=2, stage j=2, one place, a=1000, p=3: dim S_lambda(C^23) ~ 10^254; at most (p+1)^(n+n'-1) = 10^20 weight classes, so some block has >= 10^234 rows
+   actual shape r=2, stage j=2, one place, a=1, p=7: dim S_lambda(C^23) ~ 10^225; at most (p+1)^(n+n'-1) = 10^30 weight classes, so some block has >= 10^194 rows
+   actual shape r=2, stage j=2, one place, a=1000, p=7: dim S_lambda(C^23) ~ 10^254; at most (p+1)^(n+n'-1) = 10^30 weight classes, so some block has >= 10^223 rows
+All checks passed. (5s)

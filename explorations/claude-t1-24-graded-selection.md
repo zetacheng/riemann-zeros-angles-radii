@@ -8,11 +8,13 @@ Tags: **[P]** pinned declaration; **[P\*]** proved here from pinned lemmas, not 
 **[C]** conditional. No new toy computation is needed. The two algebraic facts used are T1.23
 Theorem I, whose output covers the case C = 1 (rows with d = 1), and the pinned lemmas cited.
 
-**Decision: B.** There is a nontrivial, **uniform** component-selection theorem:
+**Decision: C (revised; originally stated as B, see the correction box below).** There is a
+nontrivial, **uniform** component-selection theorem:
 - ramification acts on the composite exactly as removal of the Σ_N-invariant sector of the
   first lift datum (Theorems S and A);
 - the selection kernel does not depend on ϑ, Ψ, class points or ι;
-- the pinned sharpness witnesses lie entirely in the removed sector.
+- ~~the pinned sharpness witnesses lie entirely in the removed sector~~ **[withdrawn:
+  category error, correction 1 below]**.
 
 The pinned transfer is incomplete. No valuation gain is proved, because that would require knowing
 whether the lowest valuation is attained by Σ_N-non-invariant data, and this is not decided.
@@ -40,8 +42,7 @@ whether the lowest valuation is attained by Σ_N-non-invariant data, and this is
 > 4. **`restrictToY` (§5).** It has three separate parts; see T1.25 §1.
 >
 > **Decision after correction:** C (the selection theorem stands, but the "sharpness lies in the
-> removed sector" evidence is withdrawn). The PR title keeps "B" for traceability; the reviewed
-> decision is C.
+> removed sector" evidence is withdrawn). The PR title and body are updated to C.
 
 ---
 
@@ -219,8 +220,9 @@ analysis of the surviving sector. Nothing is recounted.
 - If such a gain exists, it costs no ColengthDvd: the requirement quantifies over ramified φ, and
   the colength is measured in M_full.
 - It is **not established**.
-- The pinned sharpness witnesses lie in the removed sector, so they neither refute the selection
-  mechanism nor confirm a gain.
+- ~~The pinned sharpness witnesses lie in the removed sector, so they neither refute the selection
+  mechanism nor confirm a gain.~~ **[withdrawn, correction 1: the pinned sharpness theorem is a
+  level-1 twelve-copy statement on the height side and says nothing about chain data.]**
 
 ## 7. Negative results and counterexamples kept
 

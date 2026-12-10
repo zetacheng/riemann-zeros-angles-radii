@@ -9,7 +9,9 @@ claim. The factor-2 slack is left to T3.1. No toy computation.
 Tags: **[P]** pinned declaration; **[P\*]** proved here from pinned lemmas, not formalized;
 **[C]** conditional or speculative.
 
-**Decision: C.** The admissibility and sharpness interfaces are reconstructed.
+**Decision: C.** The admissibility and sharpness interfaces are reconstructed. *(After review of
+#82: §1 freeness weakened to cyclicity, §3.3 extended to the mixed-difference criterion for
+several places, §3.4 weakened to necessary invariance conditions.)*
 - The pinned sharpness is a **level-1** statement only: a local jet coefficient in the rank-one
   twelve-copy model, used on the height side.
 - A pinned-style local replacement at N is proved at level 1.
@@ -42,10 +44,28 @@ So every lift character is trivial on integral z_w with archimedean part 1, by
 - Monodromy. Around an orbit of length N−1 the multipliers multiply to a root of unity μ, coming
   from finMultiplier and the Heisenberg cocycle.
 - On level forms, z_w^{N−1} ∈ levelX 0 and lift_{ω(k,1)Φ} = lift_Φ for k in the level
-  (`lift_equivariant`). So on the quotient of data **seen by lifts of level forms** μ acts as 1.
-- That quotient is 𝒪[C_w]-free (rescale the basis along the orbit), and T1.23 Theorem I applies.
-- Outside that quotient, for example in the twelve-copy model of §2 where there is no level, μ may
-  differ from 1. The orbit module is then 𝒪[x]/(x^{N−1} − μ), and R^∨ has cokernel 𝒪/(1 − μ).
+  (`lift_equivariant`). So on the quotient Q of data **seen by lifts of level forms**, z_w^{N−1}
+  acts as 1.
+- **Corrected (review of #82).** The earlier sentence "that quotient is 𝒪[C_w]-free" is
+  **withdrawn**: triviality of the monodromy on a quotient does not make the quotient free. What
+  is proved:
+  - **(i) Free when μ = 1 on the datum module itself [P\*].** Let the orbit module be
+    O = ⊕_{c∈C_w} 𝒪 e_c with z·e_c = μ_c e_{zc}, the μ_c units. If μ = ∏_c μ_c = 1, rescaling
+    e′_{z^i} := (∏_{k<i} μ_{z^k}) e_{z^i} gives z·e′_{z^i} = e′_{z^{i+1}} for all i. So O ≅ 𝒪[C_w],
+    free of rank 1. In general O ≅ 𝒪[x]/(x^{N−1} − μ).
+  - **(ii) On Q only cyclicity [P\*].** The image of each orbit in Q is a **cyclic**
+    𝒪[C_w]-module, a quotient of O on which z^{N−1} = 1. Freeness is **not** established. The
+    value of μ on the datum module (finMultiplier(z^{N−1}) times a Heisenberg cocycle) is not
+    computed here.
+  - **Why it matters (counterexample, kept).** Let C = ℤ/2 and Q′ = 𝒪[C]/(1 + z) ≅ 𝒪 with z = −1.
+    Then R^∨ = 1 − z⁻¹ acts as 2, whose elementary divisor is a non-unit at p = 2. So on a non-free
+    cyclic quotient, T1.23 Theorem I (unit elementary divisors) can fail at p | N−1.
+  - **Consequence.** The distance-to-kernel statements below are proved only for orbits whose
+    module is free (case (i)). On Q they hold under the **additional hypothesis** that each orbit
+    image is free. At p ∤ N−1 this is unnecessary: there the sector projections are integral, and
+    R^∨ acts on each sector by 0 or by a unit.
+- Outside Q, for example in the twelve-copy model of §2 where there is no level, μ may differ
+  from 1. The orbit module is then 𝒪[x]/(x^{N−1} − μ), and R^∨ has cokernel 𝒪/(1 − μ).
 
 **Projection coefficients.** Corrected on #81: they are (N−1)⁻¹·μ_{N−1}, integral iff p ∤ N−1.
 
@@ -114,24 +134,50 @@ not a compositeLift. Its only pinned use is `exists_isTestForm_le_norm_inner_tri
 3. **Does ramification preserve the leading coefficient? Undecided [C].**
    - If y₁ ≡ 0 at every w | π, the replaced datum is still scalar-invariant at every w and is
      removed by R^∨.
-   - If y₁ ≢ 0 at some w, its scalar orbit is free. Write a_c = coeff_γ(datum with 1_{c·y₁}),
-     c ∈ C_w. By T1.23 Theorem I (with the monodromy caveat of §1), the restricted coefficient
-     has valuation equal to **the distance of (a_c)_c to the orbit-constant vectors**.
-   - So restricted sharpness at level 1 holds iff the a_c are not all congruent, at the minimal
-     valuation, along some orbit. The pin contains no data on the a_c.
+   - If y₁ ≢ 0 at some w, its scalar orbit under C_w is free as a set. Write
+     a_c = coeff_γ(datum with 1_{c·y₁}).
+   - **One ramification place (s = 1), free orbit module (§1 (i)).** By T1.23 Theorem I, the
+     restricted coefficient has valuation equal to **the distance of (a_c)_c to the
+     orbit-constant vectors**.
+   - **Several places (s ≥ 2), corrected after review: the mixed-difference criterion [P\*].**
+     - Let W = {w | π}, and let C′ = ∏_{w∈W} C_w act on the coset index c = (c_w)_w. Then
+       ℓ(R^∨ e_c) = Σ_{S⊆W} (−1)^{|S|} a_{c·z_S⁻¹} = (∏_{w∈W} Δ_w a)(c),
+       where Δ_w a(c) = a(c) − a(c·z_w⁻¹). This is the **full mixed difference** over all s places.
+     - If the orbit module is free over 𝒪[C′] (each factor as in §1 (i)), then T1.23 Theorem I
+       applies to the tensor product ⊗_w(1 − z_w⁻¹). The minimal valuation of ℓ∘R^∨ on the orbit
+       is the distance of a to the subspace Σ_{w∈W} Inv_w, where Inv_w is the space of functions
+       constant along the C_w-direction.
+     - **Criterion:** restricted level-1 sharpness on that orbit holds iff some mixed difference
+       (∏_w Δ_w a)(c) attains the minimal valuation. Equivalently, a is not congruent, at that
+       valuation, to a sum of functions each of which is constant in one direction.
+     - **A single nonvanishing directional difference is not sufficient (counterexample, kept).**
+       Take s = 2 and a(c₁, c₂) = f(c₁) with f non-constant. Then Δ_1 a ≠ 0, but Δ_1Δ_2 a = 0, so
+       R^∨ kills the whole orbit contribution.
+     - If the datum is integral (invariant) at some w, then Δ_w a ≡ 0 and the orbit is removed.
+   - The pin contains no data on the a_c.
    - [C] Under CM reciprocity, which is not in the pin, the coset theta coefficients along a
      scalar orbit are Galois conjugates σ_c(a₁). A congruence a_c ≡ a₁ would then be a congruence
      between conjugates. Nothing forces this, and nothing excludes it.
 4. **Chain-datum admissibility fails for arbitrary coset indicators [P].**
    - `IsChainDatum` requires the glued tensor to be invariant under the levels `levelX j`, whose
      mirabolic congruence at the places above π acts on the N-local data.
-   - So the admissible N-local components are level averages: functions of the last column or row
-     mod N, i.e. `lastColDatum y`, `charDatum y` and their glued combinations
-     (LiftLawsModuloN.lean).
-   - A single coset indicator 1_{y₁} is not admissible.
-   - Scalars act on y freely (y ≠ 0), so the orbit analysis of item 3 carries over to the
-     admissible family. The coefficients a_c are then those of the actual lift data, which are
-     not available.
+   - **Corrected after review: necessary condition only.** The earlier statement that the
+     admissible N-local components *are* the `lastColDatum y` / `charDatum y` family and its glued
+     combinations is **withdrawn**: no spanning theorem is proved. What is established [P\*]:
+     - **(a)** `IsChainDatum` requires the **glued tensor** to be invariant under the stage levels,
+       acting at w through T ↦ k_{j+1} T k_j⁻¹ with k_j, k_{j+1} in the mirabolic congruence
+       subgroups (last row ≡ e mod π). This is a joint condition on the tensor, not a condition on
+       each factor separately.
+     - **(b)** For a plain, unglued tensor this forces each N-local factor to be a function on
+       matrices mod N that is invariant under that action.
+     - **(c)** `lastColDatum y` and `charDatum y` are examples used by the pin. Whether they span
+       all invariant functions is not claimed.
+   - A single coset indicator 1_{y₁} fails condition (b) for generic y₁: its coset is moved by
+     some mirabolic pair. So it is not admissible as a plain factor. This is not claimed for every
+     y₁, nor for glued combinations.
+   - Scalars act freely on the nonzero cosets, so the mixed-difference analysis of item 3 applies
+     to any admissible family whose orbit modules are free. The coefficients a_c are then those of
+     the actual lift data, which are not available.
 5. **Realization in an actual theta lift: not established.** The twelve-copy witness lives in a
    different space. The pin realizes it only inside a OneLift test form, not inside the chain.
 
@@ -169,7 +215,7 @@ so the pinned twelve-copy sharpness says nothing about it. **Undecided.**
 | level | status |
 |---|---|
 | 1. local jet coefficient | **pinned** (all p, up to v(t)); survives additive N-replacement (§3.2) |
-| 2. admissible ramified datum | undecided: needs non-congruence of orbit coefficients (§3.3) for admissible mirabolic data (§3.4) |
+| 2. admissible ramified datum | undecided: needs the mixed-difference criterion (§3.3) for admissible data satisfying the necessary invariance (§3.4), with free orbit modules (§1) |
 | 3. actual theta lift | no pinned witness |
 | 4. compositeLift and GaugeLe | no pinned witness |
 
@@ -181,6 +227,10 @@ gap is claimed and there is no budget change.
 - Multiplicative local replacement fails (theta coefficients are global sums).
 - The twelve-copy witness is not a chain datum.
 - A single N-coset indicator is not an admissible chain component.
+- A non-free cyclic orbit quotient can give non-unit elementary divisors for R^∨ (𝒪[ℤ/2]/(1+z),
+  R^∨ = 2 at p = 2). This is why freeness on Q is stated as a hypothesis.
+- A single directional difference ≠ 0 does not imply restricted sharpness for s ≥ 2
+  (a(c₁, c₂) = f(c₁)).
 - The orbit-module monodromy μ can be ≠ 1 outside the level quotient, which would give torsion
   𝒪/(1 − μ).
 - All T1.12–T1.24 counterexamples are untouched.

@@ -1,0 +1,44 @@
+p = 3
+trial 0: spectrum(A) = [0, 1, 2], spectrum(B) = [1, 3]
+  A (x) B  = all s_i + t_j: OK (6 divisors)
+  Lambda^1 A = e_1: OK (3 divisors)
+  Lambda^2 A = e_2: OK (3 divisors)
+  Lambda^3 A = e_3: OK (1 divisors)
+  Sym^2 A (monomial lattice) = h_2: OK (6 divisors)
+  Sym^3 A (monomial lattice) = h_3: OK (10 divisors)
+  Sym^4 A (monomial lattice) = h_4: OK (15 divisors)
+  Sym^1(Lambda^2 A) = s_(1,1) via SSYT: OK (3 divisors)
+  Sym^2(Lambda^2 A) = s_(2,2) via SSYT: OK (6 divisors)
+trial 1: spectrum(A) = [0, 1, 2], spectrum(B) = [1, 3]
+  A (x) B  = all s_i + t_j: OK (6 divisors)
+  Lambda^1 A = e_1: OK (3 divisors)
+  Lambda^2 A = e_2: OK (3 divisors)
+  Lambda^3 A = e_3: OK (1 divisors)
+  Sym^2 A (monomial lattice) = h_2: OK (6 divisors)
+  Sym^3 A (monomial lattice) = h_3: OK (10 divisors)
+  Sym^4 A (monomial lattice) = h_4: OK (15 divisors)
+  Sym^1(Lambda^2 A) = s_(1,1) via SSYT: OK (3 divisors)
+  Sym^2(Lambda^2 A) = s_(2,2) via SSYT: OK (6 divisors)
+trial 2: spectrum(A) = [1, 1, 1], spectrum(B) = [3, 5]
+  A (x) B  = all s_i + t_j: OK (6 divisors)
+  Lambda^1 A = e_1: OK (3 divisors)
+  Lambda^2 A = e_2: OK (3 divisors)
+  Lambda^3 A = e_3: OK (1 divisors)
+  Sym^2 A (monomial lattice) = h_2: OK (6 divisors)
+  Sym^3 A (monomial lattice) = h_3: OK (10 divisors)
+  Sym^4 A (monomial lattice) = h_4: OK (15 divisors)
+  Sym^1(Lambda^2 A) = s_(1,1) via SSYT: OK (3 divisors)
+  Sym^2(Lambda^2 A) = s_(2,2) via SSYT: OK (6 divisors)
+rank-deficient 3x3, spectrum [0, 1] (+ zero)
+  Sym^3 A: OK (4 divisors)
+  Lambda^2 A: OK (1 divisors)
+  compressed invariants shape (3, 1), s = [0, 1, 2]: dim 15, sum 60, min 1, max 7: OK
+  compressed invariants shape (2, 2), s = [0, 0, 3]: dim 6, sum 24, min 0, max 6: OK
+  compressed invariants shape (4, 2, 1), s = [1, 1, 2]: dim 15, sum 140, min 8, max 11: OK
+  compressed invariants shape (5, 5, 2), s = [0, 2, 2]: dim 10, sum 160, min 14, max 20: OK
+  composite: spectra A, B1, B2 = [0, 1], [0, 1], [0, 1]; A B1 -> [1, 1], A B2 -> [0, 2]
+  cross terms of (g_1+g_2+g_3)^(p^j), j = 1, 2: every non-pure multinomial has v_p = (sum s_p(k) - 1)/(p-1) >= 1: OK
+  actual-shape demo (r=2, j=2, n=23): a = 1: dim S_lambda = 10^225 (approx), computed by the Weyl formula without expanding
+  actual-shape demo (r=2, j=2, n=23): a = 10: dim S_lambda = 10^229 (approx), computed by the Weyl formula without expanding
+  actual-shape demo (r=2, j=2, n=23): a = 1000: dim S_lambda = 10^254 (approx), computed by the Weyl formula without expanding
+All checks passed.

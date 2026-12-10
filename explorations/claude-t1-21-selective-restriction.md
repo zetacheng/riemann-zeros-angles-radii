@@ -88,8 +88,12 @@ A structural (dimension-free) estimate would need the multiplicities of the low 
 
 What the pin does (LocalDivisibility.lean, `exists_colengthDvd_gaugeLe_compositeLift`; ShortAndEnough.lean, `indexLe_of_mem_image_normalizedPoincare`; TwistedLattice.lean, `indexLe_of_colengthDvd`):
 - For each prime p there is a submodule S_p of source forms with ColengthDvd exponent j_p ≤ allowedLoss(p)·dim, on which the composite lift has valuation ≥ gain(p) − allowedLoss(p), for **all** twists ϑ and chain data Ψ.
-- **Non-exceptional p:** S_p = all integral source forms, so j_p = 0; the shortfall of up to allowedLoss is taken in valuation.
-- **Exceptional p:** S_p = Y^m·M + p^{j_p}·M, a lattice restriction through the marked Hecke power, with colength ≤ loss·dim. **The pinned proof already uses a selective lattice restriction at exceptional primes.**
+- **p ≠ N and p not exceptional** (split primes, primes ≥ x₁, and non-exceptional small non-split primes): S_p = all integral source forms, so j_p = 0; the shortfall of up to allowedLoss is taken in valuation.
+- **Exceptional p:** S_p = Y^m·M + p^{j_p}·M, a lattice restriction through the marked Hecke power. The proved colength bound is loss(p)·dim (through `isOntoUpToColength_prod_scaledHeckeOperator_pow`; the bound depends on the mark Λ, see the corrected T1.17, #74). The lemma then weakens it to 2·loss(p)·dim = allowedLoss(p)·dim, and the index budget charges that weakened value.
+- **p = N:** S_p = the source forms in `upIntegralForms`, a second lattice restriction, with colength ≤ m·f·b·dim, weakened in the same way to 2mfb·dim = allowedLoss(N)·dim. Here the gain is 0.
+- **So the pinned proof already uses selective lattice restrictions, at exceptional primes and at p = N.**
+
+*Correction (consolidation review).* An earlier version listed only two cases (non-exceptional and exceptional). It omitted the p = N case, and it did not mention that the exceptional-prime and p = N colength bounds are doubled before they reach the index budget. That factor-2 bookkeeping slack is the one recorded in T1.22 §5.3 as an **unverified** candidate for T3.1. Nothing here claims that it can be removed or that it improves Count.
 - In the index budget, the per-prime exponent e(l) = dim·allowedLoss(l) bounds the colength j, and δ = Σ_l e(l)·log l.
 
 Answers to the five warnings:
@@ -99,7 +103,7 @@ Answers to the five warnings:
 4. **Quantifiers.** The pinned S_p is independent of ϑ and Ψ. The toy restrictions depend on the operator. A joint restriction valid for the whole infinite family needs a separate argument [H].
 5. **Infinite families.** The finite-matrix results do not transfer without such an argument.
 
-**Final answer to the brief.** Selective restriction has **not** been shown to produce a strict improvement of the pinned Count budget. The pin already restricts selectively where collisions force it (exceptional primes). Elsewhere a strict gain would require knowing the low elementary-divisor structure of the actual composite lift on source forms, uniformly in ϑ and Ψ, which is not available.
+**Final answer to the brief.** Selective restriction has **not** been shown to produce a strict improvement of the pinned Count budget. The pin already restricts selectively where collisions force it (exceptional primes), and at p = N. Elsewhere a strict gain would require knowing the low elementary-divisor structure of the actual composite lift on source forms, uniformly in ϑ and Ψ, which is not available.
 
 ## 6. Status
 
@@ -110,5 +114,5 @@ Answers to the five warnings:
 | 3. joint restriction | **[P]** C_joint = C₁ + C₂ − ℓ(M/(M¹+M²)); **[K]** height-2: saving = transport exactly; Sym: saving beyond transport; counterexample with saving 0 |
 | 4. frontier | piecewise linear; no structural formula at pinned weights **[H]** |
 | 5. exact verification | Sym (3,1), (3,2), (5,1) and height-2 a, b, all completed |
-| 6. pinned transfer | not established; the pin already uses selective restriction at exceptional primes |
+| 6. pinned transfer | not established; the pin already uses selective restriction at exceptional primes and at p = N (§5, corrected) |
 | decision | **C** |

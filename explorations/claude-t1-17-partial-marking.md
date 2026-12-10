@@ -6,7 +6,10 @@ Labels: **[P]** proved here; **[K]** checked; **[H]** hypothesis; **[S]** proved
 
 No Count, M3 or RH conclusion is drawn. Count, v50 and the Lean results are unchanged.
 
-**Short answer.** For every exceptional prime, leaving a conjugate pair of a-place primes unmarked costs more than marking it, by a large factor. This holds even when the remaining collisions are charged with the hybrid deduction of T1.16 [S]. So the cheapest marked set is a full mark, and **partial marking cannot improve the pinned budget**. By the criterion set for this round, the collision direction should be closed.
+**Short answer.** For every exceptional prime, leaving a conjugate pair of a-place primes unmarked costs more than marking it, by a large factor. This holds even when the remaining collisions are charged with the hybrid deduction of T1.16 [S]. So, **within the existing pinned charging architecture and under the stated size inequalities
+(S1)/(S1′)/(S2)**, the cheapest marked set is a full mark, and partial marking cannot improve the
+pinned budget. Full-marking optimality under a charging by **actual** colength is **open** (§3,
+"Scope"). By the criterion set for this round, the collision direction should be closed.
 
 ## 1. One budget, not two [P] (reading of the pin)
 
@@ -23,9 +26,11 @@ The marking costs (#Λ·ν_p and 𝔯·lowColumns) and the collision charge (ins
 > - `exists_colengthDvd_gaugeLe_compositeLift` (LocalDivisibility.lean) takes a full mark Λ and the
 >   submodule S = Y^m M + p^{j_p} M, where Y is the product of the scaled Hecke operators at l ∈ Λ
 >   and j_p = `collisionExponent` = ⌈2mfa/p⌉.
-> - Its colength is bounded by `IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow`. The
->   per-dimension cost is m·Σ_{l∈Λ}(12A_l/(mp) + j_p/(m²f)), and this **does depend on Λ**: each
->   marked prime adds a term.
+> - Its colength is bounded **from above** by `IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow`:
+>   index ≤ p^c with c ≤ dim·m·Σ_{l∈Λ}(12A_l/(mp) + j_p/(m²f)). This **upper bound** depends on Λ:
+>   each marked prime adds a term to it. That does **not** by itself show that the **actual**
+>   colength of Y^mM + p^{j_p}M increases when a prime is added to Λ. Nothing about the actual
+>   colength is proved here.
 > - It is charged through ColengthDvd/IndexLe (`indexLe_of_colengthDvd`, allowance
 >   D_X·allowedLoss(p)), not through the GaugeLe exponent.
 >
@@ -73,12 +78,35 @@ Fix an exceptional p < x₁ and a conjugate pair {l, l̄} met by a-places, not m
 
 **What is not covered.** Theorem PM compares proved bounds inside the pinned budget organization. It does not exclude a different proof architecture, e.g. one that does not route exceptional primes through Hecke transfer at all. That would be a new design, not a re-weighting of this budget. [H]
 
+**Scope of Theorem PM (consolidation review, 2026-12-09).**
+- **(i) Charging architecture.** Theorem PM is a statement about the **existing pinned charging
+  architecture**:
+  - the valuation side is charged in the GaugeLe exponent (allowedLoss enters gainExponent);
+  - the colength side is charged through ColengthDvd/IndexLe at the **fixed** allowance
+    D_X·allowedLoss(p), independent of Λ.
+
+  It compares proved upper bounds within that architecture.
+- **(ii) Size assumptions.** It holds under the size inequalities (S1)/(S1′)/(S2). These follow from
+  the admissible-data definitions but are not Lean-checked, hence the label [S].
+- **(iii) Actual-colength charging.** Under a revised architecture that charged the **actual**
+  colength of Y^mM + p^{j_p}M, or the Λ-dependent bound of §1 in place of the fixed allowance,
+  full-marking optimality is **open**. Neither the direction of the actual colength change nor its
+  size relative to the GaugeLe saving is established.
+- **(iv) Interface kept for T3.1.** The two budgets are recorded as a separate interface:
+  - **valuation:** the GaugeLe exponent, with the collision charge, #Λ·ν_p and 𝔯·lowColumns;
+  - **colength:** the ColengthDvd/IndexLe exponent, with the Λ-dependent upper bound of §1 against
+    the fixed allowance.
+
+  This is for future T3.1 research. **Nothing is implemented in this round or during
+  consolidation.**
+
 ## 4. Verdict on the collision direction
 
 - **Mathematics that stands:** T1.14 Theorem A (exact Legendre; transfer conditional on a formal re-proof, T1.15 §E), T1.15 Theorem B′, T1.16 Theorem H. These are valid strengthenings of local inequalities.
 - **Budget:**
   - non-exceptional p: collisions ≤ (2/(log b)²)·loss already;
-  - exceptional p: full marking is strictly optimal, even against the hybrid [S].
+  - exceptional p: full marking is strictly optimal, even against the hybrid [S], **within the
+    pinned charging architecture** (§3, Scope). It is open under actual-colength charging.
   - **No improvement of the pinned Count budget comes from collisions or partial marking.**
 - **Recommendation (as agreed):** close the collision direction and return to joint divisibility of the cross-layer kernels (T1.7–T1.11 line), where the losses are not already absorbed.
 
@@ -86,5 +114,6 @@ Fix an exceptional p < x₁ and a conjugate pair {l, l̄} met by a-places, not m
 |---|---|
 | single budget | **[P]** marking costs and collisions are in the same GaugeLe exponent. *Corrected:* a separate Λ-dependent colength cost of S = Y^mM + p^{j_p}M exists in the index budget; it is ≤ loss(p)·dim for every marked Λ and is charged against a fixed allowance, so Theorem PM is unaffected under the pinned charging |
 | marking structure | **[P]** collision edges join l and l̄; full mark = vertex cover, minimal; **[K]** 40 models |
-| partial marking | **[S]** Theorem PM: marking a missing pair always lowers L_total, even with the hybrid charge |
+| partial marking | **[S]** Theorem PM: marking a missing pair always lowers L_total, even with the hybrid charge, **within the pinned charging architecture and under (S1)/(S1′)/(S2)**; open under actual-colength charging |
+| budget interface (for T3.1) | valuation (GaugeLe exponent) and colength (ColengthDvd/IndexLe) recorded separately; the Λ-dependent colength term is an **upper bound**, not a proved increase of the actual colength; not implemented |
 | Count impact | none from this direction; a different architecture is not excluded **[H]** |

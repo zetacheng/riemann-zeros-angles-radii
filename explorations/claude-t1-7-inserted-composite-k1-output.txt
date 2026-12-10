@@ -1,0 +1,11 @@
+k=1: K_comp elementary divisors sum 0 (rank 30)
+  s=-1 t=-1: actual sum s(K_comp,D) = -211/2; shifted bound sum s(K_comp) + r*m_exact = -135; lossless reference sum s(K_comp) + r*m_lossless = -120; actual - bound = 59/2 (0s)
+  s=-1 t= 0: actual sum s(K_comp,D) = -151/2; shifted bound sum s(K_comp) + r*m_exact = -105; lossless reference sum s(K_comp) + r*m_lossless = -90; actual - bound = 59/2 (0s)
+  s=-1 t= 1: actual sum s(K_comp,D) = -60; shifted bound sum s(K_comp) + r*m_exact = -90; lossless reference sum s(K_comp) + r*m_lossless = -90; actual - bound = 30 (0s)
+  s= 0 t=-1: actual sum s(K_comp,D) = -30; shifted bound sum s(K_comp) + r*m_exact = -45; lossless reference sum s(K_comp) + r*m_lossless = -30; actual - bound = 15 (0s)
+  s= 0 t= 0: actual sum s(K_comp,D) = 0; shifted bound sum s(K_comp) + r*m_exact = 0; lossless reference sum s(K_comp) + r*m_lossless = 0; actual - bound = 0 (0s)
+  s= 0 t= 1: actual sum s(K_comp,D) = 0; shifted bound sum s(K_comp) + r*m_exact = -15; lossless reference sum s(K_comp) + r*m_lossless = 0; actual - bound = 15 (0s)
+  s= 1 t=-1: actual sum s(K_comp,D) = 0; shifted bound sum s(K_comp) + r*m_exact = -30; lossless reference sum s(K_comp) + r*m_lossless = -30; actual - bound = 30 (1s)
+  s= 1 t= 0: actual sum s(K_comp,D) = 29/2; shifted bound sum s(K_comp) + r*m_exact = -15; lossless reference sum s(K_comp) + r*m_lossless = 0; actual - bound = 59/2 (1s)
+  s= 1 t= 1: actual sum s(K_comp,D) = 29/2; shifted bound sum s(K_comp) + r*m_exact = -15; lossless reference sum s(K_comp) + r*m_lossless = 0; actual - bound = 59/2 (0s)
+All checks passed.

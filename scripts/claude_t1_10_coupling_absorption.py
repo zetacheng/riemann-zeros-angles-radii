@@ -10,6 +10,9 @@ from math import factorial
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from claude_t1_composite_inputs import F, sym_schur, elem_divisors, mono_list
+# Partner support (added after T1.14): "forward" (default, the original toy: teeth z_tau^p z_{g tau} only) or "both"
+# (two-place swap: also z_{g tau}^p z_tau). Select with the environment variable T1_PARTNER=both.
+PARTNER = os.environ.get("T1_PARTNER", "forward")
 
 def build(p, k, npr, n, mode):
     nv = npr*n; capT, capG = k*p, k
@@ -25,9 +28,11 @@ def build(p, k, npr, n, mode):
     gam = []
     for t in range(nv):
         m = [0]*(2*nv); m[t] = p; m[nv + t] = 1; gam.append(tuple(m))
+        if PARTNER == "both":                        # reverse partner tooth z_{g tau,t}^p z_{tau,t} (two-place swap)
+            m = [0]*(2*nv); m[nv + t] = p; m[t] = 1; gam.append(tuple(m))
     Xi = {}
     j = 0
-    while p**(j + 1) <= capT and p**j <= capG:
+    while (p**(j + 1) <= capT and p**j <= capG) or (PARTNER == "both" and p**j <= capT and p**(j + 1) <= capG):
         if mode == "full":
             G = {g: F.const(1) for g in gam}; Pw = {tuple([0]*(2*nv)): F.const(1)}
             for _ in range(p**j): Pw = mul(Pw, G)

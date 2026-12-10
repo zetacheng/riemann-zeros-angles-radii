@@ -90,10 +90,12 @@ Restrict the coupling to rank-2 data z = Σ_{i<2} x_i ⊗ u_i at τ and Σ_j y_j
 
 These are the Frobenius pairing matrices of the two-frames.
 - **Positive part.** By Cauchy–Binet, det 𝔊 = Σ_{c<c′} det(u^{(p)})_{cc′}·det(v)_{cc′} exactly, and det(u^{(p)})_S ≡ det(u_S)^p. Hence **det 𝔊 ≡ Σ_{c<c′} Pl(u)_{cc′}^p·Pl(v)_{cc′} (mod p)**, a Frobenius–Plücker coupling Γ^{(2)} on Λ²-coordinates. [K] Checked on 600 random frames.
-- **Obstruction.** The coupling itself is tr(𝔛𝔊ᵀ), not det. The trace is not a function of the Plücker coordinates: an SL₂ change of the u-frame fixes Pl(u) but moves the trace (0 → 1 in the recorded example). So there is **no common scalar invariant in Plücker coordinates** for the full exponential. Only its antisymmetric (Λ²) projection sees det 𝔊, via tr(M)² − tr(M²) = 2·det M, at order c² (one "height-2 tooth" per pair of boxes). The identity also holds only modulo p·(integral) corrections, of the kind handled in #67.
+- **Obstruction.** The coupling itself is tr(𝔛𝔊ᵀ), not det. The trace is not a function of the Plücker coordinates: an SL₂ change of the u-frame fixes Pl(u) but moves the trace (0 → 1 in the recorded example). So the full exponential exp(c·Γ), whose c¹ coefficient is Γ, is **not a function of the Plücker coordinates** [P, by the counterexample].
+- **Proposed, not established.** The scalar identity tr(M)² − tr(M²) = 2·det M (for 2×2 M) suggests that an antisymmetric (Λ²) projection of the exponential might see det 𝔊 at order c² (one "height-2 tooth" per pair of boxes). That identity is a statement about one 2×2 matrix. It does **not** by itself construct or control the actual projection of the height-2 exponential onto a Λ² sector, nor show that such a projection is well defined on the jet pairing. **The projection is open.**
+- **Remainder.** The determinant identity holds only modulo p. Control of the p·(integral) remainder, of the kind handled in #67, is **open**.
 - **Minimal counterexample:** 2-frames in C³, p = 3, u = (e₁, e₂), v = (e₂, e₁), g = [[1,1],[0,1]].
 
-A generalized Schur apolar pairing built on Γ^{(2)} would therefore have to (i) project the exponential onto the Λ² sector, and (ii) carry the p·(integral) remainder. This is not done. [H]
+A generalized Schur apolar pairing built on Γ^{(2)} would therefore need (i) a constructed projection of the exponential onto a Λ² sector and (ii) control of the p·(integral) remainder. Both are **open**; the proved part of B2 is only the mod-p determinant identity and the obstruction. [H]
 
 ### B3. Height-2 composites on the chain 2 → 3 → 4 [K]
 
@@ -112,10 +114,10 @@ Model: (Λ²)^{⊗3} at τ (three height-2 columns, so a variable can reach expo
 
 ## C. Assessment for pinned multi-row weights
 
-- **Higher-order carries.** In the computed range, single-pairing gains equal the number of carries [K]. Logarithmic growth in general depends on Conjecture C, which is unproved. Row and uniform minima pick up only part of that.
+- **Higher-order carries.** In the computed range, single-pairing gains equal the number of carries [K]. These finite observations are consistent with logarithmic growth; growth of any order in general would depend on Conjecture C, which is unproved and paused for the PGA project. Row and uniform minima pick up only part of that.
 - **Height 2:** the cancellation that survives is the counting (carry) type. Antisymmetry contributes only exact zeros away from the minima. Tropical and uniform gains were 0 in both computed models.
-- **No common scalar invariant exists for the full coupling.** Only a Λ²-projected Frobenius–Plücker invariant does, modulo p.
-- **Pinned budget [H].** Nothing here gives a uniform per-stage gain that scales with boxes at pinned multi-row weights. The observed uniform gains are 0 (height 2) or O(log) (Sym), against per-stage budget items of order γ_p·boxes and fN³·log B. No GaugeLe or Count change is indicated.
+- **The full coupling is not a function of the Plücker coordinates** [P]. The mod-p identity det 𝔊 ≡ Σ Pl(u)^p Pl(v) is proved; whether an antisymmetric projection of the exponential realizes it, and with what remainder, is open.
+- **Pinned budget [H].** Nothing here gives a uniform per-stage gain that scales with boxes at pinned multi-row weights. The observed uniform gains are 0 (height 2) and between 1/2 and 5/2 for k ≤ 12 (Sym, finite range, consistent with logarithmic growth; no asymptotic order is claimed), against per-stage budget items of order γ_p·boxes and fN³·log B. No GaugeLe or Count change is indicated.
 
 | item | status |
 |---|---|
@@ -123,7 +125,7 @@ Model: (Λ²)^{⊗3} at τ (three height-2 columns, so a variable can reach expo
 | 2. family m = p^L − 1 | **[K]** gain = L for L ≤ 5 (p = 3), L ≤ 3 (p = 5, 7); unboundedness not proved (needs Conjecture C) |
 | 3. formula / bounds / counterexamples | **[Conj]** g = v_p(C(m+N−1, N−1)), no exception found; general pairings gain more (up to 6), kept; single ≠ row ≠ uniform |
 | 4. control of Wilson errors | exact w_j used; no inference from binomial valuations |
-| 5–7. multi-row pairing | **[P]** composite identity; mod-p Frobenius–Plücker invariant det 𝔊; antisymmetry gives no row-minimum gain in the height-2 models |
+| 5–7. multi-row pairing | **[P]** composite identity; mod-p Frobenius–Plücker identity for det 𝔊; antisymmetric projection of the exponential and remainder control **open**; antisymmetry gives no row-minimum gain in the height-2 models |
 | 8. obstruction | **[P]** trace coupling is not a Plücker function; minimal SL₂ counterexample |
 | pinned assessment | no scalable uniform gain found **[H]** |
 

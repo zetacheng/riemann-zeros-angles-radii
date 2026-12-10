@@ -1,0 +1,61 @@
+generating function H_p = prod over digits, and v_p(d_n) = n - s_p(n)/(p-1): checked for p = 3, 5, 7, n < p^4
+p=3 k=1 2x1: K 8x9, rank 8; v(d) over the columns: {Fraction(0, 1): 1, Fraction(2, 1): 4, Fraction(3, 1): 4}
+   S_1: actual 0 | B1 -5/2 | B2 -5/2 | B3 -5/2 | B4 -1/2
+   S_2: actual 1/2 | B1 -5 | B2 -3 | B3 -3 | B4 -1
+   S_4: actual 3/2 | B1 -10 | B2 -4 | B3 -4 | B4 -2
+   S_6: actual 5/2 | B1 -13 | B2 -2 | B3 -2 | B4 -3/2
+   S_8: actual 7/2 | B1 -16 | B2 1 | B3 1 | B4 -1/2
+   exact identity S_k(K) = k v(pref) + min_J [S_k(CB_J) + sum_J v(d)] verified for all k = 1..8
+   (0s)
+p=3 k=2 2x1: K 21x30, rank 21; v(d) over the columns: {Fraction(0, 1): 1, Fraction(2, 1): 4, Fraction(3, 1): 4, Fraction(5, 1): 12, Fraction(6, 1): 9}
+   S_1: actual 0 | B1 -5 | B2 -5 | B3 -5 | B4 -2
+   S_5: actual 2 | B1 -25 | B2 -17 | B3 -17 | B4 -19/2
+   S_10: actual 11/2 | B1 -49 | B2 -24 | B3 -22 | B4 -14
+   S_15: actual 21/2 | B1 -69 | B2 -19 | B3 -17 | B4 -14
+   S_21: actual 33/2 | B1 -93 | B2 -13 | B3 -6 | B4 -9
+   (0s)
+p=3 k=1 3x2: K 30x338, rank 30; v(d) over the columns: {Fraction(0, 1): 2, Fraction(2, 1): 300, Fraction(3, 1): 36}
+   S_1: actual -1/2 | B1 -5/2 | B2 -5/2 | B3 -5/2 | B4 -1/2
+   S_7: actual -7/2 | B1 -35/2 | B2 -15/2 | B3 -11/2 | B4 -7/2
+   S_15: actual -15/2 | B1 -75/2 | B2 -23/2 | B3 -19/2 | B4 -15/2
+   S_22: actual -11 | B1 -55 | B2 -15 | B3 -13 | B4 -11
+   S_30: actual -15 | B1 -75 | B2 -19 | B3 -17 | B4 -15
+   (1s)
+p=3 k=3 2x1: K 40x70, rank 40; v(d) over the columns: {Fraction(0, 1): 1, Fraction(2, 1): 4, Fraction(3, 1): 4, Fraction(5, 1): 12, Fraction(6, 1): 9, Fraction(8, 1): 12, Fraction(9, 1): 16, Fraction(10, 1): 8, Fraction(11, 1): 4}
+   S_1: actual 1 | B1 -15/2 | B2 -15/2 | B3 -15/2 | B4 -2
+   S_10: actual 49/2 | B1 -69 | B2 -44 | B3 -44 | B4 -20
+   S_20: actual 109/2 | B1 -126 | B2 -51 | B3 -48 | B4 -36
+   S_30: actual 89 | B1 -179 | B2 -45 | B3 -22 | B4 -32
+   S_40: actual 124 | B1 -224 | B2 -10 | B3 29 | B4 -11
+   (0s)
+p=3 k=4 2x1: K 65x135, rank 65; v(d) over the columns: {Fraction(0, 1): 1, Fraction(2, 1): 4, Fraction(3, 1): 4, Fraction(5, 1): 12, Fraction(6, 1): 9, Fraction(8, 1): 12, Fraction(9, 1): 16, Fraction(10, 1): 8, Fraction(11, 1): 8, Fraction(12, 1): 21, Fraction(13, 1): 24, Fraction(14, 1): 16}
+   S_1: actual 1 | B1 -10 | B2 -10 | B3 -10 | B4 -3
+   S_16: actual 71/2 | B1 -160 | B2 -105 | B3 -105 | B4 -41
+   S_32: actual 89 | B1 -304 | B2 -154 | B3 -150 | B4 -70
+   S_48: actual 149 | B1 -440 | B2 -156 | B3 -116 | B4 -60
+   S_65: actual 217 | B1 -572 | B2 -128 | B3 -28 | B4 -10
+   (1s)
+p=5 k=1 2x1: K 12x13, rank 12; v(d) over the columns: {Fraction(0, 1): 1, Fraction(9, 2): 8, Fraction(11, 2): 4}
+   S_1: actual 0 | B1 -19/4 | B2 -19/4 | B3 -19/4 | B4 -1/4
+   S_3: actual 3/2 | B1 -57/4 | B2 -21/4 | B3 -21/4 | B4 -3/4
+   S_6: actual 15/4 | B1 -53/2 | B2 -4 | B3 -4 | B4 -3/2
+   S_9: actual 6 | B1 -151/4 | B2 -7/4 | B3 -7/4 | B4 -2
+   S_12: actual 33/4 | B1 -49 | B2 7/2 | B3 7/2 | B4 1/4
+   (0s)
+   toy weight p=3 k=1 3x2: pinned predictedDivisibility (in units of v(pi_p)) = 0; v_min(K) = -1/2
+   toy weight p=3 k=2 2x1: pinned predictedDivisibility (in units of v(pi_p)) = 0; v_min(K) = 0
+   toy weight p=3 k=3 2x1: pinned predictedDivisibility (in units of v(pi_p)) = 0; v_min(K) = 1
+Gap decomposition of B3 at an optimal column set J*:
+   p=3 k=1 2x1 S_4: gap(B3) 11/2 = diagonal 1 + alignment 9/2 [cancellation 0 + filtered alignment 9/2]; cost at J_CB 2 vs actual 3/2
+   p=3 k=1 2x1 S_8: gap(B3) 5/2 = diagonal 0 + alignment 5/2 [cancellation 0 + filtered alignment 5/2]; cost at J_CB 4 vs actual 7/2
+   p=3 k=2 2x1 S_10: gap(B3) 55/2 = diagonal 1 + alignment 53/2 [cancellation 0 + filtered alignment 53/2]; cost at J_CB 10 vs actual 11/2
+   p=3 k=2 2x1 S_21: gap(B3) 45/2 = diagonal 0 + alignment 45/2 [cancellation 0 + filtered alignment 45/2]; cost at J_CB 21 vs actual 33/2
+   p=3 k=1 3x2 S_15: gap(B3) 2 = diagonal 2 + alignment 0 [cancellation 0 + filtered alignment 0]; cost at J_CB -3/2 vs actual -15/2
+   p=3 k=1 3x2 S_30: gap(B3) 2 = diagonal 2 + alignment 0 [cancellation 0 + filtered alignment 0]; cost at J_CB -6 vs actual -15
+   p=3 k=3 2x1 S_20: gap(B3) 205/2 = diagonal 3 + alignment 199/2 [cancellation 0 + filtered alignment 199/2]; cost at J_CB 70 vs actual 109/2
+   p=3 k=3 2x1 S_40: gap(B3) 95 = diagonal 11 + alignment 84 [cancellation 0 + filtered alignment 84]; cost at J_CB 140 vs actual 124
+   p=3 k=4 2x1 S_32: gap(B3) 239 = diagonal 33 + alignment 206 [cancellation 0 + filtered alignment 206]; cost at J_CB 128 vs actual 89
+   p=3 k=4 2x1 S_65: gap(B3) 245 = diagonal 46 + alignment 199 [cancellation 0 + filtered alignment 199]; cost at J_CB 260 vs actual 217
+   p=5 k=1 2x1 S_6: gap(B3) 31/4 = diagonal 1 + alignment 27/4 [cancellation 0 + filtered alignment 27/4]; cost at J_CB 9/2 vs actual 15/4
+   p=5 k=1 2x1 S_12: gap(B3) 19/4 = diagonal 0 + alignment 19/4 [cancellation 0 + filtered alignment 19/4]; cost at J_CB 9 vs actual 33/4
+All checks passed.

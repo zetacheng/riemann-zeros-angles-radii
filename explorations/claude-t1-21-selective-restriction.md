@@ -8,7 +8,7 @@ Units: v(p) = 1. Thresholds a_h with v(a_h) = h, h ∈ (1/(p²−1))ℤ. Colengt
 
 No Count, M3 or RH conclusion is drawn. Count, v50 and the Lean results are unchanged.
 
-**Decision: C.** Selective and joint restriction save a great deal in the finite models. The general statements are elementary (§2), and in the height-2 models the joint saving is exactly the transport through the composite (§3). No transfer to the pinned budget is established (§5).
+**Decision: C.** Selective and joint restriction save a great deal in the finite models. The general statements are elementary (§2), and in the height-2 models the joint cost equals the transport bound at every threshold of the computed grid (§3; not claimed for all thresholds). No transfer to the pinned budget is established (§5).
 
 ## 0. Discipline items from the brief
 
@@ -49,11 +49,11 @@ Raise each stage minimum by t (h_j = s_min(K_j) + t):
 
 | model | \|S\| | rank | stage 1 min (mult.) | stage 2 min (mult.) | t | uniform t·\|S\| | C₁ + C₂ | joint | transport bound |
 |---|---|---|---|---|---|---|---|---|---|
-| Sym p=3 k=1 | 9 | 8 | 0 (1) | 0 (5) | 1/2 | 9/2 | 3 | 5/2 | 5/2 |
+| Sym p=3 k=1 | 9 | 8 | 0 (1) | 0 (5) | 1/2 | 9/2 | 3 | 5/2 | 9/2 |
 | | | | | | 1 | 9 | 19/2 | 13/2 | 17/2 |
-| Sym p=3 k=2 | 30 | 21 | 0 (1) | 1/2 (8) | 1/2 | 15 | 9/2 | **9/2 (saving 0)** | — |
+| Sym p=3 k=2 | 30 | 21 | 0 (1) | 1/2 (8) | 1/2 | 15 | 9/2 | **9/2 (saving 0)** | 15 |
 | | | | | | 1 | 30 | 17 | 13 | 51/2 |
-| | | | | | 3 | 90 | 99 | 55 | — |
+| | | | | | 3 | 90 | 99 | 55 | 135/2 |
 | Sym p=5 k=1 | 13 | 12 | 0 (1) | 0 (1) | 1 | 13 | 35/4 | 23/4 | 27/4 |
 | height-2 a | 342 | 30 | −7/8 (21) | −7/4 (21) | 1/2 | 171 | 21 | 21/2 | 21/2 |
 | | | | | | 1 | 342 | 42 | 21 | 21 |
@@ -61,7 +61,9 @@ Raise each stage minimum by t (h_j = s_min(K_j) + t):
 | height-2 b | 367 | 30 | −1 (21) | −2 (21) | 1/2 | 367/2 | 21 | 21/2 | 21/2 |
 | | | | | | 3 | 1101 | 162 | 81 | 81 |
 
-(The full t-grid is in the output.)
+(The full t-grid, t ∈ {1/2, 1, 3/2, 2, 3}, is in the output.)
+
+*Correction (consolidation review).* The transport-bound column previously showed 5/2 for Sym (3,1) at t = 1/2 and "—" for Sym (3,2) at t = 1/2 and t = 3. The recorded output gives 9/2, 15 and 135/2. The table now matches the output. The script and the recorded output file are unchanged; no computation was changed. Separately, an independent verification rerun of the unchanged script during the consolidation review (2026-12-09) reproduced the recorded output identically; that rerun only verified the output and changed nothing.
 
 **Item 1: obstructing directions.**
 - Low rows are not independent directions. In height-2 a/b, 72 of the 81 stage-1 rows attain the minimum, but there are only **21 independent minimal directions** (the multiplicity of the smallest elementary divisor), inside rank 30.
@@ -71,8 +73,8 @@ Raise each stage minimum by t (h_j = s_min(K_j) + t):
 **Selective vs uniform.** The large ratios against uniform scaling (171 vs 21/2 in case a) come mostly from the free directions. A fairer comparison scales only the rank-30 part, costing t·30: 15 vs 21/2 at t = 1/2, and 30 vs 21 at t = 1. Selective is still cheaper, because only 21 of the 30 directions sit at the minimum.
 
 **Joint vs individual.**
-- **Height-2 a/b: the joint cost equals C₁ at every t, and equals the transport bound.** Stage 2 is implied by stage 1, because the second lift acts on the image like a uniform shift by λ. So "reusing resources" across the two layers is **exactly the factorization K₂ = Λ∘K₁**, with no extra arithmetic.
-- **Sym models: the joint cost is below the transport bound** (13/2 < 17/2; 13 < 51/2; 23/4 < 27/4). Here the shared bad directions give a genuine saving beyond factorization.
+- **Height-2 a/b: on the computed grid t ∈ {1/2, 1, 3/2, 2, 3}, the joint cost equals C₁ and equals the transport bound** [K]. Equality for all thresholds is **not** claimed (no proof). Equality on the grid also does **not** establish that the second operator acts on the whole image as a uniform scalar valuation shift by λ; it says only that, at these thresholds, the stage-2 restriction is implied by the stage-1 restriction. In that finite sense the reuse across the two layers is accounted for by the factorization K₂ = Λ∘K₁.
+- **Sym models: the joint cost is below the transport bound** at every grid point (e.g. 5/2 < 9/2 and 13/2 < 17/2 at (3,1); 13 < 51/2 at (3,2); 23/4 < 27/4 at (5,1)). This shows that the transport bound is **not sharp** there. It does **not**, by itself, prove an additional arithmetic interference mechanism; the exact saving is ℓ(M/(M¹+M²)) of §2.3, and no structural explanation of it is given.
 - **Counterexample kept:** Sym (3,2) at t = 1/2 has **saving 0**. The bad directions of the two stages are complementary (M¹ + M² = M), and nothing can be reused.
 
 ## 4. Cost–gain frontier (item 4)
@@ -87,19 +89,24 @@ A structural (dimension-free) estimate would need the multiplicities of the low 
 ## 5. Transfer to the pinned proof (item 6)
 
 What the pin does (LocalDivisibility.lean, `exists_colengthDvd_gaugeLe_compositeLift`; ShortAndEnough.lean, `indexLe_of_mem_image_normalizedPoincare`; TwistedLattice.lean, `indexLe_of_colengthDvd`):
-- For each prime p there is a submodule S_p of source forms with ColengthDvd exponent j_p ≤ allowedLoss(p)·dim, on which the composite lift has valuation ≥ gain(p) − allowedLoss(p), for **all** twists ϑ and chain data Ψ.
-- **Non-exceptional p:** S_p = all integral source forms, so j_p = 0; the shortfall of up to allowedLoss is taken in valuation.
-- **Exceptional p:** S_p = Y^m·M + p^{j_p}·M, a lattice restriction through the marked Hecke power, with colength ≤ loss·dim. **The pinned proof already uses a selective lattice restriction at exceptional primes.**
-- In the index budget, the per-prime exponent e(l) = dim·allowedLoss(l) bounds the colength j, and δ = Σ_l e(l)·log l.
+*Notation.* w_p denotes the **ColengthDvd witness exponent** (the `l` of the pinned lemma: ColengthDvd(integral forms, S_p, p^{w_p})). j_p denotes the **collision exponent** `collisionExponent p` = ⌈2mfa/p⌉ that appears in the exceptional-prime module. They are different quantities.
+- For each prime p there is a submodule S_p of source forms with witness exponent w_p ≤ allowedLoss(p)·dim, on which the composite lift has valuation ≥ gain(p) − allowedLoss(p), for **all** twists ϑ and chain data Ψ.
+- **p ≠ N and p not exceptional** (split primes, primes ≥ x₁, and non-exceptional small non-split primes): S_p = all integral source forms, so w_p = 0; the shortfall of up to allowedLoss is taken in valuation.
+- **Exceptional p:** S_p = Y^m·M + p^{j_p}·M, with j_p the collision exponent, a lattice restriction through the marked Hecke power. The proved bound on the witness exponent is w_p ≤ loss(p)·dim (through `isOntoUpToColength_prod_scaledHeckeOperator_pow`; the bound depends on the mark Λ, see the corrected T1.17, #74). The lemma then weakens it to 2·loss(p)·dim = allowedLoss(p)·dim, and the index budget charges that weakened value.
+- **p = N:** S_p = the source forms in `upIntegralForms`, a second lattice restriction, with witness exponent w_N ≤ m·f·b·dim, weakened in the same way to 2mfb·dim = allowedLoss(N)·dim. Here the gain is 0.
+- **So the pinned proof already uses selective lattice restrictions, at exceptional primes and at p = N.**
+
+*Correction (consolidation review).* An earlier version listed only two cases (non-exceptional and exceptional). It omitted the p = N case, and it did not mention that the exceptional-prime and p = N colength bounds are doubled before they reach the index budget. That factor-2 bookkeeping slack is the one recorded in T1.22 §5.3 as an **unverified** candidate for T3.1. Nothing here claims that it can be removed or that it improves Count.
+- In the index budget, the per-prime exponent e(l) = dim·allowedLoss(l) bounds the witness exponent (w_l here; the `j` of `indexLe_of_colengthDvd`), and δ = Σ_l e(l)·log l.
 
 Answers to the five warnings:
 1. **Local vs global colength.** The source M here is the toy's (in, ν_p) coordinates, not the space of integral source forms. Nothing above is a colength of the pinned source lattice.
-2. **Gain vs colength.** In the pin, allowedLoss enters twice: as the valuation slack (through the twisted target lattice) and as the colength cap. A selective restriction trades slack for colength at its own rate. A strict improvement would need some λ_p < allowedLoss(p) with valuation ≥ gain − λ_p on a submodule of colength ≤ λ_p·dim, uniformly in ϑ and Ψ. Then δ could use λ_p. **Not shown.** The rate depends on the elementary-divisor distribution of the actual composite lift on source forms, which is unknown.
+2. **Gain vs colength.** In the pin, allowedLoss enters twice: as the valuation slack (through the twisted target lattice) and as the colength cap. A selective restriction trades slack for colength at its own rate. A **sufficient** condition for improving the existing common-budget architecture is some λ_p < allowedLoss(p) with valuation ≥ gain − λ_p on a submodule of witness exponent ≤ λ_p·dim, uniformly in ϑ and Ψ; then δ could use λ_p. This condition is **not necessary** for every possible budget improvement. In particular, the colength (index) budget could in principle be improved **independently** of the valuation budget, by charging a smaller witness exponent while keeping the valuation slack, as in the factor-2 slack of T1.22 §5.3 (an **unverified** T3.1 candidate). Neither route is shown here. The rate depends on the elementary-divisor distribution of the actual composite lift on source forms, which is unknown.
 3. **Double counting.** The exceptional-prime restriction is already in the budget, so it cannot be counted again.
 4. **Quantifiers.** The pinned S_p is independent of ϑ and Ψ. The toy restrictions depend on the operator. A joint restriction valid for the whole infinite family needs a separate argument [H].
 5. **Infinite families.** The finite-matrix results do not transfer without such an argument.
 
-**Final answer to the brief.** Selective restriction has **not** been shown to produce a strict improvement of the pinned Count budget. The pin already restricts selectively where collisions force it (exceptional primes). Elsewhere a strict gain would require knowing the low elementary-divisor structure of the actual composite lift on source forms, uniformly in ϑ and Ψ, which is not available.
+**Final answer to the brief.** Selective restriction has **not** been shown to produce a strict improvement of the pinned Count budget. The pin already restricts selectively where collisions force it (exceptional primes), and at p = N. Elsewhere a strict gain would require knowing the low elementary-divisor structure of the actual composite lift on source forms, uniformly in ϑ and Ψ, which is not available.
 
 ## 6. Status
 
@@ -107,8 +114,8 @@ Answers to the five warnings:
 |---|---|
 | 1. obstructing directions | **[K]** 21 independent minimal directions (vs 72 low rows) in height-2; 312/342 free directions |
 | 2. selective restriction | **[P]** threshold cost, full rank, selective ≤ uniform; **[K]** tables |
-| 3. joint restriction | **[P]** C_joint = C₁ + C₂ − ℓ(M/(M¹+M²)); **[K]** height-2: saving = transport exactly; Sym: saving beyond transport; counterexample with saving 0 |
+| 3. joint restriction | **[P]** C_joint = C₁ + C₂ − ℓ(M/(M¹+M²)); **[K]** height-2: joint = transport bound on the computed grid only; Sym: transport bound not sharp (no interference mechanism claimed); table corrected to the recorded output; counterexample with saving 0 |
 | 4. frontier | piecewise linear; no structural formula at pinned weights **[H]** |
 | 5. exact verification | Sym (3,1), (3,2), (5,1) and height-2 a, b, all completed |
-| 6. pinned transfer | not established; the pin already uses selective restriction at exceptional primes |
+| 6. pinned transfer | not established; the pin already uses selective restriction at exceptional primes and at p = N (§5, corrected) |
 | decision | **C** |

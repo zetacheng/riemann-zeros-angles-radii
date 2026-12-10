@@ -85,7 +85,7 @@ Here the kernelProduct-map is J_{m−1} ⋯ J_0 with J_j = jetMap(ω(q_j, q_{j+1
 **Per-step version.** The step matrix is Ĵ_j := N(h_{j+1}) J_j N(h_j)⁻¹ = W(k̃_{j+1}) N(d_{j+1}) J′_j N(d_j)⁻¹ W(k̃_j)⁻¹. Its operator norm is what `raises (d_j) (d_{j+1})` bounds. In the product Ĵ_{j+1}Ĵ_j, the junction factor N(d_{j+1})⁻¹W(k̃_{j+1})⁻¹·W(k̃_{j+1})N(d_{j+1}) equals I **exactly**.
 
 **Remarks.**
-- The source's own proof of each step bound chooses γ separately for each lift (T1.4, [`ThetaLiftGauge.lean` L229–L231](src/New/UpperBound/Kernels/ThetaLiftGauge.lean#L220-L221)). The composite object kernelProduct does not depend on those choices, so the analysis may choose once per stage.
+- The source's own proof of each step bound chooses γ separately for each lift (T1.4, [`ThetaLiftGauge.lean` L220–L221](src/New/UpperBound/Kernels/ThetaLiftGauge.lean#L220-L221)). The composite object kernelProduct does not depend on those choices, so the analysis may choose once per stage.
 - **The intermediate base points d₁, …, d_{m−1} do not occur in the composite.** They occur only in the per-step bounds. So the pinned bound p^{Σ r_j} is a sum of step bounds, each depending on the d_j, while the composite does not depend on them. This is the situation that #62 modelled, and that model is now justified.
 
 ## 3. Audit table

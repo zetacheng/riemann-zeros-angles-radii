@@ -31,8 +31,11 @@ By the non-Archimedean inequality, every entry of row r of the composite has v �
 - **plain_r** := min_α L_r + min_α R. This is the **plain-chain mechanism**: per-layer bounds that are uniform over rows, composed additively. Even with the best possible per-layer bounds (the actual minima), a plain-chain proof gets no more than this.
 - **torus_r** := max over weight-linear gauges γ(α) = s·α_{τ,0} + t·α_{gτ,0} of min_α(L_r − γ) + min_α(R + γ). These are the junction gauges available through torus characters.
 
-**Identity (diagonal gauges = tropical).** max over **all** diagonal scalings γ of the intermediate basis of [min_α(L_r − γ_α) + min_α(R + γ_α)] = trop_r.
-*Proof.* "≤": evaluate both minima at a minimizer α₀ of L_r + R. "≥": take γ_α = L_r(α) − c. ∎
+**Identity (diagonal gauges = tropical).** Let γ range over real-valued diagonal scalings of the intermediate basis, and put F_r(γ) := min_α(L_r(α) − γ_α) + min_α(R(α) + γ_α). Block or row valuations may be +∞ (a zero block or row), with the conventions ∞ ± γ = ∞ and min ∅ = ∞. Let A_r := {α : L_r(α) < ∞ and R(α) < ∞}.
+- If A_r ≠ ∅, then sup_γ F_r(γ) = trop_r, and the supremum is **attained** (a maximum).
+- If A_r = ∅, then trop_r = +∞ and the composite row vanishes identically. Here sup_γ F_r(γ) = +∞. It is attained only when L_r ≡ ∞ or R ≡ ∞. If both have finite entries (on disjoint sets of α), each F_r(γ) is finite and the supremum is **not** attained.
+
+*Proof.* "≤" (A_r ≠ ∅): evaluate both minima at a minimizer α₀ ∈ A_r of L_r + R. "≥": fix c ∈ ℝ. Take γ_α = L_r(α) − c when L_r(α) < ∞, and γ_α = trop_r − c − R(α) when L_r(α) = ∞ > R(α); γ_α is arbitrary when both are infinite. Then min_α(L_r − γ) ≥ c and min_α(R + γ) ≥ trop_r − c, with equality at α₀. When A_r = ∅, the same choice with any target T in place of trop_r gives F_r(γ) ≥ T, for every real T. ∎
 
 So plain_r ≤ torus_r ≤ trop_r ≤ (actual row minimum). The step from trop to the actual value can only come from **cancellation across the intermediate index**. This is the (C3)/lattice effect of #62, which no diagonal gauge sees.
 
@@ -79,7 +82,7 @@ Per coordinate, v(a!) + v(b!) − h(a,b) ≥ 0, where h = max(q_f + q_r) is the 
 (Negative values only mean that the weakened tropical bound is not informative there.)
 
 - **Regime N(p−1) ≥ A:** G′ = D_pga = v(d_B), which is **Θ(B)**, as proved in §2.
-- **Fixed N, growing B:** G′ stays bounded (0–4 here). The incompatibility is then limited by how many coordinates the carries and the teeth can be spread over.
+- **Fixed N, growing B (finite-range observation only):** for N = 2, 4, 8 and B ≤ 16 the computed G′ stays between −1 and 4. **Asymptotic boundedness at fixed N is not established.** A plausible reading [H] is that the incompatibility is limited by how many coordinates the carries and the teeth can be spread over; this is not proved.
 
 ## 4. Comparison with the pinned chain (items 5, 6)
 
@@ -87,7 +90,7 @@ Per coordinate, v(a!) + v(b!) − h(a,b) ≥ 0, where h = max(q_f + q_r) is the 
 - **Level gauges.** The junction gauges available through torus characters (diagonalWeight) gave **zero** improvement in all three toys. The gain needs a non-torus diagonal scaling, and the optimal one is row-dependent in general. The structural profile here does not depend on r, so one common gauge would do. That matches #62's finding that the hull scaling is not a torus character.
 - **Hecke junctions.** Not modelled here. The exceptional-prime Hecke transfer (T1.17) acts per stage and does not interact with the intermediate Weyl basis in this toy. **[H]**
 - **Transfer [C].** Using the gain would need (i) row-dependent per-lift bounds, which PGA supplies (Theorem A/B′ per row), and (ii) either a non-torus junction gauge or a two-stage composite `raises` lemma whose bound is trop. Neither exists at the pin. If such a lemma were proved, Σ_j liftLoss would drop by Σ (trop − plain).
-- **Absorbed or not [H].** At pinned weights the intermediate rank n_{j+1} ≈ 5r(j+1) is tiny compared with the per-place degrees (column multiplicities of order r⁸, with r ≈ x⁵). In the Sym analogy that is the **fixed-N regime**, where the structural gain stayed bounded. So no Θ(boxes) cross-layer gain is expected from this mechanism at pinned weights. The analogy to multi-row Schur shapes is unproved.
+- **Absorbed or not [H].** At pinned weights the intermediate rank n_{j+1} ≈ 5r(j+1) is tiny compared with the per-place degrees (column multiplicities of order r⁸, with r ≈ x⁵). In the Sym analogy that is the **fixed-N regime**, where the computed structural gain stayed small in the finite range of §3 (boundedness not established). So no Θ(boxes) cross-layer gain is expected from this mechanism at pinned weights; this expectation rests on a finite-range observation and an unproved analogy. The analogy to multi-row Schur shapes is unproved.
 
 ## 5. Unified "superposition" reading [H]
 
@@ -102,9 +105,9 @@ This is a common shape, not a theorem: the two settings have different feasibili
 | item | status |
 |---|---|
 | 1. reorganization | §0 |
-| 2. incompatibility | **[P]** carries vs teeth on the intermediate index; diagonal gauges = tropical identity |
-| 3. dimension-free two-layer bound | **[P]** structural tropical bound; gain = D_pga when N(p−1) ≥ max(A,B); **[K]** bounded for fixed N; multi-layer **not done** |
+| 2. incompatibility | **[P]** carries vs teeth on the intermediate index; diagonal gauges = tropical identity (supremum, attained when A_r ≠ ∅; infinite valuations handled in §1) |
+| 3. dimension-free two-layer bound | **[P]** structural tropical bound; gain = D_pga when N(p−1) ≥ max(A,B); **[K]** small (−1 to 4) for fixed N ≤ 8, B ≤ 16 only; asymptotic boundedness at fixed N **not established**; multi-layer **not done** |
 | 4. unified law | common min-of-sums shape **[H]**; no theorem |
 | 5. against the pinned chain | gains are over the plain-chain mechanism; torus gauges give 0; the non-torus part is not available at the pin |
-| 6. transfer | **[C]** needs a composite raises lemma; likely the bounded regime at pinned weights **[H]** |
+| 6. transfer | **[C]** needs a composite raises lemma; pinned weights resemble the fixed-N regime, where only a finite-range observation is available **[H]** |
 | 7. spectrum vs v_min | only v_min here; nothing inferred about spectra |

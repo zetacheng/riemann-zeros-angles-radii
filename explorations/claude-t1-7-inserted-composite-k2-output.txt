@@ -1,0 +1,11 @@
+k=2: K_comp elementary divisors sum 84 (rank 168)
+  s=-1 t=-1: actual sum s(K_comp,D) = -2383/2; shifted bound sum s(K_comp) + r*m_exact = -1428; lossless reference sum s(K_comp) + r*m_lossless = -1260; actual - bound = 473/2 (440s)
+  s=-1 t= 0: actual sum s(K_comp,D) = -1711/2; shifted bound sum s(K_comp) + r*m_exact = -1092; lossless reference sum s(K_comp) + r*m_lossless = -924; actual - bound = 473/2 (460s)
+  s=-1 t= 1: actual sum s(K_comp,D) = -672; shifted bound sum s(K_comp) + r*m_exact = -924; lossless reference sum s(K_comp) + r*m_lossless = -924; actual - bound = 252 (460s)
+  s= 0 t=-1: actual sum s(K_comp,D) = -267; shifted bound sum s(K_comp) + r*m_exact = -420; lossless reference sum s(K_comp) + r*m_lossless = -252; actual - bound = 153 (462s)
+  s= 0 t= 0: actual sum s(K_comp,D) = 84; shifted bound sum s(K_comp) + r*m_exact = 84; lossless reference sum s(K_comp) + r*m_lossless = 84; actual - bound = 0 (447s)
+  s= 0 t= 1: actual sum s(K_comp,D) = 69; shifted bound sum s(K_comp) + r*m_exact = -84; lossless reference sum s(K_comp) + r*m_lossless = 84; actual - bound = 153 (467s)
+  s= 1 t=-1: actual sum s(K_comp,D) = 0; shifted bound sum s(K_comp) + r*m_exact = -252; lossless reference sum s(K_comp) + r*m_lossless = -252; actual - bound = 252 (462s)
+  s= 1 t= 0: actual sum s(K_comp,D) = 305/2; shifted bound sum s(K_comp) + r*m_exact = -84; lossless reference sum s(K_comp) + r*m_lossless = 84; actual - bound = 473/2 (484s)
+  s= 1 t= 1: actual sum s(K_comp,D) = 305/2; shifted bound sum s(K_comp) + r*m_exact = -84; lossless reference sum s(K_comp) + r*m_lossless = 84; actual - bound = 473/2 (460s)
+All checks passed.

@@ -1,0 +1,103 @@
+   column content of K by band q = |nu_G|: {0: [Fraction(0, 1)], 1: [Fraction(1, 2)]}
+p=3 k=1 2x1: K' 8x9, rank 8; C(h) column-restriction identity checked at 3 thresholds; Legendre exact for all k; groups: level 3, digits 3, single 9, band 2
+   S_1: actual 0 | cost-by-level 0 | cost-by-digit-type 0 | single-column 0 | band (mixed levels) 0
+   S_2: actual 1/2 | cost-by-level 1/2 | cost-by-digit-type 1/2 | single-column 1/2 | band (mixed levels) 1/2
+   S_4: actual 3/2 | cost-by-level 3/2 | cost-by-digit-type 3/2 | single-column 3/2 | band (mixed levels) 3/2
+   S_6: actual 5/2 | cost-by-level 5/2 | cost-by-digit-type 5/2 | single-column 5/2 | band (mixed levels) 5/2
+   S_8: actual 7/2 | cost-by-level 7/2 | cost-by-digit-type 7/2 | single-column 7/2 | band (mixed levels) 7/2
+   h = 5/2: C(h) = 0; level-additive 0; max over level groups 0
+   h = 3: C(h) = 1/2; level-additive 1/2; max over level groups 1/2
+   (0s)
+   column content of K by band q = |nu_G|: {0: [Fraction(0, 1)], 1: [Fraction(1, 2)], 2: [Fraction(1, 1)]}
+p=3 k=2 2x1: K' 21x30, rank 21; C(h) column-restriction identity checked at 4 thresholds; Legendre exact for all k; groups: level 5, digits 10, single 30, band 3
+   S_1: actual 0 | cost-by-level 0 | cost-by-digit-type 0 | single-column 0 | band (mixed levels) 0
+   S_5: actual 2 | cost-by-level 2 | cost-by-digit-type 2 | single-column 2 | band (mixed levels) 2
+   S_10: actual 11/2 | cost-by-level 5 | cost-by-digit-type 5 | single-column 5 | band (mixed levels) 5
+   S_15: actual 21/2 | cost-by-level 10 | cost-by-digit-type 10 | single-column 10 | band (mixed levels) 10
+   S_21: actual 33/2 | cost-by-level 16 | cost-by-digit-type 16 | single-column 16 | band (mixed levels) 16
+   h = 5: C(h) = 0; level-additive 0; max over level groups 0
+   h = 11/2: C(h) = 1/2; level-additive 1/2; max over level groups 1/2
+   h = 6: C(h) = 9/2; level-additive 5; max over level groups 2
+   (0s)
+   column content of K by band q = |nu_G|: {0: [Fraction(0, 1)], 1: [Fraction(-1, 2), Fraction(1, 2)]}
+p=3 k=1 3x2: K' 30x338, rank 30; C(h) column-restriction identity checked at 2 thresholds; Legendre exact for all k; groups: level 3, digits 4, single 338, band 2
+   S_1: actual -1/2 | cost-by-level -1/2 | cost-by-digit-type -1/2 | single-column -1/2 | band (mixed levels) -1/2
+   S_7: actual -7/2 | cost-by-level -7/2 | cost-by-digit-type -7/2 | single-column -7/2 | band (mixed levels) -7/2
+   S_15: actual -15/2 | cost-by-level -15/2 | cost-by-digit-type -15/2 | single-column -15/2 | band (mixed levels) -15/2
+   S_22: actual -11 | cost-by-level -11 | cost-by-digit-type -11 | single-column -11 | band (mixed levels) -11
+   S_30: actual -15 | cost-by-level -15 | cost-by-digit-type -15 | single-column -15 | band (mixed levels) -15
+   h = 2: C(h) = 0; level-additive 0; max over level groups 0
+   (2s)
+   column content of K by band q = |nu_G|: {0: [Fraction(1, 1), Fraction(3, 1)], 1: [Fraction(5, 2)], 2: [Fraction(3, 1)], 3: [Fraction(7, 2)]}
+p=3 k=3 2x1: K' 40x79, rank 40; C(h) column-restriction identity checked at 5 thresholds; Legendre exact for all k; groups: level 9, digits 19, single 79, band 4
+   S_1: actual 1 | cost-by-level 1 | cost-by-digit-type 1 | single-column 1 | band (mixed levels) 1
+   S_10: actual 49/2 | cost-by-level 24 | cost-by-digit-type 24 | single-column 24 | band (mixed levels) 24
+   S_20: actual 109/2 | cost-by-level 54 | cost-by-digit-type 54 | single-column 54 | band (mixed levels) 54
+   S_30: actual 169/2 | cost-by-level 84 | cost-by-digit-type 84 | single-column 84 | band (mixed levels) 84
+   S_40: actual 239/2 | cost-by-level 229/2 | cost-by-digit-type 229/2 | single-column 229/2 | band (mixed levels) 229/2
+   h = 17/2: C(h) = 0; level-additive 0; max over level groups 0
+   h = 21/2: C(h) = 11/2; level-additive 6; max over level groups 2
+   h = 11: C(h) = 41/2; level-additive 51/2; max over level groups 9
+   (1s)
+   column content of K by band q = |nu_G|: {0: [Fraction(1, 1), Fraction(3, 1)], 1: [Fraction(3, 2), Fraction(7, 2)], 2: [Fraction(3, 1)], 3: [Fraction(7, 2)], 4: [Fraction(4, 1)]}
+p=3 k=4 2x1: K' 65x168, rank 65; C(h) column-restriction identity checked at 6 thresholds; Legendre exact for all k; groups: level 12, digits 35, single 168, band 5
+   S_1: actual 1 | cost-by-level 1 | cost-by-digit-type 1 | single-column 1 | band (mixed levels) 1
+   S_16: actual 71/2 | cost-by-level 34 | cost-by-digit-type 34 | single-column 34 | band (mixed levels) 34
+   S_32: actual 169/2 | cost-by-level 82 | cost-by-digit-type 82 | single-column 82 | band (mixed levels) 82
+   S_48: actual 281/2 | cost-by-level 269/2 | cost-by-digit-type 269/2 | single-column 269/2 | band (mixed levels) 269/2
+   S_65: actual 205 | cost-by-level 194 | cost-by-digit-type 194 | single-column 194 | band (mixed levels) 194
+   h = 11: C(h) = 0; level-additive 0; max over level groups 0
+   h = 13: C(h) = 25/2; level-additive 14; max over level groups 6
+   h = 27/2: C(h) = 55/2; level-additive 67/2; max over level groups 9
+   h = 14: C(h) = 55; level-additive 169/2; max over level groups 18
+   (5s)
+   column content of K by band q = |nu_G|: {0: [Fraction(0, 1)], 1: [Fraction(3, 4)]}
+p=5 k=1 2x1: K' 12x13, rank 12; C(h) column-restriction identity checked at 3 thresholds; Legendre exact for all k; groups: level 3, digits 4, single 13, band 2
+   S_1: actual 0 | cost-by-level 0 | cost-by-digit-type 0 | single-column 0 | band (mixed levels) 0
+   S_3: actual 3/2 | cost-by-level 3/2 | cost-by-digit-type 3/2 | single-column 3/2 | band (mixed levels) 3/2
+   S_6: actual 15/4 | cost-by-level 15/4 | cost-by-digit-type 15/4 | single-column 15/4 | band (mixed levels) 15/4
+   S_9: actual 6 | cost-by-level 6 | cost-by-digit-type 6 | single-column 6 | band (mixed levels) 6
+   S_12: actual 33/4 | cost-by-level 33/4 | cost-by-digit-type 33/4 | single-column 33/4 | band (mixed levels) 33/4
+   h = 19/4: C(h) = 0; level-additive 0; max over level groups 0
+   h = 11/2: C(h) = 3/4; level-additive 3/4; max over level groups 3/4
+   (0s)
+Pinned predictedDivisibility, toy dictionary Sym^a <-> a columns of height one, two places paired by every odd e:
+   p=3 k=1: (a_tau, a_ptau) = (3, 1): predictedDivisibility = 0
+   p=3 k=2: (a_tau, a_ptau) = (6, 2): predictedDivisibility = 0
+   p=3 k=3: (a_tau, a_ptau) = (9, 3): predictedDivisibility = 0
+   p=3 k=4: (a_tau, a_ptau) = (12, 4): predictedDivisibility = 0
+   p=5 k=1: (a_tau, a_ptau) = (5, 1): predictedDivisibility = 0
+Unbalanced family Sym^A x Sym^B (raw data; the comparison is not a theorem):
+   p=3 A=3 B=1: predicted 0; coupled: rank 8, v_min 0, sum 7/2; uncoupled: v_min 1/2, sum 4; sum difference -1/2
+   p=3 A=4 B=1: predicted 1/3; coupled: rank 10, v_min -1/8, sum 11/4; uncoupled: v_min 3/8, sum 15/4; sum difference -1
+   p=3 A=5 B=1: predicted 2/3; coupled: rank 12, v_min -1/4, sum 3/2; uncoupled: v_min 1/4, sum 3; sum difference -3/2
+   p=3 A=6 B=1: predicted 1; coupled: rank 14, v_min 5/8, sum 55/4; uncoupled: v_min 9/8, sum 63/4; sum difference -2
+   p=3 A=7 B=1: predicted 4/3; coupled: rank 16, v_min 1/2, sum 27/2; uncoupled: v_min 1, sum 16; sum difference -5/2
+   p=3 A=6 B=2: predicted 0; coupled: rank 21, v_min 0, sum 33/2; uncoupled: v_min 1, sum 21; sum difference -9/2
+   p=3 A=9 B=2: predicted 1; coupled: rank 30, v_min 13/8, sum 279/4; uncoupled: v_min 21/8, sum 315/4; sum difference -9
+   p=5 A=5 B=1: predicted 0; coupled: rank 12, v_min 0, sum 33/4; uncoupled: v_min 3/4, sum 9; sum difference -3/4
+   p=5 A=7 B=1: predicted 2/5; coupled: rank 16, v_min -1/12, sum 101/12; uncoupled: v_min 2/3, sum 32/3; sum difference -9/4
+All checks passed.
+--- band merges ---
+(3, 2, 2, 1) actual 33/2
+   merge bands 0,1: bound 33/2
+   merge bands 0,2: bound 16
+   merge bands 1,2: bound 16
+(3, 3, 2, 1) actual 239/2
+   merge bands 0,1: bound 231/2
+   merge bands 0,2: bound 115
+   merge bands 0,3: bound 229/2
+   merge bands 1,2: bound 237/2
+   merge bands 1,3: bound 229/2
+   merge bands 2,3: bound 229/2
+(3, 4, 2, 1) actual 205
+   merge bands 0,1: bound 196
+   merge bands 0,2: bound 389/2
+   merge bands 0,3: bound 194
+   merge bands 0,4: bound 194
+   merge bands 1,2: bound 198
+   merge bands 1,3: bound 194
+   merge bands 1,4: bound 194
+   merge bands 2,3: bound 194
+   merge bands 2,4: bound 194
+   merge bands 3,4: bound 194

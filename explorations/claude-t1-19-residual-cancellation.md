@@ -32,7 +32,7 @@ For the PR #62 chain (prev: Sym^A ⊗ Sym^B on Hom(C¹, C^N) at two places; last
   T(m_c) = ±p^{Σb′_c}·m!·n!·Π b₀_c!·Λ(m_c)·(1 + O(p)),
   with the **same sign and the same prefactor for every m_c**, where Λ(m_c) = Π_c (b′_c!/m_c!)·((β_{g,c} + m_c)!/n_c!) and b_c = β_{τ,c} + p·m_c = b₀_c + p·b′_c.
 
-**Theorem R (residual cancellation criterion).** S has valuation above its smallest terms iff the residues mod p of the minimal-valuation Λ(m_c) sum to 0. ∎
+**Theorem R (residual cancellation criterion).** Let v₀ := min v(T(m_c)) over the compositions, and let M₀ be the set of compositions attaining v₀. **Normalize at the common minimal valuation**: divide every term by one fixed c₀ with v(c₀) = v₀, for instance c₀ = ±m!·n!·Π b₀_c!·p^{v₀ − v(m!·n!·Π b₀_c!)} (the sign, m!, n! and the b₀_c = β_{τ,c} mod p do not depend on m_c). Then v(S) > v₀ iff Σ_{M₀} T(m_c)/c₀ ≡ 0 mod p. By Lemma W, the residue of T(m_c)/c₀ is that of p^{Σb′_c}·Λ(m_c)/p^{v₀ − v(m!·n!·Π b₀_c!)}, a p-adic unit for m_c ∈ M₀. "The residues of the minimal-valuation Λ(m_c)" always means these normalized residues. ∎
 
 **Special case.** For β = ν_p = 0 we get Λ ≡ 1, so
 ⟨Γ^m, Γ^m⟩ ≡ C(m+N−1, N−1)·(−1)^m·(m!)²·p^m (mod p^{m+2v(m!)+1}).
@@ -49,7 +49,7 @@ Every composite row whose minimal column passes through such a pairing gains 1/2
 
 ## 3. Image–kernel reading [P]
 
-Normalize each kernel by its row (resp. column) minima and reduce modulo the maximal ideal: that is the associated graded at the minimal level. The leading part of a composite column is the leading part of one pairing. By Theorem R it vanishes **iff** the image of the normalized leading K_prev-part lies in the kernel of the normalized leading K_last-row, in the graded module. So "image ⊆ kernel" in gr holds exactly at the pairings where the Λ-sum vanishes mod p. This is a reformulation, not new information. It does say that the inclusion is **forced by digit relations** in this model, not by a structural identity valid for all k.
+Normalize each kernel by its row (resp. column) minima and reduce modulo the maximal ideal: that is the associated graded at the minimal level. The leading part of a composite column is the leading part of one pairing. By Theorem R (with the normalization above) it vanishes **iff**, for that pairing, the normalized leading K_prev-component lies in the kernel of the normalized leading K_last-component, as graded maps at that one degree (m, n). So "image ⊆ kernel" holds **pairing by pairing, at the graded level**, exactly where the normalized Λ-sum vanishes mod p. **No global inclusion** im(K_prev) ⊆ ker(K_last) of the full operators, or of their full associated graded maps, is claimed or inferred: other pairings in the same row need not cancel. This is a reformulation, not new information. It does say that the inclusion is **forced by digit relations** in this model, not by a structural identity valid for all k.
 
 ## 4. Asymptotics at fixed rank: the two gains separated (items 1, 4) [K]
 
@@ -92,7 +92,10 @@ Two expectations, neither verified here:
 - (C1) a common intermediate basis;
 - (C4) constituent class bounds with total b;
 - (C5) a common output factor;
-- row-dependent per-layer bounds L_r(α) ≥ λ_r(α), R(α) ≥ ϱ(α).
+- row-dependent per-layer bounds L_r(α) ≥ λ_r(α), R(α) ≥ ϱ(α);
+- **(J) junction hypothesis:** the operator between the two layers is (a) absent, so the composite is literally K_last∘K_prev in the common basis; or (b) absorbed into one layer, with λ_r or ϱ stated for the absorbed layer; or (c) compatible with the profiles, i.e. diagonal in the intermediate basis with entry valuations ≥ ψ(α), in which case λ_r(α) + ϱ(α) is replaced by λ_r(α) + ψ(α) + ϱ(α).
+
+(C1), (C4) and (C5) alone do **not** justify ignoring a non-diagonal junction operator (such as a Hecke junction, below). Without (J) the lemma does not apply.
 
 Then v_min(row r of the composite) ≥ min_α (λ_r(α) + ϱ(α)) + b. Where the closed forms of §1 are available, this improves to min over columns of [... + v(S)] (Theorem R).
 
@@ -115,9 +118,9 @@ Then v_min(row r of the composite) ≥ min_α (λ_r(α) + ϱ(α)) + b. Where the
 | item | status |
 |---|---|
 | 1. tropical vs residual | separated; tropical grows in steps at k = p^j; residual is sporadic, tied to carries |
-| 2. image–kernel in gr | **[P]** equivalent to vanishing of the Wilson–Lucas Λ-sum mod p |
+| 2. image–kernel in gr | **[P]** per pairing, at the graded level: equivalent to vanishing of the normalized Wilson–Lucas Λ-sum mod p; no global image inclusion |
 | 3. the 43.5 | **[P]** apolar pairing + Wilson + Kummer; every cancelling pairing identified |
 | 4. boundedness | ≤ 3/2 per row up to k = 12 (actual values); **not** claimed bounded |
 | 5. height 2 / multi-row | open **[H]** |
-| 6. composite raises lemma | **[P]** under (C1)/(C4)/(C5) with row-dependent bounds; necessary conditions listed; Hecke junctions and multi-layer accumulation open |
+| 6. composite raises lemma | **[P]** under (C1)/(C4)/(C5), the junction hypothesis (J) and row-dependent bounds; necessary conditions listed; Hecke junctions and multi-layer accumulation open |
 | 7. pinned budget | uniform gains are small in the models; **[H]** absorbed; no Count statement |

@@ -133,21 +133,31 @@ witnesses; see §6.)* Its only pinned use is `exists_isTestForm_le_norm_inner_tr
    - jetSeries is linear and the valuation is ultrametric.
    - So for each (𝔪, y₀, γ) there is y₁ with
      v(coeff_γ twelveTaylor(indicatorDatum 𝔪 y₀ with the N-part replaced by 1_{y₁})) ≤ v(original).
-   - The level-1 sharpness therefore survives replacement of the N-vacuum by **some** coset
-     indicator, at no cost.
+   - So what survives replacement of the N-vacuum by **some** coset indicator is the **existence
+     of a coefficient satisfying the required valuation inequality** (≤ S_p up to v(t)), at no
+     cost. Equality of valuations with the original coefficient is **not** claimed: the replaced
+     coefficient may have strictly smaller valuation. *(Wording made precise in the final review.)*
 3. **Does ramification preserve the leading coefficient? Undecided [C].**
    - If y₁ ≡ 0 at every w | π, the replaced datum is still scalar-invariant at every w and is
      removed by R^∨.
    - If y₁ ≢ 0 at some w, its scalar orbit under C_w is free as a set. Write
      a_c = coeff_γ(datum with 1_{c·y₁}).
-   - **One ramification place (s = 1), free orbit module (§1 (i)).** By T1.23 Theorem I, the
+   - **One ramification place (s = 1), free orbit module (§1 (i)), coefficients taken in the
+     monodromy-trivialized basis of §1 (i).** By T1.23 Theorem I, the
      restricted coefficient has valuation equal to **the distance of (a_c)_c to the
      orbit-constant vectors**.
    - **Several places (s ≥ 2), corrected after review: the mixed-difference criterion [P\*].**
-     - Let W = {w | π}, and let C′ = ∏_{w∈W} C_w act on the coset index c = (c_w)_w. Then
-       ℓ(R^∨ e_c) = Σ_{S⊆W} (−1)^{|S|} a_{c·z_S⁻¹} = (∏_{w∈W} Δ_w a)(c),
+     - Let W = {w | π}, and let C′ = ∏_{w∈W} C_w act on the coset index c = (c_w)_w.
+       **Basis (made explicit in the final review).** Work in a **monodromy-trivialized,
+       compatible joint orbit basis** (e′_c)_{c∈C′}: one basis of the orbit module on which every
+       z_w acts by the pure shift, z_w·e′_c = e′_{c·z_w}, simultaneously for all w (the joint
+       version of the rescaling in §1 (i)). Put a_c := ℓ(e′_c). Then
+       ℓ(R^∨ e′_c) = Σ_{S⊆W} (−1)^{|S|} a_{c·z_S⁻¹} = (∏_{w∈W} Δ_w a)(c),
        where Δ_w a(c) = a(c) − a(c·z_w⁻¹). This is the **full mixed difference** over all s places.
-     - If the orbit module is free over 𝒪[C′] (each factor as in §1 (i)), then T1.23 Theorem I
+       In the original coset basis e_c (indicators of cosets), z_w·e_c = μ_{w,c} e_{c·z_w} with unit
+       multipliers μ_{w,c}, and the same formula holds only after inserting these units; the a_c
+       of the coset indicators then differ from ℓ(e′_c) by unit factors.
+     - If the orbit module is free over 𝒪[C′] with such a joint basis, then T1.23 Theorem I
        applies to the tensor product ⊗_w(1 − z_w⁻¹). The minimal valuation of ℓ∘R^∨ on the orbit
        is the distance of a to the subspace Σ_{w∈W} Inv_w, where Inv_w is the space of functions
        constant along the C_w-direction.
@@ -180,7 +190,7 @@ witnesses; see §6.)* Its only pinned use is `exists_isTestForm_le_norm_inner_tr
      some mirabolic pair. So it is not admissible as a plain factor. This is not claimed for every
      y₁, nor for glued combinations.
    - Scalars act freely on the nonzero cosets, so the mixed-difference analysis of item 3 applies
-     to any admissible family whose orbit modules are free. The coefficients a_c are then those of
+     to any admissible family whose orbit modules are jointly free (compatible trivialized basis, §3.3). The coefficients a_c are then those of
      the actual lift data, which are not available.
 5. **Realization in an actual theta lift: not established.** The twelve-copy witness lives in a
    different space. The pin realizes it only inside a OneLift test form, not inside the chain.
@@ -217,8 +227,8 @@ attained after the ramification annihilation. Note that S_N = 0 here: `localPrim
 
 | level | status |
 |---|---|
-| 1. local jet coefficient | **pinned** (all p, up to v(t)); survives additive N-replacement (§3.2) |
-| 2. admissible ramified datum | undecided: needs the mixed-difference criterion (§3.3) for admissible data satisfying the necessary invariance (§3.4), with free orbit modules (§1) |
+| 1. local jet coefficient | **pinned** (all p, up to v(t)); additive N-replacement preserves the existence of a coefficient satisfying the valuation inequality (§3.2), not equality of valuations |
+| 2. admissible ramified datum | undecided: needs the mixed-difference criterion (§3.3) for admissible data satisfying the necessary invariance (§3.4), with jointly free orbit modules in a compatible trivialized basis (§1, §3.3) |
 | 3. actual theta lift | no pinned witness |
 | 4. compositeLift and GaugeLe | no pinned witness |
 
@@ -229,7 +239,7 @@ gap is claimed and there is no budget change.
 
 - Multiplicative local replacement fails (theta coefficients are global sums).
 - The twelve-copy witness is not a chain datum.
-- A single N-coset indicator is not an admissible chain component.
+- A **generic** single N-coset indicator fails admissibility **as a plain factor** (§3.4). This is not claimed for every coset, nor for glued combinations. *(Aligned with §3.4 in the final review.)*
 - A non-free cyclic orbit quotient can give non-unit elementary divisors for R^∨ (𝒪[ℤ/2]/(1+z),
   R^∨ = 2 at p = 2). This is why freeness on Q is stated as a hypothesis.
 - A single directional difference ≠ 0 does not imply restricted sharpness for s ≥ 2

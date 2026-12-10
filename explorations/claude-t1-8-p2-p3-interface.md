@@ -102,21 +102,58 @@ with α = ιₚ(c·periodFactor) and with ϖ and l from (S2). This holds because
 
 Fix a stage and its observation multidegree D = (D_τ)_τ. Every entry of `schur κ` is homogeneous of this multidegree (#55, Reduction). Write Ξ := Σ_{e,j} l′_{ej}·Γ_e^{p^j}.
 
-**Claim.** The entries [z^{μ−ν}] exp(c_ϖ·Ξ) of 𝒦, with |μ| = |D|, depend only on
+> **Correction (consolidation review of #65).** The earlier claim restricted Ξ to
+> {p^{e+j} ≤ max_τ D_τ and p^j ≤ max_τ D_τ}. It is **withdrawn**. Its proof treated every monomial
+> of Γ_e^{p^j} as concentrated on one place and its partner. But Γ_e = Σ_{(τ,i)} z_{τ,i}^{p^e}·z_{pr(e,τ),i}
+> is a sum over **all** places and coordinates, so its ordinary p^j-th power contains mixed
+> monomials spread over several places.
+>
+> **Counterexample (kept).** Take p = 3, e = j = 1, and places τ, σ = pr(1, τ), ρ = pr(1, σ) with
+> one coordinate. Γ₁ contains z_τ³z_σ + z_σ³z_ρ. In Γ₁³ the monomial (z_τ³z_σ)²(z_σ³z_ρ) = z_τ⁶z_σ⁵z_ρ
+> has coefficient 3 ≠ 0. Its largest place degree is 6 < p^{e+j} = 9, so a multidegree
+> D ≥ (6, 5, 1) sees Γ₁³ although the withdrawn criterion excluded it. The coefficient is divisible
+> by p, but it is not zero and is not discarded.
 
-  Ξ_{≤D} := Σ { l′_{ej}·Γ_e^{p^j} : p^{e+j} ≤ max_τ D_τ and p^j ≤ max_τ D_τ }.
+**Claim (corrected).** The entries [z^{μ−ν}] exp(c_ϖ·Ξ) of 𝒦, with |μ| = |D|, depend only on the
+terms l′_{ej}·Γ_e^{p^j} with (e, j) in
 
-They depend a fortiori only on the coarser set L_D := {(e, j) : (p^e+1)p^j ≤ |D|}.
+  L′_D := {(e, j) : (p^e+1)p^j ≤ |D| and p^e ≤ max_τ D_τ},
 
-*Proof.*
-- Every monomial of Ξ has positive degree. The coefficient of z^γ in exp(c_ϖΞ) = Σ_n (c_ϖΞ)^n/n! is a sum over n-tuples of monomials of Ξ whose product is z^γ.
-- A monomial of Γ_e^{p^j} has degree p^{e+j} in the variables of one place and p^j in those of its partner. It can divide z^γ only if both are ≤ the corresponding entries of γ ≤ D.
-- So every other term of Ξ contributes nothing to any coefficient z^γ with γ ≤ D. ∎
+and hence only on those in the total-degree set L_D := {(e, j) : (p^e+1)p^j ≤ |D|} ⊇ L′_D.
+
+*Proof.* Mixed monomials are included throughout.
+- Every monomial of Ξ has positive degree. The coefficient of z^γ in
+  exp(c_ϖΞ) = Σ_n (c_ϖΞ)^n/n! is a sum over n-tuples of monomials of Ξ whose product is z^γ. So
+  only monomials of Ξ that divide z^γ, with γ = μ − ν, |γ| ≤ |D| and γ ≤ D placewise, can
+  contribute.
+- **Total degree.** Γ_e is homogeneous of degree p^e + 1, so **every** monomial of Γ_e^{p^j}
+  (ordinary power, mixed or not) has degree (p^e+1)p^j. It divides z^γ only if
+  (p^e+1)p^j ≤ |γ| ≤ |D|.
+- **One large exponent.** Every monomial of Γ_e^{p^j} is a product of p^j factors
+  z_{τ,i}^{p^e}z_{pr(e,τ),i}. So it contains some variable z_{τ,i} with exponent ≥ p^e. It divides
+  z^γ only if p^e ≤ γ_{τ,i} ≤ D_τ.
+- Terms outside L′_D therefore contribute to no coefficient z^γ with γ ≤ D. ∎
+
+No stronger placewise criterion is claimed. In particular no condition of the form
+p^{e+j} ≤ max D_τ holds in general (counterexample above).
 
 **Consequences.**
-- Theorem K at a stage of multidegree D needs only the finitely many coefficients l_{ej} with (e, j) ∈ L_D.
-- In the toy models, L_D = {(1, 0)}, together with (1, 1) when p^2 ≤ D_τ and p ≤ D_{gτ}.
-- At the actual weights (§5.5), D is very large, so L_D is finite but not small.
+- Theorem K at a stage of multidegree D needs only the finitely many coefficients l_{ej} with
+  (e, j) ∈ L′_D ⊆ L_D.
+- **Toy models** (two places τ → gτ, forward teeth only, caps D = (kp, k) on the place degrees,
+  as in #56–#62 and T1.9–T1.13).
+  - Here Γ₁ = Σ_i z_{τ,i}^p z_{gτ,i} involves a single place pair, so mixing happens only across
+    coordinates *within* a place. Every monomial of Γ₁^{p^j} has place degrees exactly
+    (p^{j+1}, p^j).
+  - So the toy truncation p^{j+1} ≤ kp, p^j ≤ k is exact **for these toys**. It agrees with the
+    total-degree criterion (p+1)p^j ≤ k(p+1). The toys contain only the tooth e = 1. In the pinned
+    inert setting the next exponent e = 3 would need p³ ≤ kp, i.e. k ≥ p².
+  - Hence L_D = {(1, 0)}, together with (1, 1) exactly when k ≥ p.
+  - For the two-place-swap toys (forward and reverse teeth), mixed monomials do occur. The scripts
+    compute the full ordinary power, including mixed terms. Their loop admits j whenever a pure
+    tooth power fits, and any mixed monomial that fits forces p^j ≤ k, so the pure forward power
+    fits too.
+- At the actual weights (§5.5), D is very large, so L′_D ⊆ L_D is finite but not small.
 
 ### 5.4 l_{ej} = λ on the finite range [source reading; Lean statement proposed, not formalised]
 
@@ -131,7 +168,7 @@ They depend a fortiori only on the coarser set L_D := {(e, j) : (p^e+1)p^j ≤ |
   --   (for the jet series: l' e j = α ^ ((p ^ e + 1) * p ^ j) * l 1 0, with α = ιₚ (c * periodFactor s))
   ```
 
-  The first is immediate in the inert branch, by `rfl` on the constant function. The other two follow from the existing proofs. A finite-range version (∀ (e, j) ∈ L_D) is implied.
+  The first is immediate in the inert branch, by `rfl` on the constant function. The other two follow from the existing proofs. A finite-range version (∀ (e, j) ∈ L′_D, or L_D) is implied.
 - I have not formalised it. The pinned repository cannot be modified from here. In this repository it would need the pinned project's toolchain, and the existing Lean 4.19.0 environment must not be changed. So it stays a **proposed statement**. The valuation analyses that use l_{ej} for j ≥ 1 should cite "the construction of `exists_exponent_tsum` (inert branch)" until it is formalised.
 
 ### 5.5 The first actual admissible lift weight: what can and cannot be computed [source; feasibility finding]

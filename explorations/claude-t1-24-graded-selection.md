@@ -100,9 +100,12 @@ vacuum is the indicator of the integral lattice, and integral Heisenberg transla
 - **integral part:** x′_w ≡ 0 mod 𝒪. These data are fixed by ω(z_w, 1) and are killed by R^∨.
 - **pole part:** x′_w ∈ N⁻¹𝒪 \ 𝒪 (weak chain datum, `IsWeakChainDatum`; the gluing has simple
   poles at w | π). The scalar z_w generates F_N^× and acts freely on the nonzero residues, so
-  these orbits are free over C_w = ⟨z_w⟩ mod level.
-- On the free orbits R^∨ is ∏(1 − shift). By T1.23 Theorem I with C = 1, it has unit elementary
-  divisors there.
+  these orbits are free **as sets**. *(Consolidation: freeness of the orbit **module** over
+  𝒪[C_w] is the hypothesis (F) below; T1.25 §1 proves it when the monodromy μ = 1 on the datum
+  module, and only cyclicity on the level quotient.)*
+- **Hypothesis (F):** each pole-orbit module is free over 𝒪[C_w]. Under (F), R^∨ is ∏(1 − shift)
+  on the orbits and, by T1.23 Theorem I with C = 1, has unit elementary divisors there. At
+  p ∤ N−1, (F) is not needed (integral sector decomposition).
 - Hence, for the standard-data lattice Std at p,
   R^∨G ∈ pᵗ Std  ⇔  G ∈ pᵗ Std + (Σ_N-invariant data).
   *(Holds for free orbit modules, hence always at p ∤ N−1; at p | N−1 freeness is a hypothesis.
@@ -119,12 +122,14 @@ m_full = 0, and let ‾ denote reduction mod the maximal ideal 𝔪 of `embValRi
 At X-stages, Theorem T gives L R = R L with C = 1. So the target form of the criterion is
 R̄ L̄ = 0, with R the untwisted operator on the C′-orbit lattices.
 
-**Higher thresholds [P\*].** At X-stages, by T1.23 Theorem I (C = 1):
+**Higher thresholds [P\*].** At X-stages (stage lattices, integral representatives as in T1.23), by T1.23 Theorem I (C = 1):
   G_X(L) ≥ t  ⇔  L(M_full) ⊆ ker R + pᵗΛ.
 So the gain equals the distance from the image of L to the C′-unramified-at-some-w part.
 
 On the datum side, by §2, G(L) ≥ t holds if
-(R^∨⊗1)G_Ψ has content ≥ t relative to the bound, i.e. if G_Ψ ∈ pᵗ Std + invariant data.
+(R^∨⊗1)G_Ψ has content ≥ t relative to the bound, i.e. if G_Ψ ∈ pᵗ Std + invariant data. This
+is a **sufficient** condition only; under (F) (always at p ∤ N−1) the two forms of it are
+equivalent, but neither is shown necessary for G(L) ≥ t.
 
 At Y_m the criterion is the same statement after `restrictToY` (§5). Theorem I does not apply
 there, because restriction is not injective.
@@ -140,24 +145,30 @@ The family of twists is infinite. Isolated cancellation is not used to infer any
 
 ## 4. (C) Character and modular structure
 
-**p ∤ N−1 [P\*].**
+**p ∤ N−1 [P\*], with hypothesis (Std) for the last bullet.**
 - 𝒪 ⊇ μ_{N−1} and |C′| ∈ 𝒪^×, so source forms, targets and data all split integrally into
   C′-sectors.
 - With C = 1, the lift maps source sector χ into target sector χ, and only the datum sector paired
   with χ contributes: by Theorem S, L_{Φ_λ} is supported on a single source sector.
 - M is the sum of the sectors with χ_w ≠ 1 for every w. Equivalently, the datum sectors that are
   non-invariant at every w.
-- Which sectors carry the lowest valuation is **not determined by the pin**. The pinned per-lift
-  bounds (`raises`, standard data) hold uniformly for every sector: each sector projection of a
-  standard datum is again standard with unit coefficients.
+- Which sectors carry the lowest valuation is **not determined by the pin**.
+- **(Std), a hypothesis (consolidation):** the pinned per-lift bounds (`raises`, standard data)
+  apply to the translates ω(z_w^i, 1)Φ of a standard datum Φ. Under (Std), and since the
+  projection coefficients (N−1)⁻¹·μ_{N−1} are units for p ∤ N−1 (correction 2), the bounds hold
+  for every sector projection. Closure of the pinned class of standard data under these
+  translates is **not** verified here.
 
-**p | N−1 [P\*].** Here p = 2 always qualifies. There is no integral sector decomposition, so
-eigenvalues are not used.
+**p | N−1 [P\*] under hypothesis (F).** Here p = 2 always qualifies. There is no integral sector
+decomposition, so eigenvalues are not used.
 - **Invariant data:** the C_w-fixed sublattice, killed by R^∨.
-- **Pole data:** free 𝒪[C_w]-modules.
+- **Pole data:** free 𝒪[C_w]-modules **by hypothesis (F)**. Without (F), a non-free cyclic orbit
+  quotient can give non-unit elementary divisors (T1.25 §1 counterexample, 𝒪[ℤ/2]/(1+z)), and the
+  "no fractional gain" conclusion below is not established.
 - On the pole data the image of R^∨ is the augmentation part ∏_w I_w, a direct summand (unit
   elementary divisors, T1.23 Theorem I with C = 1).
-- So the integral filtration by powers of the augmentation ideal gives **no fractional gain**.
+- So, under (F), the integral filtration by powers of the augmentation ideal gives **no
+  fractional gain**.
   The only effect is to remove the invariant part. The non-unit eigenvalue valuations 1/φ(pᵏ)
   do not appear as divisibility (counterexample kept from T1.23).
 
@@ -173,8 +184,11 @@ eigenvalues are not used.
 - Whether S_p is also attained by Σ_N-non-invariant (pole, ψ_N-type) data is **open**. If it is,
   G = 0. If it is not, uniformly, there is a gain.
 
-This is the precise remaining question. It is not decided here: no actual pole-datum jet
-valuations are available in the pin.
+~~This is the precise remaining question.~~ *(Consolidation: the question just stated is itself
+part of the withdrawn category error, because S_p here is the height-side twelve-copy quantity, not
+a per-lift bound on chain data. The correct remaining question is the one in §6 "Other p": whether
+the per-lift lower bound is attained, with a uniform margin, on Σ_N-non-invariant chain data.)* No
+actual pole-datum jet valuations are available in the pin.
 
 ## 5. (D) Diamond operators and `restrictToY`
 

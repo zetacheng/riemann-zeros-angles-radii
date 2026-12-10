@@ -12,8 +12,9 @@ modified. No RH progress is claimed. Status tags:
 
 **Decision: D at the source layer, C at layers ≥ 2.** At the source layer the actual source image
 is the whole admissible lattice. Actual admissible witnesses reach every first-layer Weyl
-direction with no extra divisibility, so the suppression mechanism "im A avoids the bad
-directions" cannot improve any bound there. At the intermediate layers the interface is
+direction **as input coordinates** with no extra divisibility (§3.1; attainment of low-valuation
+output jet coefficients is a separate question, T1.23 §3), so the suppression mechanism "im A avoids
+the bad input directions" cannot improve any bound there. At the intermediate layers the interface is
 reconstructed, but no constraint is established. Natural source-image constraints give no strict
 improvement of the pinned budget.
 
@@ -43,11 +44,12 @@ improvement of the pinned budget.
      which the per-lift bounds are worst.
 
    §2–§3 settle (a). (b) is §3.3.
-2. **[P]** Ramification enters the pinned divisibility statement only at p = N
-   (`gaugeLe_compositeLift_at_N` uses `h_ram`). For p ≠ N, `exists_colengthDvd_gaugeLe_compositeLift`
-   gives its bound on all integral source forms in S, ramified or not. The *requirement* in that
-   statement still quantifies only over ramified φ. So only ramified φ need high valuation, and
-   the witnesses below are ramified.
+2. **[P]** The statement of `exists_colengthDvd_gaugeLe_compositeLift` quantifies only over
+   **ramified** φ ∈ S, at every p. Its *proof* uses the ramification hypothesis only at p = N
+   (`gaugeLe_compositeLift_at_N` uses `h_ram`); for p ≠ N the argument would apply to all
+   integral source forms in S. *(Wording corrected in consolidation: the earlier text said the
+   bound is "given" on all integral forms for p ≠ N, which conflated statement and proof.)* So
+   only ramified φ need high valuation, and the witnesses below are ramified.
 
 ## 1. (A) The source-to-jet interface, as pinned
 
@@ -202,7 +204,7 @@ Define
   O_c(ι) = ⋂_{ϑ ⊥ p} ⋂_{Ψ chain datum} {φ ∈ M : GaugeLe 1 (p^{−c}) (compositeLift ϑ Ψ φ)}.
 
 **[P] Properties:**
-- O_c is an embValRing-submodule with S_pinned ⊆ O_{gain−allowedLoss} ⊆ M.
+- O_c is an embValRing-submodule with S_pinned ∩ M ⊆ O_{gain−allowedLoss} ⊆ M. *(Corrected in consolidation: S_pinned itself need not lie in M; the pinned requirement is imposed only on its ramified members.)*
 - The family is infinite: all ϑ and all Ψ.
 - Uniform congruence control is supplied by the per-lift `raises` bounds, which are uniform in
   the standard data and in ϑ. That is the existing control; no new Hecke or Frobenius uniformity
@@ -233,10 +235,15 @@ Deciding whether colength(O_{gain−allowedLoss}) < colength(S_pinned) is the §
    ramification (R1). No additional divisibility arises without ColengthDvd cost at layer 1, and
    none is established at layers ≥ 2.
 2. **Cost of selective restriction on the actual lattice.** M is free with explicit coordinates
-   (box ⊗ Weyl), and ramification costs nothing. So the T1.21 formula C_K(h) = Σ_i (h − s_i)₊
-   holds verbatim on M. Its inputs s_i (elementary divisors of the actual composite on M) are
+   (box ⊗ Weyl), and ramification costs nothing. So, **for each fixed (ϑ, Ψ)**, the T1.21 formula C_K(h) = Σ_i (h − s_i)₊
+   holds verbatim on M. For the intersection over the infinite family (§4) no such formula is
+   available: the intersection of the restrictions need not be the restriction of any single
+   operator, and need not be finitely generated. Its inputs s_i (elementary divisors of the actual composite on M) are
    unknown, so no number is claimed.
-3. **Re-read of the pinned accounting [P] (not a source-image effect; reported, not claimed).**
+3. **Re-read of the pinned accounting (not a source-image effect; reported, not claimed).** The
+   colength table below is read off the pin [P]. The consequence drawn from it is an
+   **unverified candidate for T3.1** [C] (consolidation qualification): it is not implemented, not
+   Lean-checked, and no Count statement is made.
    - **Colength actually used in `exists_colengthDvd_gaugeLe_compositeLift`:**
 
      | prime | colength used | allowance in `indexLe_of_colengthDvd` |
@@ -251,6 +258,14 @@ Deciding whether colength(O_{gain−allowedLoss}) < colength(S_pinned) is the §
        `indexBudgetPerDim`.
      - With log(1+2b²) ≈ 2 log b, `totalErrorPerDim` would drop from about (4 + 40) to (4 + 20)
        in units of f a log⁴ b.
+   - **Status of the estimate [C].** The propagation was checked on paper only against the
+     pinned calc in MainInequality.lean, where indexBudgetPerDim = 5·log(1+2b²)·(2·errorUnit) is
+     linear in the per-dimension index factor of `indexLe_of_mem_image_normalizedPoincare`. Using it
+     would require restating the colength exponent bound with allowedLoss/2 in
+     `exists_colengthDvd_gaugeLe_compositeLift` and rechecking `sum_allowedLoss_mul_log_le` and
+     every downstream use. The **valuation budget is unaffected**: allowedLoss is still used in
+     full as the valuation slack, so this is a colength-budget change made independently of the
+     valuation budget.
    - **Scope:** this changes a constant in an error term that is already of the same order as
      `sizeError`. It changes no exponent, no gain, and no Count bound. It is existing slack, not
      new divisibility, and using it would require a Lean edit, which this round does not make.

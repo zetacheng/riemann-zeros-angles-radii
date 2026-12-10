@@ -115,7 +115,11 @@ The theorem is `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` (BoundAttained
 
 **Nature of the witness.** It is a **local jet-coefficient witness** in the rank-one twelve-copy
 model Hom(E, E¹²). It is not a `liftKernel` datum on Hom(X_j, X_{j+1}), not a chain datum, and
-not a compositeLift. Its only pinned use is `exists_isTestForm_le_norm_inner_trivialLift`
+not a compositeLift. *(Consolidation: throughout this note, "witness" at level 1 means such a
+local coefficient witness; an **actual composite-lift witness** would be an admissible ramified
+source form φ and chain datum Ψ for which the GaugeLe bound of compositeLift ϑ Ψ φ is attained. No
+statement about level-1 witnesses is used as, or implies, a statement about composite-lift
+witnesses; see §6.)* Its only pinned use is `exists_isTestForm_le_norm_inner_trivialLift`
 (TwistedValueHeights.lean), which bounds heights of twisted Hecke values from below.
 
 ## 3. (C) Local replacement at N
@@ -187,7 +191,7 @@ The candidate obstructions:
 
 | candidate | status |
 |---|---|
-| gluing / level invariance | **proved constraint** (§3.4): admissible N-local data are mirabolic-averaged. This is a real difference between levels 1 and 2. No valuation gap is derived from it. |
+| gluing / level invariance | **proved necessary condition** (§3.4): the glued tensor must be invariant under the stage levels; for a plain tensor each N-local factor must be invariant under the mirabolic action. No spanning or "mirabolic-averaged" description of all admissible data is claimed *(consolidation: the earlier "admissible N-local data are mirabolic-averaged" overstated the corrected §3.4)*. This is a real difference between levels 1 and 2. No valuation gap is derived from it. |
 | global rationality / theta summation | the jet coefficient is a global sum (§3.1); it gives no gap, only non-multiplicativity |
 | character compatibility | C_w = 1 (§1): no obstruction |
 | CM / Frobenius | [C] orbit coefficients may be Galois conjugates; no congruence is forced |
@@ -207,8 +211,7 @@ They are sector-blind and are not recounted.
 **Per-lift direct bound N^{fb} [P].** `schrodingerOpAt_directDatum_mem_raises` proves it by
 Fourier expansion of the direct datum mod N, normalization by c = absNorm(N)^{n′n}, and
 standard-data integrality. It is an **a priori upper bound**. The pin has no witness that it is
-attained after the ramification annihilation. Note that S_N = 0 here, since N ≥ x₁ and gain(N) = 0,
-so the pinned twelve-copy sharpness says nothing about it. **Undecided.**
+attained after the ramification annihilation. Note that S_N = 0 here: `localPrimeSum_eq_zero` (Estimates.lean) gives localPrimeSum N y σ = 0 for x₁ ≤ N and y ≤ a, hence localPrimeSumTotal N = 0 (and gain(N) = 0, `gain_eq_zero`). So the pinned twelve-copy sharpness says nothing about it. **Undecided.**
 
 ## 6. (F) Four levels
 

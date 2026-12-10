@@ -36,9 +36,14 @@ whether the lowest valuation is attained by Σ_N-non-invariant data, and this is
 >    p-integral exactly when p ∤ N−1, which includes p = N. The claim "standard with unit
 >    coefficients" holds only there.
 > 3. **Pole-orbit module (§2).** A free scalar orbit gives an 𝒪[C_w]-free module only after
->    trivializing its monodromy μ = (product of the ω-multipliers around the orbit). This is
->    proved in T1.25 §1 on the quotient seen by lifts of level forms. Without that step the module
->    is 𝒪[x]/(x^{N−1} − μ), and R^∨ would have cokernel 𝒪/(1 − μ) (T1.23 correction 2).
+>    trivializing its monodromy μ = (product of the ω-multipliers around the orbit). T1.25 §1
+>    (as corrected after review of #82) proves freeness only when μ = 1 on the datum module itself.
+>    On the quotient seen by lifts of level forms it proves only that each orbit image is
+>    **cyclic**; a non-free cyclic quotient can give non-unit elementary divisors at p | N−1.
+>    Otherwise the module is 𝒪[x]/(x^{N−1} − μ), and R^∨ has cokernel 𝒪/(1 − μ) (T1.23
+>    correction 2). **So the displayed equivalence in §2 ("R^∨G ∈ pᵗ Std ⇔ …") holds only for free
+>    orbit modules; at p | N−1 it is a hypothesis, not a theorem.** At p ∤ N−1 it holds by the
+>    integral sector decomposition.
 > 4. **`restrictToY` (§5).** It has three separate parts; see T1.25 §1.
 >
 > **Decision after correction:** C (the selection theorem stands, but the "sharpness lies in the
@@ -100,6 +105,8 @@ vacuum is the indicator of the integral lattice, and integral Heisenberg transla
   divisors there.
 - Hence, for the standard-data lattice Std at p,
   R^∨G ∈ pᵗ Std  ⇔  G ∈ pᵗ Std + (Σ_N-invariant data).
+  *(Holds for free orbit modules, hence always at p ∤ N−1; at p | N−1 freeness is a hypothesis.
+  See correction 3.)*
 
 ## 3. (B) The graded criterion
 

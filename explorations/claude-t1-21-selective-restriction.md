@@ -63,7 +63,7 @@ Raise each stage minimum by t (h_j = s_min(K_j) + t):
 
 (The full t-grid, t ∈ {1/2, 1, 3/2, 2, 3}, is in the output.)
 
-*Correction (consolidation review).* The transport-bound column previously showed 5/2 for Sym (3,1) at t = 1/2 and "—" for Sym (3,2) at t = 1/2 and t = 3. The recorded output (unchanged, and reproduced identically on rerun) gives 9/2, 15 and 135/2. The table now matches the output; no computation was rerun or changed.
+*Correction (consolidation review).* The transport-bound column previously showed 5/2 for Sym (3,1) at t = 1/2 and "—" for Sym (3,2) at t = 1/2 and t = 3. The recorded output gives 9/2, 15 and 135/2. The table now matches the output. The script and the recorded output file are unchanged; no computation was changed. Separately, an independent verification rerun of the unchanged script during the consolidation review (2026-12-09) reproduced the recorded output identically; that rerun only verified the output and changed nothing.
 
 **Item 1: obstructing directions.**
 - Low rows are not independent directions. In height-2 a/b, 72 of the 81 stage-1 rows attain the minimum, but there are only **21 independent minimal directions** (the multiplicity of the smallest elementary divisor), inside rank 30.

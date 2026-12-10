@@ -14,7 +14,28 @@ For a marked set Λ at an exceptional p, with S = placesInducing Λ, the pinned 
 - ν_p = transferExponent = 𝔯f(n_m + 𝔯);
 - liftLoss Λ j = 𝔯·Σ_{σ∈S} lowColumns j σ − divisibilityBound p j S.
 
-The marking costs (#Λ·ν_p and 𝔯·lowColumns) and the collision charge (inside divisibilityBound(S), through `le_divisibilityBound`) therefore sit in **the same exponent**. ColengthDvd is not a separate budget. It is the tool behind `exists_newDirection_dvd`'s determinant bound, i.e. the deduction inside divisibilityBound, in the same valuation units. The hecke scaling exponents p^{A_𝔩} appear with opposite signs and cancel.
+The marking costs (#Λ·ν_p and 𝔯·lowColumns) and the collision charge (inside divisibilityBound(S), through `le_divisibilityBound`) therefore sit in **the same GaugeLe exponent**. The hecke scaling exponents p^{A_𝔩} appear with opposite signs and cancel.
+
+> **Correction (consolidation review, 2026-12-09).** The original text said that "ColengthDvd is
+> not a separate budget". That is **withdrawn**: it holds only for the use of `ColengthDvd` inside
+> `exists_newDirection_dvd`. At an exceptional prime the pin also has a **separate index (colength)
+> budget**.
+> - `exists_colengthDvd_gaugeLe_compositeLift` (LocalDivisibility.lean) takes a full mark Λ and the
+>   submodule S = Y^m M + p^{j_p} M, where Y is the product of the scaled Hecke operators at l ∈ Λ
+>   and j_p = `collisionExponent` = ⌈2mfa/p⌉.
+> - Its colength is bounded by `IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow`. The
+>   per-dimension cost is m·Σ_{l∈Λ}(12A_l/(mp) + j_p/(m²f)), and this **does depend on Λ**: each
+>   marked prime adds a term.
+> - It is charged through ColengthDvd/IndexLe (`indexLe_of_colengthDvd`, allowance
+>   D_X·allowedLoss(p)), not through the GaugeLe exponent.
+>
+> Effect on Theorem PM: none, under the pinned charging. `IsMarked.mul_sum_heckeScalingExponent_le_loss`
+> bounds that cost by loss(p) for **every** marked Λ, full or partial. The index allowance charged
+> in the pin is the fixed D_X·allowedLoss(p), independent of Λ. So adding a prime to Λ uses more of
+> a fixed allowance that every marked set already fits, and the comparison in §3, which lives
+> entirely in the GaugeLe exponent, is unchanged. A budget organization that charged the actual
+> colength instead of the fixed allowance would have to add this Λ-dependent term to the cost of
+> marking. That is not analysed here.
 
 So L_total(Λ) := #Λ·ν_p + 𝔯Σ_S lowColumns − DB(S) is a well-defined per-stage quantity. Here DB is any proved lower bound for the divisibility (pinned, or the T1.16 hybrid). Minimizing it over marked Λ is a legitimate question.
 
@@ -63,7 +84,7 @@ Fix an exceptional p < x₁ and a conjugate pair {l, l̄} met by a-places, not m
 
 | item | status |
 |---|---|
-| single budget | **[P]** marking costs and collisions are in the same GaugeLe exponent; ColengthDvd is internal to divisibilityBound |
+| single budget | **[P]** marking costs and collisions are in the same GaugeLe exponent. *Corrected:* a separate Λ-dependent colength cost of S = Y^mM + p^{j_p}M exists in the index budget; it is ≤ loss(p)·dim for every marked Λ and is charged against a fixed allowance, so Theorem PM is unaffected under the pinned charging |
 | marking structure | **[P]** collision edges join l and l̄; full mark = vertex cover, minimal; **[K]** 40 models |
 | partial marking | **[S]** Theorem PM: marking a missing pair always lowers L_total, even with the hybrid charge |
 | Count impact | none from this direction; a different architecture is not excluded **[H]** |

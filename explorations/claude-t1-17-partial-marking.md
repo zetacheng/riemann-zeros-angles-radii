@@ -11,7 +11,9 @@ No Count, M3 or RH conclusion is drawn. Count, v50 and the Lean results are unch
 pinned budget. Full-marking optimality under a charging by **actual** colength is **open** (§3,
 "Scope"). By the criterion set for this round, the collision direction should be closed.
 
-## 1. One budget, not two [P] (reading of the pin)
+## 1. Marking and collisions share one valuation (GaugeLe) budget [P] (reading of the pin); the colength budget is separate
+
+*Heading corrected (consolidation review): the former heading "One budget, not two" contradicted the correction below and is withdrawn.*
 
 For a marked set Λ at an exceptional p, with S = placesInducing Λ, the pinned GaugeLe exponent (`IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow`) is Σ_{j<m} (#Λ·ν_p + liftLoss Λ j), where:
 - ν_p = transferExponent = 𝔯f(n_m + 𝔯);
@@ -32,7 +34,9 @@ The marking costs (#Λ·ν_p and 𝔯·lowColumns) and the collision charge (ins
 >   colength of Y^mM + p^{j_p}M increases when a prime is added to Λ. Nothing about the actual
 >   colength is proved here.
 > - It is charged through ColengthDvd/IndexLe (`indexLe_of_colengthDvd`, allowance
->   D_X·allowedLoss(p)), not through the GaugeLe exponent.
+>   D_X·allowedLoss(p)), not through the GaugeLe exponent. The proved bound loss(p)·dim is
+>   weakened to 2·loss(p)·dim = allowedLoss(p)·dim before it is charged; that factor-2 slack is
+>   the **unverified** T3.1 candidate of T1.22 §5.3, and nothing here claims it can be removed.
 >
 > Effect on Theorem PM: none, under the pinned charging. `IsMarked.mul_sum_heckeScalingExponent_le_loss`
 > bounds that cost by loss(p) for **every** marked Λ, full or partial. The index allowance charged

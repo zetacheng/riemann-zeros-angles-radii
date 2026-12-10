@@ -18,11 +18,18 @@ Tags:
 - The transported ramifying operator R_C has **unit elementary divisors at every prime**,
   including p = N and p | N−1 (Theorem I).
 - Ramification therefore produces exact cancellation (a kernel, i.e. component selection) and
-  ordinary rank reduction, but **no additional p-adic divisibility**.
+  ordinary rank reduction, but **no additional p-adic divisibility, at the stage level X_j**.
+  *(Consolidation scope: Theorem I is a statement about integral orbit lattices on the stages
+  X_j. At Y_m the observed compositeLift involves the diamond operators ⟨z_S⟩ (§2), whose descent
+  is unresolved here, so T1.23 alone does not transfer "no additional divisibility" to the
+  Y_m-level GaugeLe. T1.24 Theorem S later avoids the descent by moving R onto the first datum;
+  the datum-side statement then needs the orbit-module freeness hypothesis of T1.25 §1 at
+  p | N−1.)*
 - At p | N−1 the eigenvalues 1 − Cζ can be non-units. This does not give extra divisibility,
   because R_C is not semisimple over 𝒪.
-- A positive gain would require the lowest valuation to live only on source components that are
-  unramified at some w. This is ϑ-dependent kernel data, and no such gain is established.
+- A positive gain would require the lowest valuation to live only on components in ker R_C.
+  This is actual-kernel data, and no such gain is established. *(The "ϑ-dependent" wording of the
+  original is superseded: C_w = 1 by correction 4, so the kernel is ϑ-independent; see T1.24.)*
 - No pinned transfer.
 
 > **Corrections (T1.24 brief, applied after review).**
@@ -132,7 +139,11 @@ Central translation acts trivially on Weyl values, so the operator preserves the
 **Orbit structure on every stage.** As in T1.22 (i), C′ acts freely on the classes of every X_j:
 the stages have card ≤ 2n_m, so `classAut_eq_bot_of_le_chosenLevel` applies, and
 `scalarFin_scalingGenerator_pow_mem_levelX_iff` holds. With representatives along orbits, the
-orbit lattices are W_j ⊗ 𝒪[C′].
+orbit lattices are W_j ⊗ 𝒪[C′]. *(Hypotheses made explicit in consolidation: representatives are
+chosen integral above p, as in T1.22 (ii), so that `range_sourceFormOfValues`-type coordinates
+apply at X_j; z_w acts on values by a pure permutation because it is central and integral, and
+z_w^{N−1} ∈ levelX j is absorbed by right invariance. These are the same steps as T1.22 (ii), run
+at each stage; they are [P\*], not Lean-checked.)*
 
 **Cokernel computation.** On 𝒪[ℤ/n] (n = N−1) and for C ∈ μ_n,
   coker(1 − C z) = 𝒪[x]/(xⁿ − 1, 1 − Cx) = 𝒪/(C⁻ⁿ − 1) = 𝒪,
@@ -169,8 +180,11 @@ inf_{φ ∈ M} v(compositeLift φ) is governed by full-orbit valuations of R_C c
 isolated slice values. By Theorem I, any ramification gain is of the form "the low-valuation part
 of chain(φ) lies in ker R_C".
 
-By Theorem T, ker R_C consists of the C-twisted central-character components, which are the
-images of source components that are **unramified at some w**.
+By Theorem T, ker R_C consists of the C-twisted central-character components on X_m, i.e. the
+forms that are C-twisted-unramified at some w. *(Consolidation: the earlier phrase "the images of
+source components that are unramified at some w" is not proved; only the stage-level description
+of the kernel is.)* This and the classification below are stage-level (X_m) statements; see the
+scope note in the Conclusion for Y_m.
 
 **Classification:**
 - **exact cancellation:** yes, the kernel;
@@ -196,7 +210,7 @@ established**.
 | case | what the pin already uses | additional gain from interference |
 |---|---|---|
 | p = N | **[P]** ramification is used: `apply_liftFn_eq_zero_of_smul_invariant` (lifts by scalar-invariant data annihilate ramified vectors) and `compUpTo_gluedLift_eq_smul` (glued double lifts become direct lifts after Up^{m/2}), giving loss ≤ 2mfb. This is itself exact annihilation. | none established. Theorem I holds at N (μ_{N−1} ⊂ ℤ_N^×, z_w integral above N). Any twisted-kernel selection would overlap the used mechanism, so nothing is recounted. |
-| p \| N−1 (always p = 2) | none (the bound holds on all integral forms) | none: unit elementary divisors despite non-unit eigenvalues |
+| p \| N−1 (this always includes p = 2) | none (the bound holds on all integral forms) | none: unit elementary divisors despite non-unit eigenvalues |
 | other p | none | none: isotypic decomposition is integral, R acts as a unit on each ramified component, and only selection remains |
 
 **Cost.** A selection gain would cost no ColengthDvd: the pinned requirement quantifies only over

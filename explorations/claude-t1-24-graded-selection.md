@@ -103,13 +103,18 @@ vacuum is the indicator of the integral lattice, and integral Heisenberg transla
   these orbits are free **as sets**. *(Consolidation: freeness of the orbit **module** over
   𝒪[C_w] is the hypothesis (F) below; T1.25 §1 proves it when the monodromy μ = 1 on the datum
   module, and only cyclicity on the level quotient.)*
-- **Hypothesis (F):** each pole-orbit module is free over 𝒪[C_w]. Under (F), R^∨ is ∏(1 − shift)
-  on the orbits and, by T1.23 Theorem I with C = 1, has unit elementary divisors there. At
+- **Hypothesis (F)** *(strengthened in the final review)*: the pole-data module admits a
+  **compatible joint free-orbit decomposition over the product group C′ = ∏_{w|π} C_w**: it is a
+  direct sum of modules, each free of rank one over 𝒪[C′] with a single basis on which **all** the
+  z_w act simultaneously by the shift (monodromy trivialized jointly). Freeness over each 𝒪[C_w]
+  separately is **not sufficient**: the tensor-product argument below needs the joint basis. Under
+  (F), R^∨ = ∏_w(1 − shift_w) on each joint orbit and, by T1.23 Theorem I with C = 1 (tensor
+  product of split maps), has unit elementary divisors there. At
   p ∤ N−1, (F) is not needed (integral sector decomposition).
 - Hence, for the standard-data lattice Std at p,
   R^∨G ∈ pᵗ Std  ⇔  G ∈ pᵗ Std + (Σ_N-invariant data).
-  *(Holds for free orbit modules, hence always at p ∤ N−1; at p | N−1 freeness is a hypothesis.
-  See correction 3.)*
+  *(Holds under the joint hypothesis (F), hence always at p ∤ N−1; at p | N−1 (F) is a
+  hypothesis. See correction 3.)*
 
 ## 3. (B) The graded criterion
 
@@ -126,10 +131,14 @@ R̄ L̄ = 0, with R the untwisted operator on the C′-orbit lattices.
   G_X(L) ≥ t  ⇔  L(M_full) ⊆ ker R + pᵗΛ.
 So the gain equals the distance from the image of L to the C′-unramified-at-some-w part.
 
-On the datum side, by §2, G(L) ≥ t holds if
-(R^∨⊗1)G_Ψ has content ≥ t relative to the bound, i.e. if G_Ψ ∈ pᵗ Std + invariant data. This
-is a **sufficient** condition only; under (F) (always at p ∤ N−1) the two forms of it are
-equivalent, but neither is shown necessary for G(L) ≥ t.
+On the datum side *(corrected in the final review)*: let b be the established per-lift
+valuation lower bound for standard data, so m_full ≥ b. If (R^∨⊗1)G_Ψ has content ≥ t relative
+to Std (under (F), always at p ∤ N−1, equivalently G_Ψ ∈ pᵗ Std + invariant data), then
+  **m_ram ≥ b + t, hence G = m_ram − m_full ≥ b + t − m_full.**
+This gives **G ≥ t only if m_full = b**, i.e. only if the per-lift bound is attained on the full
+lattice (a sharpness statement that is **not** established). Without it the conclusion is only the
+displayed inequality. *(The earlier text concluded G(L) ≥ t directly; that needed this
+normalization.)* The condition is sufficient for that inequality, not shown necessary.
 
 At Y_m the criterion is the same statement after `restrictToY` (§5). Theorem I does not apply
 there, because restriction is not injective.
@@ -162,7 +171,7 @@ The family of twists is infinite. Isolated cancellation is not used to infer any
 **p | N−1 [P\*] under hypothesis (F).** Here p = 2 always qualifies. There is no integral sector
 decomposition, so eigenvalues are not used.
 - **Invariant data:** the C_w-fixed sublattice, killed by R^∨.
-- **Pole data:** free 𝒪[C_w]-modules **by hypothesis (F)**. Without (F), a non-free cyclic orbit
+- **Pole data:** jointly free over 𝒪[C′] **by hypothesis (F)** (one compatible joint orbit basis; directional freeness alone does not suffice). Without (F), a non-free cyclic orbit
   quotient can give non-unit elementary divisors (T1.25 §1 counterexample, 𝒪[ℤ/2]/(1+z)), and the
   "no fractional gain" conclusion below is not established.
 - On the pole data the image of R^∨ is the augmentation part ∏_w I_w, a direct summand (unit

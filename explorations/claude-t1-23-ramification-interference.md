@@ -173,26 +173,37 @@ divisibility would be wrong.
 divisibility. It is excluded because the chain characters are tame (c_j ∈ μ_{N−1}; in fact
 c_j = 1 by correction 4). Torsion at p needs v_p(Cⁿ − 1) > 0 (correction 2).
 
-### Uniform form [P\*]
+### Uniform form [P\*] (stage level; rewritten in consolidation)
 
-The family {chain φ : φ ∈ M_full} is stable under R^{X_m}_z up to units (Theorem T). So
-inf_{φ ∈ M} v(compositeLift φ) is governed by full-orbit valuations of R_C chain(φ), not by
-isolated slice values. By Theorem I, any ramification gain is of the form "the low-valuation part
-of chain(φ) lies in ker R_C".
+All valuations in this paragraph are **X-stage valuations**: v_X(F) is the minimum valuation of the
+Weyl coordinates of a form F on the stage X_m in the orbit coordinates (W ⊗ 𝒪[C′] with integral
+representatives, as above). They are **not** compositeLift (Y_m-level) valuations.
 
-By Theorem T, ker R_C consists of the C-twisted central-character components on X_m, i.e. the
-forms that are C-twisted-unramified at some w. *(Consolidation: the earlier phrase "the images of
-source components that are unramified at some w" is not proved; only the stage-level description
-of the kernel is.)* This and the classification below are stage-level (X_m) statements; see the
-scope note in the Conclusion for Y_m.
+The family {chain φ : φ ∈ M_full} is stable under R^{X_m}_z up to units (Theorem T, C_w = 1). So
+the stage-level ramified minimum inf_{φ∈M} v_X(chain φ) = inf_{φ∈M_full} v_X(R_C chain φ) is
+governed by full-orbit valuations, not by isolated slice values. By Theorem I,
+v_X(R_C F) = the distance of F to ker R_C, so any **stage-level** ramification gain is of the
+form "the low-valuation part of chain(φ) lies in ker R_C".
+
+**ker R_C.** Under the split-orbit hypotheses already used (each orbit lattice is
+W ⊗ 𝒪[C′] = W ⊗ ⊗_w 𝒪[C_w], free with one compatible joint basis on which every z_w acts by the
+shift), R_C = ⊗_w (1 − C_w z_w) is a tensor product of split maps, and
+  **ker R_C = Σ_w ( ker(1 − C_w z_w) ⊗ ⊗_{w′≠w} 𝒪[C_{w′}] ) ⊗ W,**
+the sum of the **directional twisted-invariant submodules** (forms fixed by C_w z_w in the
+direction w). *(The earlier phrase "the images of source components that are unramified at some
+w" is not proved and is withdrawn; only this stage-level description is claimed.)*
+
+None of this is transferred to Y_m: the Y-level diamond descent (§2) is **unresolved**, so these
+stage-level statements do not by themselves bound compositeLift valuations. See the scope note in
+the Conclusion.
 
 **Classification:**
 - **exact cancellation:** yes, the kernel;
 - **additional p-adic divisibility:** no, at any p;
 - **ordinary rank reduction:** yes, by the factor ((N−2)/(N−1))^s.
 
-Whether the low-valuation graded components of the theta image are annihilated depends on
-whether they lie in the unramified components. That is actual-kernel data, and **not
+Whether the low-valuation graded components of the stage-level theta image are annihilated
+depends on whether they lie in ker R_C. That is actual-kernel data, and **not
 established**.
 
 ## 4. (D) Uniformity and propagation

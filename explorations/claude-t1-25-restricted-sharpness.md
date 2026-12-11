@@ -154,6 +154,14 @@ witnesses; see §6.)* Its only pinned use is `exists_isTestForm_le_norm_inner_tr
        version of the rescaling in §1 (i)). Put a_c := ℓ(e′_c). Then
        ℓ(R^∨ e′_c) = Σ_{S⊆W} (−1)^{|S|} a_{c·z_S⁻¹} = (∏_{w∈W} Δ_w a)(c),
        where Δ_w a(c) = a(c) − a(c·z_w⁻¹). This is the **full mixed difference** over all s places.
+       **Operator convention (made explicit in the final review).** This formula is for
+       R^∨ = ∏_{w∈W}(1 − z_w⁻¹), the convention of T1.24 §2 (R^∨ = ∏(1 − ω(z_w,1)⁻¹)), with
+       z_w·e′_c = e′_{c·z_w}: indeed (1 − z_w⁻¹)e′_c = e′_c − e′_{c·z_w⁻¹}. If one uses instead
+       R^∨₊ := ∏_{w∈W}(1 − z_w), the formula becomes ℓ(R^∨₊ e′_c) = Σ_{S⊆W} (−1)^{|S|} a_{c·z_S}.
+       The two operators differ only by a sign and an invertible translation:
+       1 − z_w⁻¹ = −z_w⁻¹(1 − z_w), so ∏_w(1 − z_w⁻¹) = (−1)^s z_W⁻¹ ∏_w(1 − z_w), with
+       z_W = ∏_w z_w acting invertibly. Their kernels, images, elementary divisors and the
+       minimal-valuation conclusions below are therefore the same.
        In the original coset basis e_c (indicators of cosets), z_w·e_c = μ_{w,c} e_{c·z_w} with unit
        multipliers μ_{w,c}, and the same formula holds only after inserting these units; the a_c
        of the coset indicators then differ from ℓ(e′_c) by unit factors.

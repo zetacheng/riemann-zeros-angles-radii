@@ -108,13 +108,13 @@ vacuum is the indicator of the integral lattice, and integral Heisenberg transla
   direct sum of modules, each free of rank one over 𝒪[C′] with a single basis on which **all** the
   z_w act simultaneously by the shift (monodromy trivialized jointly). Freeness over each 𝒪[C_w]
   separately is **not sufficient**: the tensor-product argument below needs the joint basis. Under
-  (F), R^∨ = ∏_w(1 − shift_w) on each joint orbit and, by T1.23 Theorem I with C = 1 (tensor
+  (F), R^∨ = ∏_w(1 − shift_w⁻¹) on each joint orbit (the convention of §2, R^∨ = ∏(1 − ω(z_w,1)⁻¹); see T1.25 §3.3 for the equivalent ∏(1 − shift_w) convention) and, by T1.23 Theorem I with C = 1 (tensor
   product of split maps), has unit elementary divisors there. At
   p ∤ N−1, (F) is not needed (integral sector decomposition).
 - Hence, for the standard-data lattice Std at p,
   R^∨G ∈ pᵗ Std  ⇔  G ∈ pᵗ Std + (Σ_N-invariant data).
-  *(Holds under the joint hypothesis (F), hence always at p ∤ N−1; at p | N−1 (F) is a
-  hypothesis. See correction 3.)*
+  *(At p | N−1 this holds under the joint hypothesis (F). At p ∤ N−1 it holds via the integral
+  sector decomposition **together with (Std)** (§4), without (F). See correction 3.)*
 
 ## 3. (B) The graded criterion
 
@@ -133,11 +133,13 @@ So the gain equals the distance from the image of L to the C′-unramified-at-so
 
 On the datum side *(corrected in the final review)*: let b be the established per-lift
 valuation lower bound for standard data, so m_full ≥ b. If (R^∨⊗1)G_Ψ has content ≥ t relative
-to Std (under (F), always at p ∤ N−1, equivalently G_Ψ ∈ pᵗ Std + invariant data), then
+to Std (equivalently G_Ψ ∈ pᵗ Std + invariant data: under (F) at p | N−1, and under (Std) via
+the sector decomposition at p ∤ N−1), then
   **m_ram ≥ b + t, hence G = m_ram − m_full ≥ b + t − m_full.**
-This gives **G ≥ t only if m_full = b**, i.e. only if the per-lift bound is attained on the full
-lattice (a sharpness statement that is **not** established). Without it the conclusion is only the
-displayed inequality. *(The earlier text concluded G(L) ≥ t directly; that needed this
+If moreover **m_full = b** (the per-lift bound is attained on the full lattice, a sharpness
+statement that is **not** established), the displayed bound gives G ≥ t. Attainment m_full = b is
+**sufficient** for deducing G ≥ t from the displayed lower bound; it is **not** claimed to be
+necessary for G ≥ t itself. Without it the conclusion is only the displayed inequality. *(The earlier text concluded G(L) ≥ t directly; that needed this
 normalization.)* The condition is sufficient for that inequality, not shown necessary.
 
 At Y_m the criterion is the same statement after `restrictToY` (§5). Theorem I does not apply

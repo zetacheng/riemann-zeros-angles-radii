@@ -104,7 +104,7 @@ All results are Tier 1 and non-load-bearing. Agreement of two AI reviewers is no
 
 - **[P] T1.16 Theorem H (hybrid deduction).**
   - Exact saving criterion: a strict saving iff Σ_{e∈U}[min(t/p^e, r′+t′) − r′] > D_joint(U) for some U ≠ ∅.
-  - r′ < t/p^e is necessary, not sufficient.
+  - Necessary condition: **at least one participating edge** e ∈ U has r′ < t/p^e and t′ > 0. It is not sufficient, because D_joint(U) must also be paid.
   - [K] Strictly better than the pinned deduction on 7 of 8 toys.
   - [P\*] The uniform margin m·collisionSum ≤ (2/(log b)²)·loss holds for non-exceptional p.
 - **[P\*][C] T1.17 Theorem PM.**
@@ -116,7 +116,7 @@ All results are Tier 1 and non-load-bearing. Agreement of two AI reviewers is no
 ### 1.4 Cross-layer and Schur pairings (T1.18–T1.20)
 
 - **[P] T1.18.**
-  - Diagonal gauges = tropical bound. This is a supremum, attained when some α has both valuations finite.
+  - Diagonal gauges = tropical bound, for **unrestricted real diagonal valuation profiles** γ. This is a supremum, attained when some α has both valuations finite. Gauges **realizable** over a fixed valued field have valuations in its value group (e.g. (1/(p²−1))ℤ). For those the supremum need not be attained, and the identity holds only up to that discreteness; only the bound "≤ trop_r" holds unconditionally.
   - The structural two-layer gain equals D_pga when N(p−1) ≥ max(A,B).
   - [K] The fixed-N gain is small (−1 to 4) for N ≤ 8, B ≤ 16. Asymptotic boundedness at fixed N is not established.
 - **[P] T1.19.**
@@ -141,32 +141,32 @@ All results are Tier 1 and non-load-bearing. Agreement of two AI reviewers is no
   - Theorem R: the integral ramified lattice is R(M_full), a direct summand.
   - Layer-1 bad directions are accessible as input Weyl coordinates.
   - The T1.21 formula needs a finite-matrix representation, which fixing (ϑ, Ψ) does not provide.
-  - The observation module need not be finitely generated (rank-1 example with a finite positive threshold).
+  - The observation module need not be finitely generated: a rank-1 example with a **finite positive irrational** threshold.
 - **[P\*] T1.23.**
   - Theorem T: central translations pass exactly through every theta lift, with C_w = 1.
-  - Theorem I: the twisted ramifying operator has unit elementary divisors, so at the **stage level X_j** there is exact cancellation and rank reduction, but no extra divisibility.
+  - Theorem I: the twisted ramifying operator has unit elementary divisors. So at the **stage level X_j** the operator itself gives exact cancellation and rank reduction, but **no intrinsic divisibility gain**. A gain through **component selection** (the low-valuation part lying in ker R_C) is not excluded. It is not established either.
   - ker R_C is the sum of the directional twisted-invariant submodules.
 - **[P\*][C] T1.24.**
   - Theorem S: lift∘R = lift with first datum R^∨ = ∏(1 − ω(z_w,1)⁻¹).
   - Theorem A: Σ_N-invariant data annihilate the ramified source.
   - Datum side: content ≥ t gives G ≥ b + t − m_full.
-  - Hypotheses: (F), a joint free-orbit decomposition; (Std), standard-data closure.
+  - Hypotheses: (F), a **compatible joint** free-orbit decomposition over C′ = ∏_w C_w (single-direction freeness over each 𝒪[C_w] is not enough); (Std), standard-data closure.
 - **[P\*][C] T1.25.**
   - Additive N-replacement preserves the existence of a coefficient satisfying the level-1 inequality.
   - The mixed-difference criterion, in a trivialized joint orbit basis, for R^∨ = ∏(1 − z_w⁻¹).
-  - Orbit modules are free when μ = 1, and only cyclic on the level quotient.
+  - **Single-direction** freeness: the orbit module is free over 𝒪[C_w] when μ = 1 on the datum module, and only cyclic on the level quotient. **Compatible joint** freeness over 𝒪[C′], which the mixed-difference criterion uses, is a hypothesis.
   - Level invariance gives necessary conditions only.
   - Four witness levels are distinguished.
 
 ## 2. Negative results, counterexamples and withdrawn claims
 
 **Negative results (kept).**
-- **Collision direction closed under the pinned architecture.** Collisions are within loss(p) for non-exceptional p and removed by marking for exceptional p; partial marking cannot improve the budget (T1.16, T1.17).
+- **Collision direction closed under the pinned architecture, given the size hypotheses (S1)/(S1′)/(S2).** Collisions are within loss(p) for non-exceptional p and removed by marking for exceptional p. Under (S1)/(S1′)/(S2), which follow from the admissible-data definitions but are not Lean-checked, full marking is optimal and partial marking cannot improve the budget (T1.16, T1.17). Optimality under actual-colength charging is open.
 - Torus gauges give 0 on all toy composites (T1.6, T1.18).
-- Height 2 shows no uniform gain (T1.20).
+- In the **computed** height-2 models (2→3→4; the cases and parameter ranges of T1.20; one case did not finish), the tropical and uniform gains are 0 and residual cancellation is of counting type only. No conclusion is drawn beyond these models (T1.20).
 - No strict improvement of the pinned budget from selective or joint restriction (T1.21, Decision C).
 - At the source layer, the suppression "im A avoids bad directions" is excluded (T1.22, Decision D).
-- No extra divisibility from ramification at the stage level (T1.23).
+- No **intrinsic** divisibility gain from the ramifying operator at the stage level (T1.23). Gain through component selection is not excluded, and not established.
 - No fractional gain at p | N−1 under (F) (T1.24).
 - At p = N the exact scalar loss cannot be improved by selection (T1.24).
 
@@ -230,7 +230,7 @@ Detail for PGA #3:
 - T1.18: fixed-N boundedness;
 - T1.19: no junction hypothesis.
 
-They should be refreshed from RH main before any PGA merge (§4). This report does not modify PGA.
+They should be refreshed from RH main before any PGA merge (§4). In addition, a **downstream dependency audit** of PGA is recommended: any PGA theorem, Lean statement or roadmap item that relies on a withdrawn or narrowed RH claim must be identified and **independently rechecked**, not merely re-linked to the refreshed note. This report does not modify PGA.
 
 ## 4. Results not yet transferred, and recommended priorities
 
@@ -245,7 +245,7 @@ They should be refreshed from RH main before any PGA merge (§4). This report do
 
 | Priority | Item | Reason |
 |---|---|---|
-| 0 | **Refresh** the PGA #3 / #9 archives of T1.16–T1.19 and t1_10 to RH main (41aa08d) | PGA archives currently carry withdrawn claims |
+| 0 | **Refresh** the PGA #3 / #9 archives of T1.16–T1.19 and t1_10 to RH main (41aa08d), **and audit downstream PGA dependencies** on any withdrawn or narrowed claim, rechecking each dependent theorem independently | PGA archives currently carry withdrawn claims |
 | 1 | T1.20: exact reduction, Conjecture C, Frobenius–Plücker identity and obstruction | Core PGA arithmetic; Conjecture C is reserved for PGA |
 | 2 | T1.10–T1.13 notes: coupling absorption, PGIT, digit filtration, threshold duality | General PGA algebra; scripts already archived |
 | 3 | T1.21 general lattice statements: threshold cost, joint cost, transport bound | General lattice algebra, independent of the pin |
@@ -254,11 +254,11 @@ They should be refreshed from RH main before any PGA merge (§4). This report do
 
 ## 5. Remaining mathematical obstacles (for the T1 question)
 
-1. **No mechanism yet reaches the pinned budget.** Every gain found is either absorbed by the pinned architecture, closed (collisions), or shown only in toy or stage-level models. No Count or M3 improvement is established.
+1. **No mechanism yet reaches the pinned budget.** Every gain found is either absorbed by the pinned architecture, closed (collisions, under (S1)/(S1′)/(S2)), or shown only in toy or stage-level models. No Count or M3 improvement is established.
 2. **Hecke junctions.** The coset-dependent diagonal junctions ρ_p(d_J) at non-split primes are not covered by the plain-chain audit (T1.7, T1.8). A cross-layer gain would need a non-torus junction gauge or a two-stage raises lemma, which the pin lacks (T1.18, T1.19). Hypothesis (J) is not verified for them.
 3. **Level-δ data and unit l_{ej}** are not covered by any exported pinned statement (T1.8).
 4. **Multi-row pinned weights and multi-layer accumulation.**
-   - Only Sym and height-2 toys were computed. No scalable uniform gain was found (T1.20).
+   - Only Sym and height-2 toys were computed. No scalable uniform gain was found in those models and parameter ranges (T1.20).
    - Asymptotics at fixed N are open (T1.18).
    - Conjecture C is open.
 5. **Actual composite-lift witnesses.**
@@ -266,7 +266,7 @@ They should be refreshed from RH main before any PGA merge (§4). This report do
    - Restricted sharpness for actual coefficients is undecided (T1.25).
    - The per-lift N^{fb} bound at p = N is undecided.
 6. **Structural hypotheses left unverified.**
-   - (F): a joint free-orbit decomposition on the level quotient, where only cyclicity is proved.
+   - (F): a compatible joint free-orbit decomposition on the level quotient. Only single-direction cyclicity is proved there, and freeness over each 𝒪[C_w] would not by itself suffice.
    - (Std): closure of standard data under the ω(z_w,1)-translates.
    - A finite-matrix representation of the GaugeLe observation.
    - The Y-level diamond descent (T1.22–T1.25).
@@ -274,7 +274,7 @@ They should be refreshed from RH main before any PGA merge (§4). This report do
 
 ## 6. T3.1: separating the valuation and colength budgets
 
-**Status.** This is an unverified candidate. Nothing is implemented. It is listed as a candidate for future research only.
+**Status.** This is a **candidate pending formal verification**, not an established upstream improvement. Nothing is implemented, and no strict Count improvement is inferred before the formal dependency chain (§6.4) is complete.
 
 ### 6.1 Exact pinned interfaces (5b395ff, `src/New/...`)
 
@@ -319,19 +319,28 @@ The valuation statement is unchanged. Only the colength exponent and its consume
 5. Decide the tier. Changing this constant in the main inequality may count as a strict Count improvement, which is Tier 3: both reviews plus formalization of the load-bearing proofs. The reviewers and the author decide.
 6. Record negative outcomes as well, e.g. if some downstream inequality needs the full allowance.
 
+**Requirements for that verification (from the final report review):**
+- Keep the **valuation statement exactly as pinned**: GaugeLe 1 (p^(allowedLoss p − gain p)), and gainExponent = ⌊gain − allowedLoss⌋.
+- Verify **separately**:
+  1. the colength bound in each of the three cases;
+  2. **arithmetic types and rounding**: l : ℕ against the real allowance colengthAllowance·finrank, including any floor or ceiling introduced by halving, and the ℝ/ℕ casts in `ColengthDvd` (p^l) and `indexLe_of_colengthDvd` (j ≤ e);
+  3. **all consumers** of `exists_colengthDvd_gaugeLe_compositeLift` and of the index allowance;
+  4. **downstream constants** in MainInequality.
+- Do **not** infer a strict Count improvement until the complete formal dependency chain is checked.
+
 ## 7. Dependency map (relevance to the RH proof strategy)
 
 ```
 Pinned Count architecture (upstream 5b395ff)
 ├── GaugeLe valuation budget (allowedLoss, gain, divisibilityBound)
 │   ├── per-lift jet bounds ── T1.4 (gauge identity), T1.8 (P2)/(P3), T1.14/T1.15 (deductions)  [relevant]
-│   ├── collisions/marking ── T1.16 Theorem H, T1.17 Theorem PM                                  [closed under pin]
+│   ├── collisions/marking ── T1.16 Theorem H, T1.17 Theorem PM                [closed under pin, given S1/S1′/S2]
 │   ├── composite chain ── T1.7 audit ─┬─ T1.1 Theorem K / composite absorption (C1–C5)          [relevant, conditional]
 │   │                                  └─ Hecke junctions (open, §5.2) ── T1.18/T1.19 need (J)   [key obstacle]
 │   └── cross-layer / Schur ── T1.18 tropical, T1.19 apolar, T1.20 Schur                          [toy only; Conj. C → PGA]
 ├── IndexLe colength budget (ColengthDvd, indexLe_of_colengthDvd)
 │   ├── selective restriction ── T1.21 (pin already selective at exceptional p and N)            [relevant]
-│   └── T3.1 candidate: factor-2 slack (§6) ── T1.17, T1.21, T1.22                               [most concrete lead]
+│   └── T3.1 candidate: factor-2 slack (§6) ── T1.17, T1.21, T1.22            [candidate pending formal verification]
 └── Source / ramification / sharpness side
     ├── source image ── T1.22 Theorem R (direct summand); layer 1 excluded (D)                    [closed at layer 1]
     ├── ramification ── T1.23 (stage level), T1.24 Theorem S (datum side, needs F, Std)            [conditional]
@@ -343,10 +352,12 @@ PGA-only arithmetic (not load-bearing for RH): P1, T1.9–T1.13, T1.15 asymptoti
 - T1.7 and T1.8, because the interface facts are exact;
 - T1.14 and T1.15, as structural deductions; Theorem A is a candidate pending formal re-proof;
 - T1.17 and T1.21, for the budget structure;
-- §6 T3.1, the most concrete lead, and a constant only;
+- §6 T3.1, a candidate pending formal verification, affecting a constant only;
 - T1.24 Theorem S, which removes the need for a Y-descent on the datum side.
 
 **Not load-bearing:** the PGA arithmetic, and the toy gains of T1.2, T1.3, T1.6, T1.18 and T1.19–T1.21.
+
+*Revision (final report review, Conditional PASS).* Corrected: the (S1)/(S1′)/(S2) scope of collision closure; the multi-edge necessary condition; unrestricted vs realizable gauges; the irrational threshold; intrinsic gain vs component selection; single-direction vs joint freeness; height-2 conclusions limited to the computed models; T3.1 as a candidate pending formal verification, with explicit verification requirements; and a PGA downstream dependency audit.
 
 ## 8. Freeze
 

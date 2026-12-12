@@ -425,3 +425,7 @@ On the actual odd inert rank-one level-one domain with full partner order greate
 ### Round 143 — Cross-tooth independence at low baselines
 
 Decision A for the actual odd inert rank-one level-one module. Distinct teeth allow \(N\) first-partner constraints with the same raw projection baseline \(u\), with full fraction-field rank certified by simultaneous rational Weil witnesses. Every unordered pair of distinct selected teeth also supplies lower-baseline mixed observations, with \(M\) additional rows at baseline \(u\). First-Frobenius rows have baseline \(u+1\). Filtered rank bounds and absolute finite-matrix cost curves quantify the local projection-box comparison. The transfer to actual Schur rows or a global source lattice remains open. [Structure](round143-cross-tooth-structure.md) · [Proof](round143-cross-tooth-independence.md) · [Cost](round143-effective-cost.md) · [Interface](round143-colength-interface.md)
+
+## T2 — Actual observation equivariance
+
+[T2.1](t2-1-observation-equivariance.md) submits exact rational norm-one frame covariance for the pinned composite and its terminal branching. The gauge trivializations cancel this frame action. Central rational rotations act by one scalar per fixed Weyl profile. A compatible noncentral action on the fixed admitted image remains open. The [PGA transfer audit](t2-1-pga-transfer-audit.md) records six typed interfaces and the downstream scope of corrected RH archives. Independent review gates T2.2 and the original layered-rank T3.

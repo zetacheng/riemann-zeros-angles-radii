@@ -35,4 +35,3 @@ I compared the archived notes at the Phase I SHA with their counterparts at RH `
 | RH PR #44 and elliptic archive | `tensor-networks/rh-tensor-law-interface.md` cites the reviewed two-row theorem with its structural adapter hypotheses. PGA-006/009 use the cited CM formal-group records as scoped geometric input and include independent mixed-characteristic and chart controls. These references supply neither admissible composite tensor closure nor full theta-coefficient extraction. [Elliptic archive](https://github.com/zetacheng/prime-gearbox-algebra/blob/38ff5eaaaea1d01705323da30e4b266217ef3965/archive/rh-elliptic/README.md) |
 
 The source-level result submitted here is the [restricted composite covariance and fixed-image obstruction](t2-1-observation-equivariance.md). The PGA interface results serve as tests for a proposed action, with no unproved archive transfer in that argument.
-

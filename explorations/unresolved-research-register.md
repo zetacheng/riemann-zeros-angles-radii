@@ -161,3 +161,7 @@ The local five-row determinant has a proved positive relative gap in [4 + 7ε, 1
 ### Round 143 — Exact cuts and finite-source transfer
 
 Cross-tooth independence and growing low-baseline rank deficits are proved for the selected actual local families. Exact intermediate ranks, the optimal determinant cuts and their attainment remain open. The mixed rows allow overlapping edges but can have larger charged baselines despite low raw baselines. Admissibility in a global profile, matching actual Schur rows, the comparison to the original Hecke lattice and common ColengthDvd witnesses remain open. [Local scope and costs](round143-colength-interface.md)
+
+### T2.1 — Fixed norm-one observation action
+
+Construct a noncentral lattice action for the actual admitted composite observations. Prove stable threshold kernels and compatibility with the glue, marked Hecke junctions, actual branching and ramified source test on one common domain. Rational-frame covariance and scalar central characters on fixed profiles give the boundaries of this question. The record is submitted for independent review. [T2.1 audit](t2-1-observation-equivariance.md)

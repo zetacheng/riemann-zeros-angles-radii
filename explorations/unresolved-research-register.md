@@ -165,3 +165,7 @@ Cross-tooth independence and growing low-baseline rank deficits are proved for t
 ### T2.1 — Fixed norm-one observation action
 
 Construct a noncentral lattice action for the actual admitted composite observations. Prove stable threshold kernels and compatibility with the glue, marked Hecke junctions, actual branching and ramified source test on one common domain. Rational-frame covariance and scalar central characters on fixed profiles give the boundaries of this question. The record is submitted for independent review. [T2.1 audit](t2-1-observation-equivariance.md)
+
+### T2.2 — Return and detection for auxiliary torus actions
+
+The actual auxiliary determinant-one torus preserves the integral ramified source and acts by reindexing all admitted tensors and evaluations. At a fixed composite test, prove the return relation at the required thresholds and exhibit two detected characters on the same admitted image. The marked compact source and bordered level-N target routes are excluded as sources of a nontrivial action. [T2.2 report](t2-2-noncentral-action.md)

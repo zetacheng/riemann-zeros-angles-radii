@@ -172,13 +172,13 @@ The actual auxiliary determinant-one torus preserves the integral ramified sourc
 
 ### T2.3 — Uniform Source Character Decomposition
 
-**Proposed direction, pending separate authorization.** Investigate character decomposition through the common source submodule in the pinned `exists_colengthDvd_gaugeLe_compositeLift`. Keep these four objects distinct.
+**Authorized T2.3, Tier 2 review pending.** The character decomposition and blockwise witness operation use the following four source objects.
 
 - \(L_0=\texttt{integralSourceForms}\), the full integral source lattice used as the input to `ColengthDvd`.
 - \(S\), the candidate common submodule of `D.SourceForm`, chosen before the admitted twists and data. The colength obligation is \(\operatorname{ColengthDvd}(L_0,S,p^\ell)\).
 - \(L_{\rm ram}=L_0\cap\texttt{ramifiedSourceForms}\), the ramified source lattice.
 - The uniform `GaugeLe` condition on \(S\cap\texttt{ramifiedSourceForms}\), for all admitted \((\vartheta,\Psi)\) with \(p\) coprime to \(\vartheta.\texttt{normQ}\). On an integral candidate \(S\subseteq L_0\), the tested intersection is \(S\cap L_{\rm ram}\). [Pinned theorem](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L415-L430)
 
-Investigate integral character projectors for prime-to-\(p\) auxiliary subgroups, including odd-order subgroups of the auxiliary torus at \(p=2\) where available. Study whether an \(H\)-stable candidate \(S\) can meet both interfaces and whether projected components retain compatible determinant witnesses for actual `ColengthDvd`. That predicate requires a matrix witness for each finite family in \(L_0\). Treat non-finitely-generated valuation modules explicitly. Any additive colength formula requires a proof for the actual witnesses or a justified comparison whose DVR and length hypotheses have been established. [Determinant-witness definition](https://github.com/leanprover-community/riemann-hypothesis/blob/5b395ffb49b628e2f373f664a8160f4fbfb7e88c/src/New/Reduction/Lattices/Colength.lean#L34-L43)
+The [T2.3 report](t2-3-uniform-source-characters.md) gives an actual stable candidate at the pinned budget, a prime-to-\(p\) auxiliary subgroup in every regime, finite-family composition and an additive numerical witness cut. When \(p\nmid N-1\), the central norm projectors reduce the optimal full-source witness problem to \(L_{\rm ram}\) and its maximal uniform threshold submodule. A replacement for that integral ramified complement when \(p\mid N-1\) is open. No specific exceptional or level-\(N\) block cost has been determined.
 
-Keep fixed-observation return and character eigen-data as parallel directions. [Review proposal](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/86#pullrequestreview-6321590553)
+Find an actual admitted composite gauge evaluation detecting two source characters or prove a distinct uniform floor on a named block. Verify each claimed block gain against the original determinant witnesses before inferring a budget improvement. Fixed-observation return and detected eigen-data remain open. [Review proposal](https://github.com/zetacheng/riemann-zeros-angles-radii/pull/86#pullrequestreview-6321590553)
